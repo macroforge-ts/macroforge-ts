@@ -27,12 +27,10 @@ website/                         # Documentation site (SvelteKit)
 
 ## Prerequisites
 
-- [Pixi](https://pixi.sh) -- task runner and environment manager
-- [Deno](https://deno.com) -- used for build coordination
-- Rust toolchain (stable, 2024 edition)
-- [wasm-pack](https://rustwasm.github.io/wasm-pack/) -- for building the WASM output
+- [Pixi](https://pixi.sh): task runner and environment manager. It provides Deno, wasm-pack and
+  rustup, which installs the Rust toolchain pinned in `rust-toolchain.toml` on first use.
 
-Set up the toolchain and build the `mf` CLI first (many pixi tasks depend on it):
+Install wasm-bindgen-cli and build the `mf` CLI first (many pixi tasks depend on it):
 
 ```bash
 pixi install --locked
