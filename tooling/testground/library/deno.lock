@@ -1,8 +1,8 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:@macroforge/core@*": "0.6.0",
-    "npm:@macroforge/svelte-preprocessor@*": "0.6.0_svelte@5.56.4",
+    "npm:@macroforge/core@*": "0.7.0",
+    "npm:@macroforge/svelte-preprocessor@*": "0.7.0_svelte@5.56.4",
     "npm:@sveltejs/package@^3.0.1": "3.0.2_svelte@5.56.4_typescript@6.0.3",
     "npm:@sveltejs/vite-plugin-svelte@^6.2.1": "6.2.4_svelte@5.56.4_vite@7.3.6",
     "npm:effect@^3.19.4": "3.22.4",
@@ -168,9 +168,9 @@
         "@jridgewell/sourcemap-codec"
       ]
     },
-    "@macroforge/core@0.6.0": {},
-    "@macroforge/shared@0.6.0": {},
-    "@macroforge/svelte-preprocessor@0.6.0_svelte@5.56.4": {
+    "@macroforge/core@0.7.0": {},
+    "@macroforge/shared@0.7.0": {},
+    "@macroforge/svelte-preprocessor@0.7.0_svelte@5.56.4": {
       "dependencies": [
         "@macroforge/core",
         "@macroforge/shared",
@@ -328,7 +328,7 @@
       ],
       "bin": true
     },
-    "@sveltejs/vite-plugin-svelte-inspector@5.0.1_@sveltejs+vite-plugin-svelte@6.2.4__svelte@5.56.4__vite@7.3.6_svelte@5.56.4_vite@7.3.6": {
+    "@sveltejs/vite-plugin-svelte-inspector@5.0.1_@sveltejs+vite-plugin-svelte@6.2.4_svelte@5.56.4_vite@7.3.6": {
       "integrity": "sha512-ubWshlMk4bc8mkwWbg6vNvCeT7lGQojE3ijDh3QTR6Zr/R+GXxsGbyH4PExEPpiFmqPhYiVSVmHBjUcVc1JIrA==",
       "dependencies": [
         "@sveltejs/vite-plugin-svelte",
@@ -627,12 +627,12 @@
       ]
     },
     "links": {
-      "npm:@macroforge/core@0.6.0": {},
-      "npm:@macroforge/shared@0.6.0": {},
-      "npm:@macroforge/svelte-preprocessor@0.6.0": {
+      "npm:@macroforge/core@0.7.0": {},
+      "npm:@macroforge/shared@0.7.0": {},
+      "npm:@macroforge/svelte-preprocessor@0.7.0": {
         "dependencies": [
-          "npm:@macroforge/core@0.6.0",
-          "npm:@macroforge/shared@0.6.0"
+          "npm:@macroforge/core@0.7.0",
+          "npm:@macroforge/shared@0.7.0"
         ],
         "peerDependencies": [
           "npm:svelte@5"
