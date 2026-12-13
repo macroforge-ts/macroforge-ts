@@ -289,6 +289,8 @@ export const Sighting: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 /** The members of a union that derives only `Encode` are told by their tag, or by their own fields. */
 export interface Cat {
 	kind: "cat";

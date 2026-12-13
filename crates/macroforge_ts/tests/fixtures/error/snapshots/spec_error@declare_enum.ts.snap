@@ -115,6 +115,8 @@ namespace Here {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
 export declare enum Elsewhere {
 	One = 1,
 	Two = 2

@@ -1884,6 +1884,8 @@ export const KeyedSelections: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Records and collections by the kind of key they are over, an enum, a set
 * of literals or a pattern, whole and under `Partial`, `Pick` and `Omit`,

@@ -2146,9 +2146,20 @@ impl MacroExpander {
         } = items;
         let has_patches = collector.has_patches();
         let (runtime_result, typed_source) = collector.apply(source, None)?;
+        let import_block = crate::host::import_registry::with_registry(|registry| {
+            registry.emit_generated_imports()
+        });
+        let import_block = crate::host::patch_applicator::in_line_endings_of(source, &import_block);
+        let insert_imports = |text: &mut String| {
+            let at = crate::ts_syn::preamble_end(text);
+            text.insert_str(at, &import_block);
+            at
+        };
         // Every consumer reads the type output as a `.d.ts`.
         let (type_output, type_output_diagnostics) = match typed_source {
-            Some(typed_source) => {
+            Some(mut typed_source) => {
+                // Let isolated declarations retain the imports used by signatures.
+                insert_imports(&mut typed_source);
                 let surface = declarations::declaration_surface(&typed_source, file_name)?;
                 let written =
                     crate::host::patch_applicator::in_line_endings_of(source, &surface.code)
@@ -2159,15 +2170,7 @@ impl MacroExpander {
         };
 
         let mut code = runtime_result.code;
-
-        // Emit all generated imports from the registry (namespace + type-only)
-        let import_block =
-            crate::host::import_registry::with_registry(|r| r.emit_generated_imports());
-        let import_block = crate::host::patch_applicator::in_line_endings_of(source, &import_block);
-        // The imports go below what has to stay first in the file: a `#!`
-        // line, `"use client"`, a `/// <reference>`.
-        let imports_at = crate::ts_syn::preamble_end(&code);
-        code.insert_str(imports_at, &import_block);
+        let imports_at = insert_imports(&mut code);
 
         let source_mapping = prepass_mapping
             .map_or(runtime_result.mapping.clone(), |mapping| {

@@ -312,6 +312,8 @@ export function classTaggedIs(value: unknown): value is ClassTagged {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Parameter properties that carry decorators: each is read as the field's,
 * as one above a property is.

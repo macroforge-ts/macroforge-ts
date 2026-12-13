@@ -1418,6 +1418,8 @@ export const DirectiveFlat: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Directives whose arguments hold what a scan for brackets, commas and
 * option names could trip on, derives spread over several directives, and

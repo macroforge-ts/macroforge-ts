@@ -656,6 +656,8 @@ export function itemsCountValidatorIs(value: unknown): value is ItemsCountValida
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * Array validator test classes for comprehensive decoder validation testing.
 */

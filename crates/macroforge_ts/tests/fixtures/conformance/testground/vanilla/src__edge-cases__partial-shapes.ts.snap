@@ -2076,6 +2076,8 @@ export const EdgeRequired: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, PendingRef as __mf_PendingRef, DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * `Partial`, `Pick` and `Omit` of types from another module, wherever a
 * field can hold one: on its own, in a collection, nullable, over renamed

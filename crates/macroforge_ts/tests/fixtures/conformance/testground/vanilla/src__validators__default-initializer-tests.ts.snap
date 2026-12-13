@@ -639,6 +639,8 @@ export function counterDefaultValue(): Counter {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef, EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /** @derive(Default, Decode) */
 export declare class Settings {
 	theme: string;

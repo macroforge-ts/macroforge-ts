@@ -27,6 +27,7 @@ class User {
         assert!(result.changed, "expand() should report changes");
         let type_output = result.type_output.expect("should have type output");
 
+        assert!(type_output.contains("EncodeContext as __mf_EncodeContext"));
         // Check for new endec methods - static methods + standalone functions
         assert!(
             type_output.contains("static encode(value: User, keepMetadata?: boolean): string"),
@@ -93,6 +94,8 @@ class User {
 
         assert!(result.changed, "expand() should report changes");
         let type_output = result.type_output.expect("should have type output");
+        assert!(type_output.contains("DecodeOptions as __mf_DecodeOptions"));
+        assert!(type_output.contains("DecodeContext as __mf_DecodeContext"));
         // Check for new endec methods
         assert!(
             type_output.contains("static decode(input: unknown"),

@@ -11103,6 +11103,8 @@ export function docMessageEscapingIs(value: unknown): value is DocMessageEscapin
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * One class per validator in the endec validators documentation, each holding
 * a single `value` field, so the documented behaviour of every validator is

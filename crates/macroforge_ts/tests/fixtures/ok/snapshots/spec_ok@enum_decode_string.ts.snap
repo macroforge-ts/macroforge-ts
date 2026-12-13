@@ -73,6 +73,7 @@ namespace Role {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
 declare enum Role {
 	Admin = "admin",
 	User = "user",

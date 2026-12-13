@@ -285,6 +285,8 @@ export const NextStep: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
 export type NextStep = "InitialContact" | "Qualified" | "Estimate" | "Negotiation";
 export declare function nextStepDefaultValue(): NextStep;

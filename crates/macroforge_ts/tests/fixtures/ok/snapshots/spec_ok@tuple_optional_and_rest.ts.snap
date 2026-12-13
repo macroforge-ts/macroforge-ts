@@ -944,6 +944,8 @@ export const Holder: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /** Each element of a tuple is coded as its own type, an optional one and the rest among them. */
 export type Row = [label: string, count?: number, ...flags: boolean[]];
 export declare function rowToString(value: Row): string;

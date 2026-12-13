@@ -1447,6 +1447,8 @@ export const HostileStrict: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Types decoded from input nobody vouches for: keys that reach a prototype,
 * values of the wrong kind, members that throw, references to nothing and

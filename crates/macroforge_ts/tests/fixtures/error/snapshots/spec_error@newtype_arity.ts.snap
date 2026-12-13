@@ -126,6 +126,8 @@ const Pair: {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 type Pair = $Newtype<number, string>;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function pairDecode(input: unknown, opts?: __mf_DecodeOptions): {

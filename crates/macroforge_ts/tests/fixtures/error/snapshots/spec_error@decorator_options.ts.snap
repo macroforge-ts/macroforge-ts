@@ -234,6 +234,8 @@ export const Container: {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 export interface Options {
 	misspelled: string;
 	unknown: string;

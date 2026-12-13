@@ -4617,6 +4617,8 @@ export function classCircleIs(value: unknown): value is ClassCircle {
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Class members a derive has to tell from plain fields: visibility
 * modifiers, readonly and static properties, accessors, methods, optional and

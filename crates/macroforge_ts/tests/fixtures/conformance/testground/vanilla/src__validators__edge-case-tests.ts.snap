@@ -1026,6 +1026,8 @@ export function combinedNumberValidatorsTestIs(value: unknown): value is Combine
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * Edge case test classes for comprehensive decoder validation testing.
 */

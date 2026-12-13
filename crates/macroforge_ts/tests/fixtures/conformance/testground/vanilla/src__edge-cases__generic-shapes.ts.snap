@@ -4858,6 +4858,8 @@ export const GenericTagged: {
 
 ## DTS
 
+import type { Encoder as __mf_Encoder, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, Decoder as __mf_Decoder, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 /**
 * Generic types: parameters with constraints and defaults, parameters used
 * in every position a field can hold one, and fields that instantiate

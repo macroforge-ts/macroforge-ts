@@ -100,6 +100,8 @@ const Meters: {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 type Meters = number & {
 	readonly [__mf_newtype_1]: true;

@@ -78,6 +78,8 @@ export function dataEncodePartialWithContext(value: Partial<Data>, ctx: __mf_Enc
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 declare class Data {
 	#private;
 	val: number;

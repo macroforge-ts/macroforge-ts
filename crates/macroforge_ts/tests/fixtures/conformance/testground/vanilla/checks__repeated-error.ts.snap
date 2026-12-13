@@ -253,6 +253,8 @@ export const Holder: {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * A derive whose generated code does not type-check in several places for one
 * reason: `Plain` derives no coder, and `Holder` calls for one at each field.

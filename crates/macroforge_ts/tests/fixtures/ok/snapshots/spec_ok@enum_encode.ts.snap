@@ -47,6 +47,7 @@ namespace Direction {
 
 ## DTS
 
+import type { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
 declare enum Direction {
 	North = 0,
 	South = 1,

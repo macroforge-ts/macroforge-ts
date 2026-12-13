@@ -142,6 +142,8 @@ export function classAccessorsEncodePartialWithContext(value: Partial<ClassAcces
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 /**
 * A class that keeps fields behind `accessor`, under the derives that read
 * an instance. It has a module of its own because a runtime that takes no

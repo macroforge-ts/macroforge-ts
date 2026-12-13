@@ -24,12 +24,7 @@ interface Index {
 
 ## DTS
 
-interface Index {
-	byPoint: Map<{
-		x: number;
-		y: number;
-	}, string>;
-}
+export {};
 
 ## Diagnostics
 
