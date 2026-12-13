@@ -12,3 +12,4 @@ In commit order.
 | 2026-12-12 23:14 | `3edef0702` | [feat(expansion): expose interface and alias helpers through ES modules](2026-12-12-2314-derived-modules.md)      |             |
 | 2026-12-12 23:47 | `e250cc4a6` | [fix(endec): reject collection types with the wrong number of arguments](2026-12-12-2347-collection-arguments.md) | `cfbe66610` |
 | 2026-12-13 00:10 | `5afe0b254` | [feat(config): support modules: 'none' for standalone helpers](2026-12-13-0010-standalone-helpers.md)             |             |
+| 2026-12-13 00:23 | `22c663888` | [chore(release): bump every package to 0.7.0](2026-12-13-0023-version-0-7-0.md)                                   |             |
