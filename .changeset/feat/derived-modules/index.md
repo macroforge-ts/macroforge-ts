@@ -11,3 +11,4 @@ In commit order.
 | 2026-12-12 22:30 | `6d4d1799b` | [fix(core): retain generated imports used by declaration signatures](2026-12-12-2230-declaration-imports.md)      | `1cc2f3c4b` |
 | 2026-12-12 23:14 | `3edef0702` | [feat(expansion): expose interface and alias helpers through ES modules](2026-12-12-2314-derived-modules.md)      |             |
 | 2026-12-12 23:47 | `e250cc4a6` | [fix(endec): reject collection types with the wrong number of arguments](2026-12-12-2347-collection-arguments.md) | `cfbe66610` |
+| 2026-12-13 00:10 | `5afe0b254` | [feat(config): support modules: 'none' for standalone helpers](2026-12-13-0010-standalone-helpers.md)             |             |
