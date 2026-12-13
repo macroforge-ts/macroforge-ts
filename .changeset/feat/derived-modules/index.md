@@ -15,3 +15,4 @@ In commit order.
 | 2026-12-13 00:23 | `22c663888` | [chore(release): bump every package to 0.7.0](2026-12-13-0023-version-0-7-0.md)                                       |             |
 | 2026-12-13 00:31 | `f03e31e17` | [docs(expansion): show how to emit and use derived modules](2026-12-13-0031-derived-module-docs.md)                   | `3edef0702` |
 | 2026-12-13 08:24 | `05376235e` | [fix(deps): clear RustSec advisories and yanked versions from both Cargo locks](2026-12-13-0824-rust-dependencies.md) | `48fc5def5` |
+| 2026-12-13 08:25 | `eb934a0e0` | [feat(verify): check each Cargo lockfile with cargo-deny before building](2026-12-13-0825-cargo-deny.md)              |             |
