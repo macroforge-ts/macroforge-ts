@@ -73,7 +73,7 @@
 		</tr>
 		<tr>
 			<td><code>Derive()</code></td>
-			<td>TC39 decorator for macro expansion</td>
+			<td>Importable marker for <code>@derive</code>. It does nothing at runtime.</td>
 		</tr>
 	</tbody>
 </table>
@@ -113,12 +113,10 @@ class User {
 }
 \`;
 
-const result = expandSync(sourceCode, "user.ts", {
-  keepDecorators: false
-});
+const result = expandSync(sourceCode, "user.ts", {});
 
 console.log(result.code);
-// Output: class with toString() method generated
+// The class now has a static User.toString(value) method.
 
 if (result.diagnostics.length > 0) {
   console.error("Errors:", result.diagnostics);

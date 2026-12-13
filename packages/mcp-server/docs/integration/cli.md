@@ -36,7 +36,7 @@ state; the other commands report that no project was found.
 
 ### macroforge expand
 
-Expands macros in a TypeScript file and outputs the transformed code.
+Expand one TypeScript file or scan a directory tree.
 
 Bash
 
@@ -46,24 +46,25 @@ macroforge expand <input> [options]
 
 #### Arguments
 
-| Argument  | Description                                  |
-| --------- | -------------------------------------------- |
-| `<input>` | Path to the TypeScript or TSX file to expand |
+| Argument  | Description                                                                                         |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| `<input>` | TypeScript or TSX file, or a directory to scan. With `--scan` the default is the current directory. |
 
 #### Options
 
-| Option               | Description                                           |
-| -------------------- | ----------------------------------------------------- |
-| `--out <path>`       | Write the expanded JavaScript/TypeScript to a file    |
-| `--types-out <path>` | Write the generated `.d.ts` declarations to a file    |
-| `--print`            | Print output to stdout even when `--out` is specified |
-| `--scan`             | Scan directory for TypeScript files with macros       |
-| `--include-ignored`  | Include files ignored by .gitignore when scanning     |
-| `-q, --quiet`        | Suppress output when no macros are found              |
+| Option               | Description                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `--out <path>`       | Write expanded TypeScript and its companion modules. For a scan, supply an output directory.    |
+| `--types-out <path>` | Write declarations for the file and its companions. For a scan, supply a declaration directory. |
+| `--print`            | Print output to stdout even when `--out` is specified                                           |
+| `--scan`             | Scan directory for TypeScript files with macros                                                 |
+| `--emit-expanded`    | With `--scan`, write debug copies such as `user.expanded.ts` beside the sources.                |
+| `--include-ignored`  | Include files ignored by .gitignore when scanning                                               |
+| `-q, --quiet`        | Suppress output when no macros are found                                                        |
 
 #### Examples
 
-Expand a file (writes a sibling `src/user.expanded.ts`):
+Print the expanded file and any companion modules to stdout:
 
 Bash
 
@@ -71,20 +72,12 @@ Bash
 macroforge expand src/user.ts
 ```
 
-Print the expansion to stdout instead:
+Write the files and also print the expansion:
 
 Bash
 
 ```
-macroforge expand src/user.ts --print
-```
-
-Expand and write to a file:
-
-Bash
-
-```
-macroforge expand src/user.ts --out dist/user.js
+macroforge expand src/user.ts --out dist/user.ts --print
 ```
 
 Expand with both runtime output and type declarations:
@@ -92,13 +85,18 @@ Expand with both runtime output and type declarations:
 Bash
 
 ```
-macroforge expand src/user.ts --out dist/user.js --types-out dist/user.d.ts
+macroforge expand src/user.ts --out dist/user.ts --types-out dist/user.d.ts
 ```
+
+For an exported `User` interface with `@derive(Default)`, this writes `dist/user.ts`,
+`dist/user/index.ts` and `dist/user/user/index.ts`, plus a matching `.d.ts` for each. The first
+directory follows the output filename; the second names the derived type. Set `modules: 'none'` in
+`macroforge.config.ts` to keep `userDefaultValue()` without the companion files.
 
 Note
 
-Expansion runs natively in Rust; no Node.js process is spawned. External macro packages are loaded
-from `node_modules` via FFI, so run the CLI from your project root when your code uses them.
+The Rust CLI runs external WebAssembly macros with Wasmtime. Expansion leaves TypeScript syntax in
+the output. Use a TypeScript compiler or bundler to produce JavaScript.
 
 ### macroforge tsc
 
@@ -330,24 +328,15 @@ class User {
 }
 ```
 
-The CLI outputs the expanded code with the generated methods:
+The CLI adds a static method to `User` and exports a standalone function. You can call either one in
+the same file:
 
 TypeScript
 
 ```
-class User {
-  name: string;
-  age: number;
-
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-
-  [Symbol.for("nodejs.util.inspect.custom")](): string {
-    return `User { name: ${this.name}, age: ${this.age} }`;
-  }
-}
+const user = new User("Lee", 28);
+console.log(User.toString(user));
+console.log(userToString(user));
 ```
 
 ### Diagnostics
@@ -370,7 +359,6 @@ Use `macroforge tsc` in your CI pipeline to type-check with macro expansion:
 JSON
 
 ```
-# package.json
 {
   "scripts": {
     "typecheck": "macroforge tsc"
@@ -390,14 +378,11 @@ macroforge expand src/models/user.ts --print | less
 
 ### Build Pipeline
 
-Generate expanded files as part of a custom build:
+Preserve the directory structure under `src` and write the expanded sources and declarations to
+separate trees:
 
 Bash
 
 ```
-#!/bin/bash
-for file in src/**/*.ts; do
-  outfile="dist/$(basename "$file" .ts).js"
-  macroforge expand "$file" --out "$outfile"
-done
+macroforge expand --scan src --out expanded --types-out types
 ```

@@ -19,24 +19,15 @@ class User {
 }
 ```
 
-The CLI outputs the expanded code with the generated methods:
+The CLI adds a static method to `User` and exports a standalone function. You can call either one in
+the same file:
 
 TypeScript
 
 ```
-class User {
-  name: string;
-  age: number;
-
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-
-  [Symbol.for("nodejs.util.inspect.custom")](): string {
-    return `User { name: ${this.name}, age: ${this.age} }`;
-  }
-}
+const user = new User("Lee", 28);
+console.log(User.toString(user));
+console.log(userToString(user));
 ```
 
 ### Diagnostics

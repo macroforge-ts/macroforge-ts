@@ -48,7 +48,7 @@
 		<tr>
 			<td><code>filepath</code></td>
 			<td><code>string</code></td>
-			<td>File path (used for error reporting)</td>
+			<td>Source path used for diagnostics and companion module paths</td>
 		</tr>
 		<tr>
 			<td><code>options</code></td>
@@ -77,9 +77,17 @@
   // scanProjectSync(). Required for cross-file "import macro" JSDoc resolution.
   declarativeRegistryJson?: string;
 
-  // "dev" | "prod" (default: "prod"). Controls declarative macro emission:
+  // Registry handles from setTypeRegistry and setDeclarativeRegistry.
+  // For each registry, pass its ID or its JSON, never both.
+  typeRegistryId?: number;
+  declarativeRegistryId?: number;
+
+  // "dev" | "prod" (default: "dev"). Controls declarative macro emission:
   // prod enables reverse monomorphization, dev expands inline.
   buildMode?: string;
+
+  // Set to false to skip serializing class metadata.
+  emitMetadata?: boolean;
 }`} lang="typescript" />
 
 <h2 id="expand-result">ExpandResult</h2>
@@ -117,46 +125,56 @@
   end?: number;     // End position in source
 }`} lang="typescript" />
 
-<h2 id="example">Example</h2>
+<h2 id="example">Example: expanding an interface</h2>
+
+<p>
+	An integration that writes only <code>result.code</code> leaves imports unresolved.
+	Write each <code>generatedModules</code> entry relative to the directory containing
+	the expanded file, or register it at that path in your bundler's virtual file system.
+	For separate declarations, use the same re-exports with <code>.d.ts</code> filenames.
+</p>
 
 <CodeBlock code={`import { expandSync } from "@macroforge/core";
 
 const sourceCode = \`
-/** @derive(Debug) */
-class User {
+/** @derive(Clone) */
+export interface User {
   name: string;
-  age: number;
-
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
 }
 \`;
 
-const result = expandSync(sourceCode, "user.ts");
+const result = expandSync(sourceCode, "models.ts", {});
 
-console.log("Transformed code:");
-console.log(result.code);
+console.log("models.ts", result.code);
+for (const { path, code } of result.generatedModules) {
+  console.log(path, code);
+}
 
 if (result.types) {
   console.log("Type declarations:");
   console.log(result.types);
 }
 
-if (result.diagnostics.length > 0) {
-  for (const diag of result.diagnostics) {
-    console.log(\`[\${diag.level}] \${diag.message}\`);
-  }
+for (const diag of result.diagnostics) {
+  console.log(\`[\${diag.level}] \${diag.message}\`);
 }`} lang="typescript" />
+
+<p>
+	By default, <code>models/user/index.ts</code> exports <code>clone</code> and the
+	type <code>Type</code>. The directory index <code>models/index.ts</code> re-exports
+	<code>User</code>. With <code>modules: 'none'</code> in the loaded config,
+	<code>generatedModules</code> is empty and <code>models.ts</code> exports <code>userClone</code>.
+</p>
 
 <h2 id="error-handling">Error Handling</h2>
 
 <p>
-	Syntax errors and macro errors are returned in the <code>diagnostics</code> array, not thrown as exceptions:
+	Check <code>diagnostics</code> for errors reported by macros before writing output.
+	The call can also throw, for example if <code>configPath</code> names a config
+	that you have not loaded with <code>loadConfig</code>.
 </p>
 
-<CodeBlock code={`const result = expandSync(invalidCode, "file.ts");
+<CodeBlock code={`const result = expandSync(invalidCode, "file.ts", {});
 
 for (const diag of result.diagnostics) {
   if (diag.level === "error") {

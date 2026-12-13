@@ -16,7 +16,7 @@
 <h1>The Derive System</h1>
 
 <p class="lead">
-	The derive system is inspired by Rust's derive macros. It allows you to automatically implement common patterns by annotating your classes with <code>@derive</code>.
+	Use <code>@derive</code> on a class, interface, enum or type alias to generate methods and functions from its declaration.
 </p>
 
 <h2 id="syntax">Syntax Reference</h2>
@@ -28,7 +28,7 @@
 <h3 id="derive-statement">The @derive Statement</h3>
 
 <p>
-	The <code>@derive</code> decorator triggers macro expansion on a class or interface:
+	Place <code>@derive</code> in a JSDoc comment immediately before the declaration:
 </p>
 
 <InteractiveMacro
@@ -42,7 +42,6 @@
 
 <ul>
 	<li>Must be inside a JSDoc comment (<code>/** */</code>)</li>
-	<li>Must appear immediately before the class/interface declaration</li>
 	<li>Multiple macros can be comma-separated: <code>@derive(A, B, C)</code></li>
 	<li>Multiple <code>@derive</code> statements can be stacked</li>
 </ul>
@@ -144,24 +143,25 @@ class User {
 <h2 id="how-it-works">How It Works</h2>
 
 <ol>
-	<li><strong>Declaration</strong>: You write <code>@derive(MacroName)</code> before a class</li>
-	<li><strong>Discovery</strong>: Macroforge finds all derive decorators in your code</li>
-	<li><strong>Expansion</strong>: Each named macro receives the class AST and generates code</li>
-	<li><strong>Injection</strong>: Generated methods/properties are added to the class</li>
+	<li>Macroforge finds the <code>@derive</code> annotation and parses the declaration.</li>
+	<li>Each named macro receives the declaration and generates code for it.</li>
+	<li>Macroforge adds the generated code to the file and emits any companion modules.</li>
 </ol>
 
 <h2 id="what-can-be-derived">What Can Be Derived</h2>
 
-<p>
-	The derive system works on:
-</p>
-
 <ul>
-	<li><strong>Classes</strong>: The primary target for derive macros</li>
-	<li><strong>Interfaces</strong>: Macros generate companion namespace functions</li>
-	<li><strong>Enums</strong>: Macros generate namespace functions for enum values</li>
-	<li><strong>Type aliases</strong>: Both object types and union types are supported</li>
+	<li><strong>Classes</strong> get methods on the class itself.</li>
+	<li><strong>Interfaces and type aliases</strong> get standalone functions and a companion ES module.
+		For example, deriving <code>Clone</code> on an interface named <code>User</code> lets you
+		call either <code>userClone(value)</code> or <code>User.clone(value)</code>.</li>
+	<li><strong>Enums</strong> get standalone functions and a merged namespace.</li>
 </ul>
+
+<p>
+	See <a href={resolve('/docs/integration/configuration')}>Configuration</a> for
+	<code>User.Type</code>, direct imports and standalone functions with <code>modules: 'none'</code>.
+</p>
 
 <h2 id="built-in-vs-custom">Built-in vs Custom Macros</h2>
 

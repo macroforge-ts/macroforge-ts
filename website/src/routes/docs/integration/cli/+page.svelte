@@ -29,7 +29,7 @@
 
 <p>The CLI is a Rust binary. You can install it using Cargo:</p>
 
-<CodeBlock code={`cargo install macroforge_ts`} lang="bash" />
+<CodeBlock code="cargo install macroforge_ts" lang="bash" />
 
 <p>Or build from source:</p>
 
@@ -59,9 +59,9 @@ cargo install --path macroforge_ts
 
 <h3 id="expand">macroforge expand</h3>
 
-<p>Expands macros in a TypeScript file and outputs the transformed code.</p>
+<p>Expand one TypeScript file or scan a directory tree.</p>
 
-<CodeBlock code={`macroforge expand <input> [options]`} lang="bash" />
+<CodeBlock code="macroforge expand <input> [options]" lang="bash" />
 
 <h4>Arguments</h4>
 
@@ -75,7 +75,7 @@ cargo install --path macroforge_ts
     <tbody>
         <tr>
             <td><code>&lt;input&gt;</code></td>
-            <td>Path to the TypeScript or TSX file to expand</td>
+            <td>TypeScript or TSX file, or a directory to scan. With <code>--scan</code> the default is the current directory.</td>
         </tr>
     </tbody>
 </table>
@@ -92,13 +92,11 @@ cargo install --path macroforge_ts
     <tbody>
         <tr>
             <td><code>--out &lt;path&gt;</code></td>
-            <td>Write the expanded JavaScript/TypeScript to a file</td>
+            <td>Write expanded TypeScript and its companion modules. For a scan, supply an output directory.</td>
         </tr>
         <tr>
             <td><code>--types-out &lt;path&gt;</code></td>
-            <td
-                >Write the generated <code>.d.ts</code> declarations to a file</td
-            >
+            <td>Write declarations for the file and its companions. For a scan, supply a declaration directory.</td>
         </tr>
         <tr>
             <td><code>--print</code></td>
@@ -109,6 +107,10 @@ cargo install --path macroforge_ts
         <tr>
             <td><code>--scan</code></td>
             <td>Scan directory for TypeScript files with macros</td>
+        </tr>
+        <tr>
+            <td><code>--emit-expanded</code></td>
+            <td>With <code>--scan</code>, write debug copies such as <code>user.expanded.ts</code> beside the sources.</td>
         </tr>
         <tr>
             <td><code>--include-ignored</code></td>
@@ -123,34 +125,36 @@ cargo install --path macroforge_ts
 
 <h4>Examples</h4>
 
-<p>Expand a file (writes a sibling <code>src/user.expanded.ts</code>):</p>
+<p>Print the expanded file and any companion modules to stdout:</p>
 
-<CodeBlock code={`macroforge expand src/user.ts`} lang="bash" />
+<CodeBlock code="macroforge expand src/user.ts" lang="bash" />
 
-<p>Print the expansion to stdout instead:</p>
-
-<CodeBlock code={`macroforge expand src/user.ts --print`} lang="bash" />
-
-<p>Expand and write to a file:</p>
+<p>Write the files and also print the expansion:</p>
 
 <CodeBlock
-    code={`macroforge expand src/user.ts --out dist/user.js`}
+    code="macroforge expand src/user.ts --out dist/user.ts --print"
     lang="bash"
 />
 
 <p>Expand with both runtime output and type declarations:</p>
 
 <CodeBlock
-    code={`macroforge expand src/user.ts --out dist/user.js --types-out dist/user.d.ts`}
+    code="macroforge expand src/user.ts --out dist/user.ts --types-out dist/user.d.ts"
     lang="bash"
 />
 
+<p>
+    For an exported <code>User</code> interface with <code>@derive(Default)</code>,
+    this writes <code>dist/user.ts</code>, <code>dist/user/index.ts</code> and
+    <code>dist/user/user/index.ts</code>, plus a matching <code>.d.ts</code> for each.
+    The first directory follows the output filename; the second names the derived type.
+    Set <code>modules: 'none'</code> in <code>macroforge.config.ts</code> to keep
+    <code>userDefaultValue()</code> without the companion files.
+</p>
+
 <Alert type="note">
-    <span
-        >Expansion runs natively in Rust; no Node.js process is spawned.
-        External macro packages are loaded from <code>node_modules</code> via FFI,
-        so run the CLI from your project root when your code uses them.</span
-    >
+    The Rust CLI runs external WebAssembly macros with Wasmtime. Expansion leaves
+    TypeScript syntax in the output. Use a TypeScript compiler or bundler to produce JavaScript.
 </Alert>
 
 <h3 id="tsc">macroforge tsc</h3>
@@ -162,7 +166,7 @@ cargo install --path macroforge_ts
     type-checked.
 </p>
 
-<CodeBlock code={`macroforge tsc [options]`} lang="bash" />
+<CodeBlock code="macroforge tsc [options]" lang="bash" />
 
 <h4>Options</h4>
 
@@ -188,11 +192,11 @@ cargo install --path macroforge_ts
 
 <p>Type check with default tsconfig.json:</p>
 
-<CodeBlock code={`macroforge tsc`} lang="bash" />
+<CodeBlock code="macroforge tsc" lang="bash" />
 
 <p>Type check with a specific config:</p>
 
-<CodeBlock code={`macroforge tsc -p tsconfig.build.json`} lang="bash" />
+<CodeBlock code="macroforge tsc -p tsconfig.build.json" lang="bash" />
 
 <p>
     The check runs your project's own <code>typescript</code> package, version 5 or 6, with
@@ -209,7 +213,7 @@ cargo install --path macroforge_ts
     macros are properly type-checked.
 </p>
 
-<CodeBlock code={`macroforge svelte-check [options]`} lang="bash" />
+<CodeBlock code="macroforge svelte-check [options]" lang="bash" />
 
 <h4>Options</h4>
 
@@ -250,7 +254,7 @@ cargo install --path macroforge_ts
     ships fully expanded source and type declarations.
 </p>
 
-<CodeBlock code={`macroforge svelte-package [options]`} lang="bash" />
+<CodeBlock code="macroforge svelte-package [options]" lang="bash" />
 
 <h4>Options</h4>
 
@@ -348,7 +352,7 @@ cargo install --path macroforge_ts
     to date as files change.
 </p>
 
-<CodeBlock code={`macroforge watch [root] [options]`} lang="bash" />
+<CodeBlock code="macroforge watch [root] [options]" lang="bash" />
 
 <h4>Options</h4>
 
@@ -376,13 +380,13 @@ cargo install --path macroforge_ts
     command exits with an error. <code>macroforge refresh</code> does the same.
 </p>
 
-<CodeBlock code={`macroforge cache [root] [options]`} lang="bash" />
+<CodeBlock code="macroforge cache [root] [options]" lang="bash" />
 
 <h3 id="refresh">macroforge refresh</h3>
 
 <p>Deletes and rebuilds the macro cache from scratch.</p>
 
-<CodeBlock code={`macroforge refresh [root] [options]`} lang="bash" />
+<CodeBlock code="macroforge refresh [root] [options]" lang="bash" />
 
 <h3 id="init">macroforge init</h3>
 
@@ -393,7 +397,7 @@ cargo install --path macroforge_ts
     <a href={resolve('/docs/endec/foreign-types/expanded-config')}>Expanded Config</a>.
 </p>
 
-<CodeBlock code={`macroforge init [root]`} lang="bash" />
+<CodeBlock code="macroforge init [root]" lang="bash" />
 
 <h3 id="sync">macroforge sync</h3>
 
@@ -404,7 +408,7 @@ cargo install --path macroforge_ts
     CI, as a SvelteKit project runs <code>svelte-kit sync</code>.
 </p>
 
-<CodeBlock code={`macroforge sync [root]`} lang="bash" />
+<CodeBlock code="macroforge sync [root]" lang="bash" />
 
 <h3 id="build">macroforge build</h3>
 
@@ -414,7 +418,7 @@ cargo install --path macroforge_ts
     function-like (Call) macros. Used when distributing your own macro packages.
 </p>
 
-<CodeBlock code={`macroforge build [crate_dir] [options]`} lang="bash" />
+<CodeBlock code="macroforge build [crate_dir] [options]" lang="bash" />
 
 <p>Steps:</p>
 
@@ -486,22 +490,13 @@ class User {
     lang="typescript"
 />
 
-<p>The CLI outputs the expanded code with the generated methods:</p>
+<p>The CLI adds a static method to <code>User</code> and exports a standalone function.
+    You can call either one in the same file:</p>
 
 <CodeBlock
-    code={`class User {
-  name: string;
-  age: number;
-
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-
-  [Symbol.for("nodejs.util.inspect.custom")](): string {
-    return \`User { name: \${this.name}, age: \${this.age} }\`;
-  }
-}`}
+    code={`const user = new User("Lee", 28);
+console.log(User.toString(user));
+console.log(userToString(user));`}
     lang="typescript"
 />
 
@@ -524,8 +519,7 @@ class User {
 </p>
 
 <CodeBlock
-    code={`# package.json
-{
+    code={`{
   "scripts": {
     "typecheck": "macroforge tsc"
   }
@@ -540,20 +534,17 @@ class User {
 </p>
 
 <CodeBlock
-    code={`macroforge expand src/models/user.ts --print | less`}
+    code="macroforge expand src/models/user.ts --print | less"
     lang="bash"
 />
 
 <h3>Build Pipeline</h3>
 
-<p>Generate expanded files as part of a custom build:</p>
+<p>Preserve the directory structure under <code>src</code> and write the expanded
+    sources and declarations to separate trees:</p>
 
 <CodeBlock
-    code={`#!/bin/bash
-for file in src/**/*.ts; do
-  outfile="dist/$(basename "$file" .ts).js"
-  macroforge expand "$file" --out "$outfile"
-done`}
+    code="macroforge expand --scan src --out expanded --types-out types"
     lang="bash"
 />
 

@@ -24,15 +24,15 @@ import {
 
 ## Core Functions
 
-| Function                                  | Description                             |
-| ----------------------------------------- | --------------------------------------- |
-| [`expandSync()`](../docs/api/expand-sync) | Expand macros synchronously             |
-| `checkSyntax()`                           | Validate TypeScript syntax              |
-| `parseImportSources()`                    | Extract import information              |
-| `loadConfig()`                            | Load and parse a Macroforge config file |
-| `clearConfigCache()`                      | Clear the cached config                 |
-| `scanProjectSync()`                       | Scan a project directory for types      |
-| `Derive()`                                | TC39 decorator for macro expansion      |
+| Function                                  | Description                                                  |
+| ----------------------------------------- | ------------------------------------------------------------ |
+| [`expandSync()`](../docs/api/expand-sync) | Expand macros synchronously                                  |
+| `checkSyntax()`                           | Validate TypeScript syntax                                   |
+| `parseImportSources()`                    | Extract import information                                   |
+| `loadConfig()`                            | Load and parse a Macroforge config file                      |
+| `clearConfigCache()`                      | Clear the cached config                                      |
+| `scanProjectSync()`                       | Scan a project directory for types                           |
+| `Derive()`                                | Importable marker for `@derive`. It does nothing at runtime. |
 
 ## Classes
 
@@ -58,12 +58,10 @@ class User {
 }
 \`;
 
-const result = expandSync(sourceCode, "user.ts", {
-  keepDecorators: false
-});
+const result = expandSync(sourceCode, "user.ts", {});
 
 console.log(result.code);
-// Output: class with toString() method generated
+// The class now has a static User.toString(value) method.
 
 if (result.diagnostics.length > 0) {
   console.error("Errors:", result.diagnostics);
