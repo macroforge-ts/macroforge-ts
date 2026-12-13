@@ -9,9 +9,10 @@
 - Build the checkout's CLI with `pixi run build:cli` before Rust, package, conformance, testground,
   or full-suite tests; `verify` builds it itself. `MACROFORGE_CLI` deliberately points to that
   binary, never a `macroforge` on `PATH`.
-- Use `pixi run verify` only when the complete change is ready: it installs dependencies, builds in
-  `tooling/deps.toml` order, applies diagnostics fixes, runs all test groups, builds the WASI
-  extensions, and regenerates docs. Use `pixi run verify --check` for a non-mutating gate.
+- Use `pixi run verify` only when the complete change is ready: it checks Rust advisories and yanked
+  versions against each Cargo lockfile, installs dependencies, builds in `tooling/deps.toml` order,
+  applies diagnostics fixes, runs all test groups, builds the WASI extensions, and regenerates docs.
+  Use `pixi run verify --check` for a non-mutating gate.
 - `pixi run docs:all` generates API data and READMEs; `pixi run docs:mcp` builds the website before
   extracting MCP documentation. Do not hand-edit generated API data, MCP section indexes, or
   generated READMEs.

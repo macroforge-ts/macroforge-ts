@@ -13,7 +13,7 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
-    /// Verify a release: build, check, test and regenerate the docs
+    /// Verify a release: check Rust advisories, build, run diagnostics and tests, and update docs
     Verify(VerifyArgs),
 
     /// Set the release version every package carries

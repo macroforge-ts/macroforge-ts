@@ -101,6 +101,7 @@ rustup = { version = "*", channel = "https://prefix.dev/rymskip/theedstow" }
 # the wasm-bindgen-cli version is pinned separately via `setup:wasm-bindgen`).
 wasm-pack = ">=0.15"
 cargo-nextest = ">=0.9.140,<0.10"
+cargo-deny = ">=0.22.3,<0.23"
 
 [activation.env]
 RUSTUP_HOME = "$HOME/.pixi/envs/rustup/.rustup"

@@ -1,10 +1,11 @@
 //! Clippy diagnostic runner
 
 use super::{DiagnosticLevel, DiagnosticTool, UnifiedDiagnostic};
+use crate::core::manifests::excluded_crates;
 use crate::core::shell;
-use anyhow::{Context, Result, bail};
+use anyhow::{Result, bail};
 use serde::Deserialize;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 #[derive(Debug, Deserialize)]
 struct CargoMessage {
@@ -36,34 +37,6 @@ struct ClippySpan {
     line_start: u32,
     column_start: u32,
     is_primary: bool,
-}
-
-/// The root `Cargo.toml` fields that say which crates the workspace covers.
-#[derive(Deserialize)]
-struct RootManifest {
-    workspace: WorkspaceTable,
-}
-
-#[derive(Deserialize)]
-struct WorkspaceTable {
-    #[serde(default)]
-    exclude: Vec<String>,
-}
-
-/// Crates the root workspace excludes, which build against their own lockfile
-/// and so need a pass of their own.
-pub fn excluded_crates(root: &Path) -> Result<Vec<PathBuf>> {
-    let manifest_path = root.join("Cargo.toml");
-    let text = std::fs::read_to_string(&manifest_path)
-        .with_context(|| format!("failed to read {}", manifest_path.display()))?;
-    let manifest: RootManifest = toml::from_str(&text)
-        .with_context(|| format!("failed to parse {}", manifest_path.display()))?;
-    Ok(manifest
-        .workspace
-        .exclude
-        .iter()
-        .map(|path| root.join(path))
-        .collect())
 }
 
 /// Applies clippy's machine-applicable fixes to the workspace and each excluded

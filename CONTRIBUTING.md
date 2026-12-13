@@ -27,8 +27,9 @@ website/                         # Documentation site (SvelteKit)
 
 ## Prerequisites
 
-- [Pixi](https://pixi.sh): task runner and environment manager. It provides Deno, wasm-pack and
-  rustup, which installs the Rust toolchain pinned in `rust-toolchain.toml` on first use.
+- [Pixi](https://pixi.sh): task runner and environment manager. It provides Deno, wasm-pack,
+  cargo-deny and rustup, which installs the Rust toolchain pinned in `rust-toolchain.toml` on first
+  use.
 
 Install wasm-bindgen-cli and build the `mf` CLI first (many pixi tasks depend on it):
 
@@ -135,12 +136,13 @@ The core expansion pipeline:
 3. **Lower** -- AST is lowered to `ClassIR`, `InterfaceIR`, `EnumIR`, `TypeAliasIR`
 4. **Dispatch** -- `MacroDispatcher` routes each derive name to its registered macro
 5. **Expand** -- Each macro produces `Patch` objects (code insertions)
-6. **Emit** -- Patches are applied to produce expanded `.ts` and `.d.ts` output
+6. **Emit** -- Patches produce expanded TypeScript, declarations and any companion ES modules
 
 Key types:
 
 - `MacroExpander` (`host/expand/mod.rs`) -- entry point, call `expand_source(code, filename)`
-- `MacroExpansion` -- result struct with `code`, `type_output`, `diagnostics`, `changed`
+- `MacroExpansion` -- result with `code`, `generated_modules`, `type_output`, `diagnostics` and
+  `changed`
 - `ClassIR` / `InterfaceIR` / `EnumIR` / `TypeAliasIR` (`macroforge_ts_syn`) -- intermediate
   representations
 
@@ -165,11 +167,14 @@ pixi run docs:all            # Generate all documentation
 
 ## Releasing
 
-Every merge request into `main` runs `pixi run verify --check` in CI. Locally, `verify` formats the
-tree, applies lint fixes and regenerates the docs; with `--check` it writes nothing and fails when a
-file is unformatted or a committed generated file differs from its source, which
-`pixi run
-docs:check` also reports on its own. A release is one version for every package:
+Every merge request into `main` runs `pixi run verify --check` in CI. Both `verify` modes start with
+`cargo deny check advisories` for the workspace and each excluded crate with its own lockfile. The
+check enables all features, refuses to rewrite the locks and rejects yanked versions under the root
+`deny.toml` policy.
+
+Locally, `verify` formats the tree, applies lint fixes and regenerates the docs. With `--check` it
+fails on formatting differences or stale generated files. `pixi run docs:check` checks documentation
+freshness on its own. A release is one version for every package:
 
 ```bash
 pixi run bump                # On a branch: raise the version and everything stamped with it
