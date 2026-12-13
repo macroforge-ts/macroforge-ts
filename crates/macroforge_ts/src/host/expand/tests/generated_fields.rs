@@ -53,6 +53,43 @@ fn parses(source: &str) -> bool {
         .is_empty()
 }
 
+#[test]
+fn collection_coders_reject_wrong_argument_counts_before_emitting_code() -> anyhow::Result<()> {
+    let host = MacroExpander::new()?;
+    for derive in ["Encode", "Decode"] {
+        for (field, expected) in [
+            (r#"Set<"", string extends string ? string : "">[]"#, "one"),
+            ("ReadonlyArray<string, number>", "one"),
+            ("Map<string>", "two"),
+            ("Record<string, number, boolean>", "two"),
+        ] {
+            let result = host.expand_source(&source(derive, field), "probe.ts")?;
+            assert!(
+                result.diagnostics.iter().any(|diagnostic| {
+                    diagnostic.level == DiagnosticLevel::Error
+                        && diagnostic
+                            .message
+                            .contains(&format!("exactly {expected} type argument"))
+                }),
+                "{derive} over {field}: {:?}",
+                result.diagnostics
+            );
+            assert!(parses(&result.code), "{}", result.code);
+        }
+        let valid = host.expand_source(&source(derive, "Set<Map<string, 'a,b'>>[]"), "probe.ts")?;
+        assert!(
+            !valid
+                .diagnostics
+                .iter()
+                .any(|diagnostic| diagnostic.level == DiagnosticLevel::Error),
+            "{:?}",
+            valid.diagnostics
+        );
+        assert!(parses(&valid.code), "{}", valid.code);
+    }
+    Ok(())
+}
+
 proptest! {
     #![proptest_config(Config { cases: 96, ..property_config() })]
 
