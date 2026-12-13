@@ -68,12 +68,12 @@ rayon = "1.12.0"
 regex = "1.13.1"
 rustc-hash = "2.1.3"
 scraper = "0.27.0"
-serde = { version = "1.0.229", features = ["derive", "rc"] }
+serde = { version = "1.0.230", features = ["derive", "rc"] }
 serde-wasm-bindgen = "0.6.5"
 # `preserve_order` keeps object keys in file order. Without it mf's manifest
 # rewrites would sort them, reordering npm export conditions and putting
 # `default` ahead of `types`, which makes the later conditions unreachable.
-serde_json = { version = "1.0.151", features = ["preserve_order"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
 sha2 = "0.11.0"
 syn = { version = "3.0.6", features = ["full"] }
 tempfile = "3.27.0"
@@ -82,7 +82,7 @@ toml = "1.1.6"
 trybuild = "1.0.121"
 unicode-ident = "1.0.26"
 ureq = { version = "3.4.2", features = ["json"] }
-url = "2.5.8"
+url = "2.5.9"
 walkdir = "2.5.0"
 # Must match the wasm-bindgen-cli that `pixi run setup:wasm-bindgen` installs.
 wasm-bindgen = "0.2.130"
@@ -90,7 +90,7 @@ web-time = "1.1.0"
 # Only what running a wasm-bindgen macro package needs: the compiler, the
 # runtime, `gc` for wasm-bindgen's externref table, and the on-disk cache of
 # compiled modules.
-wasmtime = { version = "49.0.1", default-features = false, features = [
+wasmtime = { version = "51.0.1", default-features = false, features = [
     "backtrace",
     "cache",
     "cranelift",
