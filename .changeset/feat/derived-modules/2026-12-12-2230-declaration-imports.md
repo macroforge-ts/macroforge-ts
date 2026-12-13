@@ -1,7 +1,7 @@
 # fix(core): retain generated imports used by declaration signatures
 
-- **Date:** 2026-12-12 22:28
-- **Commit:** this commit
+- **Date:** 2026-12-12 22:30
+- **Commit:** `6d4d1799b`
 - **Area:** Expansion, declaration output
 
 ## Problem

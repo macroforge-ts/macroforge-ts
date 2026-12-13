@@ -1,6 +1,6 @@
 # fix(svelte): distinguish store member access from macro calls
 
-- **Date:** 2026-12-12 22:15
+- **Date:** 2026-12-12 22:16
 - **Commit:** `912153e6b`
 - **Area:** Expansion gate, Svelte completions
 
