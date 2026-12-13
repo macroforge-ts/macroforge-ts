@@ -172,12 +172,12 @@ export interface MacroConfig {
     keepDecorators: boolean;
 
     /**
-     * @deprecated Use `modules` instead. `false` still selects standalone functions only.
+     * @deprecated Replace `false` with `modules: 'none'`. Omit `true` to use the default.
      */
     generateConvenienceConst?: boolean;
 
-    /** ES modules generated for derived interfaces and type aliases. */
-    modules?: {
+    /** Set to `'none'` to emit only standalone functions for non-class types. */
+    modules?: 'none' | {
         /** `class-like` (default) exposes User as a type and value; `type-under` uses User.Type. */
         style?: 'class-like' | 'type-under';
         /** Directory spelling, e.g. `user-profile` (default) or `UserProfile`. */

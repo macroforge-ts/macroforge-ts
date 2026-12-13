@@ -21,6 +21,23 @@ export interface UserProfile { name: string }
 /** @derive(Clone) */
 export type ItemBox<T> = { value: T };`;
 
+test("modules: 'none' keeps the standalone API of the deprecated opt-out", (context) => {
+    const root = createTempDir();
+    context.after(() => cleanupTempDir(root));
+    const configPath = path.join(root, 'macroforge.config.ts');
+    const expand = () => expandSync(source, path.join(root, 'models.ts'), { configPath });
+    loadConfig('export default { generateConvenienceConst: false };', configPath);
+    const legacy = expand();
+    const config = loadConfig("export default { modules: 'none' };", configPath);
+    assert.equal(config.modules, 'none');
+    const standalone = expand();
+    assert.deepEqual(standalone.generatedModules, []);
+    assert.match(standalone.code, /export function userProfileClone\(/);
+    assert.match(standalone.types, /export declare function itemBoxClone</);
+    assert.equal(standalone.code, legacy.code);
+    assert.equal(standalone.types, legacy.types);
+});
+
 test('Vite serves a direct import before the parent has been transformed', async (context) => {
     const root = fs.realpathSync(createTempDir());
     context.after(() => cleanupTempDir(root));

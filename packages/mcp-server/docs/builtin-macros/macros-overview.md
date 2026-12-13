@@ -76,14 +76,18 @@ console.log(pointEquals(point, copy));  // true
 console.log(Point.toString(point));
 ```
 
+Set `modules: 'none'` in `macroforge.config.ts` to generate only the standalone functions for
+interfaces, type aliases and enums. In the example above, use `pointToString(point)` instead of
+`Point.toString(point)`.
+
 In a Svelte component, the preprocessor keeps helpers local to the script because the script has no
 import path of its own. Put a shared type in a `.ts` or `.svelte.ts` module to import its generated
 helpers elsewhere.
 
 ## Enum Support
 
-All built-in macros work with enums. For enums, methods are generated as functions in a namespace
-with the same name:
+All built-in macros work with enums. By default, a namespace with the enum's name also exposes the
+standalone functions by their short names:
 
 TypeScript
 

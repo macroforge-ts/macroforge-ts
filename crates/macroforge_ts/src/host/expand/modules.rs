@@ -4,17 +4,19 @@
 //! module reads a binding during evaluation.
 
 use super::helpers::{get_derive_target_end_span, get_derive_target_start_span};
-use super::{DeriveTargetIR, Diagnostic, DiagnosticLevel, Patch, PatchCollector, SpanIR};
+use super::{
+    DeriveTargetIR, Diagnostic, DiagnosticLevel, MacroConfig, Patch, PatchCollector, SpanIR,
+};
 use crate::GeneratedModule;
 use crate::builtin::derive::common::js_string;
-use crate::ts_syn::config::{ModuleStyle, ModulesConfig};
+use crate::ts_syn::config::{ModuleOptions, ModuleStyle, ModulesConfig};
 use crate::ts_syn::source_path::strip_source_extension;
 use oxc::ast::ast::{Program, Statement};
 use oxc::span::GetSpan;
 use std::collections::{HashMap, HashSet};
 
 pub(super) struct Modules {
-    config: ModulesConfig,
+    config: ModuleOptions,
     stem: String,
     extension: &'static str,
     js: &'static str,
@@ -27,7 +29,16 @@ pub(super) struct Modules {
 }
 
 impl Modules {
-    pub(super) fn new(program: &Program<'_>, file: &str, config: ModulesConfig) -> Self {
+    pub(super) fn for_file(
+        program: &Program<'_>,
+        file: &str,
+        settings: &MacroConfig,
+    ) -> Option<Self> {
+        let (true, ModulesConfig::Enabled(config)) =
+            (settings.generate_convenience_const, settings.modules)
+        else {
+            return None;
+        };
         let name = file.rsplit(['/', '\\']).next().unwrap_or(file);
         let (extension, js) = if name.ends_with(".mts") {
             ("mts", "mjs")
@@ -68,7 +79,7 @@ impl Modules {
             }
             exports.insert(declaration + 1, (SpanIR::new(start + 1, end + 1), default));
         }
-        Self {
+        Some(Self {
             config,
             stem: strip_source_extension(name).to_string(),
             extension,
@@ -82,7 +93,7 @@ impl Modules {
             embedded: name.ends_with(".svelte"),
             files: Vec::new(),
             public: Vec::new(),
-        }
+        })
     }
 
     pub(super) fn has_value(&self, name: &str) -> bool {

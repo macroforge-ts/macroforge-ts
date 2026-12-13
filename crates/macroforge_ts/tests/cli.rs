@@ -292,6 +292,36 @@ fn scan_writes_companions_and_prunes_only_its_own_files() -> anyhow::Result<()> 
     }
     assert!(root.join("out/withmacro/Foo/index.ts").is_file());
     assert!(root.join("types/withmacro/Foo/index.d.ts").is_file());
+    std::fs::write(
+        root.join("macroforge.config.ts"),
+        "export default { modules: 'none' };",
+    )?;
+    let standalone = scan()?;
+    assert!(
+        standalone.status.success(),
+        "{}",
+        String::from_utf8_lossy(&standalone.stderr)
+    );
+    for file in ["out/withmacro.ts", "types/withmacro.d.ts"] {
+        let text = std::fs::read_to_string(root.join(file))?;
+        assert!(text.contains("function fooDefaultValue("), "{text}");
+        assert!(!text.contains("./withmacro/"), "{text}");
+    }
+    for path in paths {
+        assert!(!root.join(path).exists(), "{path}");
+    }
+    assert!(!root.join("out/withmacro/Foo/index.ts").exists());
+    assert!(!root.join("types/withmacro/Foo/index.d.ts").exists());
+    std::fs::remove_file(root.join("macroforge.config.ts"))?;
+    let restored = scan()?;
+    assert!(
+        restored.status.success(),
+        "{}",
+        String::from_utf8_lossy(&restored.stderr)
+    );
+    for path in paths {
+        assert!(root.join(path).is_file(), "{path}");
+    }
     std::fs::write(root.join("src/withmacro.ts"), "export interface Foo {}")?;
     let second = scan()?;
     assert!(

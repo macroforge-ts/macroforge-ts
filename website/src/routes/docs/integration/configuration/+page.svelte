@@ -124,9 +124,18 @@ const another: Profile.Type = Profile.clone(copy);`} lang="typescript" />
 </p>
 
 <p>
-	<code>generateConvenienceConst</code> is deprecated. Remove it to use the defaults.
-	<code>false</code> still disables grouping; <code>true</code> now generates modules
-	for interfaces and aliases. Enum helpers still use namespace merging.
+	Set <code>modules: 'none'</code> to use only standalone functions such as
+	<code>userProfileClone(user)</code>. Macroforge skips companion files, directory indexes,
+	enum helper namespaces and local helper objects in Svelte scripts. Class methods are unaffected.
+</p>
+
+<CodeBlock code={`export default {
+  modules: 'none',
+};`} lang="typescript" filename="macroforge.config.ts" />
+
+<p>
+	<code>generateConvenienceConst</code> is deprecated. Replace <code>false</code> with
+	<code>modules: 'none'</code> or remove <code>true</code> to use the defaults.
 </p>
 
 <h3>foreignTypes</h3>

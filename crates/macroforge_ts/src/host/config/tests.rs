@@ -7,15 +7,28 @@ fn parse(content: &str, filepath: &str) -> crate::host::Result<MacroforgeConfig>
 }
 
 #[test]
-fn modules_select_the_public_type_and_directory_spelling() {
-    use crate::ts_syn::config::{FolderCase, ModuleStyle};
+fn modules_select_the_public_type_and_directory_spelling() -> anyhow::Result<()> {
+    use crate::ts_syn::config::{FolderCase, ModuleOptions, ModuleStyle, ModulesConfig};
     let config = parse(
         r#"export default { modules: { style: "type-under", folderCase: "PascalCase" } }"#,
         "macroforge.config.ts",
-    )
-    .unwrap();
-    assert_eq!(config.modules.style, ModuleStyle::TypeUnder);
-    assert_eq!(config.modules.folder_case, FolderCase::PascalCase);
+    )?;
+    assert_eq!(
+        config.modules,
+        ModulesConfig::Enabled(ModuleOptions {
+            style: ModuleStyle::TypeUnder,
+            folder_case: FolderCase::PascalCase,
+        })
+    );
+    let standalone = parse("export default { modules: 'none' }", "macroforge.config.ts")?;
+    assert_eq!(standalone.modules, ModulesConfig::None);
+    assert_eq!(serde_json::to_string(&standalone.modules)?, r#""none""#);
+    for settings in [config, standalone] {
+        let decoded: MacroforgeConfig = serde_json::from_str(&serde_json::to_string(&settings)?)?;
+        assert_eq!(decoded.modules, settings.modules);
+    }
+    assert!(parse("export default { modules: 'unknown' }", "bad.ts").is_err());
+    assert!(parse("export default { modules: { style: 'none' } }", "bad.ts").is_err());
     assert!(parse("export default { modules: { style: 'unknown' } }", "bad.ts").is_err());
     assert!(parse("export default { modules: { style: choose() } }", "bad.ts").is_err());
     assert!(
@@ -25,6 +38,7 @@ fn modules_select_the_public_type_and_directory_spelling() {
         )
         .is_err()
     );
+    Ok(())
 }
 
 #[test]

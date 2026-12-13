@@ -1,5 +1,5 @@
 use crate::host::{MacroConfig, MacroExpander};
-use crate::ts_syn::config::{FolderCase, ModuleStyle, ModulesConfig};
+use crate::ts_syn::config::{FolderCase, ModuleOptions, ModuleStyle, ModulesConfig};
 
 const SOURCE: &str = r#"
 /** @derive(Clone, Debug) */
@@ -84,10 +84,10 @@ fn default_later_and_private_exports_keep_their_visibility() -> anyhow::Result<(
 #[test]
 fn type_under_preserves_the_module_kind_and_generic_type() -> anyhow::Result<()> {
     let config = MacroConfig {
-        modules: ModulesConfig {
+        modules: ModulesConfig::Enabled(ModuleOptions {
             style: ModuleStyle::TypeUnder,
             folder_case: FolderCase::PascalCase,
-        },
+        }),
         ..Default::default()
     };
     let expansion = MacroExpander::with_config(config, ".".into())?.expand_source(
@@ -104,6 +104,34 @@ fn type_under_preserves_the_module_kind_and_generic_type() -> anyhow::Result<()>
     let item = &expansion.generated_modules[0];
     assert_eq!(item.path, "models/ItemBox/index.mts");
     assert!(item.code.contains("as Type } from \"../../models.mjs\""));
+    Ok(())
+}
+
+#[test]
+fn standalone_helpers_need_no_group_in_runtime_or_declarations() -> anyhow::Result<()> {
+    let config = MacroConfig {
+        modules: ModulesConfig::None,
+        ..Default::default()
+    };
+    let expander = MacroExpander::with_config(config, ".".into())?;
+    for file in ["models.ts", "Card.svelte"] {
+        let result = expander.expand_source(SOURCE, file)?;
+        assert!(result.generated_modules.is_empty());
+        for text in [&result.code, &result.type_output.unwrap()] {
+            assert!(text.contains("export interface UserProfile"), "{text}");
+            assert!(text.contains("export type Item"), "{text}");
+            for helper in ["userProfileClone", "itemClone", "statusClone"] {
+                assert!(text.contains(&format!("function {helper}(")), "{text}");
+            }
+            assert!(!text.contains("namespace Status"), "{text}");
+            assert!(!text.contains("const UserProfile"), "{text}");
+            assert!(!text.contains("import * as UserProfile"), "{text}");
+            assert!(
+                text.contains("static clone(value: Client): Client"),
+                "{text}"
+            );
+        }
+    }
     Ok(())
 }
 

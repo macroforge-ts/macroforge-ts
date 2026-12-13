@@ -554,10 +554,25 @@ impl FolderCase {
     }
 }
 
-/// Generated ES modules for derived interfaces and type aliases.
+/// Group derived helpers by type, or emit standalone functions only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum ModulesConfig {
+    #[serde(rename = "none")]
+    None,
+    #[serde(untagged)]
+    Enabled(ModuleOptions),
+}
+
+impl Default for ModulesConfig {
+    fn default() -> Self {
+        Self::Enabled(ModuleOptions::default())
+    }
+}
+
+/// Layout of generated ES modules for derived interfaces and type aliases.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
-pub struct ModulesConfig {
+pub struct ModuleOptions {
     pub style: ModuleStyle,
     pub folder_case: FolderCase,
 }
@@ -580,7 +595,7 @@ pub struct MacroforgeConfig {
     #[serde(default = "default_generate_convenience_const")]
     pub generate_convenience_const: bool,
 
-    /// Style and directory naming of generated modules.
+    /// Set `modules: 'none'` to emit only standalone functions for non-class types.
     #[serde(default)]
     pub modules: ModulesConfig,
 

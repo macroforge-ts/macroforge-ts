@@ -104,9 +104,20 @@ For bundlers such as esbuild that retain every helper through a namespace re-exp
 module directly or use `userProfileClone`. When calling `expandSync` yourself, emit each
 `generatedModules` entry's `code` at its `path` relative to the expanded file's directory.
 
-`generateConvenienceConst` is deprecated. Remove it to use the defaults. `false` still disables
-grouping; `true` now generates modules for interfaces and aliases. Enum helpers still use namespace
-merging.
+Set `modules: 'none'` to use only standalone functions such as `userProfileClone(user)`. Macroforge
+skips companion files, directory indexes, enum helper namespaces and local helper objects in Svelte
+scripts. Class methods are unaffected.
+
+macroforge.config.ts
+
+```
+export default {
+  modules: 'none',
+};
+```
+
+`generateConvenienceConst` is deprecated. Replace `false` with `modules: 'none'` or remove `true` to
+use the defaults.
 
 ### foreignTypes
 

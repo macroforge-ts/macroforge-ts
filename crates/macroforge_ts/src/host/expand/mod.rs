@@ -1048,9 +1048,9 @@ impl MacroExpander {
             imports: crate::host::import_registry::ImportRegistry::new(),
         };
 
-        let mut modules = modules::Modules::new(&parsed.program, file_name, self.config.modules);
+        let mut modules = modules::Modules::for_file(&parsed.program, file_name, &self.config);
         let (collector, mut diagnostics) =
-            self.collect_macro_patches(items, file_name, source, &mut modules);
+            self.collect_macro_patches(items, file_name, source, modules.as_mut());
         map_diagnostic_spans(&mut diagnostics, prepass_mapping.as_ref());
         prepass_diagnostics.append(&mut diagnostics);
 
@@ -1063,7 +1063,9 @@ impl MacroExpander {
             items_clone,
         )?;
         result.changed |= changed_by_prepass;
-        result.generated_modules = modules.finish(source);
+        if let Some(modules) = modules {
+            result.generated_modules = modules.finish(source);
+        }
         result.buildtime_dependencies = buildtime.dependencies;
         Ok(result)
     }
@@ -1073,7 +1075,7 @@ impl MacroExpander {
         items: LoweredItems,
         file_name: &str,
         source: &str,
-        modules: &mut modules::Modules,
+        modules: Option<&mut modules::Modules>,
     ) -> (PatchCollector, Vec<Diagnostic>) {
         let mut diagnostics = Vec::new();
         self.collect_macro_patches_inner(items, file_name, source, &mut diagnostics, modules)
@@ -1085,7 +1087,7 @@ impl MacroExpander {
         file_name: &str,
         source: &str,
         diagnostics: &mut Vec<Diagnostic>,
-        modules: &mut modules::Modules,
+        mut modules: Option<&mut modules::Modules>,
     ) -> (PatchCollector, Vec<Diagnostic>) {
         let LoweredItems {
             classes,
@@ -1805,8 +1807,8 @@ impl MacroExpander {
                 crate::ts_syn::context_registry::clear_context();
             }
 
-            if let Some(type_name) = get_derive_target_name(&target.target_ir)
-                && self.config.generate_convenience_const
+            if let Some(modules) = modules.as_deref_mut()
+                && let Some(type_name) = get_derive_target_name(&target.target_ir)
                 && !modules.has_value(type_name)
             {
                 let new_patches = collector.runtime_patches_slice(patches_start);

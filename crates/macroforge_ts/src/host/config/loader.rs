@@ -6,7 +6,7 @@ use std::path::Path;
 use crate::host::file_stamp::FileStamp;
 
 use macroforge_ts_syn::config::{
-    ForeignHandler, ForeignTypeAlias, ForeignTypeConfig, HandlerSite, ImportInfo,
+    ForeignHandler, ForeignTypeAlias, ForeignTypeConfig, HandlerSite, ImportInfo, ModulesConfig,
 };
 use oxc::span::GetSpan;
 
@@ -219,19 +219,24 @@ pub(super) fn parse_block_property(
             layer.generate_convenience_const = Some(get_bool_value(value).unwrap_or(true));
         }
         "modules" => {
+            if matches!(value, oxc::ast::ast::Expression::StringLiteral(literal) if literal.value == "none")
+            {
+                layer.modules = Some(ModulesConfig::None);
+                return Ok(());
+            }
             let map = object_to_json_map(value)
                 .filter(|map| matches!(value, oxc::ast::ast::Expression::ObjectExpression(object)
                     if map.len() == object.properties.len()))
                 .ok_or_else(|| {
                     MacroError::InvalidConfig(
-                        "modules must be an object literal with distinct, literal style and folderCase options".into(),
+                        "modules must be 'none' or an object literal with distinct, literal style and folderCase options".into(),
                     )
                 })?;
-            layer.modules = Some(
+            layer.modules = Some(ModulesConfig::Enabled(
                 serde_json::from_value(serde_json::Value::Object(map)).map_err(|err| {
                     MacroError::InvalidConfig(format!("invalid modules configuration: {err}"))
                 })?,
-            );
+            ));
         }
         "cfg" => {
             if let Some(map) = object_to_json_map(value) {
