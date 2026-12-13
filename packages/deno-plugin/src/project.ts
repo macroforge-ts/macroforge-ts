@@ -294,14 +294,17 @@ export async function expandProject(
  *
  * A file that is removed or renamed away takes its copy in the mirror with
  * it. A change that cannot be expanded is reported through `onFile` as a
- * failed event, as the first run reports one.
+ * failed event, or logged if no callback is registered.
  */
 export async function watchProject(
     options: ExpandProjectOptions = {}
 ): Promise<() => void> {
     const { root, outDir, skip, extensions, copyPassthrough } = projectLayout(options);
 
-    await expandProject(options);
+    const report = options.onFile ?? ((result: ExpandFileEvent) => {
+        if (result.failed) console.error(`Failed to expand ${result.source}`, result.diagnostics);
+    });
+    await expandProject({ ...options, onFile: report });
 
     let resident = residentRegistries(await withProjectRegistries(root, options));
     let stamp = await registryStamp(root);
@@ -324,22 +327,23 @@ export async function watchProject(
                 if (skip.some((pattern) => pattern.test(changed))) continue;
 
                 const dest = path.join(outDir, path.relative(root, changed));
+                let result: ExpandFileEvent;
                 try {
                     if (await isThere(changed)) {
-                        options.onFile?.(
-                            await expandFile(changed, {
-                                root,
-                                outDir,
-                                copyPassthrough,
-                                expandOptions: resident.options
-                            })
-                        );
+                        result = await expandFile(changed, {
+                            root,
+                            outDir,
+                            copyPassthrough,
+                            expandOptions: resident.options
+                        });
                     } else {
                         await removeStale(dest);
+                        continue;
                     }
                 } catch (error) {
-                    options.onFile?.(await failure(changed, dest, error));
+                    result = await failure(changed, dest, error);
                 }
+                report(result);
             }
         }
     })();

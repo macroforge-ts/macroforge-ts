@@ -1,7 +1,7 @@
 # chore(toolchain): take rustup from theedstow and drop setup-rust
 
 - **Date:** 2026-11-22 15:15
-- **Commit:** this commit
+- **Commit:** `b37064bdf`
 - **Area:** Toolchain, pixi tasks, docs
 
 ## Problem
