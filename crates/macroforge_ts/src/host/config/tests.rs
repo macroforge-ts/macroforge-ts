@@ -7,6 +7,27 @@ fn parse(content: &str, filepath: &str) -> crate::host::Result<MacroforgeConfig>
 }
 
 #[test]
+fn modules_select_the_public_type_and_directory_spelling() {
+    use crate::ts_syn::config::{FolderCase, ModuleStyle};
+    let config = parse(
+        r#"export default { modules: { style: "type-under", folderCase: "PascalCase" } }"#,
+        "macroforge.config.ts",
+    )
+    .unwrap();
+    assert_eq!(config.modules.style, ModuleStyle::TypeUnder);
+    assert_eq!(config.modules.folder_case, FolderCase::PascalCase);
+    assert!(parse("export default { modules: { style: 'unknown' } }", "bad.ts").is_err());
+    assert!(parse("export default { modules: { style: choose() } }", "bad.ts").is_err());
+    assert!(
+        parse(
+            "export default { modules: { folder: 'PascalCase' } }",
+            "bad.ts"
+        )
+        .is_err()
+    );
+}
+
+#[test]
 fn test_parse_simple_config() {
     let content = r#"
             export default {

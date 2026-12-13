@@ -1,7 +1,9 @@
-import { expandSync, hasMacroAnnotations } from '@macroforge/core';
+import { expandSync, hasMacroAnnotations, loadConfig } from '@macroforge/core';
+import { type GeneratedModule, loadMacroConfig, TYPESCRIPT_EXTENSIONS } from '@macroforge/shared';
+import { dirname } from 'path';
 import { Logger } from '../../logger.ts';
 
-const FILE_EXTENSIONS = ['.ts', '.tsx', '.svelte', '.svelte.ts', '.svelte.tsx'];
+const FILE_EXTENSIONS = [...TYPESCRIPT_EXTENSIONS, '.svelte'];
 
 export interface MacroDiagnostic {
     level: string;
@@ -13,6 +15,7 @@ export interface MacroDiagnostic {
 export interface MacroExpansionResult {
     types: string | null;
     code: string | null;
+    generatedModules?: GeneratedModule[];
     diagnostics: MacroDiagnostic[];
 }
 
@@ -25,8 +28,7 @@ export interface MacroExpansionResult {
  *   when the file extension is not handled, the text has no macro
  *   annotations, or expansion throws. Expansion errors are logged, never
  *   propagated to the caller.
- * - Only `types`, `code`, and `diagnostics` from the native `ExpandResult`
- *   are returned; `sourceMapping`, `metadata`, and `buildtimeDependencies`
+ * - `sourceMapping`, `metadata`, and `buildtimeDependencies`
  *   are dropped, so callers cannot map positions inside generated code.
  * - Diagnostic offsets refer to `sourceText` as passed in (pre-expansion).
  */
@@ -39,10 +41,12 @@ export function augmentWithMacroforge(
     }
 
     try {
-        const result = expandSync(sourceText, fileName, { emitMetadata: false });
+        const { configPath } = loadMacroConfig(dirname(fileName), loadConfig);
+        const result = expandSync(sourceText, fileName, { emitMetadata: false, configPath });
         return {
             types: result.types || null,
             code: result.code || null,
+            generatedModules: result.generatedModules,
             diagnostics: result.diagnostics
         };
     } catch (e) {

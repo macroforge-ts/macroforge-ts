@@ -31,7 +31,7 @@ interface InactiveData {
 }
 
 
-export type Status =
+type Status =
     | ({ kind: 'Active' } & ActiveData)
     | ({ kind: 'Inactive' } & InactiveData);
 
@@ -42,11 +42,19 @@ export function statusDefaultValue(): Status {
 });
 }
 
-export const Status: {
-  readonly defaultValue: typeof statusDefaultValue;
-} = {
-  defaultValue: statusDefaultValue
-};
+import * as Status from "./type_alias_union_default_intersection_fallback/status/index.js";
+export { Status };
+
+## Module type_alias_union_default_intersection_fallback/status/index.ts
+
+export type { Status as Type } from "../../type_alias_union_default_intersection_fallback.js";
+export {
+  statusDefaultValue as defaultValue
+} from "../../type_alias_union_default_intersection_fallback.js";
+
+## Module type_alias_union_default_intersection_fallback/index.ts
+
+export { Status } from "../type_alias_union_default_intersection_fallback.js";
 
 ## DTS
 
@@ -56,16 +64,14 @@ interface ActiveData {
 interface InactiveData {
 	reason: string;
 }
-export type Status = ({
+type Status = ({
 	kind: "Active";
 } & ActiveData) | ({
 	kind: "Inactive";
 } & InactiveData);
 export declare function statusDefaultValue(): Status;
-export declare const Status: {
-	readonly defaultValue: typeof statusDefaultValue;
-};
-export {};
+import * as Status from "./type_alias_union_default_intersection_fallback/status/index.js";
+export { Status };
 
 ## Diagnostics
 
@@ -74,10 +80,11 @@ export {};
 ## Mapping
 
 original 0..92 -> expanded 0..92
-original 115..221 -> expanded 92..198
-original 221..222 -> expanded 432..433
-generated 198..312 <- Default
-generated 312..432 <- __convenience_const
+original 115..116 -> expanded 92..93
+original 123..221 -> expanded 93..191
+original 221..222 -> expanded 417..418
+generated 191..305 <- Default
+generated 305..417 <- __module
 
 ## Metadata
 

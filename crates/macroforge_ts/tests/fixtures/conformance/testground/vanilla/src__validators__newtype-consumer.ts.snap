@@ -4,7 +4,7 @@ source: crates/macroforge_ts/tests/conformance.rs
 ## Source
 
 src/validators/newtype-consumer.ts
-sha256 036110d7c03d8fa1f907fa242ff4ef92dd3e0ae0593bd0efbfd97d09a2b00708
+sha256 aaf8db432c726c7d00dc3393e691cbd6dc0b0c0ba6cea9ca0050ecf54df0779d
 
 ## Changed
 
@@ -17,13 +17,13 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
  * Consumes newtypes from another module, so the type-check covers exported
- * brands, their convenience consts and guard narrowing across files.
+ * brands, their generated modules and guard narrowing across files.
  */
 
 import { Meters, type Run, Username } from './newtype-validator-tests.ts';
 
 /** @derive(Encode, Decode) */
-export interface Trip {
+interface Trip {
     leg: Meters;
     legs: Meters[];
 }
@@ -252,31 +252,8 @@ export function tripIs(obj: unknown): obj is Trip {
     return tripHasShape(obj) && tripDecode(obj).success;
 }
 
-export const Trip: {
-  readonly encode: typeof tripEncode;
-  readonly encodeWithContext: typeof tripEncodeWithContext;
-  readonly encodePartialWithContext: typeof tripEncodePartialWithContext;
-  readonly decode: typeof tripDecode;
-  readonly fromString: typeof tripFromString;
-  readonly decodeWithContext: typeof tripDecodeWithContext;
-  readonly decodePartialWithContext: typeof tripDecodePartialWithContext;
-  readonly validateField: typeof tripValidateField;
-  readonly validateFields: typeof tripValidateFields;
-  readonly hasShape: typeof tripHasShape;
-  readonly is: typeof tripIs;
-} = {
-  encode: tripEncode,
-  encodeWithContext: tripEncodeWithContext,
-  encodePartialWithContext: tripEncodePartialWithContext,
-  decode: tripDecode,
-  fromString: tripFromString,
-  decodeWithContext: tripDecodeWithContext,
-  decodePartialWithContext: tripDecodePartialWithContext,
-  validateField: tripValidateField,
-  validateFields: tripValidateFields,
-  hasShape: tripHasShape,
-  is: tripIs
-};
+import * as Trip from "./newtype-consumer/trip/index.js";
+export { Trip };
 
 export function totalDistance(run: Run): Meters {
     const total = run.splits.reduce((sum, split) => sum + split, 0);
@@ -288,17 +265,38 @@ export function greet(name: string): string {
     return decoded.success ? `hello ${decoded.value}` : 'hello stranger';
 }
 
+## Module newtype-consumer/trip/index.ts
+
+export type { Trip as Type } from "../../newtype-consumer.js";
+export {
+  tripEncode as encode,
+  tripEncodeWithContext as encodeWithContext,
+  tripEncodePartialWithContext as encodePartialWithContext,
+  tripDecode as decode,
+  tripFromString as fromString,
+  tripDecodeWithContext as decodeWithContext,
+  tripDecodePartialWithContext as decodePartialWithContext,
+  tripValidateField as validateField,
+  tripValidateFields as validateFields,
+  tripHasShape as hasShape,
+  tripIs as is
+} from "../../newtype-consumer.js";
+
+## Module newtype-consumer/index.ts
+
+export { Trip } from "../newtype-consumer.js";
+
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Consumes newtypes from another module, so the type-check covers exported
-* brands, their convenience consts and guard narrowing across files.
+* brands, their generated modules and guard narrowing across files.
 */
 import { Meters, type Run } from "./newtype-validator-tests.ts";
 /** @derive(Encode, Decode) */
-export interface Trip {
+interface Trip {
 	leg: Meters;
 	legs: Meters[];
 }
@@ -346,19 +344,8 @@ export declare function tripValidateFields(partial: { readonly [K in keyof Trip]
 }>;
 export declare function tripHasShape(obj: unknown): boolean;
 export declare function tripIs(obj: unknown): obj is Trip;
-export declare const Trip: {
-	readonly encode: typeof tripEncode;
-	readonly encodeWithContext: typeof tripEncodeWithContext;
-	readonly encodePartialWithContext: typeof tripEncodePartialWithContext;
-	readonly decode: typeof tripDecode;
-	readonly fromString: typeof tripFromString;
-	readonly decodeWithContext: typeof tripDecodeWithContext;
-	readonly decodePartialWithContext: typeof tripDecodePartialWithContext;
-	readonly validateField: typeof tripValidateField;
-	readonly validateFields: typeof tripValidateFields;
-	readonly hasShape: typeof tripHasShape;
-	readonly is: typeof tripIs;
-};
+import * as Trip from "./newtype-consumer/trip/index.js";
+export { Trip };
 export declare function totalDistance(run: Run): Meters;
 export declare function greet(name: string): string;
 
@@ -368,16 +355,17 @@ export declare function greet(name: string): string;
 
 ## Mapping
 
-original 0..324 -> expanded 817..1141
-original 324..674 -> expanded 12364..12714
+original 0..261 -> expanded 817..1078
+original 268..323 -> expanded 1078..1133
+original 323..673 -> expanded 11442..11792
 generated 0..817 <- imports
-generated 1141..3642 <- Encode
-generated 3642..11374 <- Decode
-generated 11374..12364 <- __convenience_const
+generated 1133..3634 <- Encode
+generated 3634..11366 <- Decode
+generated 11366..11442 <- __module
 
 ## Metadata
 
-interface Trip: {"body_span":{"end":325,"start":285},"decorators":[{"args_src":"Encode, Decode","name":"Derive","span":{"end":262,"start":232}}],"fields":[{"decorators":[],"key":"Named","name":"leg","optional":false,"readonly":false,"span":{"end":303,"start":291},"ts_type":"Meters"},{"decorators":[],"key":"Named","name":"legs","optional":false,"readonly":false,"span":{"end":323,"start":308},"ts_type":"Meters[]"}],"heritage":[],"methods":[],"name":"Trip","span":{"end":325,"start":270},"type_params":[]}
+interface Trip: {"body_span":{"end":324,"start":284},"decorators":[{"args_src":"Encode, Decode","name":"Derive","span":{"end":261,"start":231}}],"fields":[{"decorators":[],"key":"Named","name":"leg","optional":false,"readonly":false,"span":{"end":302,"start":290},"ts_type":"Meters"},{"decorators":[],"key":"Named","name":"legs","optional":false,"readonly":false,"span":{"end":322,"start":307},"ts_type":"Meters[]"}],"heritage":[],"methods":[],"name":"Trip","span":{"end":324,"start":269},"type_params":[]}
 
 ## Registry reads
 

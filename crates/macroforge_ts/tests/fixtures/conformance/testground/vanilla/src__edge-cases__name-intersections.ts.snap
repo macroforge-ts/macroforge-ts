@@ -23,7 +23,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { EdgeItem as Item } from './edge-types';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export type NameMixed = Item & { extra: string };
+type NameMixed = Item & { extra: string };
 
 export function nameMixedToString(value: NameMixed): string {
     return __mf_debuggedWithin(value, () => {
@@ -285,41 +285,34 @@ export function nameMixedIs(obj: unknown): obj is NameMixed {
     return nameMixedHasShape(obj) && nameMixedDecode(obj).success;
 }
 
-export const NameMixed: {
-  readonly toString: typeof nameMixedToString;
-  readonly clone: typeof nameMixedClone;
-  readonly equals: typeof nameMixedEquals;
-  readonly hashCode: typeof nameMixedHashCode;
-  readonly defaultValue: typeof nameMixedDefaultValue;
-  readonly encode: typeof nameMixedEncode;
-  readonly encodeWithContext: typeof nameMixedEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameMixedEncodePartialWithContext;
-  readonly decode: typeof nameMixedDecode;
-  readonly fromString: typeof nameMixedFromString;
-  readonly decodeWithContext: typeof nameMixedDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameMixedDecodePartialWithContext;
-  readonly validateField: typeof nameMixedValidateField;
-  readonly validateFields: typeof nameMixedValidateFields;
-  readonly hasShape: typeof nameMixedHasShape;
-  readonly is: typeof nameMixedIs;
-} = {
-  toString: nameMixedToString,
-  clone: nameMixedClone,
-  equals: nameMixedEquals,
-  hashCode: nameMixedHashCode,
-  defaultValue: nameMixedDefaultValue,
-  encode: nameMixedEncode,
-  encodeWithContext: nameMixedEncodeWithContext,
-  encodePartialWithContext: nameMixedEncodePartialWithContext,
-  decode: nameMixedDecode,
-  fromString: nameMixedFromString,
-  decodeWithContext: nameMixedDecodeWithContext,
-  decodePartialWithContext: nameMixedDecodePartialWithContext,
-  validateField: nameMixedValidateField,
-  validateFields: nameMixedValidateFields,
-  hasShape: nameMixedHasShape,
-  is: nameMixedIs
-};
+import * as NameMixed from "./name-intersections/name-mixed/index.js";
+export { NameMixed };
+
+## Module name-intersections/name-mixed/index.ts
+
+export type { NameMixed as Type } from "../../name-intersections.js";
+export {
+  nameMixedToString as toString,
+  nameMixedClone as clone,
+  nameMixedEquals as equals,
+  nameMixedHashCode as hashCode,
+  nameMixedDefaultValue as defaultValue,
+  nameMixedEncode as encode,
+  nameMixedEncodeWithContext as encodeWithContext,
+  nameMixedEncodePartialWithContext as encodePartialWithContext,
+  nameMixedDecode as decode,
+  nameMixedFromString as fromString,
+  nameMixedDecodeWithContext as decodeWithContext,
+  nameMixedDecodePartialWithContext as decodePartialWithContext,
+  nameMixedValidateField as validateField,
+  nameMixedValidateFields as validateFields,
+  nameMixedHasShape as hasShape,
+  nameMixedIs as is
+} from "../../name-intersections.js";
+
+## Module name-intersections/index.ts
+
+export { NameMixed } from "../name-intersections.js";
 
 ## DTS
 
@@ -331,7 +324,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 */
 import type { EdgeItem as Item } from "./edge-types";
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export type NameMixed = Item & {
+type NameMixed = Item & {
 	extra: string;
 };
 export declare function nameMixedToString(value: NameMixed): string;
@@ -383,24 +376,8 @@ export declare function nameMixedValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function nameMixedHasShape(obj: unknown): boolean;
 export declare function nameMixedIs(obj: unknown): obj is NameMixed;
-export declare const NameMixed: {
-	readonly toString: typeof nameMixedToString;
-	readonly clone: typeof nameMixedClone;
-	readonly equals: typeof nameMixedEquals;
-	readonly hashCode: typeof nameMixedHashCode;
-	readonly defaultValue: typeof nameMixedDefaultValue;
-	readonly encode: typeof nameMixedEncode;
-	readonly encodeWithContext: typeof nameMixedEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameMixedEncodePartialWithContext;
-	readonly decode: typeof nameMixedDecode;
-	readonly fromString: typeof nameMixedFromString;
-	readonly decodeWithContext: typeof nameMixedDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameMixedDecodePartialWithContext;
-	readonly validateField: typeof nameMixedValidateField;
-	readonly validateFields: typeof nameMixedValidateFields;
-	readonly hasShape: typeof nameMixedHasShape;
-	readonly is: typeof nameMixedIs;
-};
+import * as NameMixed from "./name-intersections/name-mixed/index.js";
+export { NameMixed };
 
 ## Diagnostics
 
@@ -408,17 +385,18 @@ export declare const NameMixed: {
 
 ## Mapping
 
-original 0..316 -> expanded 871..1187
-original 316..317 -> expanded 14175..14176
+original 0..267 -> expanded 871..1138
+original 274..316 -> expanded 1138..1180
+original 316..317 -> expanded 12771..12772
 generated 0..871 <- imports
-generated 1187..1540 <- Debug
-generated 1540..1720 <- Clone
-generated 1720..2059 <- PartialEq
-generated 2059..2630 <- Hash
-generated 2630..2759 <- Default
-generated 2759..5478 <- Encode
-generated 5478..12684 <- Decode
-generated 12684..14175 <- __convenience_const
+generated 1180..1533 <- Debug
+generated 1533..1713 <- Clone
+generated 1713..2052 <- PartialEq
+generated 2052..2623 <- Hash
+generated 2623..2752 <- Default
+generated 2752..5471 <- Encode
+generated 5471..12677 <- Decode
+generated 12677..12771 <- __module
 
 ## Metadata
 

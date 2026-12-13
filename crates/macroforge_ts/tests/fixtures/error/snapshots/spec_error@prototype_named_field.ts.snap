@@ -44,11 +44,8 @@ export function aliasedToString(value: Aliased): string {
     });
 }
 
-const Aliased: {
-  readonly toString: typeof aliasedToString;
-} = {
-  toString: aliasedToString
-};
+import * as Aliased from "./prototype_named_field/aliased/index.js";
+export type { Aliased as __mf_AliasedType };
 
 
 class Carrier {
@@ -56,13 +53,21 @@ class Carrier {
     __proto__: number = 0;
 }
 
+## Module prototype_named_field/aliased/index.ts
+
+export type { __mf_AliasedType as Type } from "../../prototype_named_field.js";
+export {
+  aliasedToString as toString
+} from "../../prototype_named_field.js";
+
 ## DTS
 
 type Aliased = {
 	__proto__: number;
 };
 export declare function aliasedToString(value: Aliased): string;
-export {};
+import * as Aliased from "./prototype_named_field/aliased/index.js";
+export type { Aliased as __mf_AliasedType };
 
 ## Diagnostics
 
@@ -76,11 +81,11 @@ Error [167..180]: @derive(Hash): member `['__proto__']` of 'Carrier' has no name
 
 original 37..101 -> expanded 85..149
 original 122..160 -> expanded 149..187
-original 160..162 -> expanded 550..552
-original 182..260 -> expanded 552..630
+original 160..162 -> expanded 565..567
+original 182..260 -> expanded 567..645
 generated 0..85 <- imports
 generated 187..450 <- Debug
-generated 450..550 <- __convenience_const
+generated 450..565 <- __module
 
 ## Metadata
 

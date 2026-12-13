@@ -25,7 +25,7 @@ import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec
 // when the input carries them.
 
 
-export type Link = string | { id: string; label?: string };
+type Link = string | { id: string; label?: string };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function linkEncode(value: Link, keepMetadata?: boolean): string {
@@ -162,29 +162,31 @@ export function linkIs(value: unknown): value is Link {
     return linkHasShape(value) && linkDecode(value).success;
 }
 
-export const Link: {
-  readonly encode: typeof linkEncode;
-  readonly encodeWithContext: typeof linkEncodeWithContext;
-  readonly decode: typeof linkDecode;
-  readonly fromString: typeof linkFromString;
-  readonly decodeWithContext: typeof linkDecodeWithContext;
-  readonly hasShape: typeof linkHasShape;
-  readonly is: typeof linkIs;
-} = {
-  encode: linkEncode,
-  encodeWithContext: linkEncodeWithContext,
-  decode: linkDecode,
-  fromString: linkFromString,
-  decodeWithContext: linkDecodeWithContext,
-  hasShape: linkHasShape,
-  is: linkIs
-};
+import * as Link from "./type_alias_untagged_object_member/link/index.js";
+export { Link };
+
+## Module type_alias_untagged_object_member/link/index.ts
+
+export type { Link as Type } from "../../type_alias_untagged_object_member.js";
+export {
+  linkEncode as encode,
+  linkEncodeWithContext as encodeWithContext,
+  linkDecode as decode,
+  linkFromString as fromString,
+  linkDecodeWithContext as decodeWithContext,
+  linkHasShape as hasShape,
+  linkIs as is
+} from "../../type_alias_untagged_object_member.js";
+
+## Module type_alias_untagged_object_member/index.ts
+
+export { Link } from "../type_alias_untagged_object_member.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
-export type Link = string | {
+type Link = string | {
 	id: string;
 	label?: string;
 };
@@ -218,15 +220,8 @@ export declare function linkFromString(text: string, opts?: __mf_DecodeOptions):
 export declare function linkDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Link | __mf_PendingRef;
 export declare function linkHasShape(value: unknown): boolean;
 export declare function linkIs(value: unknown): value is Link;
-export declare const Link: {
-	readonly encode: typeof linkEncode;
-	readonly encodeWithContext: typeof linkEncodeWithContext;
-	readonly decode: typeof linkDecode;
-	readonly fromString: typeof linkFromString;
-	readonly decodeWithContext: typeof linkDecodeWithContext;
-	readonly hasShape: typeof linkHasShape;
-	readonly is: typeof linkIs;
-};
+import * as Link from "./type_alias_untagged_object_member/link/index.js";
+export { Link };
 
 ## Diagnostics
 
@@ -235,12 +230,13 @@ export declare const Link: {
 ## Mapping
 
 original 0..185 -> expanded 715..900
-original 215..275 -> expanded 900..960
-original 275..276 -> expanded 6978..6979
+original 215..216 -> expanded 900..901
+original 223..275 -> expanded 901..953
+original 275..276 -> expanded 6518..6519
 generated 0..715 <- imports
-generated 960..2912 <- Encode
-generated 2912..6432 <- Decode
-generated 6432..6978 <- __convenience_const
+generated 953..2905 <- Encode
+generated 2905..6425 <- Decode
+generated 6425..6518 <- __module
 
 ## Metadata
 

@@ -207,7 +207,7 @@ export namespace KeyedKind {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KeyedRecords {
+interface KeyedRecords {
     byLevel: Record<KeyedLevel, string>;
     byKind: Record<KeyedKind, number>;
     some: Partial<Record<'x' | 'y', number>>;
@@ -684,41 +684,8 @@ export function keyedRecordsIs(obj: unknown): obj is KeyedRecords {
     return keyedRecordsHasShape(obj) && keyedRecordsDecode(obj).success;
 }
 
-export const KeyedRecords: {
-  readonly toString: typeof keyedRecordsToString;
-  readonly clone: typeof keyedRecordsClone;
-  readonly equals: typeof keyedRecordsEquals;
-  readonly hashCode: typeof keyedRecordsHashCode;
-  readonly defaultValue: typeof keyedRecordsDefaultValue;
-  readonly encode: typeof keyedRecordsEncode;
-  readonly encodeWithContext: typeof keyedRecordsEncodeWithContext;
-  readonly encodePartialWithContext: typeof keyedRecordsEncodePartialWithContext;
-  readonly decode: typeof keyedRecordsDecode;
-  readonly fromString: typeof keyedRecordsFromString;
-  readonly decodeWithContext: typeof keyedRecordsDecodeWithContext;
-  readonly decodePartialWithContext: typeof keyedRecordsDecodePartialWithContext;
-  readonly validateField: typeof keyedRecordsValidateField;
-  readonly validateFields: typeof keyedRecordsValidateFields;
-  readonly hasShape: typeof keyedRecordsHasShape;
-  readonly is: typeof keyedRecordsIs;
-} = {
-  toString: keyedRecordsToString,
-  clone: keyedRecordsClone,
-  equals: keyedRecordsEquals,
-  hashCode: keyedRecordsHashCode,
-  defaultValue: keyedRecordsDefaultValue,
-  encode: keyedRecordsEncode,
-  encodeWithContext: keyedRecordsEncodeWithContext,
-  encodePartialWithContext: keyedRecordsEncodePartialWithContext,
-  decode: keyedRecordsDecode,
-  fromString: keyedRecordsFromString,
-  decodeWithContext: keyedRecordsDecodeWithContext,
-  decodePartialWithContext: keyedRecordsDecodePartialWithContext,
-  validateField: keyedRecordsValidateField,
-  validateFields: keyedRecordsValidateFields,
-  hasShape: keyedRecordsHasShape,
-  is: keyedRecordsIs
-};
+import * as KeyedRecords from "./keyed-shapes/keyed-records/index.js";
+export { KeyedRecords };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 /** @endec({ renameAll: "snake_case" }) */
@@ -1272,7 +1239,7 @@ export function keyedOptionsIs(value: unknown): value is KeyedOptions {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KeyedInner {
+interface KeyedInner {
     deepValue: number;
 }
 
@@ -1474,44 +1441,11 @@ export function keyedInnerIs(obj: unknown): obj is KeyedInner {
     return keyedInnerHasShape(obj) && keyedInnerDecode(obj).success;
 }
 
-export const KeyedInner: {
-  readonly toString: typeof keyedInnerToString;
-  readonly clone: typeof keyedInnerClone;
-  readonly equals: typeof keyedInnerEquals;
-  readonly hashCode: typeof keyedInnerHashCode;
-  readonly defaultValue: typeof keyedInnerDefaultValue;
-  readonly encode: typeof keyedInnerEncode;
-  readonly encodeWithContext: typeof keyedInnerEncodeWithContext;
-  readonly encodePartialWithContext: typeof keyedInnerEncodePartialWithContext;
-  readonly decode: typeof keyedInnerDecode;
-  readonly fromString: typeof keyedInnerFromString;
-  readonly decodeWithContext: typeof keyedInnerDecodeWithContext;
-  readonly decodePartialWithContext: typeof keyedInnerDecodePartialWithContext;
-  readonly validateField: typeof keyedInnerValidateField;
-  readonly validateFields: typeof keyedInnerValidateFields;
-  readonly hasShape: typeof keyedInnerHasShape;
-  readonly is: typeof keyedInnerIs;
-} = {
-  toString: keyedInnerToString,
-  clone: keyedInnerClone,
-  equals: keyedInnerEquals,
-  hashCode: keyedInnerHashCode,
-  defaultValue: keyedInnerDefaultValue,
-  encode: keyedInnerEncode,
-  encodeWithContext: keyedInnerEncodeWithContext,
-  encodePartialWithContext: keyedInnerEncodePartialWithContext,
-  decode: keyedInnerDecode,
-  fromString: keyedInnerFromString,
-  decodeWithContext: keyedInnerDecodeWithContext,
-  decodePartialWithContext: keyedInnerDecodePartialWithContext,
-  validateField: keyedInnerValidateField,
-  validateFields: keyedInnerValidateFields,
-  hasShape: keyedInnerHasShape,
-  is: keyedInnerIs
-};
+import * as KeyedInner from "./keyed-shapes/keyed-inner/index.js";
+export { KeyedInner };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface KeyedSelections {
+interface KeyedSelections {
     partial: Partial<KeyedRecords>;
     picked: Pick<KeyedRecords, 'byKind' | 'codes'>;
     omitted: Omit<KeyedRecords, 'byLevel' | 'levels' | 'deep'>;
@@ -1848,39 +1782,77 @@ export function keyedSelectionsIs(obj: unknown): obj is KeyedSelections {
     return keyedSelectionsHasShape(obj) && keyedSelectionsDecode(obj).success;
 }
 
-export const KeyedSelections: {
-  readonly toString: typeof keyedSelectionsToString;
-  readonly clone: typeof keyedSelectionsClone;
-  readonly equals: typeof keyedSelectionsEquals;
-  readonly hashCode: typeof keyedSelectionsHashCode;
-  readonly encode: typeof keyedSelectionsEncode;
-  readonly encodeWithContext: typeof keyedSelectionsEncodeWithContext;
-  readonly encodePartialWithContext: typeof keyedSelectionsEncodePartialWithContext;
-  readonly decode: typeof keyedSelectionsDecode;
-  readonly fromString: typeof keyedSelectionsFromString;
-  readonly decodeWithContext: typeof keyedSelectionsDecodeWithContext;
-  readonly decodePartialWithContext: typeof keyedSelectionsDecodePartialWithContext;
-  readonly validateField: typeof keyedSelectionsValidateField;
-  readonly validateFields: typeof keyedSelectionsValidateFields;
-  readonly hasShape: typeof keyedSelectionsHasShape;
-  readonly is: typeof keyedSelectionsIs;
-} = {
-  toString: keyedSelectionsToString,
-  clone: keyedSelectionsClone,
-  equals: keyedSelectionsEquals,
-  hashCode: keyedSelectionsHashCode,
-  encode: keyedSelectionsEncode,
-  encodeWithContext: keyedSelectionsEncodeWithContext,
-  encodePartialWithContext: keyedSelectionsEncodePartialWithContext,
-  decode: keyedSelectionsDecode,
-  fromString: keyedSelectionsFromString,
-  decodeWithContext: keyedSelectionsDecodeWithContext,
-  decodePartialWithContext: keyedSelectionsDecodePartialWithContext,
-  validateField: keyedSelectionsValidateField,
-  validateFields: keyedSelectionsValidateFields,
-  hasShape: keyedSelectionsHasShape,
-  is: keyedSelectionsIs
-};
+import * as KeyedSelections from "./keyed-shapes/keyed-selections/index.js";
+export { KeyedSelections };
+
+## Module keyed-shapes/keyed-records/index.ts
+
+export type { KeyedRecords as Type } from "../../keyed-shapes.js";
+export {
+  keyedRecordsToString as toString,
+  keyedRecordsClone as clone,
+  keyedRecordsEquals as equals,
+  keyedRecordsHashCode as hashCode,
+  keyedRecordsDefaultValue as defaultValue,
+  keyedRecordsEncode as encode,
+  keyedRecordsEncodeWithContext as encodeWithContext,
+  keyedRecordsEncodePartialWithContext as encodePartialWithContext,
+  keyedRecordsDecode as decode,
+  keyedRecordsFromString as fromString,
+  keyedRecordsDecodeWithContext as decodeWithContext,
+  keyedRecordsDecodePartialWithContext as decodePartialWithContext,
+  keyedRecordsValidateField as validateField,
+  keyedRecordsValidateFields as validateFields,
+  keyedRecordsHasShape as hasShape,
+  keyedRecordsIs as is
+} from "../../keyed-shapes.js";
+
+## Module keyed-shapes/keyed-inner/index.ts
+
+export type { KeyedInner as Type } from "../../keyed-shapes.js";
+export {
+  keyedInnerToString as toString,
+  keyedInnerClone as clone,
+  keyedInnerEquals as equals,
+  keyedInnerHashCode as hashCode,
+  keyedInnerDefaultValue as defaultValue,
+  keyedInnerEncode as encode,
+  keyedInnerEncodeWithContext as encodeWithContext,
+  keyedInnerEncodePartialWithContext as encodePartialWithContext,
+  keyedInnerDecode as decode,
+  keyedInnerFromString as fromString,
+  keyedInnerDecodeWithContext as decodeWithContext,
+  keyedInnerDecodePartialWithContext as decodePartialWithContext,
+  keyedInnerValidateField as validateField,
+  keyedInnerValidateFields as validateFields,
+  keyedInnerHasShape as hasShape,
+  keyedInnerIs as is
+} from "../../keyed-shapes.js";
+
+## Module keyed-shapes/keyed-selections/index.ts
+
+export type { KeyedSelections as Type } from "../../keyed-shapes.js";
+export {
+  keyedSelectionsToString as toString,
+  keyedSelectionsClone as clone,
+  keyedSelectionsEquals as equals,
+  keyedSelectionsHashCode as hashCode,
+  keyedSelectionsEncode as encode,
+  keyedSelectionsEncodeWithContext as encodeWithContext,
+  keyedSelectionsEncodePartialWithContext as encodePartialWithContext,
+  keyedSelectionsDecode as decode,
+  keyedSelectionsFromString as fromString,
+  keyedSelectionsDecodeWithContext as decodeWithContext,
+  keyedSelectionsDecodePartialWithContext as decodePartialWithContext,
+  keyedSelectionsValidateField as validateField,
+  keyedSelectionsValidateFields as validateFields,
+  keyedSelectionsHasShape as hasShape,
+  keyedSelectionsIs as is
+} from "../../keyed-shapes.js";
+
+## Module keyed-shapes/index.ts
+
+export { KeyedRecords, KeyedInner, KeyedSelections } from "../keyed-shapes.js";
 
 ## DTS
 
@@ -1963,7 +1935,7 @@ export declare namespace KeyedKind {
 	const is: typeof keyedKindIs;
 }
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KeyedRecords {
+interface KeyedRecords {
 	byLevel: Record<KeyedLevel, string>;
 	byKind: Record<KeyedKind, number>;
 	some: Partial<Record<"x" | "y", number>>;
@@ -2026,24 +1998,8 @@ export declare function keyedRecordsValidateFields(partial: { readonly [K in key
 }>;
 export declare function keyedRecordsHasShape(obj: unknown): boolean;
 export declare function keyedRecordsIs(obj: unknown): obj is KeyedRecords;
-export declare const KeyedRecords: {
-	readonly toString: typeof keyedRecordsToString;
-	readonly clone: typeof keyedRecordsClone;
-	readonly equals: typeof keyedRecordsEquals;
-	readonly hashCode: typeof keyedRecordsHashCode;
-	readonly defaultValue: typeof keyedRecordsDefaultValue;
-	readonly encode: typeof keyedRecordsEncode;
-	readonly encodeWithContext: typeof keyedRecordsEncodeWithContext;
-	readonly encodePartialWithContext: typeof keyedRecordsEncodePartialWithContext;
-	readonly decode: typeof keyedRecordsDecode;
-	readonly fromString: typeof keyedRecordsFromString;
-	readonly decodeWithContext: typeof keyedRecordsDecodeWithContext;
-	readonly decodePartialWithContext: typeof keyedRecordsDecodePartialWithContext;
-	readonly validateField: typeof keyedRecordsValidateField;
-	readonly validateFields: typeof keyedRecordsValidateFields;
-	readonly hasShape: typeof keyedRecordsHasShape;
-	readonly is: typeof keyedRecordsIs;
-};
+import * as KeyedRecords from "./keyed-shapes/keyed-records/index.js";
+export { KeyedRecords };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 /** @endec({ renameAll: "snake_case" }) */
 export declare class KeyedOptions {
@@ -2169,7 +2125,7 @@ export declare function keyedOptionsDecodePartialWithContext(value: unknown, ctx
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function keyedOptionsIs(value: unknown): value is KeyedOptions;
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KeyedInner {
+interface KeyedInner {
 	deepValue: number;
 }
 export declare function keyedInnerToString(value: KeyedInner): string;
@@ -2221,26 +2177,10 @@ export declare function keyedInnerValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function keyedInnerHasShape(obj: unknown): boolean;
 export declare function keyedInnerIs(obj: unknown): obj is KeyedInner;
-export declare const KeyedInner: {
-	readonly toString: typeof keyedInnerToString;
-	readonly clone: typeof keyedInnerClone;
-	readonly equals: typeof keyedInnerEquals;
-	readonly hashCode: typeof keyedInnerHashCode;
-	readonly defaultValue: typeof keyedInnerDefaultValue;
-	readonly encode: typeof keyedInnerEncode;
-	readonly encodeWithContext: typeof keyedInnerEncodeWithContext;
-	readonly encodePartialWithContext: typeof keyedInnerEncodePartialWithContext;
-	readonly decode: typeof keyedInnerDecode;
-	readonly fromString: typeof keyedInnerFromString;
-	readonly decodeWithContext: typeof keyedInnerDecodeWithContext;
-	readonly decodePartialWithContext: typeof keyedInnerDecodePartialWithContext;
-	readonly validateField: typeof keyedInnerValidateField;
-	readonly validateFields: typeof keyedInnerValidateFields;
-	readonly hasShape: typeof keyedInnerHasShape;
-	readonly is: typeof keyedInnerIs;
-};
+import * as KeyedInner from "./keyed-shapes/keyed-inner/index.js";
+export { KeyedInner };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface KeyedSelections {
+interface KeyedSelections {
 	partial: Partial<KeyedRecords>;
 	picked: Pick<KeyedRecords, "byKind" | "codes">;
 	omitted: Omit<KeyedRecords, "byLevel" | "levels" | "deep">;
@@ -2294,23 +2234,8 @@ export declare function keyedSelectionsValidateFields(partial: { readonly [K in 
 }>;
 export declare function keyedSelectionsHasShape(obj: unknown): boolean;
 export declare function keyedSelectionsIs(obj: unknown): obj is KeyedSelections;
-export declare const KeyedSelections: {
-	readonly toString: typeof keyedSelectionsToString;
-	readonly clone: typeof keyedSelectionsClone;
-	readonly equals: typeof keyedSelectionsEquals;
-	readonly hashCode: typeof keyedSelectionsHashCode;
-	readonly encode: typeof keyedSelectionsEncode;
-	readonly encodeWithContext: typeof keyedSelectionsEncodeWithContext;
-	readonly encodePartialWithContext: typeof keyedSelectionsEncodePartialWithContext;
-	readonly decode: typeof keyedSelectionsDecode;
-	readonly fromString: typeof keyedSelectionsFromString;
-	readonly decodeWithContext: typeof keyedSelectionsDecodeWithContext;
-	readonly decodePartialWithContext: typeof keyedSelectionsDecodePartialWithContext;
-	readonly validateField: typeof keyedSelectionsValidateField;
-	readonly validateFields: typeof keyedSelectionsValidateFields;
-	readonly hasShape: typeof keyedSelectionsHasShape;
-	readonly is: typeof keyedSelectionsIs;
-};
+import * as KeyedSelections from "./keyed-shapes/keyed-selections/index.js";
+export { KeyedSelections };
 
 ## Diagnostics
 
@@ -2320,12 +2245,15 @@ export declare const KeyedSelections: {
 
 original 0..387 -> expanded 1509..1896
 original 387..530 -> expanded 5338..5481
-original 530..912 -> expanded 8787..9169
-original 912..1603 -> expanded 34614..35305
-original 1603..1604 -> expanded 56534..56535
-original 1604..1731 -> expanded 60730..60857
-original 1731..2035 -> expanded 71713..72017
-original 2035..2036 -> expanded 89578..89579
+original 530..603 -> expanded 8787..8860
+original 610..912 -> expanded 8860..9162
+original 912..1603 -> expanded 33114..33805
+original 1603..1604 -> expanded 55034..55035
+original 1604..1677 -> expanded 59230..59303
+original 1684..1731 -> expanded 59303..59350
+original 1731..1795 -> expanded 68773..68837
+original 1802..2035 -> expanded 68837..69070
+original 2035..2036 -> expanded 85154..85155
 generated 0..1509 <- imports
 generated 1896..2201 <- Debug
 generated 2201..2287 <- Clone
@@ -2343,44 +2271,44 @@ generated 6107..6187 <- Default
 generated 6187..6615 <- Encode
 generated 6615..7947 <- Decode
 generated 7947..8787 <- __convenience_const
-generated 9169..9835 <- Debug
-generated 9835..10316 <- Clone
-generated 10316..11427 <- PartialEq
-generated 11427..12435 <- Hash
-generated 12435..12746 <- Default
-generated 12746..16729 <- Encode
-generated 16729..33024 <- Decode
-generated 33024..34614 <- __convenience_const
-generated 35305..36036 <- Debug
-generated 36036..36483 <- Clone
-generated 36483..37409 <- PartialEq
-generated 37409..38860 <- Hash
-generated 38860..39436 <- Default
-generated 39436..43197 <- Encode
-generated 43197..43528 <- Encode
-generated 43528..56534 <- Decode
-generated 56535..56647 <- Debug
-generated 56647..56759 <- Clone
-generated 56759..56880 <- PartialEq
-generated 56880..56992 <- Hash
-generated 56992..57094 <- Default
-generated 57094..58474 <- Encode
-generated 58474..60730 <- Decode
-generated 60857..61129 <- Debug
-generated 61129..61284 <- Clone
-generated 61284..61547 <- PartialEq
-generated 61547..61895 <- Hash
-generated 61895..61995 <- Default
-generated 61995..64174 <- Encode
-generated 64174..70189 <- Decode
-generated 70189..71713 <- __convenience_const
-generated 72017..72515 <- Debug
-generated 72515..72850 <- Clone
-generated 72850..73326 <- PartialEq
-generated 73326..73767 <- Hash
-generated 73767..77113 <- Encode
-generated 77113..87995 <- Decode
-generated 87995..89578 <- __convenience_const
+generated 9162..9828 <- Debug
+generated 9828..10309 <- Clone
+generated 10309..11420 <- PartialEq
+generated 11420..12428 <- Hash
+generated 12428..12739 <- Default
+generated 12739..16722 <- Encode
+generated 16722..33017 <- Decode
+generated 33017..33114 <- __module
+generated 33805..34536 <- Debug
+generated 34536..34983 <- Clone
+generated 34983..35909 <- PartialEq
+generated 35909..37360 <- Hash
+generated 37360..37936 <- Default
+generated 37936..41697 <- Encode
+generated 41697..42028 <- Encode
+generated 42028..55034 <- Decode
+generated 55035..55147 <- Debug
+generated 55147..55259 <- Clone
+generated 55259..55380 <- PartialEq
+generated 55380..55492 <- Hash
+generated 55492..55594 <- Default
+generated 55594..56974 <- Encode
+generated 56974..59230 <- Decode
+generated 59350..59622 <- Debug
+generated 59622..59777 <- Clone
+generated 59777..60040 <- PartialEq
+generated 60040..60388 <- Hash
+generated 60388..60488 <- Default
+generated 60488..62667 <- Encode
+generated 62667..68682 <- Decode
+generated 68682..68773 <- __module
+generated 69070..69568 <- Debug
+generated 69568..69903 <- Clone
+generated 69903..70379 <- PartialEq
+generated 70379..70820 <- Hash
+generated 70820..74166 <- Encode
+generated 74166..85048 <- Decode
+generated 85048..85154 <- __module
 
 ## Metadata
 

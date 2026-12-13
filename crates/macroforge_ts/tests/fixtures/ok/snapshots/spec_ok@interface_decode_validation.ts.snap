@@ -245,25 +245,22 @@ export function userProfileIs(obj: unknown): obj is UserProfile {
     return userProfileHasShape(obj) && userProfileDecode(obj).success;
 }
 
-const UserProfile: {
-  readonly decode: typeof userProfileDecode;
-  readonly fromString: typeof userProfileFromString;
-  readonly decodeWithContext: typeof userProfileDecodeWithContext;
-  readonly decodePartialWithContext: typeof userProfileDecodePartialWithContext;
-  readonly validateField: typeof userProfileValidateField;
-  readonly validateFields: typeof userProfileValidateFields;
-  readonly hasShape: typeof userProfileHasShape;
-  readonly is: typeof userProfileIs;
-} = {
-  decode: userProfileDecode,
-  fromString: userProfileFromString,
-  decodeWithContext: userProfileDecodeWithContext,
-  decodePartialWithContext: userProfileDecodePartialWithContext,
-  validateField: userProfileValidateField,
-  validateFields: userProfileValidateFields,
-  hasShape: userProfileHasShape,
-  is: userProfileIs
-};
+import * as UserProfile from "./interface_decode_validation/user-profile/index.js";
+export type { UserProfile as __mf_UserProfileType };
+
+## Module interface_decode_validation/user-profile/index.ts
+
+export type { __mf_UserProfileType as Type } from "../../interface_decode_validation.js";
+export {
+  userProfileDecode as decode,
+  userProfileFromString as fromString,
+  userProfileDecodeWithContext as decodeWithContext,
+  userProfileDecodePartialWithContext as decodePartialWithContext,
+  userProfileValidateField as validateField,
+  userProfileValidateFields as validateFields,
+  userProfileHasShape as hasShape,
+  userProfileIs as is
+} from "../../interface_decode_validation.js";
 
 ## DTS
 
@@ -312,7 +309,8 @@ export declare function userProfileValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function userProfileHasShape(obj: unknown): boolean;
 export declare function userProfileIs(obj: unknown): obj is UserProfile;
-export {};
+import * as UserProfile from "./interface_decode_validation/user-profile/index.js";
+export type { UserProfile as __mf_UserProfileType };
 
 ## Diagnostics
 
@@ -324,10 +322,10 @@ original 22..51 -> expanded 441..470
 original 71..96 -> expanded 470..495
 original 138..166 -> expanded 495..523
 original 189..209 -> expanded 523..543
-original 209..210 -> expanded 11844..11845
+original 209..210 -> expanded 11176..11177
 generated 0..441 <- imports
 generated 543..11038 <- Decode
-generated 11038..11844 <- __convenience_const
+generated 11038..11176 <- __module
 
 ## Metadata
 

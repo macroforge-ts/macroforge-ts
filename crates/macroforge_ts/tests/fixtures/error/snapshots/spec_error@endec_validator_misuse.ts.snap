@@ -86,7 +86,7 @@ export interface Misused {
 export type Meters = number;
 
 
-export interface Address {
+interface Address {
     street: string;
 }
 
@@ -220,25 +220,26 @@ export function addressIs(obj: unknown): obj is Address {
     return addressHasShape(obj) && addressDecode(obj).success;
 }
 
-export const Address: {
-  readonly decode: typeof addressDecode;
-  readonly fromString: typeof addressFromString;
-  readonly decodeWithContext: typeof addressDecodeWithContext;
-  readonly decodePartialWithContext: typeof addressDecodePartialWithContext;
-  readonly validateField: typeof addressValidateField;
-  readonly validateFields: typeof addressValidateFields;
-  readonly hasShape: typeof addressHasShape;
-  readonly is: typeof addressIs;
-} = {
-  decode: addressDecode,
-  fromString: addressFromString,
-  decodeWithContext: addressDecodeWithContext,
-  decodePartialWithContext: addressDecodePartialWithContext,
-  validateField: addressValidateField,
-  validateFields: addressValidateFields,
-  hasShape: addressHasShape,
-  is: addressIs
-};
+import * as Address from "./endec_validator_misuse/address/index.js";
+export { Address };
+
+## Module endec_validator_misuse/address/index.ts
+
+export type { Address as Type } from "../../endec_validator_misuse.js";
+export {
+  addressDecode as decode,
+  addressFromString as fromString,
+  addressDecodeWithContext as decodeWithContext,
+  addressDecodePartialWithContext as decodePartialWithContext,
+  addressValidateField as validateField,
+  addressValidateFields as validateFields,
+  addressHasShape as hasShape,
+  addressIs as is
+} from "../../endec_validator_misuse.js";
+
+## Module endec_validator_misuse/index.ts
+
+export { Address } from "../endec_validator_misuse.js";
 
 ## DTS
 
@@ -260,7 +261,7 @@ export interface Misused {
 	named: Address;
 }
 export type Meters = number;
-export interface Address {
+interface Address {
 	street: string;
 }
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
@@ -301,16 +302,8 @@ export declare function addressValidateFields(partial: { readonly [K in keyof Ad
 }>;
 export declare function addressHasShape(obj: unknown): boolean;
 export declare function addressIs(obj: unknown): obj is Address;
-export declare const Address: {
-	readonly decode: typeof addressDecode;
-	readonly fromString: typeof addressFromString;
-	readonly decodeWithContext: typeof addressDecodeWithContext;
-	readonly decodePartialWithContext: typeof addressDecodePartialWithContext;
-	readonly validateField: typeof addressValidateField;
-	readonly validateFields: typeof addressValidateFields;
-	readonly hasShape: typeof addressHasShape;
-	readonly is: typeof addressIs;
-};
+import * as Address from "./endec_validator_misuse/address/index.js";
+export { Address };
 
 ## Diagnostics
 
@@ -342,11 +335,12 @@ original 580..610 -> expanded 879..909
 original 633..658 -> expanded 909..934
 original 678..702 -> expanded 934..958
 original 745..776 -> expanded 958..989
-original 798..847 -> expanded 989..1038
-original 847..848 -> expanded 7595..7596
+original 798..799 -> expanded 989..990
+original 806..847 -> expanded 990..1031
+original 847..848 -> expanded 6934..6935
 generated 0..579 <- imports
-generated 1038..6850 <- Decode
-generated 6850..7595 <- __convenience_const
+generated 1031..6843 <- Decode
+generated 6843..6934 <- __module
 
 ## Metadata
 

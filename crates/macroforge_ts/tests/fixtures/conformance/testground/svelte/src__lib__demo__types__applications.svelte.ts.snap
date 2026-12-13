@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type Applications =
+type Applications =
     | /** @default */ 'Sales'
     | 'Accounting'
     | 'Errand'
@@ -319,36 +319,35 @@ export function applicationsFromFormData(formData: FormData): Exit.Exit<Applicat
     return toExit(applicationsDecode(obj));
 }
 
-export const Applications: {
-  readonly defaultValue: typeof applicationsDefaultValue;
-  readonly encode: typeof applicationsEncode;
-  readonly encodeWithContext: typeof applicationsEncodeWithContext;
-  readonly decode: typeof applicationsDecode;
-  readonly decodeWithContext: typeof applicationsDecodeWithContext;
-  readonly hasShape: typeof applicationsHasShape;
-  readonly is: typeof applicationsIs;
-  readonly fromString: typeof applicationsFromString;
-  readonly createForm: typeof applicationsCreateForm;
-  readonly fromFormData: typeof applicationsFromFormData;
-} = {
-  defaultValue: applicationsDefaultValue,
-  encode: applicationsEncode,
-  encodeWithContext: applicationsEncodeWithContext,
-  decode: applicationsDecode,
-  decodeWithContext: applicationsDecodeWithContext,
-  hasShape: applicationsHasShape,
-  is: applicationsIs,
-  fromString: applicationsFromString,
-  createForm: applicationsCreateForm,
-  fromFormData: applicationsFromFormData
-};
+import * as Applications from "./applications.svelte/applications/index.js";
+export { Applications };
+
+## Module applications.svelte/applications/index.ts
+
+export type { Applications as Type } from "../../applications.svelte.js";
+export {
+  applicationsDefaultValue as defaultValue,
+  applicationsEncode as encode,
+  applicationsEncodeWithContext as encodeWithContext,
+  applicationsDecode as decode,
+  applicationsDecodeWithContext as decodeWithContext,
+  applicationsHasShape as hasShape,
+  applicationsIs as is,
+  applicationsFromString as fromString,
+  applicationsCreateForm as createForm,
+  applicationsFromFormData as fromFormData
+} from "../../applications.svelte.js";
+
+## Module applications.svelte/index.ts
+
+export { Applications } from "../applications.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type Applications = "Sales" | "Accounting" | "Errand" | "HumanResources" | "Logistics" | "Marketing" | "Website";
+type Applications = "Sales" | "Accounting" | "Errand" | "HumanResources" | "Logistics" | "Marketing" | "Website";
 export declare function applicationsDefaultValue(): Applications;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function applicationsEncode(value: Applications, keepMetadata?: boolean): string;
@@ -495,18 +494,8 @@ export declare function applicationsFromFormData(formData: FormData): Exit.Exit<
 	field: string;
 	message: string;
 }>>;
-export declare const Applications: {
-	readonly defaultValue: typeof applicationsDefaultValue;
-	readonly encode: typeof applicationsEncode;
-	readonly encodeWithContext: typeof applicationsEncodeWithContext;
-	readonly decode: typeof applicationsDecode;
-	readonly decodeWithContext: typeof applicationsDecodeWithContext;
-	readonly hasShape: typeof applicationsHasShape;
-	readonly is: typeof applicationsIs;
-	readonly fromString: typeof applicationsFromString;
-	readonly createForm: typeof applicationsCreateForm;
-	readonly fromFormData: typeof applicationsFromFormData;
-};
+import * as Applications from "./applications.svelte/applications/index.js";
+export { Applications };
 
 ## Diagnostics
 
@@ -515,14 +504,15 @@ export declare const Applications: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..274 -> expanded 769..936
-original 274..275 -> expanded 14070..14071
+original 107..108 -> expanded 769..770
+original 115..274 -> expanded 770..929
+original 274..275 -> expanded 13208..13209
 generated 0..711 <- imports
-generated 936..1018 <- Default
-generated 1018..2333 <- Encode
-generated 2333..4990 <- Decode
-generated 4990..13112 <- Gigaform
-generated 13112..14070 <- __convenience_const
+generated 929..1011 <- Default
+generated 1011..2326 <- Encode
+generated 2326..4983 <- Decode
+generated 4983..13105 <- Gigaform
+generated 13105..13208 <- __module
 
 ## Metadata
 

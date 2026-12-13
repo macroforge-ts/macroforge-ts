@@ -27,7 +27,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A tuple is held to its length, when it has no element and when none of them is checked. */
 
-export interface Holder {
+interface Holder {
     none: [];
     nested: [[]];
     pair: [unknown, unknown];
@@ -338,44 +338,11 @@ export function holderIs(obj: unknown): obj is Holder {
     return holderHasShape(obj) && holderDecode(obj).success;
 }
 
-export const Holder: {
-  readonly toString: typeof holderToString;
-  readonly clone: typeof holderClone;
-  readonly equals: typeof holderEquals;
-  readonly hashCode: typeof holderHashCode;
-  readonly defaultValue: typeof holderDefaultValue;
-  readonly encode: typeof holderEncode;
-  readonly encodeWithContext: typeof holderEncodeWithContext;
-  readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-  readonly decode: typeof holderDecode;
-  readonly fromString: typeof holderFromString;
-  readonly decodeWithContext: typeof holderDecodeWithContext;
-  readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-  readonly validateField: typeof holderValidateField;
-  readonly validateFields: typeof holderValidateFields;
-  readonly hasShape: typeof holderHasShape;
-  readonly is: typeof holderIs;
-} = {
-  toString: holderToString,
-  clone: holderClone,
-  equals: holderEquals,
-  hashCode: holderHashCode,
-  defaultValue: holderDefaultValue,
-  encode: holderEncode,
-  encodeWithContext: holderEncodeWithContext,
-  encodePartialWithContext: holderEncodePartialWithContext,
-  decode: holderDecode,
-  fromString: holderFromString,
-  decodeWithContext: holderDecodeWithContext,
-  decodePartialWithContext: holderDecodePartialWithContext,
-  validateField: holderValidateField,
-  validateFields: holderValidateFields,
-  hasShape: holderHasShape,
-  is: holderIs
-};
+import * as Holder from "./tuple_of_no_elements/holder/index.js";
+export { Holder };
 
 
-export type Nothing = [];
+type Nothing = [];
 
 export function nothingToString(value: Nothing): string {
     return "Nothing(" + __mf_structuralDebug(value) + ")";
@@ -491,40 +458,59 @@ export function nothingFromString(text: string, opts?: __mf_DecodeOptions): { su
     return __mf_decodedText(text, (value) => nothingDecode(value, opts));
 }
 
-export const Nothing: {
-  readonly toString: typeof nothingToString;
-  readonly clone: typeof nothingClone;
-  readonly equals: typeof nothingEquals;
-  readonly hashCode: typeof nothingHashCode;
-  readonly defaultValue: typeof nothingDefaultValue;
-  readonly encode: typeof nothingEncode;
-  readonly encodeWithContext: typeof nothingEncodeWithContext;
-  readonly decode: typeof nothingDecode;
-  readonly is: typeof nothingIs;
-  readonly decodeWithContext: typeof nothingDecodeWithContext;
-  readonly hasShape: typeof nothingHasShape;
-  readonly fromString: typeof nothingFromString;
-} = {
-  toString: nothingToString,
-  clone: nothingClone,
-  equals: nothingEquals,
-  hashCode: nothingHashCode,
-  defaultValue: nothingDefaultValue,
-  encode: nothingEncode,
-  encodeWithContext: nothingEncodeWithContext,
-  decode: nothingDecode,
-  is: nothingIs,
-  decodeWithContext: nothingDecodeWithContext,
-  hasShape: nothingHasShape,
-  fromString: nothingFromString
-};
+import * as Nothing from "./tuple_of_no_elements/nothing/index.js";
+export { Nothing };
+
+## Module tuple_of_no_elements/holder/index.ts
+
+export type { Holder as Type } from "../../tuple_of_no_elements.js";
+export {
+  holderToString as toString,
+  holderClone as clone,
+  holderEquals as equals,
+  holderHashCode as hashCode,
+  holderDefaultValue as defaultValue,
+  holderEncode as encode,
+  holderEncodeWithContext as encodeWithContext,
+  holderEncodePartialWithContext as encodePartialWithContext,
+  holderDecode as decode,
+  holderFromString as fromString,
+  holderDecodeWithContext as decodeWithContext,
+  holderDecodePartialWithContext as decodePartialWithContext,
+  holderValidateField as validateField,
+  holderValidateFields as validateFields,
+  holderHasShape as hasShape,
+  holderIs as is
+} from "../../tuple_of_no_elements.js";
+
+## Module tuple_of_no_elements/nothing/index.ts
+
+export type { Nothing as Type } from "../../tuple_of_no_elements.js";
+export {
+  nothingToString as toString,
+  nothingClone as clone,
+  nothingEquals as equals,
+  nothingHashCode as hashCode,
+  nothingDefaultValue as defaultValue,
+  nothingEncode as encode,
+  nothingEncodeWithContext as encodeWithContext,
+  nothingDecode as decode,
+  nothingIs as is,
+  nothingDecodeWithContext as decodeWithContext,
+  nothingHasShape as hasShape,
+  nothingFromString as fromString
+} from "../../tuple_of_no_elements.js";
+
+## Module tuple_of_no_elements/index.ts
+
+export { Holder, Nothing } from "../tuple_of_no_elements.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A tuple is held to its length, when it has no element and when none of them is checked. */
-export interface Holder {
+interface Holder {
 	none: [];
 	nested: [[]];
 	pair: [unknown, unknown];
@@ -578,25 +564,9 @@ export declare function holderValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function holderHasShape(obj: unknown): boolean;
 export declare function holderIs(obj: unknown): obj is Holder;
-export declare const Holder: {
-	readonly toString: typeof holderToString;
-	readonly clone: typeof holderClone;
-	readonly equals: typeof holderEquals;
-	readonly hashCode: typeof holderHashCode;
-	readonly defaultValue: typeof holderDefaultValue;
-	readonly encode: typeof holderEncode;
-	readonly encodeWithContext: typeof holderEncodeWithContext;
-	readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-	readonly decode: typeof holderDecode;
-	readonly fromString: typeof holderFromString;
-	readonly decodeWithContext: typeof holderDecodeWithContext;
-	readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-	readonly validateField: typeof holderValidateField;
-	readonly validateFields: typeof holderValidateFields;
-	readonly hasShape: typeof holderHasShape;
-	readonly is: typeof holderIs;
-};
-export type Nothing = [];
+import * as Holder from "./tuple_of_no_elements/holder/index.js";
+export { Holder };
+type Nothing = [];
 export declare function nothingToString(value: Nothing): string;
 export declare function nothingClone(_value: Nothing): Nothing;
 export declare function nothingEquals(_a: Nothing, _b: Nothing): boolean;
@@ -632,20 +602,8 @@ export declare function nothingFromString(text: string, opts?: __mf_DecodeOption
 		message: string;
 	}>;
 };
-export declare const Nothing: {
-	readonly toString: typeof nothingToString;
-	readonly clone: typeof nothingClone;
-	readonly equals: typeof nothingEquals;
-	readonly hashCode: typeof nothingHashCode;
-	readonly defaultValue: typeof nothingDefaultValue;
-	readonly encode: typeof nothingEncode;
-	readonly encodeWithContext: typeof nothingEncodeWithContext;
-	readonly decode: typeof nothingDecode;
-	readonly is: typeof nothingIs;
-	readonly decodeWithContext: typeof nothingDecodeWithContext;
-	readonly hasShape: typeof nothingHasShape;
-	readonly fromString: typeof nothingFromString;
-};
+import * as Nothing from "./tuple_of_no_elements/nothing/index.js";
+export { Nothing };
 
 ## Diagnostics
 
@@ -654,27 +612,29 @@ export declare const Nothing: {
 ## Mapping
 
 original 0..95 -> expanded 1068..1163
-original 165..255 -> expanded 1163..1253
-original 255..257 -> expanded 16244..16246
-original 327..353 -> expanded 16246..16272
-original 353..354 -> expanded 21571..21572
+original 165..166 -> expanded 1163..1164
+original 173..255 -> expanded 1164..1246
+original 255..257 -> expanded 14931..14933
+original 327..328 -> expanded 14933..14934
+original 335..353 -> expanded 14934..14952
+original 353..354 -> expanded 19383..19384
 generated 0..1068 <- imports
-generated 1253..1643 <- Debug
-generated 1643..1881 <- Clone
-generated 1881..2253 <- PartialEq
-generated 2253..2602 <- Hash
-generated 2602..2750 <- Default
-generated 2750..5432 <- Encode
-generated 5432..14852 <- Decode
-generated 14852..16244 <- __convenience_const
-generated 16272..16392 <- Debug
-generated 16392..16467 <- Clone
-generated 16467..16554 <- PartialEq
-generated 16554..16651 <- Hash
-generated 16651..16737 <- Default
-generated 16737..17536 <- Encode
-generated 17536..20614 <- Decode
-generated 20614..21571 <- __convenience_const
+generated 1246..1636 <- Debug
+generated 1636..1874 <- Clone
+generated 1874..2246 <- PartialEq
+generated 2246..2595 <- Hash
+generated 2595..2743 <- Default
+generated 2743..5425 <- Encode
+generated 5425..14845 <- Decode
+generated 14845..14931 <- __module
+generated 14952..15072 <- Debug
+generated 15072..15147 <- Clone
+generated 15147..15234 <- PartialEq
+generated 15234..15331 <- Hash
+generated 15331..15417 <- Default
+generated 15417..16216 <- Encode
+generated 16216..19294 <- Decode
+generated 19294..19383 <- __module
 
 ## Metadata
 

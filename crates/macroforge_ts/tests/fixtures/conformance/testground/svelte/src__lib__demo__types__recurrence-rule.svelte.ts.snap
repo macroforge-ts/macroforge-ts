@@ -25,7 +25,7 @@ import type { Interval } from './interval.svelte';
 import type { RecurrenceEnd } from './recurrence-end.svelte';
 
 
-export interface RecurrenceRule {
+interface RecurrenceRule {
     interval: Interval;
     recurrenceBegins: string;
     recurrenceEnds: RecurrenceEnd | null;
@@ -596,37 +596,32 @@ export function recurrenceRuleFromFormData(formData: FormData): Exit.Exit<Recurr
     return toExit(recurrenceRuleDecode(obj));
 }
 
-export const RecurrenceRule: {
-  readonly defaultValue: typeof recurrenceRuleDefaultValue;
-  readonly encode: typeof recurrenceRuleEncode;
-  readonly encodeWithContext: typeof recurrenceRuleEncodeWithContext;
-  readonly encodePartialWithContext: typeof recurrenceRuleEncodePartialWithContext;
-  readonly decode: typeof recurrenceRuleDecode;
-  readonly fromString: typeof recurrenceRuleFromString;
-  readonly decodeWithContext: typeof recurrenceRuleDecodeWithContext;
-  readonly decodePartialWithContext: typeof recurrenceRuleDecodePartialWithContext;
-  readonly validateField: typeof recurrenceRuleValidateField;
-  readonly validateFields: typeof recurrenceRuleValidateFields;
-  readonly hasShape: typeof recurrenceRuleHasShape;
-  readonly is: typeof recurrenceRuleIs;
-  readonly createForm: typeof recurrenceRuleCreateForm;
-  readonly fromFormData: typeof recurrenceRuleFromFormData;
-} = {
-  defaultValue: recurrenceRuleDefaultValue,
-  encode: recurrenceRuleEncode,
-  encodeWithContext: recurrenceRuleEncodeWithContext,
-  encodePartialWithContext: recurrenceRuleEncodePartialWithContext,
-  decode: recurrenceRuleDecode,
-  fromString: recurrenceRuleFromString,
-  decodeWithContext: recurrenceRuleDecodeWithContext,
-  decodePartialWithContext: recurrenceRuleDecodePartialWithContext,
-  validateField: recurrenceRuleValidateField,
-  validateFields: recurrenceRuleValidateFields,
-  hasShape: recurrenceRuleHasShape,
-  is: recurrenceRuleIs,
-  createForm: recurrenceRuleCreateForm,
-  fromFormData: recurrenceRuleFromFormData
-};
+import * as RecurrenceRule from "./recurrence-rule.svelte/recurrence-rule/index.js";
+export { RecurrenceRule };
+
+## Module recurrence-rule.svelte/recurrence-rule/index.ts
+
+export type { RecurrenceRule as Type } from "../../recurrence-rule.svelte.js";
+export {
+  recurrenceRuleDefaultValue as defaultValue,
+  recurrenceRuleEncode as encode,
+  recurrenceRuleEncodeWithContext as encodeWithContext,
+  recurrenceRuleEncodePartialWithContext as encodePartialWithContext,
+  recurrenceRuleDecode as decode,
+  recurrenceRuleFromString as fromString,
+  recurrenceRuleDecodeWithContext as decodeWithContext,
+  recurrenceRuleDecodePartialWithContext as decodePartialWithContext,
+  recurrenceRuleValidateField as validateField,
+  recurrenceRuleValidateFields as validateFields,
+  recurrenceRuleHasShape as hasShape,
+  recurrenceRuleIs as is,
+  recurrenceRuleCreateForm as createForm,
+  recurrenceRuleFromFormData as fromFormData
+} from "../../recurrence-rule.svelte.js";
+
+## Module recurrence-rule.svelte/index.ts
+
+export { RecurrenceRule } from "../recurrence-rule.svelte.js";
 
 ## DTS
 
@@ -637,7 +632,7 @@ import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Interval } from "./interval.svelte";
 import type { RecurrenceEnd } from "./recurrence-end.svelte";
-export interface RecurrenceRule {
+interface RecurrenceRule {
 	interval: Interval;
 	recurrenceBegins: string;
 	recurrenceEnds: RecurrenceEnd | null;
@@ -733,22 +728,8 @@ export declare function recurrenceRuleFromFormData(formData: FormData): Exit.Exi
 	field: string;
 	message: string;
 }>>;
-export declare const RecurrenceRule: {
-	readonly defaultValue: typeof recurrenceRuleDefaultValue;
-	readonly encode: typeof recurrenceRuleEncode;
-	readonly encodeWithContext: typeof recurrenceRuleEncodeWithContext;
-	readonly encodePartialWithContext: typeof recurrenceRuleEncodePartialWithContext;
-	readonly decode: typeof recurrenceRuleDecode;
-	readonly fromString: typeof recurrenceRuleFromString;
-	readonly decodeWithContext: typeof recurrenceRuleDecodeWithContext;
-	readonly decodePartialWithContext: typeof recurrenceRuleDecodePartialWithContext;
-	readonly validateField: typeof recurrenceRuleValidateField;
-	readonly validateFields: typeof recurrenceRuleValidateFields;
-	readonly hasShape: typeof recurrenceRuleHasShape;
-	readonly is: typeof recurrenceRuleIs;
-	readonly createForm: typeof recurrenceRuleCreateForm;
-	readonly fromFormData: typeof recurrenceRuleFromFormData;
-};
+import * as RecurrenceRule from "./recurrence-rule.svelte/recurrence-rule/index.js";
+export { RecurrenceRule };
 
 ## Diagnostics
 
@@ -757,14 +738,15 @@ export declare const RecurrenceRule: {
 ## Mapping
 
 original 0..172 -> expanded 1132..1304
-original 221..446 -> expanded 1304..1529
-original 446..447 -> expanded 29366..29367
+original 221..222 -> expanded 1304..1305
+original 229..446 -> expanded 1305..1522
+original 446..447 -> expanded 27948..27949
 generated 0..1132 <- imports
-generated 1529..1786 <- Default
-generated 1786..5355 <- Encode
-generated 5355..18266 <- Decode
-generated 18266..27842 <- Gigaform
-generated 27842..29366 <- __convenience_const
+generated 1522..1779 <- Default
+generated 1779..5348 <- Encode
+generated 5348..18259 <- Decode
+generated 18259..27835 <- Gigaform
+generated 27835..27948 <- __module
 
 ## Metadata
 

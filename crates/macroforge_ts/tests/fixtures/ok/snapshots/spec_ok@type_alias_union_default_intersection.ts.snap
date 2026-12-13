@@ -31,7 +31,7 @@ interface PersonRecord {
 }
 
 
-export type EntityRecord =
+type EntityRecord =
     | /** @default */ ({ variant: 'Unknown' } & UnknownRecord)
     | ({ variant: 'Person' } & PersonRecord);
 
@@ -42,11 +42,19 @@ export function entityRecordDefaultValue(): EntityRecord {
 });
 }
 
-export const EntityRecord: {
-  readonly defaultValue: typeof entityRecordDefaultValue;
-} = {
-  defaultValue: entityRecordDefaultValue
-};
+import * as EntityRecord from "./type_alias_union_default_intersection/entity-record/index.js";
+export { EntityRecord };
+
+## Module type_alias_union_default_intersection/entity-record/index.ts
+
+export type { EntityRecord as Type } from "../../type_alias_union_default_intersection.js";
+export {
+  entityRecordDefaultValue as defaultValue
+} from "../../type_alias_union_default_intersection.js";
+
+## Module type_alias_union_default_intersection/index.ts
+
+export { EntityRecord } from "../type_alias_union_default_intersection.js";
 
 ## DTS
 
@@ -56,16 +64,14 @@ interface UnknownRecord {
 interface PersonRecord {
 	name: string;
 }
-export type EntityRecord = ({
+type EntityRecord = ({
 	variant: "Unknown";
 } & UnknownRecord) | ({
 	variant: "Person";
 } & PersonRecord);
 export declare function entityRecordDefaultValue(): EntityRecord;
-export declare const EntityRecord: {
-	readonly defaultValue: typeof entityRecordDefaultValue;
-};
-export {};
+import * as EntityRecord from "./type_alias_union_default_intersection/entity-record/index.js";
+export { EntityRecord };
 
 ## Diagnostics
 
@@ -74,10 +80,11 @@ export {};
 ## Mapping
 
 original 0..94 -> expanded 0..94
-original 117..253 -> expanded 94..230
-original 253..254 -> expanded 501..502
-generated 230..363 <- Default
-generated 363..501 <- __convenience_const
+original 117..118 -> expanded 94..95
+original 125..253 -> expanded 95..223
+original 253..254 -> expanded 478..479
+generated 223..356 <- Default
+generated 356..478 <- __module
 
 ## Metadata
 

@@ -31,11 +31,15 @@ export function configClone(value: Config): Config {
 }));
 }
 
-const Config: {
-  readonly clone: typeof configClone;
-} = {
-  clone: configClone
-};
+import * as Config from "./type_alias_clone/config/index.js";
+export type { Config as __mf_ConfigType };
+
+## Module type_alias_clone/config/index.ts
+
+export type { __mf_ConfigType as Type } from "../../type_alias_clone.js";
+export {
+  configClone as clone
+} from "../../type_alias_clone.js";
 
 ## DTS
 
@@ -44,7 +48,8 @@ type Config = {
 	port: number;
 };
 export declare function configClone(value: Config): Config;
-export {};
+import * as Config from "./type_alias_clone/config/index.js";
+export type { Config as __mf_ConfigType };
 
 ## Diagnostics
 
@@ -53,10 +58,10 @@ export {};
 ## Mapping
 
 original 21..76 -> expanded 77..132
-original 76..77 -> expanded 366..367
+original 76..77 -> expanded 387..388
 generated 0..77 <- imports
 generated 132..281 <- Clone
-generated 281..366 <- __convenience_const
+generated 281..387 <- __module
 
 ## Metadata
 

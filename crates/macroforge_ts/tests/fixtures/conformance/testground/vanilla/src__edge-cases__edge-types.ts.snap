@@ -21,7 +21,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface EdgeItem {
+interface EdgeItem {
     id: string;
     score: number;
 }
@@ -291,45 +291,8 @@ export function edgeItemIs(obj: unknown): obj is EdgeItem {
     return edgeItemHasShape(obj) && edgeItemDecode(obj).success;
 }
 
-export const EdgeItem: {
-  readonly toString: typeof edgeItemToString;
-  readonly clone: typeof edgeItemClone;
-  readonly equals: typeof edgeItemEquals;
-  readonly hashCode: typeof edgeItemHashCode;
-  readonly partialCompare: typeof edgeItemPartialCompare;
-  readonly compare: typeof edgeItemCompare;
-  readonly defaultValue: typeof edgeItemDefaultValue;
-  readonly encode: typeof edgeItemEncode;
-  readonly encodeWithContext: typeof edgeItemEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeItemEncodePartialWithContext;
-  readonly decode: typeof edgeItemDecode;
-  readonly fromString: typeof edgeItemFromString;
-  readonly decodeWithContext: typeof edgeItemDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeItemDecodePartialWithContext;
-  readonly validateField: typeof edgeItemValidateField;
-  readonly validateFields: typeof edgeItemValidateFields;
-  readonly hasShape: typeof edgeItemHasShape;
-  readonly is: typeof edgeItemIs;
-} = {
-  toString: edgeItemToString,
-  clone: edgeItemClone,
-  equals: edgeItemEquals,
-  hashCode: edgeItemHashCode,
-  partialCompare: edgeItemPartialCompare,
-  compare: edgeItemCompare,
-  defaultValue: edgeItemDefaultValue,
-  encode: edgeItemEncode,
-  encodeWithContext: edgeItemEncodeWithContext,
-  encodePartialWithContext: edgeItemEncodePartialWithContext,
-  decode: edgeItemDecode,
-  fromString: edgeItemFromString,
-  decodeWithContext: edgeItemDecodeWithContext,
-  decodePartialWithContext: edgeItemDecodePartialWithContext,
-  validateField: edgeItemValidateField,
-  validateFields: edgeItemValidateFields,
-  hasShape: edgeItemHasShape,
-  is: edgeItemIs
-};
+import * as EdgeItem from "./edge-types/edge-item/index.js";
+export { EdgeItem };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class EdgeCard {
@@ -675,7 +638,7 @@ export function edgeCardIs(value: unknown): value is EdgeCard {
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ renameAll: "snake_case" }) */
-export interface EdgeProfile {
+interface EdgeProfile {
     displayName: string;
     /** @endec({ rename: "mail", validate: ["email"] }) */
     email: string;
@@ -1047,43 +1010,12 @@ export function edgeProfileIs(obj: unknown): obj is EdgeProfile {
     return edgeProfileHasShape(obj) && edgeProfileDecode(obj).success;
 }
 
-export const EdgeProfile: {
-  readonly toString: typeof edgeProfileToString;
-  readonly clone: typeof edgeProfileClone;
-  readonly equals: typeof edgeProfileEquals;
-  readonly hashCode: typeof edgeProfileHashCode;
-  readonly encode: typeof edgeProfileEncode;
-  readonly encodeWithContext: typeof edgeProfileEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeProfileEncodePartialWithContext;
-  readonly decode: typeof edgeProfileDecode;
-  readonly fromString: typeof edgeProfileFromString;
-  readonly decodeWithContext: typeof edgeProfileDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeProfileDecodePartialWithContext;
-  readonly validateField: typeof edgeProfileValidateField;
-  readonly validateFields: typeof edgeProfileValidateFields;
-  readonly hasShape: typeof edgeProfileHasShape;
-  readonly is: typeof edgeProfileIs;
-} = {
-  toString: edgeProfileToString,
-  clone: edgeProfileClone,
-  equals: edgeProfileEquals,
-  hashCode: edgeProfileHashCode,
-  encode: edgeProfileEncode,
-  encodeWithContext: edgeProfileEncodeWithContext,
-  encodePartialWithContext: edgeProfileEncodePartialWithContext,
-  decode: edgeProfileDecode,
-  fromString: edgeProfileFromString,
-  decodeWithContext: edgeProfileDecodeWithContext,
-  decodePartialWithContext: edgeProfileDecodePartialWithContext,
-  validateField: edgeProfileValidateField,
-  validateFields: edgeProfileValidateFields,
-  hasShape: edgeProfileHasShape,
-  is: edgeProfileIs
-};
+import * as EdgeProfile from "./edge-types/edge-profile/index.js";
+export { EdgeProfile };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ denyUnknownFields: true }) */
-export interface EdgeStrict {
+interface EdgeStrict {
     id: string;
     note: string;
 }
@@ -1324,42 +1256,11 @@ export function edgeStrictIs(obj: unknown): obj is EdgeStrict {
     return edgeStrictHasShape(obj) && edgeStrictDecode(obj).success;
 }
 
-export const EdgeStrict: {
-  readonly toString: typeof edgeStrictToString;
-  readonly clone: typeof edgeStrictClone;
-  readonly equals: typeof edgeStrictEquals;
-  readonly hashCode: typeof edgeStrictHashCode;
-  readonly encode: typeof edgeStrictEncode;
-  readonly encodeWithContext: typeof edgeStrictEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeStrictEncodePartialWithContext;
-  readonly decode: typeof edgeStrictDecode;
-  readonly fromString: typeof edgeStrictFromString;
-  readonly decodeWithContext: typeof edgeStrictDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeStrictDecodePartialWithContext;
-  readonly validateField: typeof edgeStrictValidateField;
-  readonly validateFields: typeof edgeStrictValidateFields;
-  readonly hasShape: typeof edgeStrictHasShape;
-  readonly is: typeof edgeStrictIs;
-} = {
-  toString: edgeStrictToString,
-  clone: edgeStrictClone,
-  equals: edgeStrictEquals,
-  hashCode: edgeStrictHashCode,
-  encode: edgeStrictEncode,
-  encodeWithContext: edgeStrictEncodeWithContext,
-  encodePartialWithContext: edgeStrictEncodePartialWithContext,
-  decode: edgeStrictDecode,
-  fromString: edgeStrictFromString,
-  decodeWithContext: edgeStrictDecodeWithContext,
-  decodePartialWithContext: edgeStrictDecodePartialWithContext,
-  validateField: edgeStrictValidateField,
-  validateFields: edgeStrictValidateFields,
-  hasShape: edgeStrictHasShape,
-  is: edgeStrictIs
-};
+import * as EdgeStrict from "./edge-types/edge-strict/index.js";
+export { EdgeStrict };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeLabeled {
+interface EdgeLabeled {
     label: string;
     /** @endec(flatten) */
     origin: EdgeItem;
@@ -1604,42 +1505,11 @@ export function edgeLabeledIs(obj: unknown): obj is EdgeLabeled {
     return edgeLabeledHasShape(obj) && edgeLabeledDecode(obj).success;
 }
 
-export const EdgeLabeled: {
-  readonly toString: typeof edgeLabeledToString;
-  readonly clone: typeof edgeLabeledClone;
-  readonly equals: typeof edgeLabeledEquals;
-  readonly hashCode: typeof edgeLabeledHashCode;
-  readonly encode: typeof edgeLabeledEncode;
-  readonly encodeWithContext: typeof edgeLabeledEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeLabeledEncodePartialWithContext;
-  readonly decode: typeof edgeLabeledDecode;
-  readonly fromString: typeof edgeLabeledFromString;
-  readonly decodeWithContext: typeof edgeLabeledDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeLabeledDecodePartialWithContext;
-  readonly validateField: typeof edgeLabeledValidateField;
-  readonly validateFields: typeof edgeLabeledValidateFields;
-  readonly hasShape: typeof edgeLabeledHasShape;
-  readonly is: typeof edgeLabeledIs;
-} = {
-  toString: edgeLabeledToString,
-  clone: edgeLabeledClone,
-  equals: edgeLabeledEquals,
-  hashCode: edgeLabeledHashCode,
-  encode: edgeLabeledEncode,
-  encodeWithContext: edgeLabeledEncodeWithContext,
-  encodePartialWithContext: edgeLabeledEncodePartialWithContext,
-  decode: edgeLabeledDecode,
-  fromString: edgeLabeledFromString,
-  decodeWithContext: edgeLabeledDecodeWithContext,
-  decodePartialWithContext: edgeLabeledDecodePartialWithContext,
-  validateField: edgeLabeledValidateField,
-  validateFields: edgeLabeledValidateFields,
-  hasShape: edgeLabeledHasShape,
-  is: edgeLabeledIs
-};
+import * as EdgeLabeled from "./edge-types/edge-labeled/index.js";
+export { EdgeLabeled };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeNode {
+interface EdgeNode {
     name: string;
     next: EdgeNode | null;
 }
@@ -1892,39 +1762,120 @@ export function edgeNodeIs(obj: unknown): obj is EdgeNode {
     return edgeNodeHasShape(obj) && edgeNodeDecode(obj).success;
 }
 
-export const EdgeNode: {
-  readonly toString: typeof edgeNodeToString;
-  readonly clone: typeof edgeNodeClone;
-  readonly equals: typeof edgeNodeEquals;
-  readonly hashCode: typeof edgeNodeHashCode;
-  readonly encode: typeof edgeNodeEncode;
-  readonly encodeWithContext: typeof edgeNodeEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeNodeEncodePartialWithContext;
-  readonly decode: typeof edgeNodeDecode;
-  readonly fromString: typeof edgeNodeFromString;
-  readonly decodeWithContext: typeof edgeNodeDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeNodeDecodePartialWithContext;
-  readonly validateField: typeof edgeNodeValidateField;
-  readonly validateFields: typeof edgeNodeValidateFields;
-  readonly hasShape: typeof edgeNodeHasShape;
-  readonly is: typeof edgeNodeIs;
-} = {
-  toString: edgeNodeToString,
-  clone: edgeNodeClone,
-  equals: edgeNodeEquals,
-  hashCode: edgeNodeHashCode,
-  encode: edgeNodeEncode,
-  encodeWithContext: edgeNodeEncodeWithContext,
-  encodePartialWithContext: edgeNodeEncodePartialWithContext,
-  decode: edgeNodeDecode,
-  fromString: edgeNodeFromString,
-  decodeWithContext: edgeNodeDecodeWithContext,
-  decodePartialWithContext: edgeNodeDecodePartialWithContext,
-  validateField: edgeNodeValidateField,
-  validateFields: edgeNodeValidateFields,
-  hasShape: edgeNodeHasShape,
-  is: edgeNodeIs
-};
+import * as EdgeNode from "./edge-types/edge-node/index.js";
+export { EdgeNode };
+
+## Module edge-types/edge-item/index.ts
+
+export type { EdgeItem as Type } from "../../edge-types.js";
+export {
+  edgeItemToString as toString,
+  edgeItemClone as clone,
+  edgeItemEquals as equals,
+  edgeItemHashCode as hashCode,
+  edgeItemPartialCompare as partialCompare,
+  edgeItemCompare as compare,
+  edgeItemDefaultValue as defaultValue,
+  edgeItemEncode as encode,
+  edgeItemEncodeWithContext as encodeWithContext,
+  edgeItemEncodePartialWithContext as encodePartialWithContext,
+  edgeItemDecode as decode,
+  edgeItemFromString as fromString,
+  edgeItemDecodeWithContext as decodeWithContext,
+  edgeItemDecodePartialWithContext as decodePartialWithContext,
+  edgeItemValidateField as validateField,
+  edgeItemValidateFields as validateFields,
+  edgeItemHasShape as hasShape,
+  edgeItemIs as is
+} from "../../edge-types.js";
+
+## Module edge-types/edge-profile/index.ts
+
+export type { EdgeProfile as Type } from "../../edge-types.js";
+export {
+  edgeProfileToString as toString,
+  edgeProfileClone as clone,
+  edgeProfileEquals as equals,
+  edgeProfileHashCode as hashCode,
+  edgeProfileEncode as encode,
+  edgeProfileEncodeWithContext as encodeWithContext,
+  edgeProfileEncodePartialWithContext as encodePartialWithContext,
+  edgeProfileDecode as decode,
+  edgeProfileFromString as fromString,
+  edgeProfileDecodeWithContext as decodeWithContext,
+  edgeProfileDecodePartialWithContext as decodePartialWithContext,
+  edgeProfileValidateField as validateField,
+  edgeProfileValidateFields as validateFields,
+  edgeProfileHasShape as hasShape,
+  edgeProfileIs as is
+} from "../../edge-types.js";
+
+## Module edge-types/edge-strict/index.ts
+
+export type { EdgeStrict as Type } from "../../edge-types.js";
+export {
+  edgeStrictToString as toString,
+  edgeStrictClone as clone,
+  edgeStrictEquals as equals,
+  edgeStrictHashCode as hashCode,
+  edgeStrictEncode as encode,
+  edgeStrictEncodeWithContext as encodeWithContext,
+  edgeStrictEncodePartialWithContext as encodePartialWithContext,
+  edgeStrictDecode as decode,
+  edgeStrictFromString as fromString,
+  edgeStrictDecodeWithContext as decodeWithContext,
+  edgeStrictDecodePartialWithContext as decodePartialWithContext,
+  edgeStrictValidateField as validateField,
+  edgeStrictValidateFields as validateFields,
+  edgeStrictHasShape as hasShape,
+  edgeStrictIs as is
+} from "../../edge-types.js";
+
+## Module edge-types/edge-labeled/index.ts
+
+export type { EdgeLabeled as Type } from "../../edge-types.js";
+export {
+  edgeLabeledToString as toString,
+  edgeLabeledClone as clone,
+  edgeLabeledEquals as equals,
+  edgeLabeledHashCode as hashCode,
+  edgeLabeledEncode as encode,
+  edgeLabeledEncodeWithContext as encodeWithContext,
+  edgeLabeledEncodePartialWithContext as encodePartialWithContext,
+  edgeLabeledDecode as decode,
+  edgeLabeledFromString as fromString,
+  edgeLabeledDecodeWithContext as decodeWithContext,
+  edgeLabeledDecodePartialWithContext as decodePartialWithContext,
+  edgeLabeledValidateField as validateField,
+  edgeLabeledValidateFields as validateFields,
+  edgeLabeledHasShape as hasShape,
+  edgeLabeledIs as is
+} from "../../edge-types.js";
+
+## Module edge-types/edge-node/index.ts
+
+export type { EdgeNode as Type } from "../../edge-types.js";
+export {
+  edgeNodeToString as toString,
+  edgeNodeClone as clone,
+  edgeNodeEquals as equals,
+  edgeNodeHashCode as hashCode,
+  edgeNodeEncode as encode,
+  edgeNodeEncodeWithContext as encodeWithContext,
+  edgeNodeEncodePartialWithContext as encodePartialWithContext,
+  edgeNodeDecode as decode,
+  edgeNodeFromString as fromString,
+  edgeNodeDecodeWithContext as decodeWithContext,
+  edgeNodeDecodePartialWithContext as decodePartialWithContext,
+  edgeNodeValidateField as validateField,
+  edgeNodeValidateFields as validateFields,
+  edgeNodeHasShape as hasShape,
+  edgeNodeIs as is
+} from "../../edge-types.js";
+
+## Module edge-types/index.ts
+
+export { EdgeItem, EdgeProfile, EdgeStrict, EdgeLabeled, EdgeNode } from "../edge-types.js";
 
 ## DTS
 
@@ -1935,7 +1886,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 * own so those modules reach every generated function across an import.
 */
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface EdgeItem {
+interface EdgeItem {
 	id: string;
 	score: number;
 }
@@ -1990,26 +1941,8 @@ export declare function edgeItemValidateFields(partial: { readonly [K in keyof E
 }>;
 export declare function edgeItemHasShape(obj: unknown): boolean;
 export declare function edgeItemIs(obj: unknown): obj is EdgeItem;
-export declare const EdgeItem: {
-	readonly toString: typeof edgeItemToString;
-	readonly clone: typeof edgeItemClone;
-	readonly equals: typeof edgeItemEquals;
-	readonly hashCode: typeof edgeItemHashCode;
-	readonly partialCompare: typeof edgeItemPartialCompare;
-	readonly compare: typeof edgeItemCompare;
-	readonly defaultValue: typeof edgeItemDefaultValue;
-	readonly encode: typeof edgeItemEncode;
-	readonly encodeWithContext: typeof edgeItemEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeItemEncodePartialWithContext;
-	readonly decode: typeof edgeItemDecode;
-	readonly fromString: typeof edgeItemFromString;
-	readonly decodeWithContext: typeof edgeItemDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeItemDecodePartialWithContext;
-	readonly validateField: typeof edgeItemValidateField;
-	readonly validateFields: typeof edgeItemValidateFields;
-	readonly hasShape: typeof edgeItemHasShape;
-	readonly is: typeof edgeItemIs;
-};
+import * as EdgeItem from "./edge-types/edge-item/index.js";
+export { EdgeItem };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class EdgeCard {
 	#private;
@@ -2110,7 +2043,7 @@ export declare function edgeCardDecodePartialWithContext(value: unknown, ctx: __
 export declare function edgeCardIs(value: unknown): value is EdgeCard;
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ renameAll: "snake_case" }) */
-export interface EdgeProfile {
+interface EdgeProfile {
 	displayName: string;
 	/** @endec({ rename: "mail", validate: ["email"] }) */
 	email: string;
@@ -2168,26 +2101,11 @@ export declare function edgeProfileValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function edgeProfileHasShape(obj: unknown): boolean;
 export declare function edgeProfileIs(obj: unknown): obj is EdgeProfile;
-export declare const EdgeProfile: {
-	readonly toString: typeof edgeProfileToString;
-	readonly clone: typeof edgeProfileClone;
-	readonly equals: typeof edgeProfileEquals;
-	readonly hashCode: typeof edgeProfileHashCode;
-	readonly encode: typeof edgeProfileEncode;
-	readonly encodeWithContext: typeof edgeProfileEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeProfileEncodePartialWithContext;
-	readonly decode: typeof edgeProfileDecode;
-	readonly fromString: typeof edgeProfileFromString;
-	readonly decodeWithContext: typeof edgeProfileDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeProfileDecodePartialWithContext;
-	readonly validateField: typeof edgeProfileValidateField;
-	readonly validateFields: typeof edgeProfileValidateFields;
-	readonly hasShape: typeof edgeProfileHasShape;
-	readonly is: typeof edgeProfileIs;
-};
+import * as EdgeProfile from "./edge-types/edge-profile/index.js";
+export { EdgeProfile };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ denyUnknownFields: true }) */
-export interface EdgeStrict {
+interface EdgeStrict {
 	id: string;
 	note: string;
 }
@@ -2239,25 +2157,10 @@ export declare function edgeStrictValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function edgeStrictHasShape(obj: unknown): boolean;
 export declare function edgeStrictIs(obj: unknown): obj is EdgeStrict;
-export declare const EdgeStrict: {
-	readonly toString: typeof edgeStrictToString;
-	readonly clone: typeof edgeStrictClone;
-	readonly equals: typeof edgeStrictEquals;
-	readonly hashCode: typeof edgeStrictHashCode;
-	readonly encode: typeof edgeStrictEncode;
-	readonly encodeWithContext: typeof edgeStrictEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeStrictEncodePartialWithContext;
-	readonly decode: typeof edgeStrictDecode;
-	readonly fromString: typeof edgeStrictFromString;
-	readonly decodeWithContext: typeof edgeStrictDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeStrictDecodePartialWithContext;
-	readonly validateField: typeof edgeStrictValidateField;
-	readonly validateFields: typeof edgeStrictValidateFields;
-	readonly hasShape: typeof edgeStrictHasShape;
-	readonly is: typeof edgeStrictIs;
-};
+import * as EdgeStrict from "./edge-types/edge-strict/index.js";
+export { EdgeStrict };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeLabeled {
+interface EdgeLabeled {
 	label: string;
 	/** @endec(flatten) */
 	origin: EdgeItem;
@@ -2310,25 +2213,10 @@ export declare function edgeLabeledValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function edgeLabeledHasShape(obj: unknown): boolean;
 export declare function edgeLabeledIs(obj: unknown): obj is EdgeLabeled;
-export declare const EdgeLabeled: {
-	readonly toString: typeof edgeLabeledToString;
-	readonly clone: typeof edgeLabeledClone;
-	readonly equals: typeof edgeLabeledEquals;
-	readonly hashCode: typeof edgeLabeledHashCode;
-	readonly encode: typeof edgeLabeledEncode;
-	readonly encodeWithContext: typeof edgeLabeledEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeLabeledEncodePartialWithContext;
-	readonly decode: typeof edgeLabeledDecode;
-	readonly fromString: typeof edgeLabeledFromString;
-	readonly decodeWithContext: typeof edgeLabeledDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeLabeledDecodePartialWithContext;
-	readonly validateField: typeof edgeLabeledValidateField;
-	readonly validateFields: typeof edgeLabeledValidateFields;
-	readonly hasShape: typeof edgeLabeledHasShape;
-	readonly is: typeof edgeLabeledIs;
-};
+import * as EdgeLabeled from "./edge-types/edge-labeled/index.js";
+export { EdgeLabeled };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeNode {
+interface EdgeNode {
 	name: string;
 	next: EdgeNode | null;
 }
@@ -2380,23 +2268,8 @@ export declare function edgeNodeValidateFields(partial: { readonly [K in keyof E
 }>;
 export declare function edgeNodeHasShape(obj: unknown): boolean;
 export declare function edgeNodeIs(obj: unknown): obj is EdgeNode;
-export declare const EdgeNode: {
-	readonly toString: typeof edgeNodeToString;
-	readonly clone: typeof edgeNodeClone;
-	readonly equals: typeof edgeNodeEquals;
-	readonly hashCode: typeof edgeNodeHashCode;
-	readonly encode: typeof edgeNodeEncode;
-	readonly encodeWithContext: typeof edgeNodeEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeNodeEncodePartialWithContext;
-	readonly decode: typeof edgeNodeDecode;
-	readonly fromString: typeof edgeNodeFromString;
-	readonly decodeWithContext: typeof edgeNodeDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeNodeDecodePartialWithContext;
-	readonly validateField: typeof edgeNodeValidateField;
-	readonly validateFields: typeof edgeNodeValidateFields;
-	readonly hasShape: typeof edgeNodeHasShape;
-	readonly is: typeof edgeNodeIs;
-};
+import * as EdgeNode from "./edge-types/edge-node/index.js";
+export { EdgeNode };
 
 ## Diagnostics
 
@@ -2404,68 +2277,73 @@ export declare const EdgeNode: {
 
 ## Mapping
 
-original 0..314 -> expanded 1050..1364
-original 314..463 -> expanded 14369..14518
-original 463..464 -> expanded 25745..25746
-original 464..822 -> expanded 29761..30119
-original 822..994 -> expanded 49178..49350
-original 994..1158 -> expanded 61246..61410
-original 1158..1296 -> expanded 73692..73830
-original 1296..1297 -> expanded 86352..86353
+original 0..250 -> expanded 1050..1300
+original 257..314 -> expanded 1300..1357
+original 314..463 -> expanded 12815..12964
+original 463..464 -> expanded 24191..24192
+original 464..571 -> expanded 28207..28314
+original 578..822 -> expanded 28314..28558
+original 822..929 -> expanded 46250..46357
+original 936..994 -> expanded 46357..46415
+original 994..1058 -> expanded 56972..57036
+original 1065..1158 -> expanded 57036..57129
+original 1158..1222 -> expanded 68044..68108
+original 1229..1296 -> expanded 68108..68175
+original 1296..1297 -> expanded 79414..79415
 generated 0..1050 <- imports
-generated 1364..1665 <- Debug
-generated 1665..1820 <- Clone
-generated 1820..2141 <- PartialEq
-generated 2141..2590 <- Hash
-generated 2590..3094 <- PartialOrd
-generated 3094..3582 <- Ord
-generated 3582..3690 <- Default
-generated 3690..6166 <- Encode
-generated 6166..12739 <- Decode
-generated 12739..14369 <- __convenience_const
-generated 14518..14877 <- Debug
-generated 14877..15088 <- Clone
-generated 15088..15656 <- PartialEq
-generated 15656..16080 <- Hash
-generated 16080..16305 <- Default
-generated 16305..18262 <- Encode
-generated 18262..18585 <- Encode
-generated 18585..25745 <- Decode
-generated 25746..25846 <- Debug
-generated 25846..25942 <- Clone
-generated 25942..26047 <- PartialEq
-generated 26047..26147 <- Hash
-generated 26147..26237 <- Default
-generated 26237..27577 <- Encode
-generated 27577..29761 <- Decode
-generated 30119..30667 <- Debug
-generated 30667..31005 <- Clone
-generated 31005..31846 <- PartialEq
-generated 31846..32830 <- Hash
-generated 32830..36334 <- Encode
-generated 36334..47719 <- Decode
-generated 47719..49178 <- __convenience_const
-generated 49350..49655 <- Debug
-generated 49655..49816 <- Clone
-generated 49816..50095 <- PartialEq
-generated 50095..50494 <- Hash
-generated 50494..52996 <- Encode
-generated 52996..59818 <- Decode
-generated 59818..61246 <- __convenience_const
-generated 61410..61738 <- Debug
-generated 61738..61928 <- Clone
-generated 61928..62233 <- PartialEq
-generated 62233..62581 <- Hash
-generated 62581..65311 <- Encode
-generated 65311..72233 <- Decode
-generated 72233..73692 <- __convenience_const
-generated 73830..74187 <- Debug
-generated 74187..74393 <- Clone
-generated 74393..74738 <- PartialEq
-generated 74738..75102 <- Hash
-generated 75102..77642 <- Encode
-generated 77642..84986 <- Decode
-generated 84986..86352 <- __convenience_const
+generated 1357..1658 <- Debug
+generated 1658..1813 <- Clone
+generated 1813..2134 <- PartialEq
+generated 2134..2583 <- Hash
+generated 2583..3087 <- PartialOrd
+generated 3087..3575 <- Ord
+generated 3575..3683 <- Default
+generated 3683..6159 <- Encode
+generated 6159..12732 <- Decode
+generated 12732..12815 <- __module
+generated 12964..13323 <- Debug
+generated 13323..13534 <- Clone
+generated 13534..14102 <- PartialEq
+generated 14102..14526 <- Hash
+generated 14526..14751 <- Default
+generated 14751..16708 <- Encode
+generated 16708..17031 <- Encode
+generated 17031..24191 <- Decode
+generated 24192..24292 <- Debug
+generated 24292..24388 <- Clone
+generated 24388..24493 <- PartialEq
+generated 24493..24593 <- Hash
+generated 24593..24683 <- Default
+generated 24683..26023 <- Encode
+generated 26023..28207 <- Decode
+generated 28558..29106 <- Debug
+generated 29106..29444 <- Clone
+generated 29444..30285 <- PartialEq
+generated 30285..31269 <- Hash
+generated 31269..34773 <- Encode
+generated 34773..46158 <- Decode
+generated 46158..46250 <- __module
+generated 46415..46720 <- Debug
+generated 46720..46881 <- Clone
+generated 46881..47160 <- PartialEq
+generated 47160..47559 <- Hash
+generated 47559..50061 <- Encode
+generated 50061..56883 <- Decode
+generated 56883..56972 <- __module
+generated 57129..57457 <- Debug
+generated 57457..57647 <- Clone
+generated 57647..57952 <- PartialEq
+generated 57952..58300 <- Hash
+generated 58300..61030 <- Encode
+generated 61030..67952 <- Decode
+generated 67952..68044 <- __module
+generated 68175..68532 <- Debug
+generated 68532..68738 <- Clone
+generated 68738..69083 <- PartialEq
+generated 69083..69447 <- Hash
+generated 69447..71987 <- Encode
+generated 71987..79331 <- Decode
+generated 79331..79414 <- __module
 
 ## Metadata
 

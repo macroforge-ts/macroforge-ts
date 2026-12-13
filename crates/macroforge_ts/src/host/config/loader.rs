@@ -218,6 +218,21 @@ pub(super) fn parse_block_property(
         "generateConvenienceConst" => {
             layer.generate_convenience_const = Some(get_bool_value(value).unwrap_or(true));
         }
+        "modules" => {
+            let map = object_to_json_map(value)
+                .filter(|map| matches!(value, oxc::ast::ast::Expression::ObjectExpression(object)
+                    if map.len() == object.properties.len()))
+                .ok_or_else(|| {
+                    MacroError::InvalidConfig(
+                        "modules must be an object literal with distinct, literal style and folderCase options".into(),
+                    )
+                })?;
+            layer.modules = Some(
+                serde_json::from_value(serde_json::Value::Object(map)).map_err(|err| {
+                    MacroError::InvalidConfig(format!("invalid modules configuration: {err}"))
+                })?,
+            );
+        }
         "cfg" => {
             if let Some(map) = object_to_json_map(value) {
                 layer.cfg = Some(super::attribute_blocks::parse_cfg_flags(&map));

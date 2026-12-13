@@ -172,25 +172,22 @@ export function pointIs(obj: unknown): obj is Point {
     return pointHasShape(obj) && pointDecode(obj).success;
 }
 
-const Point: {
-  readonly decode: typeof pointDecode;
-  readonly fromString: typeof pointFromString;
-  readonly decodeWithContext: typeof pointDecodeWithContext;
-  readonly decodePartialWithContext: typeof pointDecodePartialWithContext;
-  readonly validateField: typeof pointValidateField;
-  readonly validateFields: typeof pointValidateFields;
-  readonly hasShape: typeof pointHasShape;
-  readonly is: typeof pointIs;
-} = {
-  decode: pointDecode,
-  fromString: pointFromString,
-  decodeWithContext: pointDecodeWithContext,
-  decodePartialWithContext: pointDecodePartialWithContext,
-  validateField: pointValidateField,
-  validateFields: pointValidateFields,
-  hasShape: pointHasShape,
-  is: pointIs
-};
+import * as Point from "./interface_decode/point/index.js";
+export type { Point as __mf_PointType };
+
+## Module interface_decode/point/index.ts
+
+export type { __mf_PointType as Type } from "../../interface_decode.js";
+export {
+  pointDecode as decode,
+  pointFromString as fromString,
+  pointDecodeWithContext as decodeWithContext,
+  pointDecodePartialWithContext as decodePartialWithContext,
+  pointValidateField as validateField,
+  pointValidateFields as validateFields,
+  pointHasShape as hasShape,
+  pointIs as is
+} from "../../interface_decode.js";
 
 ## DTS
 
@@ -238,7 +235,8 @@ export declare function pointValidateFields(partial: { readonly [K in keyof Poin
 }>;
 export declare function pointHasShape(obj: unknown): boolean;
 export declare function pointIs(obj: unknown): obj is Point;
-export {};
+import * as Point from "./interface_decode/point/index.js";
+export type { Point as __mf_PointType };
 
 ## Diagnostics
 
@@ -247,10 +245,10 @@ export {};
 ## Mapping
 
 original 22..72 -> expanded 441..491
-original 72..73 -> expanded 7612..7613
+original 72..73 -> expanded 7010..7011
 generated 0..441 <- imports
 generated 491..6908 <- Decode
-generated 6908..7612 <- __convenience_const
+generated 6908..7010 <- __module
 
 ## Metadata
 

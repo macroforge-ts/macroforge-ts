@@ -25,7 +25,7 @@ declare const __mf_newtype_3: unique symbol;
 /** @derive(Encode, Decode, Default, Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord) */
 /** @endec(nonNegative, finite) */
 /** @default(0) */
-export type Meters = number & { readonly [__mf_newtype_1]: true };
+type Meters = number & { readonly [__mf_newtype_1]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function metersEncode(value: Meters, keepMetadata?: boolean): string;
@@ -131,41 +131,12 @@ export function metersCompare(a: Meters, b: Meters): number {
     return a < b ? -1 : a > b ? 1 : a === b ? 0 : a !== a ? (b !== b ? 0 : 1) : -1;
 }
 
-export const Meters: {
-  readonly encode: typeof metersEncode;
-  readonly encodeWithContext: typeof metersEncodeWithContext;
-  readonly decode: typeof metersDecode;
-  readonly decodeWithContext: typeof metersDecodeWithContext;
-  readonly hasShape: typeof metersHasShape;
-  readonly is: typeof metersIs;
-  readonly fromString: typeof metersFromString;
-  readonly defaultValue: typeof metersDefaultValue;
-  readonly toString: typeof metersToString;
-  readonly clone: typeof metersClone;
-  readonly equals: typeof metersEquals;
-  readonly hashCode: typeof metersHashCode;
-  readonly partialCompare: typeof metersPartialCompare;
-  readonly compare: typeof metersCompare;
-} = {
-  encode: metersEncode,
-  encodeWithContext: metersEncodeWithContext,
-  decode: metersDecode,
-  decodeWithContext: metersDecodeWithContext,
-  hasShape: metersHasShape,
-  is: metersIs,
-  fromString: metersFromString,
-  defaultValue: metersDefaultValue,
-  toString: metersToString,
-  clone: metersClone,
-  equals: metersEquals,
-  hashCode: metersHashCode,
-  partialCompare: metersPartialCompare,
-  compare: metersCompare
-};
+import * as Meters from "./newtype-validator-tests/meters/index.js";
+export { Meters };
 
 /** @derive(Encode, Decode) */
 /** @endec(nonEmpty, maxLength(16)) */
-export type Username = string & { readonly [__mf_newtype_2]: true };
+type Username = string & { readonly [__mf_newtype_2]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function usernameEncode(value: Username, keepMetadata?: boolean): string;
@@ -243,26 +214,11 @@ export function usernameFromString(text: string, opts?: __mf_DecodeOptions): { s
     return __mf_decodedText(text, (value) => usernameDecode(value, opts));
 }
 
-export const Username: {
-  readonly encode: typeof usernameEncode;
-  readonly encodeWithContext: typeof usernameEncodeWithContext;
-  readonly decode: typeof usernameDecode;
-  readonly decodeWithContext: typeof usernameDecodeWithContext;
-  readonly hasShape: typeof usernameHasShape;
-  readonly is: typeof usernameIs;
-  readonly fromString: typeof usernameFromString;
-} = {
-  encode: usernameEncode,
-  encodeWithContext: usernameEncodeWithContext,
-  decode: usernameDecode,
-  decodeWithContext: usernameDecodeWithContext,
-  hasShape: usernameHasShape,
-  is: usernameIs,
-  fromString: usernameFromString
-};
+import * as Username from "./newtype-validator-tests/username/index.js";
+export { Username };
 
 /** @derive(Encode, Decode) */
-export type Port = number;
+type Port = number;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function portEncode(value: Port, keepMetadata?: boolean): string;
@@ -336,27 +292,12 @@ export function portFromString(text: string, opts?: __mf_DecodeOptions): { succe
     return __mf_decodedText(text, (value) => portDecode(value, opts));
 }
 
-export const Port: {
-  readonly encode: typeof portEncode;
-  readonly encodeWithContext: typeof portEncodeWithContext;
-  readonly decode: typeof portDecode;
-  readonly decodeWithContext: typeof portDecodeWithContext;
-  readonly hasShape: typeof portHasShape;
-  readonly is: typeof portIs;
-  readonly fromString: typeof portFromString;
-} = {
-  encode: portEncode,
-  encodeWithContext: portEncodeWithContext,
-  decode: portDecode,
-  decodeWithContext: portDecodeWithContext,
-  hasShape: portHasShape,
-  is: portIs,
-  fromString: portFromString
-};
+import * as Port from "./newtype-validator-tests/port/index.js";
+export { Port };
 
 /** @derive(Encode, Decode) */
 /** @endec(nonNegativeBigInt) */
-export type Cents = bigint & { readonly [__mf_newtype_3]: true };
+type Cents = bigint & { readonly [__mf_newtype_3]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function centsEncode(value: Cents, keepMetadata?: boolean): string;
@@ -446,26 +387,11 @@ export function centsFromString(text: string, opts?: __mf_DecodeOptions): { succ
     return __mf_decodedText(text, (value) => centsDecode(value, opts));
 }
 
-export const Cents: {
-  readonly encode: typeof centsEncode;
-  readonly encodeWithContext: typeof centsEncodeWithContext;
-  readonly decode: typeof centsDecode;
-  readonly decodeWithContext: typeof centsDecodeWithContext;
-  readonly hasShape: typeof centsHasShape;
-  readonly is: typeof centsIs;
-  readonly fromString: typeof centsFromString;
-} = {
-  encode: centsEncode,
-  encodeWithContext: centsEncodeWithContext,
-  decode: centsDecode,
-  decodeWithContext: centsDecodeWithContext,
-  hasShape: centsHasShape,
-  is: centsIs,
-  fromString: centsFromString
-};
+import * as Cents from "./newtype-validator-tests/cents/index.js";
+export { Cents };
 
 /** @derive(Encode, Decode) */
-export interface Run {
+interface Run {
     runner: Username;
     distance: Meters;
     splits: Meters[];
@@ -762,31 +688,88 @@ export function runIs(obj: unknown): obj is Run {
     return runHasShape(obj) && runDecode(obj).success;
 }
 
-export const Run: {
-  readonly encode: typeof runEncode;
-  readonly encodeWithContext: typeof runEncodeWithContext;
-  readonly encodePartialWithContext: typeof runEncodePartialWithContext;
-  readonly decode: typeof runDecode;
-  readonly fromString: typeof runFromString;
-  readonly decodeWithContext: typeof runDecodeWithContext;
-  readonly decodePartialWithContext: typeof runDecodePartialWithContext;
-  readonly validateField: typeof runValidateField;
-  readonly validateFields: typeof runValidateFields;
-  readonly hasShape: typeof runHasShape;
-  readonly is: typeof runIs;
-} = {
-  encode: runEncode,
-  encodeWithContext: runEncodeWithContext,
-  encodePartialWithContext: runEncodePartialWithContext,
-  decode: runDecode,
-  fromString: runFromString,
-  decodeWithContext: runDecodeWithContext,
-  decodePartialWithContext: runDecodePartialWithContext,
-  validateField: runValidateField,
-  validateFields: runValidateFields,
-  hasShape: runHasShape,
-  is: runIs
-};
+import * as Run from "./newtype-validator-tests/run/index.js";
+export { Run };
+
+## Module newtype-validator-tests/meters/index.ts
+
+export type { Meters as Type } from "../../newtype-validator-tests.js";
+export {
+  metersEncode as encode,
+  metersEncodeWithContext as encodeWithContext,
+  metersDecode as decode,
+  metersDecodeWithContext as decodeWithContext,
+  metersHasShape as hasShape,
+  metersIs as is,
+  metersFromString as fromString,
+  metersDefaultValue as defaultValue,
+  metersToString as toString,
+  metersClone as clone,
+  metersEquals as equals,
+  metersHashCode as hashCode,
+  metersPartialCompare as partialCompare,
+  metersCompare as compare
+} from "../../newtype-validator-tests.js";
+
+## Module newtype-validator-tests/username/index.ts
+
+export type { Username as Type } from "../../newtype-validator-tests.js";
+export {
+  usernameEncode as encode,
+  usernameEncodeWithContext as encodeWithContext,
+  usernameDecode as decode,
+  usernameDecodeWithContext as decodeWithContext,
+  usernameHasShape as hasShape,
+  usernameIs as is,
+  usernameFromString as fromString
+} from "../../newtype-validator-tests.js";
+
+## Module newtype-validator-tests/port/index.ts
+
+export type { Port as Type } from "../../newtype-validator-tests.js";
+export {
+  portEncode as encode,
+  portEncodeWithContext as encodeWithContext,
+  portDecode as decode,
+  portDecodeWithContext as decodeWithContext,
+  portHasShape as hasShape,
+  portIs as is,
+  portFromString as fromString
+} from "../../newtype-validator-tests.js";
+
+## Module newtype-validator-tests/cents/index.ts
+
+export type { Cents as Type } from "../../newtype-validator-tests.js";
+export {
+  centsEncode as encode,
+  centsEncodeWithContext as encodeWithContext,
+  centsDecode as decode,
+  centsDecodeWithContext as decodeWithContext,
+  centsHasShape as hasShape,
+  centsIs as is,
+  centsFromString as fromString
+} from "../../newtype-validator-tests.js";
+
+## Module newtype-validator-tests/run/index.ts
+
+export type { Run as Type } from "../../newtype-validator-tests.js";
+export {
+  runEncode as encode,
+  runEncodeWithContext as encodeWithContext,
+  runEncodePartialWithContext as encodePartialWithContext,
+  runDecode as decode,
+  runFromString as fromString,
+  runDecodeWithContext as decodeWithContext,
+  runDecodePartialWithContext as decodePartialWithContext,
+  runValidateField as validateField,
+  runValidateFields as validateFields,
+  runHasShape as hasShape,
+  runIs as is
+} from "../../newtype-validator-tests.js";
+
+## Module newtype-validator-tests/index.ts
+
+export { Meters, Username, Port, Cents, Run } from "../newtype-validator-tests.js";
 
 ## DTS
 
@@ -802,7 +785,7 @@ declare const __mf_newtype_3: unique symbol;
 /** @derive(Encode, Decode, Default, Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord) */
 /** @endec(nonNegative, finite) */
 /** @default(0) */
-export type Meters = number & {
+type Meters = number & {
 	readonly [__mf_newtype_1]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -842,25 +825,11 @@ export declare function metersEquals(a: Meters, b: Meters): boolean;
 export declare function metersHashCode(value: Meters): number;
 export declare function metersPartialCompare(a: Meters, b: Meters): number | null;
 export declare function metersCompare(a: Meters, b: Meters): number;
-export declare const Meters: {
-	readonly encode: typeof metersEncode;
-	readonly encodeWithContext: typeof metersEncodeWithContext;
-	readonly decode: typeof metersDecode;
-	readonly decodeWithContext: typeof metersDecodeWithContext;
-	readonly hasShape: typeof metersHasShape;
-	readonly is: typeof metersIs;
-	readonly fromString: typeof metersFromString;
-	readonly defaultValue: typeof metersDefaultValue;
-	readonly toString: typeof metersToString;
-	readonly clone: typeof metersClone;
-	readonly equals: typeof metersEquals;
-	readonly hashCode: typeof metersHashCode;
-	readonly partialCompare: typeof metersPartialCompare;
-	readonly compare: typeof metersCompare;
-};
+import * as Meters from "./newtype-validator-tests/meters/index.js";
+export { Meters };
 /** @derive(Encode, Decode) */
 /** @endec(nonEmpty, maxLength(16)) */
-export type Username = string & {
+type Username = string & {
 	readonly [__mf_newtype_2]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -893,17 +862,10 @@ export declare function usernameFromString(text: string, opts?: __mf_DecodeOptio
 		message: string;
 	}>;
 };
-export declare const Username: {
-	readonly encode: typeof usernameEncode;
-	readonly encodeWithContext: typeof usernameEncodeWithContext;
-	readonly decode: typeof usernameDecode;
-	readonly decodeWithContext: typeof usernameDecodeWithContext;
-	readonly hasShape: typeof usernameHasShape;
-	readonly is: typeof usernameIs;
-	readonly fromString: typeof usernameFromString;
-};
+import * as Username from "./newtype-validator-tests/username/index.js";
+export { Username };
 /** @derive(Encode, Decode) */
-export type Port = number;
+type Port = number;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export declare function portEncode(value: Port, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context, unused for primitives  */
@@ -934,18 +896,11 @@ export declare function portFromString(text: string, opts?: __mf_DecodeOptions):
 		message: string;
 	}>;
 };
-export declare const Port: {
-	readonly encode: typeof portEncode;
-	readonly encodeWithContext: typeof portEncodeWithContext;
-	readonly decode: typeof portDecode;
-	readonly decodeWithContext: typeof portDecodeWithContext;
-	readonly hasShape: typeof portHasShape;
-	readonly is: typeof portIs;
-	readonly fromString: typeof portFromString;
-};
+import * as Port from "./newtype-validator-tests/port/index.js";
+export { Port };
 /** @derive(Encode, Decode) */
 /** @endec(nonNegativeBigInt) */
-export type Cents = bigint & {
+type Cents = bigint & {
 	readonly [__mf_newtype_3]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -978,17 +933,10 @@ export declare function centsFromString(text: string, opts?: __mf_DecodeOptions)
 		message: string;
 	}>;
 };
-export declare const Cents: {
-	readonly encode: typeof centsEncode;
-	readonly encodeWithContext: typeof centsEncodeWithContext;
-	readonly decode: typeof centsDecode;
-	readonly decodeWithContext: typeof centsDecodeWithContext;
-	readonly hasShape: typeof centsHasShape;
-	readonly is: typeof centsIs;
-	readonly fromString: typeof centsFromString;
-};
+import * as Cents from "./newtype-validator-tests/cents/index.js";
+export { Cents };
 /** @derive(Encode, Decode) */
-export interface Run {
+interface Run {
 	runner: Username;
 	distance: Meters;
 	splits: Meters[];
@@ -1038,20 +986,8 @@ export declare function runValidateFields(partial: { readonly [K in keyof Run]?:
 }>;
 export declare function runHasShape(obj: unknown): boolean;
 export declare function runIs(obj: unknown): obj is Run;
-export declare const Run: {
-	readonly encode: typeof runEncode;
-	readonly encodeWithContext: typeof runEncodeWithContext;
-	readonly encodePartialWithContext: typeof runEncodePartialWithContext;
-	readonly decode: typeof runDecode;
-	readonly fromString: typeof runFromString;
-	readonly decodeWithContext: typeof runDecodeWithContext;
-	readonly decodePartialWithContext: typeof runDecodePartialWithContext;
-	readonly validateField: typeof runValidateField;
-	readonly validateFields: typeof runValidateFields;
-	readonly hasShape: typeof runHasShape;
-	readonly is: typeof runIs;
-};
-export {};
+import * as Run from "./newtype-validator-tests/run/index.js";
+export { Run };
 
 ## Diagnostics
 
@@ -1059,44 +995,49 @@ export {};
 
 ## Mapping
 
-original 0..308 -> expanded 855..1163
-original 324..325 -> expanded 1207..1208
-original 325..420 -> expanded 6471..6566
-original 436..437 -> expanded 6610..6611
-original 437..496 -> expanded 10533..10592
-original 496..582 -> expanded 14165..14251
-original 598..599 -> expanded 14295..14296
-original 599..741 -> expanded 18597..18739
-original 741..742 -> expanded 32965..32966
+original 0..287 -> expanded 855..1142
+original 294..308 -> expanded 1142..1156
+original 324..325 -> expanded 1200..1201
+original 325..397 -> expanded 5457..5529
+original 404..420 -> expanded 5529..5545
+original 436..437 -> expanded 5589..5590
+original 437..470 -> expanded 9001..9034
+original 477..496 -> expanded 9034..9053
+original 496..562 -> expanded 12163..12229
+original 569..582 -> expanded 12229..12242
+original 598..599 -> expanded 12286..12287
+original 599..632 -> expanded 16113..16146
+original 639..741 -> expanded 16146..16248
+original 741..742 -> expanded 29587..29588
 generated 0..720 <- imports
 generated 720..765 <- $Newtype
 generated 765..810 <- $Newtype
 generated 810..855 <- $Newtype
-generated 1163..1207 <- $Newtype
-generated 1208..1916 <- Encode
-generated 1916..4537 <- Decode
-generated 4537..4611 <- Default
-generated 4611..4714 <- Debug
-generated 4714..4788 <- Clone
-generated 4788..4873 <- PartialEq
-generated 4873..5067 <- Hash
-generated 5067..5226 <- PartialOrd
-generated 5226..5375 <- Ord
-generated 5375..6471 <- __convenience_const
-generated 6566..6610 <- $Newtype
-generated 6611..7335 <- Encode
-generated 7335..9927 <- Decode
-generated 9927..10533 <- __convenience_const
-generated 10592..11284 <- Encode
-generated 11284..13619 <- Decode
-generated 13619..14165 <- __convenience_const
-generated 14251..14295 <- $Newtype
-generated 14296..15036 <- Encode
-generated 15036..18036 <- Decode
-generated 18036..18597 <- __convenience_const
-generated 18739..21771 <- Encode
-generated 21771..31998 <- Decode
-generated 31998..32965 <- __convenience_const
+generated 1156..1200 <- $Newtype
+generated 1201..1909 <- Encode
+generated 1909..4530 <- Decode
+generated 4530..4604 <- Default
+generated 4604..4707 <- Debug
+generated 4707..4781 <- Clone
+generated 4781..4866 <- PartialEq
+generated 4866..5060 <- Hash
+generated 5060..5219 <- PartialOrd
+generated 5219..5368 <- Ord
+generated 5368..5457 <- __module
+generated 5545..5589 <- $Newtype
+generated 5590..6314 <- Encode
+generated 6314..8906 <- Decode
+generated 8906..9001 <- __module
+generated 9053..9745 <- Encode
+generated 9745..12080 <- Decode
+generated 12080..12163 <- __module
+generated 12242..12286 <- $Newtype
+generated 12287..13027 <- Encode
+generated 13027..16027 <- Decode
+generated 16027..16113 <- __module
+generated 16248..19280 <- Encode
+generated 19280..29507 <- Decode
+generated 29507..29587 <- __module
 
 ## Metadata
 

@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type IntervalUnit = /** @default */ 'Day' | 'Week' | 'Month' | 'Year';
+type IntervalUnit = /** @default */ 'Day' | 'Week' | 'Month' | 'Year';
 
 export function intervalUnitDefaultValue(): IntervalUnit {
     return "Day";
@@ -255,36 +255,35 @@ export function intervalUnitFromFormData(formData: FormData): Exit.Exit<Interval
     return toExit(intervalUnitDecode(obj));
 }
 
-export const IntervalUnit: {
-  readonly defaultValue: typeof intervalUnitDefaultValue;
-  readonly encode: typeof intervalUnitEncode;
-  readonly encodeWithContext: typeof intervalUnitEncodeWithContext;
-  readonly decode: typeof intervalUnitDecode;
-  readonly decodeWithContext: typeof intervalUnitDecodeWithContext;
-  readonly hasShape: typeof intervalUnitHasShape;
-  readonly is: typeof intervalUnitIs;
-  readonly fromString: typeof intervalUnitFromString;
-  readonly createForm: typeof intervalUnitCreateForm;
-  readonly fromFormData: typeof intervalUnitFromFormData;
-} = {
-  defaultValue: intervalUnitDefaultValue,
-  encode: intervalUnitEncode,
-  encodeWithContext: intervalUnitEncodeWithContext,
-  decode: intervalUnitDecode,
-  decodeWithContext: intervalUnitDecodeWithContext,
-  hasShape: intervalUnitHasShape,
-  is: intervalUnitIs,
-  fromString: intervalUnitFromString,
-  createForm: intervalUnitCreateForm,
-  fromFormData: intervalUnitFromFormData
-};
+import * as IntervalUnit from "./interval-unit.svelte/interval-unit/index.js";
+export { IntervalUnit };
+
+## Module interval-unit.svelte/interval-unit/index.ts
+
+export type { IntervalUnit as Type } from "../../interval-unit.svelte.js";
+export {
+  intervalUnitDefaultValue as defaultValue,
+  intervalUnitEncode as encode,
+  intervalUnitEncodeWithContext as encodeWithContext,
+  intervalUnitDecode as decode,
+  intervalUnitDecodeWithContext as decodeWithContext,
+  intervalUnitHasShape as hasShape,
+  intervalUnitIs as is,
+  intervalUnitFromString as fromString,
+  intervalUnitCreateForm as createForm,
+  intervalUnitFromFormData as fromFormData
+} from "../../interval-unit.svelte.js";
+
+## Module interval-unit.svelte/index.ts
+
+export { IntervalUnit } from "../interval-unit.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type IntervalUnit = "Day" | "Week" | "Month" | "Year";
+type IntervalUnit = "Day" | "Week" | "Month" | "Year";
 export declare function intervalUnitDefaultValue(): IntervalUnit;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function intervalUnitEncode(value: IntervalUnit, keepMetadata?: boolean): string;
@@ -395,18 +394,8 @@ export declare function intervalUnitFromFormData(formData: FormData): Exit.Exit<
 	field: string;
 	message: string;
 }>>;
-export declare const IntervalUnit: {
-	readonly defaultValue: typeof intervalUnitDefaultValue;
-	readonly encode: typeof intervalUnitEncode;
-	readonly encodeWithContext: typeof intervalUnitEncodeWithContext;
-	readonly decode: typeof intervalUnitDecode;
-	readonly decodeWithContext: typeof intervalUnitDecodeWithContext;
-	readonly hasShape: typeof intervalUnitHasShape;
-	readonly is: typeof intervalUnitIs;
-	readonly fromString: typeof intervalUnitFromString;
-	readonly createForm: typeof intervalUnitCreateForm;
-	readonly fromFormData: typeof intervalUnitFromFormData;
-};
+import * as IntervalUnit from "./interval-unit.svelte/interval-unit/index.js";
+export { IntervalUnit };
 
 ## Diagnostics
 
@@ -415,14 +404,15 @@ export declare const IntervalUnit: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..185 -> expanded 769..847
-original 185..186 -> expanded 11037..11038
+original 107..108 -> expanded 769..770
+original 115..185 -> expanded 770..840
+original 185..186 -> expanded 10177..10178
 generated 0..711 <- imports
-generated 847..927 <- Default
-generated 927..2242 <- Encode
-generated 2242..4502 <- Decode
-generated 4502..10079 <- Gigaform
-generated 10079..11037 <- __convenience_const
+generated 840..920 <- Default
+generated 920..2235 <- Encode
+generated 2235..4495 <- Decode
+generated 4495..10072 <- Gigaform
+generated 10072..10177 <- __module
 
 ## Metadata
 

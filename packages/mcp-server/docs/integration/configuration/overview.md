@@ -19,7 +19,6 @@ macroforge.config.ts
 
 ```
 export default {
-  keepDecorators: false,
-  generateConvenienceConst: true,
+  modules: { style: 'type-under' },
 };
 ```

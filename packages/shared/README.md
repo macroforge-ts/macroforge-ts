@@ -50,6 +50,7 @@ npm install @macroforge/shared
 - **`NonExhaustiveConfig`** - Behavior knobs for the `@nonExhaustive` attribute macro.
 - **`VitePluginConfig`** - Vite plugin configuration options.
 - **`MacroConfig`** - Configuration options loaded from `macroforge.config.js` (or .ts/.mjs/.cjs).
+- **`GeneratedModule`** - A companion module returned by the expansion engine.
 - **`SourceMappingSegment`** - One range of the expanded code holding a range of the original as
   written.
 - **`SourceMapping`** - The engine's source mapping of an expansion: offsets in UTF-16 code units.

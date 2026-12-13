@@ -17,7 +17,7 @@ true
 
 ## Output
 
-export type Reading = [string, number, boolean];
+type Reading = [string, number, boolean];
 
 export function readingHashCode(value: Reading): number {
     let hash = 1;
@@ -27,38 +27,48 @@ export function readingHashCode(value: Reading): number {
     return hash;
 }
 
-export const Reading: {
-  readonly hashCode: typeof readingHashCode;
-} = {
-  hashCode: readingHashCode
-};
+import * as Reading from "./type_alias_tuple_hash/reading/index.js";
+export { Reading };
 
 
-export type Nothing = [];
+type Nothing = [];
 
 export function nothingHashCode(_value: Nothing): number {
     let hash = 1;
     return hash;
 }
 
-export const Nothing: {
-  readonly hashCode: typeof nothingHashCode;
-} = {
-  hashCode: nothingHashCode
-};
+import * as Nothing from "./type_alias_tuple_hash/nothing/index.js";
+export { Nothing };
+
+## Module type_alias_tuple_hash/reading/index.ts
+
+export type { Reading as Type } from "../../type_alias_tuple_hash.js";
+export {
+  readingHashCode as hashCode
+} from "../../type_alias_tuple_hash.js";
+
+## Module type_alias_tuple_hash/nothing/index.ts
+
+export type { Nothing as Type } from "../../type_alias_tuple_hash.js";
+export {
+  nothingHashCode as hashCode
+} from "../../type_alias_tuple_hash.js";
+
+## Module type_alias_tuple_hash/index.ts
+
+export { Reading, Nothing } from "../type_alias_tuple_hash.js";
 
 ## DTS
 
-export type Reading = [string, number, boolean];
+type Reading = [string, number, boolean];
 export declare function readingHashCode(value: Reading): number;
-export declare const Reading: {
-	readonly hashCode: typeof readingHashCode;
-};
-export type Nothing = [];
+import * as Reading from "./type_alias_tuple_hash/reading/index.js";
+export { Reading };
+type Nothing = [];
 export declare function nothingHashCode(_value: Nothing): number;
-export declare const Nothing: {
-	readonly hashCode: typeof nothingHashCode;
-};
+import * as Nothing from "./type_alias_tuple_hash/nothing/index.js";
+export { Nothing };
 
 ## Diagnostics
 
@@ -66,14 +76,16 @@ export declare const Nothing: {
 
 ## Mapping
 
-original 20..69 -> expanded 0..49
-original 69..71 -> expanded 596..598
-original 91..117 -> expanded 598..624
-original 117..118 -> expanded 828..829
-generated 49..489 <- Hash
-generated 489..596 <- __convenience_const
-generated 624..721 <- Hash
-generated 721..828 <- __convenience_const
+original 20..21 -> expanded 0..1
+original 28..69 -> expanded 1..42
+original 69..71 -> expanded 572..574
+original 91..92 -> expanded 574..575
+original 99..117 -> expanded 575..593
+original 117..118 -> expanded 780..781
+generated 42..482 <- Hash
+generated 482..572 <- __module
+generated 593..690 <- Hash
+generated 690..780 <- __module
 
 ## Metadata
 

@@ -49,11 +49,8 @@ export function recordToString(value: Record): string {
     });
 }
 
-const Record: {
-  readonly toString: typeof recordToString;
-} = {
-  toString: recordToString
-};
+import * as Record from "./shadowed_globals/record/index.js";
+export type { Record as __mf_RecordType };
 
 class Map {
     size = 0;
@@ -290,31 +287,32 @@ export function indexIs(obj: unknown): obj is Index {
     return indexHasShape(obj) && indexDecode(obj).success;
 }
 
-const Index: {
-  readonly encode: typeof indexEncode;
-  readonly encodeWithContext: typeof indexEncodeWithContext;
-  readonly encodePartialWithContext: typeof indexEncodePartialWithContext;
-  readonly decode: typeof indexDecode;
-  readonly fromString: typeof indexFromString;
-  readonly decodeWithContext: typeof indexDecodeWithContext;
-  readonly decodePartialWithContext: typeof indexDecodePartialWithContext;
-  readonly validateField: typeof indexValidateField;
-  readonly validateFields: typeof indexValidateFields;
-  readonly hasShape: typeof indexHasShape;
-  readonly is: typeof indexIs;
-} = {
-  encode: indexEncode,
-  encodeWithContext: indexEncodeWithContext,
-  encodePartialWithContext: indexEncodePartialWithContext,
-  decode: indexDecode,
-  fromString: indexFromString,
-  decodeWithContext: indexDecodeWithContext,
-  decodePartialWithContext: indexDecodePartialWithContext,
-  validateField: indexValidateField,
-  validateFields: indexValidateFields,
-  hasShape: indexHasShape,
-  is: indexIs
-};
+import * as Index from "./shadowed_globals/index/index.js";
+export type { Index as __mf_IndexType };
+
+## Module shadowed_globals/record/index.ts
+
+export type { __mf_RecordType as Type } from "../../shadowed_globals.js";
+export {
+  recordToString as toString
+} from "../../shadowed_globals.js";
+
+## Module shadowed_globals/index/index.ts
+
+export type { __mf_IndexType as Type } from "../../shadowed_globals.js";
+export {
+  indexEncode as encode,
+  indexEncodeWithContext as encodeWithContext,
+  indexEncodePartialWithContext as encodePartialWithContext,
+  indexDecode as decode,
+  indexFromString as fromString,
+  indexDecodeWithContext as decodeWithContext,
+  indexDecodePartialWithContext as decodePartialWithContext,
+  indexValidateField as validateField,
+  indexValidateFields as validateFields,
+  indexHasShape as hasShape,
+  indexIs as is
+} from "../../shadowed_globals.js";
 
 ## DTS
 
@@ -325,6 +323,8 @@ interface Record {
 	id: string;
 }
 export declare function recordToString(value: Record): string;
+import * as Record from "./shadowed_globals/record/index.js";
+export type { Record as __mf_RecordType };
 declare class Map {
 	size: number;
 }
@@ -379,7 +379,8 @@ export declare function indexValidateFields(partial: { readonly [K in keyof Inde
 }>;
 export declare function indexHasShape(obj: unknown): boolean;
 export declare function indexIs(obj: unknown): obj is Index;
-export {};
+import * as Index from "./shadowed_globals/index/index.js";
+export type { Index as __mf_IndexType };
 
 ## Diagnostics
 
@@ -396,15 +397,15 @@ Error [133..140]: this module gives the name `Partial` to something of its own, 
 
 original 0..38 -> expanded 848..886
 original 59..96 -> expanded 886..923
-original 96..161 -> expanded 1266..1331
-original 191..243 -> expanded 1331..1383
-original 243..244 -> expanded 12496..12497
+original 96..161 -> expanded 1275..1340
+original 191..243 -> expanded 1340..1392
+original 243..244 -> expanded 11601..11602
 generated 0..848 <- imports
 generated 923..1169 <- Debug
-generated 1169..1266 <- __convenience_const
-generated 1383..3879 <- Encode
-generated 3879..11490 <- Decode
-generated 11490..12496 <- __convenience_const
+generated 1169..1275 <- __module
+generated 1392..3888 <- Encode
+generated 3888..11499 <- Decode
+generated 11499..11601 <- __module
 
 ## Metadata
 

@@ -18,7 +18,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { DateTime } from 'effect';
 
 
-export interface Meeting {
+interface Meeting {
     title: string;
     startsAt: DateTime.DateTime;
 }
@@ -223,40 +223,37 @@ export function meetingIs(obj: unknown): obj is Meeting {
     return meetingHasShape(obj) && meetingDecode(obj).success;
 }
 
-export const Meeting: {
-  readonly defaultValue: typeof meetingDefaultValue;
-  readonly encode: typeof meetingEncode;
-  readonly encodeWithContext: typeof meetingEncodeWithContext;
-  readonly encodePartialWithContext: typeof meetingEncodePartialWithContext;
-  readonly decode: typeof meetingDecode;
-  readonly fromString: typeof meetingFromString;
-  readonly decodeWithContext: typeof meetingDecodeWithContext;
-  readonly decodePartialWithContext: typeof meetingDecodePartialWithContext;
-  readonly validateField: typeof meetingValidateField;
-  readonly validateFields: typeof meetingValidateFields;
-  readonly hasShape: typeof meetingHasShape;
-  readonly is: typeof meetingIs;
-} = {
-  defaultValue: meetingDefaultValue,
-  encode: meetingEncode,
-  encodeWithContext: meetingEncodeWithContext,
-  encodePartialWithContext: meetingEncodePartialWithContext,
-  decode: meetingDecode,
-  fromString: meetingFromString,
-  decodeWithContext: meetingDecodeWithContext,
-  decodePartialWithContext: meetingDecodePartialWithContext,
-  validateField: meetingValidateField,
-  validateFields: meetingValidateFields,
-  hasShape: meetingHasShape,
-  is: meetingIs
-};
+import * as Meeting from "./meeting/meeting/index.js";
+export { Meeting };
+
+## Module meeting/meeting/index.ts
+
+export type { Meeting as Type } from "../../meeting.js";
+export {
+  meetingDefaultValue as defaultValue,
+  meetingEncode as encode,
+  meetingEncodeWithContext as encodeWithContext,
+  meetingEncodePartialWithContext as encodePartialWithContext,
+  meetingDecode as decode,
+  meetingFromString as fromString,
+  meetingDecodeWithContext as decodeWithContext,
+  meetingDecodePartialWithContext as decodePartialWithContext,
+  meetingValidateField as validateField,
+  meetingValidateFields as validateFields,
+  meetingHasShape as hasShape,
+  meetingIs as is
+} from "../../meeting.js";
+
+## Module meeting/index.ts
+
+export { Meeting } from "../meeting.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import type { DateTime } from "effect";
-export interface Meeting {
+interface Meeting {
 	title: string;
 	startsAt: DateTime.DateTime;
 }
@@ -305,20 +302,8 @@ export declare function meetingValidateFields(partial: { readonly [K in keyof Me
 }>;
 export declare function meetingHasShape(obj: unknown): boolean;
 export declare function meetingIs(obj: unknown): obj is Meeting;
-export declare const Meeting: {
-	readonly defaultValue: typeof meetingDefaultValue;
-	readonly encode: typeof meetingEncode;
-	readonly encodeWithContext: typeof meetingEncodeWithContext;
-	readonly encodePartialWithContext: typeof meetingEncodePartialWithContext;
-	readonly decode: typeof meetingDecode;
-	readonly fromString: typeof meetingFromString;
-	readonly decodeWithContext: typeof meetingDecodeWithContext;
-	readonly decodePartialWithContext: typeof meetingDecodePartialWithContext;
-	readonly validateField: typeof meetingValidateField;
-	readonly validateFields: typeof meetingValidateFields;
-	readonly hasShape: typeof meetingHasShape;
-	readonly is: typeof meetingIs;
-};
+import * as Meeting from "./meeting/meeting/index.js";
+export { Meeting };
 
 ## Diagnostics
 
@@ -327,13 +312,14 @@ export declare const Meeting: {
 ## Mapping
 
 original 0..41 -> expanded 830..871
-original 80..161 -> expanded 871..952
-original 161..162 -> expanded 11344..11345
+original 80..81 -> expanded 871..872
+original 88..161 -> expanded 872..945
+original 161..162 -> expanded 10264..10265
 generated 0..830 <- imports
-generated 952..1099 <- Default
-generated 1099..3619 <- Encode
-generated 3619..10195 <- Decode
-generated 10195..11344 <- __convenience_const
+generated 945..1092 <- Default
+generated 1092..3612 <- Encode
+generated 3612..10188 <- Decode
+generated 10188..10264 <- __module
 
 ## Metadata
 

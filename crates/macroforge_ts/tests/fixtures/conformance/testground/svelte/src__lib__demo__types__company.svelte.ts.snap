@@ -29,7 +29,7 @@ import type { Site } from './site.svelte';
 import type { TaxRate } from './tax-rate.svelte';
 
 
-export interface Company {
+interface Company {
     id: string;
     
     legalName: string;
@@ -2017,37 +2017,32 @@ export function companyFromFormData(formData: FormData): Exit.Exit<Company, Arra
     return toExit(companyDecode(obj));
 }
 
-export const Company: {
-  readonly defaultValue: typeof companyDefaultValue;
-  readonly encode: typeof companyEncode;
-  readonly encodeWithContext: typeof companyEncodeWithContext;
-  readonly encodePartialWithContext: typeof companyEncodePartialWithContext;
-  readonly decode: typeof companyDecode;
-  readonly fromString: typeof companyFromString;
-  readonly decodeWithContext: typeof companyDecodeWithContext;
-  readonly decodePartialWithContext: typeof companyDecodePartialWithContext;
-  readonly validateField: typeof companyValidateField;
-  readonly validateFields: typeof companyValidateFields;
-  readonly hasShape: typeof companyHasShape;
-  readonly is: typeof companyIs;
-  readonly createForm: typeof companyCreateForm;
-  readonly fromFormData: typeof companyFromFormData;
-} = {
-  defaultValue: companyDefaultValue,
-  encode: companyEncode,
-  encodeWithContext: companyEncodeWithContext,
-  encodePartialWithContext: companyEncodePartialWithContext,
-  decode: companyDecode,
-  fromString: companyFromString,
-  decodeWithContext: companyDecodeWithContext,
-  decodePartialWithContext: companyDecodePartialWithContext,
-  validateField: companyValidateField,
-  validateFields: companyValidateFields,
-  hasShape: companyHasShape,
-  is: companyIs,
-  createForm: companyCreateForm,
-  fromFormData: companyFromFormData
-};
+import * as Company from "./company.svelte/company/index.js";
+export { Company };
+
+## Module company.svelte/company/index.ts
+
+export type { Company as Type } from "../../company.svelte.js";
+export {
+  companyDefaultValue as defaultValue,
+  companyEncode as encode,
+  companyEncodeWithContext as encodeWithContext,
+  companyEncodePartialWithContext as encodePartialWithContext,
+  companyDecode as decode,
+  companyFromString as fromString,
+  companyDecodeWithContext as decodeWithContext,
+  companyDecodePartialWithContext as decodePartialWithContext,
+  companyValidateField as validateField,
+  companyValidateFields as validateFields,
+  companyHasShape as hasShape,
+  companyIs as is,
+  companyCreateForm as createForm,
+  companyFromFormData as fromFormData
+} from "../../company.svelte.js";
+
+## Module company.svelte/index.ts
+
+export { Company } from "../company.svelte.js";
 
 ## DTS
 
@@ -2060,7 +2055,7 @@ import type { ColorsConfig } from "./colors-config.svelte";
 import type { PhoneNumber } from "./phone-number.svelte";
 import type { Site } from "./site.svelte";
 import type { TaxRate } from "./tax-rate.svelte";
-export interface Company {
+interface Company {
 	id: string;
 	legalName: string;
 	headquarters: string | Site;
@@ -2252,22 +2247,8 @@ export declare function companyFromFormData(formData: FormData): Exit.Exit<Compa
 	field: string;
 	message: string;
 }>>;
-export declare const Company: {
-	readonly defaultValue: typeof companyDefaultValue;
-	readonly encode: typeof companyEncode;
-	readonly encodeWithContext: typeof companyEncodeWithContext;
-	readonly encodePartialWithContext: typeof companyEncodePartialWithContext;
-	readonly decode: typeof companyDecode;
-	readonly fromString: typeof companyFromString;
-	readonly decodeWithContext: typeof companyDecodeWithContext;
-	readonly decodePartialWithContext: typeof companyDecodePartialWithContext;
-	readonly validateField: typeof companyValidateField;
-	readonly validateFields: typeof companyValidateFields;
-	readonly hasShape: typeof companyHasShape;
-	readonly is: typeof companyIs;
-	readonly createForm: typeof companyCreateForm;
-	readonly fromFormData: typeof companyFromFormData;
-};
+import * as Company from "./company.svelte/company/index.js";
+export { Company };
 
 ## Diagnostics
 
@@ -2276,27 +2257,28 @@ export declare const Company: {
 ## Mapping
 
 original 0..270 -> expanded 1296..1566
-original 319..367 -> expanded 1566..1614
-original 408..436 -> expanded 1614..1642
-original 455..525 -> expanded 1642..1712
-original 566..588 -> expanded 1712..1734
-original 629..653 -> expanded 1734..1758
-original 694..720 -> expanded 1758..1784
-original 761..814 -> expanded 1784..1837
-original 855..912 -> expanded 1837..1894
-original 931..970 -> expanded 1894..1933
-original 1011..1077 -> expanded 1933..1999
-original 1118..1155 -> expanded 1999..2036
-original 1196..1231 -> expanded 2036..2071
-original 1272..1352 -> expanded 2071..2151
-original 1393..1783 -> expanded 2151..2541
-original 1783..1784 -> expanded 100184..100185
+original 319..320 -> expanded 1566..1567
+original 327..367 -> expanded 1567..1607
+original 408..436 -> expanded 1607..1635
+original 455..525 -> expanded 1635..1705
+original 566..588 -> expanded 1705..1727
+original 629..653 -> expanded 1727..1751
+original 694..720 -> expanded 1751..1777
+original 761..814 -> expanded 1777..1830
+original 855..912 -> expanded 1830..1887
+original 931..970 -> expanded 1887..1926
+original 1011..1077 -> expanded 1926..1992
+original 1118..1155 -> expanded 1992..2029
+original 1196..1231 -> expanded 2029..2064
+original 1272..1352 -> expanded 2064..2144
+original 1393..1783 -> expanded 2144..2534
+original 1783..1784 -> expanded 98939..98940
 generated 0..1296 <- imports
-generated 2541..3491 <- Default
-generated 3491..13519 <- Encode
-generated 13519..55525 <- Decode
-generated 55525..98863 <- Gigaform
-generated 98863..100184 <- __convenience_const
+generated 2534..3484 <- Default
+generated 3484..13512 <- Encode
+generated 13512..55518 <- Decode
+generated 55518..98856 <- Gigaform
+generated 98856..98939 <- __module
 
 ## Metadata
 

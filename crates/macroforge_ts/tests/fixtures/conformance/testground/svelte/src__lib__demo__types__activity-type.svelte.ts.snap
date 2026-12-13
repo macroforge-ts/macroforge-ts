@@ -33,7 +33,7 @@ import type { Sent } from './sent.svelte';
 import type { Viewed } from './viewed.svelte';
 
 
-export type ActivityType =
+type ActivityType =
     | /** @default */ Created
     | Edited
     | Sent
@@ -457,29 +457,28 @@ export function activityTypeFromFormData(formData: FormData): Exit.Exit<Activity
     return toExit(activityTypeDecode(obj));
 }
 
-export const ActivityType: {
-  readonly defaultValue: typeof activityTypeDefaultValue;
-  readonly encode: typeof activityTypeEncode;
-  readonly encodeWithContext: typeof activityTypeEncodeWithContext;
-  readonly decode: typeof activityTypeDecode;
-  readonly fromString: typeof activityTypeFromString;
-  readonly decodeWithContext: typeof activityTypeDecodeWithContext;
-  readonly hasShape: typeof activityTypeHasShape;
-  readonly is: typeof activityTypeIs;
-  readonly createForm: typeof activityTypeCreateForm;
-  readonly fromFormData: typeof activityTypeFromFormData;
-} = {
-  defaultValue: activityTypeDefaultValue,
-  encode: activityTypeEncode,
-  encodeWithContext: activityTypeEncodeWithContext,
-  decode: activityTypeDecode,
-  fromString: activityTypeFromString,
-  decodeWithContext: activityTypeDecodeWithContext,
-  hasShape: activityTypeHasShape,
-  is: activityTypeIs,
-  createForm: activityTypeCreateForm,
-  fromFormData: activityTypeFromFormData
-};
+import * as ActivityType from "./activity-type.svelte/activity-type/index.js";
+export { ActivityType };
+
+## Module activity-type.svelte/activity-type/index.ts
+
+export type { ActivityType as Type } from "../../activity-type.svelte.js";
+export {
+  activityTypeDefaultValue as defaultValue,
+  activityTypeEncode as encode,
+  activityTypeEncodeWithContext as encodeWithContext,
+  activityTypeDecode as decode,
+  activityTypeFromString as fromString,
+  activityTypeDecodeWithContext as decodeWithContext,
+  activityTypeHasShape as hasShape,
+  activityTypeIs as is,
+  activityTypeCreateForm as createForm,
+  activityTypeFromFormData as fromFormData
+} from "../../activity-type.svelte.js";
+
+## Module activity-type.svelte/index.ts
+
+export { ActivityType } from "../activity-type.svelte.js";
 
 ## DTS
 
@@ -493,7 +492,7 @@ import type { Edited } from "./edited.svelte";
 import type { Paid } from "./paid.svelte";
 import type { Sent } from "./sent.svelte";
 import type { Viewed } from "./viewed.svelte";
-export type ActivityType = Created | Edited | Sent | Viewed | Commented | Paid;
+type ActivityType = Created | Edited | Sent | Viewed | Commented | Paid;
 export declare function activityTypeDefaultValue(): ActivityType;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function activityTypeEncode(value: ActivityType, keepMetadata?: boolean): string;
@@ -628,18 +627,8 @@ export declare function activityTypeFromFormData(formData: FormData): Exit.Exit<
 	field: string;
 	message: string;
 }>>;
-export declare const ActivityType: {
-	readonly defaultValue: typeof activityTypeDefaultValue;
-	readonly encode: typeof activityTypeEncode;
-	readonly encodeWithContext: typeof activityTypeEncodeWithContext;
-	readonly decode: typeof activityTypeDecode;
-	readonly fromString: typeof activityTypeFromString;
-	readonly decodeWithContext: typeof activityTypeDecodeWithContext;
-	readonly hasShape: typeof activityTypeHasShape;
-	readonly is: typeof activityTypeIs;
-	readonly createForm: typeof activityTypeCreateForm;
-	readonly fromFormData: typeof activityTypeFromFormData;
-};
+import * as ActivityType from "./activity-type.svelte/activity-type/index.js";
+export { ActivityType };
 
 ## Diagnostics
 
@@ -648,14 +637,15 @@ export declare const ActivityType: {
 ## Mapping
 
 original 0..341 -> expanded 1431..1772
-original 390..512 -> expanded 1772..1894
-original 512..513 -> expanded 21488..21489
+original 390..391 -> expanded 1772..1773
+original 398..512 -> expanded 1773..1887
+original 512..513 -> expanded 20628..20629
 generated 0..1431 <- imports
-generated 1894..1990 <- Default
-generated 1990..5798 <- Encode
-generated 5798..13458 <- Decode
-generated 13458..20530 <- Gigaform
-generated 20530..21488 <- __convenience_const
+generated 1887..1983 <- Default
+generated 1983..5791 <- Encode
+generated 5791..13451 <- Decode
+generated 13451..20523 <- Gigaform
+generated 20523..20628 <- __module
 
 ## Metadata
 

@@ -22,7 +22,7 @@ declare const __mf_newtype_2: unique symbol;
  */
 
 /** @derive(Decode) */
-export interface Profile {
+interface Profile {
     name: string;
     age: number;
     active: boolean;
@@ -290,28 +290,11 @@ export function profileIs(obj: unknown): obj is Profile {
     return profileHasShape(obj) && profileDecode(obj).success;
 }
 
-export const Profile: {
-  readonly decode: typeof profileDecode;
-  readonly fromString: typeof profileFromString;
-  readonly decodeWithContext: typeof profileDecodeWithContext;
-  readonly decodePartialWithContext: typeof profileDecodePartialWithContext;
-  readonly validateField: typeof profileValidateField;
-  readonly validateFields: typeof profileValidateFields;
-  readonly hasShape: typeof profileHasShape;
-  readonly is: typeof profileIs;
-} = {
-  decode: profileDecode,
-  fromString: profileFromString,
-  decodeWithContext: profileDecodeWithContext,
-  decodePartialWithContext: profileDecodePartialWithContext,
-  validateField: profileValidateField,
-  validateFields: profileValidateFields,
-  hasShape: profileHasShape,
-  is: profileIs
-};
+import * as Profile from "./field-type-tests/profile/index.js";
+export { Profile };
 
 /** @derive(Encode, Decode, Hash, Debug) */
-export type Tagged = number & { readonly __brand: 'Tagged' };
+type Tagged = number & { readonly __brand: 'Tagged' };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function taggedEncode(value: Tagged, keepMetadata?: boolean): string;
@@ -393,30 +376,11 @@ export function taggedToString(value: Tagged): string {
     return "Tagged(" + String(value) + ")";
 }
 
-export const Tagged: {
-  readonly encode: typeof taggedEncode;
-  readonly encodeWithContext: typeof taggedEncodeWithContext;
-  readonly decode: typeof taggedDecode;
-  readonly decodeWithContext: typeof taggedDecodeWithContext;
-  readonly hasShape: typeof taggedHasShape;
-  readonly is: typeof taggedIs;
-  readonly fromString: typeof taggedFromString;
-  readonly hashCode: typeof taggedHashCode;
-  readonly toString: typeof taggedToString;
-} = {
-  encode: taggedEncode,
-  encodeWithContext: taggedEncodeWithContext,
-  decode: taggedDecode,
-  decodeWithContext: taggedDecodeWithContext,
-  hasShape: taggedHasShape,
-  is: taggedIs,
-  fromString: taggedFromString,
-  hashCode: taggedHashCode,
-  toString: taggedToString
-};
+import * as Tagged from "./field-type-tests/tagged/index.js";
+export { Tagged };
 
 /** @derive(Encode, Decode, Hash, Debug) */
-export type Cents = bigint & { readonly [__mf_newtype_2]: true };
+type Cents = bigint & { readonly [__mf_newtype_2]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function centsEncode(value: Cents, keepMetadata?: boolean): string;
@@ -511,27 +475,56 @@ export function centsToString(value: Cents): string {
     return "Cents(" + String(value) + ")";
 }
 
-export const Cents: {
-  readonly encode: typeof centsEncode;
-  readonly encodeWithContext: typeof centsEncodeWithContext;
-  readonly decode: typeof centsDecode;
-  readonly decodeWithContext: typeof centsDecodeWithContext;
-  readonly hasShape: typeof centsHasShape;
-  readonly is: typeof centsIs;
-  readonly fromString: typeof centsFromString;
-  readonly hashCode: typeof centsHashCode;
-  readonly toString: typeof centsToString;
-} = {
-  encode: centsEncode,
-  encodeWithContext: centsEncodeWithContext,
-  decode: centsDecode,
-  decodeWithContext: centsDecodeWithContext,
-  hasShape: centsHasShape,
-  is: centsIs,
-  fromString: centsFromString,
-  hashCode: centsHashCode,
-  toString: centsToString
-};
+import * as Cents from "./field-type-tests/cents/index.js";
+export { Cents };
+
+## Module field-type-tests/profile/index.ts
+
+export type { Profile as Type } from "../../field-type-tests.js";
+export {
+  profileDecode as decode,
+  profileFromString as fromString,
+  profileDecodeWithContext as decodeWithContext,
+  profileDecodePartialWithContext as decodePartialWithContext,
+  profileValidateField as validateField,
+  profileValidateFields as validateFields,
+  profileHasShape as hasShape,
+  profileIs as is
+} from "../../field-type-tests.js";
+
+## Module field-type-tests/tagged/index.ts
+
+export type { Tagged as Type } from "../../field-type-tests.js";
+export {
+  taggedEncode as encode,
+  taggedEncodeWithContext as encodeWithContext,
+  taggedDecode as decode,
+  taggedDecodeWithContext as decodeWithContext,
+  taggedHasShape as hasShape,
+  taggedIs as is,
+  taggedFromString as fromString,
+  taggedHashCode as hashCode,
+  taggedToString as toString
+} from "../../field-type-tests.js";
+
+## Module field-type-tests/cents/index.ts
+
+export type { Cents as Type } from "../../field-type-tests.js";
+export {
+  centsEncode as encode,
+  centsEncodeWithContext as encodeWithContext,
+  centsDecode as decode,
+  centsDecodeWithContext as decodeWithContext,
+  centsHasShape as hasShape,
+  centsIs as is,
+  centsFromString as fromString,
+  centsHashCode as hashCode,
+  centsToString as toString
+} from "../../field-type-tests.js";
+
+## Module field-type-tests/index.ts
+
+export { Profile, Tagged, Cents } from "../field-type-tests.js";
 
 ## DTS
 
@@ -544,7 +537,7 @@ declare const __mf_newtype_2: unique symbol;
 * and primitive aliases branded by string keys.
 */
 /** @derive(Decode) */
-export interface Profile {
+interface Profile {
 	name: string;
 	age: number;
 	active: boolean;
@@ -597,18 +590,10 @@ export declare function profileValidateFields(partial: { readonly [K in keyof Pr
 }>;
 export declare function profileHasShape(obj: unknown): boolean;
 export declare function profileIs(obj: unknown): obj is Profile;
-export declare const Profile: {
-	readonly decode: typeof profileDecode;
-	readonly fromString: typeof profileFromString;
-	readonly decodeWithContext: typeof profileDecodeWithContext;
-	readonly decodePartialWithContext: typeof profileDecodePartialWithContext;
-	readonly validateField: typeof profileValidateField;
-	readonly validateFields: typeof profileValidateFields;
-	readonly hasShape: typeof profileHasShape;
-	readonly is: typeof profileIs;
-};
+import * as Profile from "./field-type-tests/profile/index.js";
+export { Profile };
 /** @derive(Encode, Decode, Hash, Debug) */
-export type Tagged = number & {
+type Tagged = number & {
 	readonly __brand: "Tagged";
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -643,19 +628,10 @@ export declare function taggedFromString(text: string, opts?: __mf_DecodeOptions
 };
 export declare function taggedHashCode(value: Tagged): number;
 export declare function taggedToString(value: Tagged): string;
-export declare const Tagged: {
-	readonly encode: typeof taggedEncode;
-	readonly encodeWithContext: typeof taggedEncodeWithContext;
-	readonly decode: typeof taggedDecode;
-	readonly decodeWithContext: typeof taggedDecodeWithContext;
-	readonly hasShape: typeof taggedHasShape;
-	readonly is: typeof taggedIs;
-	readonly fromString: typeof taggedFromString;
-	readonly hashCode: typeof taggedHashCode;
-	readonly toString: typeof taggedToString;
-};
+import * as Tagged from "./field-type-tests/tagged/index.js";
+export { Tagged };
 /** @derive(Encode, Decode, Hash, Debug) */
-export type Cents = bigint & {
+type Cents = bigint & {
 	readonly [__mf_newtype_2]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -690,18 +666,8 @@ export declare function centsFromString(text: string, opts?: __mf_DecodeOptions)
 };
 export declare function centsHashCode(value: Cents): number;
 export declare function centsToString(value: Cents): string;
-export declare const Cents: {
-	readonly encode: typeof centsEncode;
-	readonly encodeWithContext: typeof centsEncodeWithContext;
-	readonly decode: typeof centsDecode;
-	readonly decodeWithContext: typeof centsDecodeWithContext;
-	readonly hasShape: typeof centsHasShape;
-	readonly is: typeof centsIs;
-	readonly fromString: typeof centsFromString;
-	readonly hashCode: typeof centsHashCode;
-	readonly toString: typeof centsToString;
-};
-export {};
+import * as Cents from "./field-type-tests/cents/index.js";
+export { Cents };
 
 ## Diagnostics
 
@@ -709,29 +675,32 @@ export {};
 
 ## Mapping
 
-original 0..373 -> expanded 601..974
-original 389..428 -> expanded 1018..1057
-original 428..535 -> expanded 14340..14447
-original 535..601 -> expanded 18535..18601
-original 617..618 -> expanded 18645..18646
-original 618..619 -> expanded 23148..23149
+original 0..155 -> expanded 601..756
+original 162..373 -> expanded 756..967
+original 389..428 -> expanded 1011..1050
+original 428..474 -> expanded 13673..13719
+original 481..535 -> expanded 13719..13773
+original 535..581 -> expanded 17223..17269
+original 588..601 -> expanded 17269..17282
+original 617..618 -> expanded 17326..17327
+original 618..619 -> expanded 21207..21208
 generated 0..511 <- imports
 generated 511..556 <- $Newtype
 generated 556..601 <- $Newtype
-generated 974..1018 <- $Newtype
-generated 1057..13595 <- Decode
-generated 13595..14340 <- __convenience_const
-generated 14447..15155 <- Encode
-generated 15155..17518 <- Decode
-generated 17518..17712 <- Hash
-generated 17712..17815 <- Debug
-generated 17815..18535 <- __convenience_const
-generated 18601..18645 <- $Newtype
-generated 18646..19386 <- Encode
-generated 19386..22193 <- Decode
-generated 22193..22347 <- Hash
-generated 22347..22447 <- Debug
-generated 22447..23148 <- __convenience_const
+generated 967..1011 <- $Newtype
+generated 1050..13588 <- Decode
+generated 13588..13673 <- __module
+generated 13773..14481 <- Encode
+generated 14481..16844 <- Decode
+generated 16844..17038 <- Hash
+generated 17038..17141 <- Debug
+generated 17141..17223 <- __module
+generated 17282..17326 <- $Newtype
+generated 17327..18067 <- Encode
+generated 18067..20874 <- Decode
+generated 20874..21028 <- Hash
+generated 21028..21128 <- Debug
+generated 21128..21207 <- __module
 
 ## Metadata
 

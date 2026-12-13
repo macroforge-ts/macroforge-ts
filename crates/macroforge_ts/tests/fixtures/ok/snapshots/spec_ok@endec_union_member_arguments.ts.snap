@@ -216,31 +216,8 @@ export function boxIs<T>(obj: unknown, __isT: (value: unknown) => value is T): o
     return boxHasShape(obj) && boxDecode(obj, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-const Box: {
-  readonly encode: typeof boxEncode;
-  readonly encodeWithContext: typeof boxEncodeWithContext;
-  readonly encodePartialWithContext: typeof boxEncodePartialWithContext;
-  readonly decode: typeof boxDecode;
-  readonly fromString: typeof boxFromString;
-  readonly decodeWithContext: typeof boxDecodeWithContext;
-  readonly decodePartialWithContext: typeof boxDecodePartialWithContext;
-  readonly validateField: typeof boxValidateField;
-  readonly validateFields: typeof boxValidateFields;
-  readonly hasShape: typeof boxHasShape;
-  readonly is: typeof boxIs;
-} = {
-  encode: boxEncode,
-  encodeWithContext: boxEncodeWithContext,
-  encodePartialWithContext: boxEncodePartialWithContext,
-  decode: boxDecode,
-  fromString: boxFromString,
-  decodeWithContext: boxDecodeWithContext,
-  decodePartialWithContext: boxDecodePartialWithContext,
-  validateField: boxValidateField,
-  validateFields: boxValidateFields,
-  hasShape: boxHasShape,
-  is: boxIs
-};
+import * as Box from "./endec_union_member_arguments/box/index.js";
+export type { Box as __mf_BoxType };
 
 
 interface Circle {
@@ -412,31 +389,8 @@ export function circleIs(obj: unknown): obj is Circle {
     return circleHasShape(obj) && circleDecode(obj).success;
 }
 
-const Circle: {
-  readonly encode: typeof circleEncode;
-  readonly encodeWithContext: typeof circleEncodeWithContext;
-  readonly encodePartialWithContext: typeof circleEncodePartialWithContext;
-  readonly decode: typeof circleDecode;
-  readonly fromString: typeof circleFromString;
-  readonly decodeWithContext: typeof circleDecodeWithContext;
-  readonly decodePartialWithContext: typeof circleDecodePartialWithContext;
-  readonly validateField: typeof circleValidateField;
-  readonly validateFields: typeof circleValidateFields;
-  readonly hasShape: typeof circleHasShape;
-  readonly is: typeof circleIs;
-} = {
-  encode: circleEncode,
-  encodeWithContext: circleEncodeWithContext,
-  encodePartialWithContext: circleEncodePartialWithContext,
-  decode: circleDecode,
-  fromString: circleFromString,
-  decodeWithContext: circleDecodeWithContext,
-  decodePartialWithContext: circleDecodePartialWithContext,
-  validateField: circleValidateField,
-  validateFields: circleValidateFields,
-  hasShape: circleHasShape,
-  is: circleIs
-};
+import * as Circle from "./endec_union_member_arguments/circle/index.js";
+export type { Circle as __mf_CircleType };
 
 
 type Shape = Box<Date> | Circle;
@@ -603,23 +557,8 @@ export function shapeIs(value: unknown): value is Shape {
     return shapeHasShape(value) && shapeDecode(value).success;
 }
 
-const Shape: {
-  readonly encode: typeof shapeEncode;
-  readonly encodeWithContext: typeof shapeEncodeWithContext;
-  readonly decode: typeof shapeDecode;
-  readonly fromString: typeof shapeFromString;
-  readonly decodeWithContext: typeof shapeDecodeWithContext;
-  readonly hasShape: typeof shapeHasShape;
-  readonly is: typeof shapeIs;
-} = {
-  encode: shapeEncode,
-  encodeWithContext: shapeEncodeWithContext,
-  decode: shapeDecode,
-  fromString: shapeFromString,
-  decodeWithContext: shapeDecodeWithContext,
-  hasShape: shapeHasShape,
-  is: shapeIs
-};
+import * as Shape from "./endec_union_member_arguments/shape/index.js";
+export type { Shape as __mf_ShapeType };
 
 
 type Outcome<T> = Box<T> | 'none';
@@ -776,23 +715,8 @@ export function outcomeIs<T>(value: unknown, __isT: (value: unknown) => value is
     return outcomeHasShape(value) && outcomeDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-const Outcome: {
-  readonly encode: typeof outcomeEncode;
-  readonly encodeWithContext: typeof outcomeEncodeWithContext;
-  readonly decode: typeof outcomeDecode;
-  readonly fromString: typeof outcomeFromString;
-  readonly decodeWithContext: typeof outcomeDecodeWithContext;
-  readonly hasShape: typeof outcomeHasShape;
-  readonly is: typeof outcomeIs;
-} = {
-  encode: outcomeEncode,
-  encodeWithContext: outcomeEncodeWithContext,
-  decode: outcomeDecode,
-  fromString: outcomeFromString,
-  decodeWithContext: outcomeDecodeWithContext,
-  hasShape: outcomeHasShape,
-  is: outcomeIs
-};
+import * as Outcome from "./endec_union_member_arguments/outcome/index.js";
+export type { Outcome as __mf_OutcomeType };
 
 
 type Tagged<T> = ({ kind: 'box' } & Box<T>) | ({ kind: 'circle' } & Circle);
@@ -924,27 +848,83 @@ export function taggedCircleIs<T>(__v: Tagged<T>): __v is Extract<Tagged<T>, { k
     return __mf_member(__v, "kind") === "circle";
 }
 
-const Tagged: {
-  readonly encode: typeof taggedEncode;
-  readonly encodeWithContext: typeof taggedEncodeWithContext;
-  readonly decode: typeof taggedDecode;
-  readonly fromString: typeof taggedFromString;
-  readonly decodeWithContext: typeof taggedDecodeWithContext;
-  readonly hasShape: typeof taggedHasShape;
-  readonly is: typeof taggedIs;
-  readonly boxIs: typeof taggedBoxIs;
-  readonly circleIs: typeof taggedCircleIs;
-} = {
-  encode: taggedEncode,
-  encodeWithContext: taggedEncodeWithContext,
-  decode: taggedDecode,
-  fromString: taggedFromString,
-  decodeWithContext: taggedDecodeWithContext,
-  hasShape: taggedHasShape,
-  is: taggedIs,
-  boxIs: taggedBoxIs,
-  circleIs: taggedCircleIs
-};
+import * as Tagged from "./endec_union_member_arguments/tagged/index.js";
+export type { Tagged as __mf_TaggedType };
+
+## Module endec_union_member_arguments/box/index.ts
+
+export type { __mf_BoxType as Type } from "../../endec_union_member_arguments.js";
+export {
+  boxEncode as encode,
+  boxEncodeWithContext as encodeWithContext,
+  boxEncodePartialWithContext as encodePartialWithContext,
+  boxDecode as decode,
+  boxFromString as fromString,
+  boxDecodeWithContext as decodeWithContext,
+  boxDecodePartialWithContext as decodePartialWithContext,
+  boxValidateField as validateField,
+  boxValidateFields as validateFields,
+  boxHasShape as hasShape,
+  boxIs as is
+} from "../../endec_union_member_arguments.js";
+
+## Module endec_union_member_arguments/circle/index.ts
+
+export type { __mf_CircleType as Type } from "../../endec_union_member_arguments.js";
+export {
+  circleEncode as encode,
+  circleEncodeWithContext as encodeWithContext,
+  circleEncodePartialWithContext as encodePartialWithContext,
+  circleDecode as decode,
+  circleFromString as fromString,
+  circleDecodeWithContext as decodeWithContext,
+  circleDecodePartialWithContext as decodePartialWithContext,
+  circleValidateField as validateField,
+  circleValidateFields as validateFields,
+  circleHasShape as hasShape,
+  circleIs as is
+} from "../../endec_union_member_arguments.js";
+
+## Module endec_union_member_arguments/shape/index.ts
+
+export type { __mf_ShapeType as Type } from "../../endec_union_member_arguments.js";
+export {
+  shapeEncode as encode,
+  shapeEncodeWithContext as encodeWithContext,
+  shapeDecode as decode,
+  shapeFromString as fromString,
+  shapeDecodeWithContext as decodeWithContext,
+  shapeHasShape as hasShape,
+  shapeIs as is
+} from "../../endec_union_member_arguments.js";
+
+## Module endec_union_member_arguments/outcome/index.ts
+
+export type { __mf_OutcomeType as Type } from "../../endec_union_member_arguments.js";
+export {
+  outcomeEncode as encode,
+  outcomeEncodeWithContext as encodeWithContext,
+  outcomeDecode as decode,
+  outcomeFromString as fromString,
+  outcomeDecodeWithContext as decodeWithContext,
+  outcomeHasShape as hasShape,
+  outcomeIs as is
+} from "../../endec_union_member_arguments.js";
+
+## Module endec_union_member_arguments/tagged/index.ts
+
+export type { __mf_TaggedType as Type } from "../../endec_union_member_arguments.js";
+export {
+  taggedEncode as encode,
+  taggedEncodeWithContext as encodeWithContext,
+  taggedDecode as decode,
+  taggedFromString as fromString,
+  taggedDecodeWithContext as decodeWithContext,
+  taggedHasShape as hasShape,
+  taggedIs as is,
+  taggedBoxIs as boxIs,
+  taggedCircleIs as circleIs
+} from "../../endec_union_member_arguments.js";
 
 ## DTS
 
@@ -1000,6 +980,8 @@ export declare function boxValidateFields<T>(partial: { readonly [K in keyof Box
 }>;
 export declare function boxHasShape(obj: unknown): boolean;
 export declare function boxIs<T>(obj: unknown, __isT: (value: unknown) => value is T): obj is Box<T>;
+import * as Box from "./endec_union_member_arguments/box/index.js";
+export type { Box as __mf_BoxType };
 interface Circle {
 	radius: number;
 }
@@ -1047,6 +1029,8 @@ export declare function circleValidateFields(partial: { readonly [K in keyof Cir
 }>;
 export declare function circleHasShape(obj: unknown): boolean;
 export declare function circleIs(obj: unknown): obj is Circle;
+import * as Circle from "./endec_union_member_arguments/circle/index.js";
+export type { Circle as __mf_CircleType };
 type Shape = Box<Date> | Circle;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function shapeEncode(value: Shape, keepMetadata?: boolean): string;
@@ -1078,6 +1062,8 @@ export declare function shapeFromString(text: string, opts?: __mf_DecodeOptions)
 export declare function shapeDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Shape | __mf_PendingRef;
 export declare function shapeHasShape(value: unknown): boolean;
 export declare function shapeIs(value: unknown): value is Shape;
+import * as Shape from "./endec_union_member_arguments/shape/index.js";
+export type { Shape as __mf_ShapeType };
 type Outcome<T> = Box<T> | "none";
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function outcomeEncode<T>(value: Outcome<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
@@ -1109,6 +1095,8 @@ export declare function outcomeFromString<T>(text: string, opts?: __mf_DecodeOpt
 export declare function outcomeDecodeWithContext<T>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): Outcome<T> | __mf_PendingRef;
 export declare function outcomeHasShape(value: unknown): boolean;
 export declare function outcomeIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is Outcome<T>;
+import * as Outcome from "./endec_union_member_arguments/outcome/index.js";
+export type { Outcome as __mf_OutcomeType };
 type Tagged<T> = ({
 	kind: "box";
 } & Box<T>) | ({
@@ -1150,7 +1138,8 @@ export declare function taggedBoxIs<T>(__v: Tagged<T>): __v is Extract<Tagged<T>
 export declare function taggedCircleIs<T>(__v: Tagged<T>): __v is Extract<Tagged<T>, {
 	kind: "circle";
 }>;
-export {};
+import * as Tagged from "./endec_union_member_arguments/tagged/index.js";
+export type { Tagged as __mf_TaggedType };
 
 ## Diagnostics
 
@@ -1159,31 +1148,31 @@ export {};
 ## Mapping
 
 original 30..64 -> expanded 1036..1070
-original 64..66 -> expanded 10852..10854
-original 96..137 -> expanded 10854..10895
-original 137..139 -> expanded 19851..19853
-original 169..202 -> expanded 19853..19886
-original 202..204 -> expanded 27956..27958
-original 234..269 -> expanded 27958..27993
-original 269..271 -> expanded 35991..35993
-original 332..409 -> expanded 35993..36070
-original 409..410 -> expanded 43136..43137
+original 64..66 -> expanded 9998..10000
+original 96..137 -> expanded 10000..10041
+original 137..139 -> expanded 18086..18088
+original 169..202 -> expanded 18088..18121
+original 202..204 -> expanded 25751..25753
+original 234..269 -> expanded 25753..25788
+original 269..271 -> expanded 33324..33326
+original 332..409 -> expanded 33326..33403
+original 409..410 -> expanded 39886..39887
 generated 0..1036 <- imports
 generated 1070..3368 <- Encode
 generated 3368..9892 <- Decode
-generated 9892..10852 <- __convenience_const
-generated 10895..13002 <- Encode
-generated 13002..18822 <- Decode
-generated 18822..19851 <- __convenience_const
-generated 19886..22135 <- Encode
-generated 22135..27402 <- Decode
-generated 27402..27956 <- __convenience_const
-generated 27993..30038 <- Encode
-generated 30038..35407 <- Decode
-generated 35407..35991 <- __convenience_const
-generated 36070..38146 <- Encode
-generated 38146..42435 <- Decode
-generated 42435..43136 <- __convenience_const
+generated 9892..9998 <- __module
+generated 10041..12148 <- Encode
+generated 12148..17968 <- Decode
+generated 17968..18086 <- __module
+generated 18121..20370 <- Encode
+generated 20370..25637 <- Decode
+generated 25637..25751 <- __module
+generated 25788..27833 <- Encode
+generated 27833..33202 <- Decode
+generated 33202..33324 <- __module
+generated 33403..35479 <- Encode
+generated 35479..39768 <- Decode
+generated 39768..39886 <- __module
 
 ## Metadata
 

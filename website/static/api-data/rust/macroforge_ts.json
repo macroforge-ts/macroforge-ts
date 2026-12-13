@@ -62,8 +62,14 @@
             "signature": "pub struct ExpandResult",
             "description": "Result of expanding macros in TypeScript source code.\n\nThis is the primary return type for macro expansion operations,\ncontaining the expanded code, diagnostics, and source mapping.",
             "examples": [
-                "use macroforge_ts::{ExpandResult, MacroDiagnostic};\n\n// Create an ExpandResult programmatically\nlet result = ExpandResult {\n    code: \"class User {}\".to_string(),\n    types: None,\n    metadata: None,\n    diagnostics: vec![],\n    source_mapping: None,\n    buildtime_dependencies: vec![],\n};\n\n// Check for errors\nif result.diagnostics.iter().any(|d| d.level == \"error\") {\n    // Handle errors\n}"
+                "use macroforge_ts::{ExpandResult, MacroDiagnostic};\n\n// Create an ExpandResult programmatically\nlet result = ExpandResult {\n    code: \"class User {}\".to_string(),\n    generated_modules: vec![],\n    types: None,\n    metadata: None,\n    diagnostics: vec![],\n    source_mapping: None,\n    buildtime_dependencies: vec![],\n};\n\n// Check for errors\nif result.diagnostics.iter().any(|d| d.level == \"error\") {\n    // Handle errors\n}"
             ]
+        },
+        {
+            "name": "GeneratedModule",
+            "kind": "struct",
+            "signature": "pub struct GeneratedModule",
+            "description": "A generated sibling file. Its re-exports are also valid declaration code."
         },
         {
             "name": "ImportSourceResult",

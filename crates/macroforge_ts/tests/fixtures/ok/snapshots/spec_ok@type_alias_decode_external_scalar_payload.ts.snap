@@ -31,7 +31,7 @@ import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec
 // drops the link while still reporting success.
 
 
-export type Ref = string | { id: string };
+type Ref = string | { id: string };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function refEncode(value: Ref, keepMetadata?: boolean): string {
@@ -157,26 +157,11 @@ export function refIs(value: unknown): value is Ref {
     return refHasShape(value) && refDecode(value).success;
 }
 
-export const Ref: {
-  readonly encode: typeof refEncode;
-  readonly encodeWithContext: typeof refEncodeWithContext;
-  readonly decode: typeof refDecode;
-  readonly fromString: typeof refFromString;
-  readonly decodeWithContext: typeof refDecodeWithContext;
-  readonly hasShape: typeof refHasShape;
-  readonly is: typeof refIs;
-} = {
-  encode: refEncode,
-  encodeWithContext: refEncodeWithContext,
-  decode: refDecode,
-  fromString: refFromString,
-  decodeWithContext: refDecodeWithContext,
-  hasShape: refHasShape,
-  is: refIs
-};
+import * as Ref from "./type_alias_decode_external_scalar_payload/ref/index.js";
+export { Ref };
 
 
-export type Stage = 'Active' | { Invoice: Ref };
+type Stage = 'Active' | { Invoice: Ref };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function stageEncode(value: Stage, keepMetadata?: boolean): string {
@@ -313,31 +298,45 @@ export function stageInvoiceIs(__v: unknown): __v is Extract<Stage, { Invoice: u
         && "Invoice" in __v;
 }
 
-export const Stage: {
-  readonly encode: typeof stageEncode;
-  readonly encodeWithContext: typeof stageEncodeWithContext;
-  readonly decode: typeof stageDecode;
-  readonly fromString: typeof stageFromString;
-  readonly decodeWithContext: typeof stageDecodeWithContext;
-  readonly hasShape: typeof stageHasShape;
-  readonly is: typeof stageIs;
-  readonly invoiceIs: typeof stageInvoiceIs;
-} = {
-  encode: stageEncode,
-  encodeWithContext: stageEncodeWithContext,
-  decode: stageDecode,
-  fromString: stageFromString,
-  decodeWithContext: stageDecodeWithContext,
-  hasShape: stageHasShape,
-  is: stageIs,
-  invoiceIs: stageInvoiceIs
-};
+import * as Stage from "./type_alias_decode_external_scalar_payload/stage/index.js";
+export { Stage };
+
+## Module type_alias_decode_external_scalar_payload/ref/index.ts
+
+export type { Ref as Type } from "../../type_alias_decode_external_scalar_payload.js";
+export {
+  refEncode as encode,
+  refEncodeWithContext as encodeWithContext,
+  refDecode as decode,
+  refFromString as fromString,
+  refDecodeWithContext as decodeWithContext,
+  refHasShape as hasShape,
+  refIs as is
+} from "../../type_alias_decode_external_scalar_payload.js";
+
+## Module type_alias_decode_external_scalar_payload/stage/index.ts
+
+export type { Stage as Type } from "../../type_alias_decode_external_scalar_payload.js";
+export {
+  stageEncode as encode,
+  stageEncodeWithContext as encodeWithContext,
+  stageDecode as decode,
+  stageFromString as fromString,
+  stageDecodeWithContext as decodeWithContext,
+  stageHasShape as hasShape,
+  stageIs as is,
+  stageInvoiceIs as invoiceIs
+} from "../../type_alias_decode_external_scalar_payload.js";
+
+## Module type_alias_decode_external_scalar_payload/index.ts
+
+export { Ref, Stage } from "../type_alias_decode_external_scalar_payload.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
-export type Ref = string | {
+type Ref = string | {
 	id: string;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -370,16 +369,9 @@ export declare function refFromString(text: string, opts?: __mf_DecodeOptions): 
 export declare function refDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Ref | __mf_PendingRef;
 export declare function refHasShape(value: unknown): boolean;
 export declare function refIs(value: unknown): value is Ref;
-export declare const Ref: {
-	readonly encode: typeof refEncode;
-	readonly encodeWithContext: typeof refEncodeWithContext;
-	readonly decode: typeof refDecode;
-	readonly fromString: typeof refFromString;
-	readonly decodeWithContext: typeof refDecodeWithContext;
-	readonly hasShape: typeof refHasShape;
-	readonly is: typeof refIs;
-};
-export type Stage = "Active" | {
+import * as Ref from "./type_alias_decode_external_scalar_payload/ref/index.js";
+export { Ref };
+type Stage = "Active" | {
 	Invoice: Ref;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -415,16 +407,8 @@ export declare function stageIs(value: unknown): value is Stage;
 export declare function stageInvoiceIs(__v: unknown): __v is Extract<Stage, {
 	Invoice: unknown;
 }>;
-export declare const Stage: {
-	readonly encode: typeof stageEncode;
-	readonly encodeWithContext: typeof stageEncodeWithContext;
-	readonly decode: typeof stageDecode;
-	readonly fromString: typeof stageFromString;
-	readonly decodeWithContext: typeof stageDecodeWithContext;
-	readonly hasShape: typeof stageHasShape;
-	readonly is: typeof stageIs;
-	readonly invoiceIs: typeof stageInvoiceIs;
-};
+import * as Stage from "./type_alias_decode_external_scalar_payload/stage/index.js";
+export { Stage };
 
 ## Diagnostics
 
@@ -433,17 +417,19 @@ export declare const Stage: {
 ## Mapping
 
 original 0..278 -> expanded 715..993
-original 308..351 -> expanded 993..1036
-original 351..353 -> expanded 6661..6663
-original 425..474 -> expanded 6663..6712
-original 474..475 -> expanded 12900..12901
+original 308..309 -> expanded 993..994
+original 316..351 -> expanded 994..1029
+original 351..353 -> expanded 6221..6223
+original 425..426 -> expanded 6223..6224
+original 433..474 -> expanded 6224..6265
+original 474..475 -> expanded 11922..11923
 generated 0..715 <- imports
-generated 1036..2666 <- Encode
-generated 2666..6130 <- Decode
-generated 6130..6661 <- __convenience_const
-generated 6712..8301 <- Encode
-generated 8301..12265 <- Decode
-generated 12265..12900 <- __convenience_const
+generated 1029..2659 <- Encode
+generated 2659..6123 <- Decode
+generated 6123..6221 <- __module
+generated 6265..7854 <- Encode
+generated 7854..11818 <- Decode
+generated 11818..11922 <- __module
 
 ## Metadata
 

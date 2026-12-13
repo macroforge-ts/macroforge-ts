@@ -25,7 +25,7 @@ export interface Plain {
 }
 
 /** @derive(Decode) */
-export interface Holder {
+interface Holder {
     first: Plain;
     second: Plain;
     third: Plain;
@@ -231,25 +231,26 @@ export function holderIs(obj: unknown): obj is Holder {
     return holderHasShape(obj) && holderDecode(obj).success;
 }
 
-export const Holder: {
-  readonly decode: typeof holderDecode;
-  readonly fromString: typeof holderFromString;
-  readonly decodeWithContext: typeof holderDecodeWithContext;
-  readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-  readonly validateField: typeof holderValidateField;
-  readonly validateFields: typeof holderValidateFields;
-  readonly hasShape: typeof holderHasShape;
-  readonly is: typeof holderIs;
-} = {
-  decode: holderDecode,
-  fromString: holderFromString,
-  decodeWithContext: holderDecodeWithContext,
-  decodePartialWithContext: holderDecodePartialWithContext,
-  validateField: holderValidateField,
-  validateFields: holderValidateFields,
-  hasShape: holderHasShape,
-  is: holderIs
-};
+import * as Holder from "./repeated-error/holder/index.js";
+export { Holder };
+
+## Module repeated-error/holder/index.ts
+
+export type { Holder as Type } from "../../repeated-error.js";
+export {
+  holderDecode as decode,
+  holderFromString as fromString,
+  holderDecodeWithContext as decodeWithContext,
+  holderDecodePartialWithContext as decodePartialWithContext,
+  holderValidateField as validateField,
+  holderValidateFields as validateFields,
+  holderHasShape as hasShape,
+  holderIs as is
+} from "../../repeated-error.js";
+
+## Module repeated-error/index.ts
+
+export { Holder } from "../repeated-error.js";
 
 ## DTS
 
@@ -264,7 +265,7 @@ export interface Plain {
 	id: string;
 }
 /** @derive(Decode) */
-export interface Holder {
+interface Holder {
 	first: Plain;
 	second: Plain;
 	third: Plain;
@@ -307,16 +308,8 @@ export declare function holderValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function holderHasShape(obj: unknown): boolean;
 export declare function holderIs(obj: unknown): obj is Holder;
-export declare const Holder: {
-	readonly decode: typeof holderDecode;
-	readonly fromString: typeof holderFromString;
-	readonly decodeWithContext: typeof holderDecodeWithContext;
-	readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-	readonly validateField: typeof holderValidateField;
-	readonly validateFields: typeof holderValidateFields;
-	readonly hasShape: typeof holderHasShape;
-	readonly is: typeof holderIs;
-};
+import * as Holder from "./repeated-error/holder/index.js";
+export { Holder };
 
 ## Diagnostics
 
@@ -324,11 +317,12 @@ export declare const Holder: {
 
 ## Mapping
 
-original 0..396 -> expanded 441..837
-original 396..397 -> expanded 10409..10410
+original 0..314 -> expanded 441..755
+original 321..396 -> expanded 755..830
+original 396..397 -> expanded 9754..9755
 generated 0..441 <- imports
-generated 837..9681 <- Decode
-generated 9681..10409 <- __convenience_const
+generated 830..9674 <- Decode
+generated 9674..9754 <- __module
 
 ## Metadata
 

@@ -3,7 +3,7 @@
         {
             "name": "@macroforge/shared",
             "version": "0.6.0",
-            "exportCount": 29
+            "exportCount": 30
         },
         {
             "name": "@macroforge/vite-plugin",
@@ -33,7 +33,7 @@
         {
             "name": "@macroforge/deno-plugin",
             "version": "0.6.0",
-            "exportCount": 5
+            "exportCount": 6
         }
     ]
 }

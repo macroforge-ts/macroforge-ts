@@ -225,35 +225,8 @@ export function httpResponseIs(obj: unknown): obj is HTTPResponse {
     return httpResponseHasShape(obj) && httpResponseDecode(obj).success;
 }
 
-const HTTPResponse: {
-  readonly toString: typeof httpResponseToString;
-  readonly clone: typeof httpResponseClone;
-  readonly encode: typeof httpResponseEncode;
-  readonly encodeWithContext: typeof httpResponseEncodeWithContext;
-  readonly encodePartialWithContext: typeof httpResponseEncodePartialWithContext;
-  readonly decode: typeof httpResponseDecode;
-  readonly fromString: typeof httpResponseFromString;
-  readonly decodeWithContext: typeof httpResponseDecodeWithContext;
-  readonly decodePartialWithContext: typeof httpResponseDecodePartialWithContext;
-  readonly validateField: typeof httpResponseValidateField;
-  readonly validateFields: typeof httpResponseValidateFields;
-  readonly hasShape: typeof httpResponseHasShape;
-  readonly is: typeof httpResponseIs;
-} = {
-  toString: httpResponseToString,
-  clone: httpResponseClone,
-  encode: httpResponseEncode,
-  encodeWithContext: httpResponseEncodeWithContext,
-  encodePartialWithContext: httpResponseEncodePartialWithContext,
-  decode: httpResponseDecode,
-  fromString: httpResponseFromString,
-  decodeWithContext: httpResponseDecodeWithContext,
-  decodePartialWithContext: httpResponseDecodePartialWithContext,
-  validateField: httpResponseValidateField,
-  validateFields: httpResponseValidateFields,
-  hasShape: httpResponseHasShape,
-  is: httpResponseIs
-};
+import * as HTTPResponse from "./generated_name_collisions/http-response/index.js";
+export type { HTTPResponse as __mf_HTTPResponseType };
 
 
 interface HttpResponse {
@@ -437,36 +410,6 @@ export function httpResponseIs(obj: unknown): obj is HttpResponse {
     return httpResponseHasShape(obj) && httpResponseDecode(obj).success;
 }
 
-const HttpResponse: {
-  readonly toString: typeof httpResponseToString;
-  readonly clone: typeof httpResponseClone;
-  readonly encode: typeof httpResponseEncode;
-  readonly encodeWithContext: typeof httpResponseEncodeWithContext;
-  readonly encodePartialWithContext: typeof httpResponseEncodePartialWithContext;
-  readonly decode: typeof httpResponseDecode;
-  readonly fromString: typeof httpResponseFromString;
-  readonly decodeWithContext: typeof httpResponseDecodeWithContext;
-  readonly decodePartialWithContext: typeof httpResponseDecodePartialWithContext;
-  readonly validateField: typeof httpResponseValidateField;
-  readonly validateFields: typeof httpResponseValidateFields;
-  readonly hasShape: typeof httpResponseHasShape;
-  readonly is: typeof httpResponseIs;
-} = {
-  toString: httpResponseToString,
-  clone: httpResponseClone,
-  encode: httpResponseEncode,
-  encodeWithContext: httpResponseEncodeWithContext,
-  encodePartialWithContext: httpResponseEncodePartialWithContext,
-  decode: httpResponseDecode,
-  fromString: httpResponseFromString,
-  decodeWithContext: httpResponseDecodeWithContext,
-  decodePartialWithContext: httpResponseDecodePartialWithContext,
-  validateField: httpResponseValidateField,
-  validateFields: httpResponseValidateFields,
-  hasShape: httpResponseHasShape,
-  is: httpResponseIs
-};
-
 
 interface User {
     id: string;
@@ -507,15 +450,8 @@ function userEncodeFields(value: User, _ctx: __mf_EncodeContext, result: Record<
     }
 }
 
-const User: {
-  readonly encode: typeof userEncode;
-  readonly encodeWithContext: typeof userEncodeWithContext;
-  readonly encodePartialWithContext: typeof userEncodePartialWithContext;
-} = {
-  encode: userEncode,
-  encodeWithContext: userEncodeWithContext,
-  encodePartialWithContext: userEncodePartialWithContext
-};
+import * as User from "./generated_name_collisions/user/index.js";
+export type { User as __mf_UserType };
 
 
 interface UserEncode {
@@ -557,15 +493,8 @@ function userEncodeEncodeFields(value: UserEncode, _ctx: __mf_EncodeContext, res
     }
 }
 
-const UserEncode: {
-  readonly encode: typeof userEncodeEncode;
-  readonly encodeWithContext: typeof userEncodeEncodeWithContext;
-  readonly encodePartialWithContext: typeof userEncodeEncodePartialWithContext;
-} = {
-  encode: userEncodeEncode,
-  encodeWithContext: userEncodeEncodeWithContext,
-  encodePartialWithContext: userEncodeEncodePartialWithContext
-};
+import * as UserEncode from "./generated_name_collisions/user-encode/index.js";
+export type { UserEncode as __mf_UserEncodeType };
 
 export function userClone(): void {}
 
@@ -578,13 +507,54 @@ export function accountClone(value: Account): Account {
     return __mf_clonedWith(value, (): Account => ({ id: value.id }));
 }
 
-const Account: {
-  readonly clone: typeof accountClone;
-} = {
-  clone: accountClone
-};
+import * as Account from "./generated_name_collisions/account/index.js";
+export type { Account as __mf_AccountType };
 
 function accountClone(): void {}
+
+## Module generated_name_collisions/http-response/index.ts
+
+export type { __mf_HTTPResponseType as Type } from "../../generated_name_collisions.js";
+export {
+  httpResponseToString as toString,
+  httpResponseClone as clone,
+  httpResponseEncode as encode,
+  httpResponseEncodeWithContext as encodeWithContext,
+  httpResponseEncodePartialWithContext as encodePartialWithContext,
+  httpResponseDecode as decode,
+  httpResponseFromString as fromString,
+  httpResponseDecodeWithContext as decodeWithContext,
+  httpResponseDecodePartialWithContext as decodePartialWithContext,
+  httpResponseValidateField as validateField,
+  httpResponseValidateFields as validateFields,
+  httpResponseHasShape as hasShape,
+  httpResponseIs as is
+} from "../../generated_name_collisions.js";
+
+## Module generated_name_collisions/user/index.ts
+
+export type { __mf_UserType as Type } from "../../generated_name_collisions.js";
+export {
+  userEncode as encode,
+  userEncodeWithContext as encodeWithContext,
+  userEncodePartialWithContext as encodePartialWithContext
+} from "../../generated_name_collisions.js";
+
+## Module generated_name_collisions/user-encode/index.ts
+
+export type { __mf_UserEncodeType as Type } from "../../generated_name_collisions.js";
+export {
+  userEncodeEncode as encode,
+  userEncodeEncodeWithContext as encodeWithContext,
+  userEncodeEncodePartialWithContext as encodePartialWithContext
+} from "../../generated_name_collisions.js";
+
+## Module generated_name_collisions/account/index.ts
+
+export type { __mf_AccountType as Type } from "../../generated_name_collisions.js";
+export {
+  accountClone as clone
+} from "../../generated_name_collisions.js";
 
 ## DTS
 
@@ -639,6 +609,8 @@ export declare function httpResponseValidateFields(partial: { readonly [K in key
 }>;
 export declare function httpResponseHasShape(obj: unknown): boolean;
 export declare function httpResponseIs(obj: unknown): obj is HTTPResponse;
+import * as HTTPResponse from "./generated_name_collisions/http-response/index.js";
+export type { HTTPResponse as __mf_HTTPResponseType };
 interface HttpResponse {
 	code: number;
 }
@@ -697,6 +669,8 @@ export declare function userEncode(value: User, keepMetadata?: boolean): string;
 export declare function userEncodeWithContext(value: User, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function userEncodePartialWithContext(value: Partial<User>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof User>): Record<string, unknown>;
+import * as User from "./generated_name_collisions/user/index.js";
+export type { User as __mf_UserType };
 interface UserEncode {
 	raw: string;
 }
@@ -706,12 +680,15 @@ export declare function userEncodeEncode(value: UserEncode, keepMetadata?: boole
 export declare function userEncodeEncodeWithContext(value: UserEncode, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function userEncodeEncodePartialWithContext(value: Partial<UserEncode>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof UserEncode>): Record<string, unknown>;
+import * as UserEncode from "./generated_name_collisions/user-encode/index.js";
+export type { UserEncode as __mf_UserEncodeType };
 export declare function userClone(): void;
 interface Account {
 	id: string;
 }
 export declare function accountClone(value: Account): Account;
-export {};
+import * as Account from "./generated_name_collisions/account/index.js";
+export type { Account as __mf_AccountType };
 
 ## Diagnostics
 
@@ -719,36 +696,36 @@ Error [98..135]: 'HttpResponse' and 'HTTPResponse' both name their generated fun
   help: rename one of the two types
 Error [352..366]: `@derive(Clone)` on 'Account' generates `accountClone`, a name this module already has
   help: rename the one the module declares or imports
+Error [139..183]: cannot generate a unique module at generated_name_collisions/http-response/index.ts for HttpResponse
 
 ## Mapping
 
 original 44..91 -> expanded 803..850
-original 91..93 -> expanded 10835..10837
-original 137..182 -> expanded 10837..10882
-original 182..184 -> expanded 20817..20819
-original 206..241 -> expanded 20819..20854
-original 241..243 -> expanded 23234..23236
-original 265..307 -> expanded 23236..23278
-original 307..347 -> expanded 25794..25834
-original 368..406 -> expanded 25834..25872
-original 406..441 -> expanded 26089..26124
+original 91..93 -> expanded 9652..9654
+original 137..182 -> expanded 9654..9699
+original 182..184 -> expanded 18311..18313
+original 206..241 -> expanded 18313..18348
+original 241..243 -> expanded 20516..20518
+original 265..307 -> expanded 20518..20560
+original 307..347 -> expanded 22847..22887
+original 368..406 -> expanded 22887..22925
+original 406..441 -> expanded 23173..23208
 generated 0..803 <- imports
 generated 850..1122 <- Debug
 generated 1122..1279 <- Clone
 generated 1279..3476 <- Encode
 generated 3476..9512 <- Decode
-generated 9512..10835 <- __convenience_const
-generated 10882..11150 <- Debug
-generated 11150..11303 <- Clone
-generated 11303..13492 <- Encode
-generated 13492..19494 <- Decode
-generated 19494..20817 <- __convenience_const
-generated 20854..22915 <- Encode
-generated 22915..23234 <- __convenience_const
-generated 23278..25433 <- Encode
-generated 25433..25794 <- __convenience_const
-generated 25872..26001 <- Clone
-generated 26001..26089 <- __convenience_const
+generated 9512..9652 <- __module
+generated 9699..9967 <- Debug
+generated 9967..10120 <- Clone
+generated 10120..12309 <- Encode
+generated 12309..18311 <- Decode
+generated 18348..20409 <- Encode
+generated 20409..20516 <- __module
+generated 20560..22715 <- Encode
+generated 22715..22847 <- __module
+generated 22925..23054 <- Clone
+generated 23054..23173 <- __module
 
 ## Metadata
 

@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { RowHeight } from './row-height.svelte';
 
 
-export interface ScheduleSettings {
+interface ScheduleSettings {
     daysPerWeek: number;
     
     rowHeight: RowHeight;
@@ -522,37 +522,32 @@ export function scheduleSettingsFromFormData(formData: FormData): Exit.Exit<Sche
     return toExit(scheduleSettingsDecode(obj));
 }
 
-export const ScheduleSettings: {
-  readonly defaultValue: typeof scheduleSettingsDefaultValue;
-  readonly encode: typeof scheduleSettingsEncode;
-  readonly encodeWithContext: typeof scheduleSettingsEncodeWithContext;
-  readonly encodePartialWithContext: typeof scheduleSettingsEncodePartialWithContext;
-  readonly decode: typeof scheduleSettingsDecode;
-  readonly fromString: typeof scheduleSettingsFromString;
-  readonly decodeWithContext: typeof scheduleSettingsDecodeWithContext;
-  readonly decodePartialWithContext: typeof scheduleSettingsDecodePartialWithContext;
-  readonly validateField: typeof scheduleSettingsValidateField;
-  readonly validateFields: typeof scheduleSettingsValidateFields;
-  readonly hasShape: typeof scheduleSettingsHasShape;
-  readonly is: typeof scheduleSettingsIs;
-  readonly createForm: typeof scheduleSettingsCreateForm;
-  readonly fromFormData: typeof scheduleSettingsFromFormData;
-} = {
-  defaultValue: scheduleSettingsDefaultValue,
-  encode: scheduleSettingsEncode,
-  encodeWithContext: scheduleSettingsEncodeWithContext,
-  encodePartialWithContext: scheduleSettingsEncodePartialWithContext,
-  decode: scheduleSettingsDecode,
-  fromString: scheduleSettingsFromString,
-  decodeWithContext: scheduleSettingsDecodeWithContext,
-  decodePartialWithContext: scheduleSettingsDecodePartialWithContext,
-  validateField: scheduleSettingsValidateField,
-  validateFields: scheduleSettingsValidateFields,
-  hasShape: scheduleSettingsHasShape,
-  is: scheduleSettingsIs,
-  createForm: scheduleSettingsCreateForm,
-  fromFormData: scheduleSettingsFromFormData
-};
+import * as ScheduleSettings from "./schedule-settings.svelte/schedule-settings/index.js";
+export { ScheduleSettings };
+
+## Module schedule-settings.svelte/schedule-settings/index.ts
+
+export type { ScheduleSettings as Type } from "../../schedule-settings.svelte.js";
+export {
+  scheduleSettingsDefaultValue as defaultValue,
+  scheduleSettingsEncode as encode,
+  scheduleSettingsEncodeWithContext as encodeWithContext,
+  scheduleSettingsEncodePartialWithContext as encodePartialWithContext,
+  scheduleSettingsDecode as decode,
+  scheduleSettingsFromString as fromString,
+  scheduleSettingsDecodeWithContext as decodeWithContext,
+  scheduleSettingsDecodePartialWithContext as decodePartialWithContext,
+  scheduleSettingsValidateField as validateField,
+  scheduleSettingsValidateFields as validateFields,
+  scheduleSettingsHasShape as hasShape,
+  scheduleSettingsIs as is,
+  scheduleSettingsCreateForm as createForm,
+  scheduleSettingsFromFormData as fromFormData
+} from "../../schedule-settings.svelte.js";
+
+## Module schedule-settings.svelte/index.ts
+
+export { ScheduleSettings } from "../schedule-settings.svelte.js";
 
 ## DTS
 
@@ -562,7 +557,7 @@ import { Option, Exit } from "effect";
 import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { RowHeight } from "./row-height.svelte";
-export interface ScheduleSettings {
+interface ScheduleSettings {
 	daysPerWeek: number;
 	rowHeight: RowHeight;
 	visibleRoutes: Array<string>;
@@ -654,22 +649,8 @@ export declare function scheduleSettingsFromFormData(formData: FormData): Exit.E
 	field: string;
 	message: string;
 }>>;
-export declare const ScheduleSettings: {
-	readonly defaultValue: typeof scheduleSettingsDefaultValue;
-	readonly encode: typeof scheduleSettingsEncode;
-	readonly encodeWithContext: typeof scheduleSettingsEncodeWithContext;
-	readonly encodePartialWithContext: typeof scheduleSettingsEncodePartialWithContext;
-	readonly decode: typeof scheduleSettingsDecode;
-	readonly fromString: typeof scheduleSettingsFromString;
-	readonly decodeWithContext: typeof scheduleSettingsDecodeWithContext;
-	readonly decodePartialWithContext: typeof scheduleSettingsDecodePartialWithContext;
-	readonly validateField: typeof scheduleSettingsValidateField;
-	readonly validateFields: typeof scheduleSettingsValidateFields;
-	readonly hasShape: typeof scheduleSettingsHasShape;
-	readonly is: typeof scheduleSettingsIs;
-	readonly createForm: typeof scheduleSettingsCreateForm;
-	readonly fromFormData: typeof scheduleSettingsFromFormData;
-};
+import * as ScheduleSettings from "./schedule-settings.svelte/schedule-settings/index.js";
+export { ScheduleSettings };
 
 ## Diagnostics
 
@@ -678,15 +659,16 @@ export declare const ScheduleSettings: {
 ## Mapping
 
 original 0..113 -> expanded 1030..1143
-original 162..228 -> expanded 1143..1209
-original 253..343 -> expanded 1209..1299
-original 343..344 -> expanded 25245..25246
+original 162..163 -> expanded 1143..1144
+original 170..228 -> expanded 1144..1202
+original 253..343 -> expanded 1202..1292
+original 343..344 -> expanded 23777..23778
 generated 0..1030 <- imports
-generated 1299..1499 <- Default
-generated 1499..4699 <- Encode
-generated 4699..14606 <- Decode
-generated 14606..23663 <- Gigaform
-generated 23663..25245 <- __convenience_const
+generated 1292..1492 <- Default
+generated 1492..4692 <- Encode
+generated 4692..14599 <- Decode
+generated 14599..23656 <- Gigaform
+generated 23656..23777 <- __module
 
 ## Metadata
 

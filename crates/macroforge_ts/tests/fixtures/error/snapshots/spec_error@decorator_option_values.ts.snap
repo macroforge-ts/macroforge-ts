@@ -37,7 +37,7 @@ true
 
 import { debuggedWithin as __mf_debuggedWithin, clonedWith as __mf_clonedWith, equalWithin as __mf_equalWithin, hashedWithin as __mf_hashedWithin, comparedWithin as __mf_comparedWithin } from "@macroforge/core/structural";
 
-export interface Values {
+interface Values {
     
     numbered: string;
     
@@ -170,25 +170,28 @@ export function valuesCompare(a: Values, b: Values): number {
     });
 }
 
-export const Values: {
-  readonly toString: typeof valuesToString;
-  readonly clone: typeof valuesClone;
-  readonly equals: typeof valuesEquals;
-  readonly hashCode: typeof valuesHashCode;
-  readonly partialCompare: typeof valuesPartialCompare;
-  readonly compare: typeof valuesCompare;
-} = {
-  toString: valuesToString,
-  clone: valuesClone,
-  equals: valuesEquals,
-  hashCode: valuesHashCode,
-  partialCompare: valuesPartialCompare,
-  compare: valuesCompare
-};
+import * as Values from "./decorator_option_values/values/index.js";
+export { Values };
+
+## Module decorator_option_values/values/index.ts
+
+export type { Values as Type } from "../../decorator_option_values.js";
+export {
+  valuesToString as toString,
+  valuesClone as clone,
+  valuesEquals as equals,
+  valuesHashCode as hashCode,
+  valuesPartialCompare as partialCompare,
+  valuesCompare as compare
+} from "../../decorator_option_values.js";
+
+## Module decorator_option_values/index.ts
+
+export { Values } from "../decorator_option_values.js";
 
 ## DTS
 
-export interface Values {
+interface Values {
 	numbered: string;
 	unnamed: string;
 	worded: string;
@@ -206,14 +209,8 @@ export declare function valuesEquals(a: Values, b: Values): boolean;
 export declare function valuesHashCode(value: Values): number;
 export declare function valuesPartialCompare(a: Values, b: Values): number | null;
 export declare function valuesCompare(a: Values, b: Values): number;
-export declare const Values: {
-	readonly toString: typeof valuesToString;
-	readonly clone: typeof valuesClone;
-	readonly equals: typeof valuesEquals;
-	readonly hashCode: typeof valuesHashCode;
-	readonly partialCompare: typeof valuesPartialCompare;
-	readonly compare: typeof valuesCompare;
-};
+import * as Values from "./decorator_option_values/values/index.js";
+export { Values };
 
 ## Diagnostics
 
@@ -229,26 +226,27 @@ Error [620..661]: `@hash` is given `skip` more than once
 
 ## Mapping
 
-original 66..97 -> expanded 223..254
-original 125..152 -> expanded 254..281
-original 181..207 -> expanded 281..307
-original 237..262 -> expanded 307..332
-original 287..313 -> expanded 332..358
-original 346..372 -> expanded 358..384
-original 402..427 -> expanded 384..409
-original 449..472 -> expanded 409..432
-original 518..541 -> expanded 432..455
-original 595..619 -> expanded 455..479
-original 660..680 -> expanded 479..499
-original 680..681 -> expanded 5829..5830
+original 66..67 -> expanded 223..224
+original 74..97 -> expanded 224..247
+original 125..152 -> expanded 247..274
+original 181..207 -> expanded 274..300
+original 237..262 -> expanded 300..325
+original 287..313 -> expanded 325..351
+original 346..372 -> expanded 351..377
+original 402..427 -> expanded 377..402
+original 449..472 -> expanded 402..425
+original 518..541 -> expanded 425..448
+original 595..619 -> expanded 448..472
+original 660..680 -> expanded 472..492
+original 680..681 -> expanded 5447..5448
 generated 0..223 <- imports
-generated 499..1197 <- Debug
-generated 1197..1534 <- Clone
-generated 1534..2137 <- PartialEq
-generated 2137..3381 <- Hash
-generated 3381..4390 <- PartialOrd
-generated 4390..5365 <- Ord
-generated 5365..5829 <- __convenience_const
+generated 492..1190 <- Debug
+generated 1190..1527 <- Clone
+generated 1527..2130 <- PartialEq
+generated 2130..3374 <- Hash
+generated 3374..4383 <- PartialOrd
+generated 4383..5358 <- Ord
+generated 5358..5447 <- __module
 
 ## Metadata
 

@@ -211,25 +211,22 @@ export function contactInfoIs(obj: unknown): obj is ContactInfo {
     return contactInfoHasShape(obj) && contactInfoDecode(obj).success;
 }
 
-const ContactInfo: {
-  readonly decode: typeof contactInfoDecode;
-  readonly fromString: typeof contactInfoFromString;
-  readonly decodeWithContext: typeof contactInfoDecodeWithContext;
-  readonly decodePartialWithContext: typeof contactInfoDecodePartialWithContext;
-  readonly validateField: typeof contactInfoValidateField;
-  readonly validateFields: typeof contactInfoValidateFields;
-  readonly hasShape: typeof contactInfoHasShape;
-  readonly is: typeof contactInfoIs;
-} = {
-  decode: contactInfoDecode,
-  fromString: contactInfoFromString,
-  decodeWithContext: contactInfoDecodeWithContext,
-  decodePartialWithContext: contactInfoDecodePartialWithContext,
-  validateField: contactInfoValidateField,
-  validateFields: contactInfoValidateFields,
-  hasShape: contactInfoHasShape,
-  is: contactInfoIs
-};
+import * as ContactInfo from "./type_alias_decode_validation/contact-info/index.js";
+export type { ContactInfo as __mf_ContactInfoType };
+
+## Module type_alias_decode_validation/contact-info/index.ts
+
+export type { __mf_ContactInfoType as Type } from "../../type_alias_decode_validation.js";
+export {
+  contactInfoDecode as decode,
+  contactInfoFromString as fromString,
+  contactInfoDecodeWithContext as decodeWithContext,
+  contactInfoDecodePartialWithContext as decodePartialWithContext,
+  contactInfoValidateField as validateField,
+  contactInfoValidateFields as validateFields,
+  contactInfoHasShape as hasShape,
+  contactInfoIs as is
+} from "../../type_alias_decode_validation.js";
 
 ## DTS
 
@@ -279,7 +276,8 @@ export declare function contactInfoValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function contactInfoHasShape(obj: unknown): boolean;
 export declare function contactInfoIs(obj: unknown): obj is ContactInfo;
-export {};
+import * as ContactInfo from "./type_alias_decode_validation/contact-info/index.js";
+export type { ContactInfo as __mf_ContactInfoType };
 
 ## Diagnostics
 
@@ -288,10 +286,10 @@ export {};
 ## Mapping
 
 original 22..167 -> expanded 441..586
-original 167..168 -> expanded 10845..10846
+original 167..168 -> expanded 10178..10179
 generated 0..441 <- imports
 generated 586..10039 <- Decode
-generated 10039..10845 <- __convenience_const
+generated 10039..10178 <- __module
 
 ## Metadata
 

@@ -225,36 +225,30 @@ export function itemIs(obj: unknown): obj is Item {
     return itemHasShape(obj) && itemDecode(obj).success;
 }
 
-const Item: {
-  readonly encode: typeof itemEncode;
-  readonly encodeWithContext: typeof itemEncodeWithContext;
-  readonly encodePartialWithContext: typeof itemEncodePartialWithContext;
-  readonly decode: typeof itemDecode;
-  readonly fromString: typeof itemFromString;
-  readonly decodeWithContext: typeof itemDecodeWithContext;
-  readonly decodePartialWithContext: typeof itemDecodePartialWithContext;
-  readonly validateField: typeof itemValidateField;
-  readonly validateFields: typeof itemValidateFields;
-  readonly hasShape: typeof itemHasShape;
-  readonly is: typeof itemIs;
-} = {
-  encode: itemEncode,
-  encodeWithContext: itemEncodeWithContext,
-  encodePartialWithContext: itemEncodePartialWithContext,
-  decode: itemDecode,
-  fromString: itemFromString,
-  decodeWithContext: itemDecodeWithContext,
-  decodePartialWithContext: itemDecodePartialWithContext,
-  validateField: itemValidateField,
-  validateFields: itemValidateFields,
-  hasShape: itemHasShape,
-  is: itemIs
-};
+import * as Item from "./endec_nested_selection/item/index.js";
+export type { Item as __mf_ItemType };
 
 
 interface Draft {
     patch: Partial<Pick<Item, 'id'>>;
 }
+
+## Module endec_nested_selection/item/index.ts
+
+export type { __mf_ItemType as Type } from "../../endec_nested_selection.js";
+export {
+  itemEncode as encode,
+  itemEncodeWithContext as encodeWithContext,
+  itemEncodePartialWithContext as encodePartialWithContext,
+  itemDecode as decode,
+  itemFromString as fromString,
+  itemDecodeWithContext as decodeWithContext,
+  itemDecodePartialWithContext as decodePartialWithContext,
+  itemValidateField as validateField,
+  itemValidateFields as validateFields,
+  itemHasShape as hasShape,
+  itemIs as is
+} from "../../endec_nested_selection.js";
 
 ## DTS
 
@@ -308,7 +302,8 @@ export declare function itemValidateFields(partial: { readonly [K in keyof Item]
 }>;
 export declare function itemHasShape(obj: unknown): boolean;
 export declare function itemIs(obj: unknown): obj is Item;
-export {};
+import * as Item from "./endec_nested_selection/item/index.js";
+export type { Item as __mf_ItemType };
 
 ## Diagnostics
 
@@ -318,12 +313,12 @@ Error [140..173]: @derive(Decode): `Partial<Pick<Item, 'id'>>` selects fields of
 ## Mapping
 
 original 30..84 -> expanded 687..741
-original 84..86 -> expanded 10565..10567
-original 116..175 -> expanded 10567..10626
+original 84..86 -> expanded 9686..9688
+original 116..175 -> expanded 9688..9747
 generated 0..687 <- imports
 generated 741..3157 <- Encode
 generated 3157..9582 <- Decode
-generated 9582..10565 <- __convenience_const
+generated 9582..9686 <- __module
 
 ## Metadata
 

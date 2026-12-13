@@ -158,7 +158,7 @@
         "category": "builtin-macros",
         "category_title": "Built-in Macros",
         "path": "builtin-macros/macros-overview/interface-support.md",
-        "use_cases": "all macros, list, generateconvenienceconst, const",
+        "use_cases": "all macros, list, pointclone, class-like",
         "parent_id": "macros-overview"
     },
     {
@@ -176,7 +176,7 @@
         "category": "builtin-macros",
         "category_title": "Built-in Macros",
         "path": "builtin-macros/macros-overview/type-alias-support.md",
-        "use_cases": "all macros, list, const",
+        "use_cases": "all macros, list, point.clone, pointclone",
         "parent_id": "macros-overview"
     },
     {

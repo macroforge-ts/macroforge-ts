@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Promotion {
+interface Promotion {
     id: string;
     date: string;
 }
@@ -352,37 +352,32 @@ export function promotionFromFormData(formData: FormData): Exit.Exit<Promotion, 
     return toExit(promotionDecode(obj));
 }
 
-export const Promotion: {
-  readonly defaultValue: typeof promotionDefaultValue;
-  readonly encode: typeof promotionEncode;
-  readonly encodeWithContext: typeof promotionEncodeWithContext;
-  readonly encodePartialWithContext: typeof promotionEncodePartialWithContext;
-  readonly decode: typeof promotionDecode;
-  readonly fromString: typeof promotionFromString;
-  readonly decodeWithContext: typeof promotionDecodeWithContext;
-  readonly decodePartialWithContext: typeof promotionDecodePartialWithContext;
-  readonly validateField: typeof promotionValidateField;
-  readonly validateFields: typeof promotionValidateFields;
-  readonly hasShape: typeof promotionHasShape;
-  readonly is: typeof promotionIs;
-  readonly createForm: typeof promotionCreateForm;
-  readonly fromFormData: typeof promotionFromFormData;
-} = {
-  defaultValue: promotionDefaultValue,
-  encode: promotionEncode,
-  encodeWithContext: promotionEncodeWithContext,
-  encodePartialWithContext: promotionEncodePartialWithContext,
-  decode: promotionDecode,
-  fromString: promotionFromString,
-  decodeWithContext: promotionDecodeWithContext,
-  decodePartialWithContext: promotionDecodePartialWithContext,
-  validateField: promotionValidateField,
-  validateFields: promotionValidateFields,
-  hasShape: promotionHasShape,
-  is: promotionIs,
-  createForm: promotionCreateForm,
-  fromFormData: promotionFromFormData
-};
+import * as Promotion from "./promotion.svelte/promotion/index.js";
+export { Promotion };
+
+## Module promotion.svelte/promotion/index.ts
+
+export type { Promotion as Type } from "../../promotion.svelte.js";
+export {
+  promotionDefaultValue as defaultValue,
+  promotionEncode as encode,
+  promotionEncodeWithContext as encodeWithContext,
+  promotionEncodePartialWithContext as encodePartialWithContext,
+  promotionDecode as decode,
+  promotionFromString as fromString,
+  promotionDecodeWithContext as decodeWithContext,
+  promotionDecodePartialWithContext as decodePartialWithContext,
+  promotionValidateField as validateField,
+  promotionValidateFields as validateFields,
+  promotionHasShape as hasShape,
+  promotionIs as is,
+  promotionCreateForm as createForm,
+  promotionFromFormData as fromFormData
+} from "../../promotion.svelte.js";
+
+## Module promotion.svelte/index.ts
+
+export { Promotion } from "../promotion.svelte.js";
 
 ## DTS
 
@@ -391,7 +386,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Promotion {
+interface Promotion {
 	id: string;
 	date: string;
 }
@@ -475,22 +470,8 @@ export declare function promotionFromFormData(formData: FormData): Exit.Exit<Pro
 	field: string;
 	message: string;
 }>>;
-export declare const Promotion: {
-	readonly defaultValue: typeof promotionDefaultValue;
-	readonly encode: typeof promotionEncode;
-	readonly encodeWithContext: typeof promotionEncodeWithContext;
-	readonly encodePartialWithContext: typeof promotionEncodePartialWithContext;
-	readonly decode: typeof promotionDecode;
-	readonly fromString: typeof promotionFromString;
-	readonly decodeWithContext: typeof promotionDecodeWithContext;
-	readonly decodePartialWithContext: typeof promotionDecodePartialWithContext;
-	readonly validateField: typeof promotionValidateField;
-	readonly validateFields: typeof promotionValidateFields;
-	readonly hasShape: typeof promotionHasShape;
-	readonly is: typeof promotionIs;
-	readonly createForm: typeof promotionCreateForm;
-	readonly fromFormData: typeof promotionFromFormData;
-};
+import * as Promotion from "./promotion.svelte/promotion/index.js";
+export { Promotion };
 
 ## Diagnostics
 
@@ -499,14 +480,15 @@ export declare const Promotion: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..172 -> expanded 904..969
-original 172..173 -> expanded 15779..15780
+original 107..108 -> expanded 904..905
+original 115..172 -> expanded 905..962
+original 172..173 -> expanded 14484..14485
 generated 0..846 <- imports
-generated 969..1079 <- Default
-generated 1079..3566 <- Encode
-generated 3566..10117 <- Decode
-generated 10117..14400 <- Gigaform
-generated 14400..15779 <- __convenience_const
+generated 962..1072 <- Default
+generated 1072..3559 <- Encode
+generated 3559..10110 <- Decode
+generated 10110..14393 <- Gigaform
+generated 14393..14484 <- __module
 
 ## Metadata
 

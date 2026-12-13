@@ -23,7 +23,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticScalars {
+interface ExoticScalars {
     id: `id-${number}`;
     tag: `${string}-${boolean}`;
     held: object;
@@ -341,44 +341,11 @@ export function exoticScalarsIs(obj: unknown): obj is ExoticScalars {
     return exoticScalarsHasShape(obj) && exoticScalarsDecode(obj).success;
 }
 
-export const ExoticScalars: {
-  readonly toString: typeof exoticScalarsToString;
-  readonly clone: typeof exoticScalarsClone;
-  readonly equals: typeof exoticScalarsEquals;
-  readonly hashCode: typeof exoticScalarsHashCode;
-  readonly defaultValue: typeof exoticScalarsDefaultValue;
-  readonly encode: typeof exoticScalarsEncode;
-  readonly encodeWithContext: typeof exoticScalarsEncodeWithContext;
-  readonly encodePartialWithContext: typeof exoticScalarsEncodePartialWithContext;
-  readonly decode: typeof exoticScalarsDecode;
-  readonly fromString: typeof exoticScalarsFromString;
-  readonly decodeWithContext: typeof exoticScalarsDecodeWithContext;
-  readonly decodePartialWithContext: typeof exoticScalarsDecodePartialWithContext;
-  readonly validateField: typeof exoticScalarsValidateField;
-  readonly validateFields: typeof exoticScalarsValidateFields;
-  readonly hasShape: typeof exoticScalarsHasShape;
-  readonly is: typeof exoticScalarsIs;
-} = {
-  toString: exoticScalarsToString,
-  clone: exoticScalarsClone,
-  equals: exoticScalarsEquals,
-  hashCode: exoticScalarsHashCode,
-  defaultValue: exoticScalarsDefaultValue,
-  encode: exoticScalarsEncode,
-  encodeWithContext: exoticScalarsEncodeWithContext,
-  encodePartialWithContext: exoticScalarsEncodePartialWithContext,
-  decode: exoticScalarsDecode,
-  fromString: exoticScalarsFromString,
-  decodeWithContext: exoticScalarsDecodeWithContext,
-  decodePartialWithContext: exoticScalarsDecodePartialWithContext,
-  validateField: exoticScalarsValidateField,
-  validateFields: exoticScalarsValidateFields,
-  hasShape: exoticScalarsHasShape,
-  is: exoticScalarsIs
-};
+import * as ExoticScalars from "./exotic-shapes/exotic-scalars/index.js";
+export { ExoticScalars };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ExoticCode = `code-${bigint}`;
+type ExoticCode = `code-${bigint}`;
 
 export function exoticCodeToString(value: ExoticCode): string {
     return "ExoticCode(" + __mf_structuralDebug(value) + ")";
@@ -491,34 +458,11 @@ export function exoticCodeFromString(text: string, opts?: __mf_DecodeOptions): {
     return __mf_decodedText(text, (value) => exoticCodeDecode(value, opts));
 }
 
-export const ExoticCode: {
-  readonly toString: typeof exoticCodeToString;
-  readonly clone: typeof exoticCodeClone;
-  readonly equals: typeof exoticCodeEquals;
-  readonly hashCode: typeof exoticCodeHashCode;
-  readonly encode: typeof exoticCodeEncode;
-  readonly encodeWithContext: typeof exoticCodeEncodeWithContext;
-  readonly decode: typeof exoticCodeDecode;
-  readonly is: typeof exoticCodeIs;
-  readonly decodeWithContext: typeof exoticCodeDecodeWithContext;
-  readonly hasShape: typeof exoticCodeHasShape;
-  readonly fromString: typeof exoticCodeFromString;
-} = {
-  toString: exoticCodeToString,
-  clone: exoticCodeClone,
-  equals: exoticCodeEquals,
-  hashCode: exoticCodeHashCode,
-  encode: exoticCodeEncode,
-  encodeWithContext: exoticCodeEncodeWithContext,
-  decode: exoticCodeDecode,
-  is: exoticCodeIs,
-  decodeWithContext: exoticCodeDecodeWithContext,
-  hasShape: exoticCodeHasShape,
-  fromString: exoticCodeFromString
-};
+import * as ExoticCode from "./exotic-shapes/exotic-code/index.js";
+export { ExoticCode };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export type ExoticNone = [];
+type ExoticNone = [];
 
 export function exoticNoneToString(value: ExoticNone): string {
     return "ExoticNone(" + __mf_structuralDebug(value) + ")";
@@ -634,36 +578,11 @@ export function exoticNoneFromString(text: string, opts?: __mf_DecodeOptions): {
     return __mf_decodedText(text, (value) => exoticNoneDecode(value, opts));
 }
 
-export const ExoticNone: {
-  readonly toString: typeof exoticNoneToString;
-  readonly clone: typeof exoticNoneClone;
-  readonly equals: typeof exoticNoneEquals;
-  readonly hashCode: typeof exoticNoneHashCode;
-  readonly defaultValue: typeof exoticNoneDefaultValue;
-  readonly encode: typeof exoticNoneEncode;
-  readonly encodeWithContext: typeof exoticNoneEncodeWithContext;
-  readonly decode: typeof exoticNoneDecode;
-  readonly is: typeof exoticNoneIs;
-  readonly decodeWithContext: typeof exoticNoneDecodeWithContext;
-  readonly hasShape: typeof exoticNoneHasShape;
-  readonly fromString: typeof exoticNoneFromString;
-} = {
-  toString: exoticNoneToString,
-  clone: exoticNoneClone,
-  equals: exoticNoneEquals,
-  hashCode: exoticNoneHashCode,
-  defaultValue: exoticNoneDefaultValue,
-  encode: exoticNoneEncode,
-  encodeWithContext: exoticNoneEncodeWithContext,
-  decode: exoticNoneDecode,
-  is: exoticNoneIs,
-  decodeWithContext: exoticNoneDecodeWithContext,
-  hasShape: exoticNoneHasShape,
-  fromString: exoticNoneFromString
-};
+import * as ExoticNone from "./exotic-shapes/exotic-none/index.js";
+export { ExoticNone };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export type ExoticEmpty = {};
+type ExoticEmpty = {};
 
 export function exoticEmptyToString(_value: ExoticEmpty): string {
     return "ExoticEmpty {}";
@@ -840,41 +759,8 @@ export function exoticEmptyIs(obj: unknown): obj is ExoticEmpty {
     return exoticEmptyHasShape(obj) && exoticEmptyDecode(obj).success;
 }
 
-export const ExoticEmpty: {
-  readonly toString: typeof exoticEmptyToString;
-  readonly clone: typeof exoticEmptyClone;
-  readonly equals: typeof exoticEmptyEquals;
-  readonly hashCode: typeof exoticEmptyHashCode;
-  readonly defaultValue: typeof exoticEmptyDefaultValue;
-  readonly encode: typeof exoticEmptyEncode;
-  readonly encodeWithContext: typeof exoticEmptyEncodeWithContext;
-  readonly encodePartialWithContext: typeof exoticEmptyEncodePartialWithContext;
-  readonly decode: typeof exoticEmptyDecode;
-  readonly fromString: typeof exoticEmptyFromString;
-  readonly decodeWithContext: typeof exoticEmptyDecodeWithContext;
-  readonly decodePartialWithContext: typeof exoticEmptyDecodePartialWithContext;
-  readonly validateField: typeof exoticEmptyValidateField;
-  readonly validateFields: typeof exoticEmptyValidateFields;
-  readonly hasShape: typeof exoticEmptyHasShape;
-  readonly is: typeof exoticEmptyIs;
-} = {
-  toString: exoticEmptyToString,
-  clone: exoticEmptyClone,
-  equals: exoticEmptyEquals,
-  hashCode: exoticEmptyHashCode,
-  defaultValue: exoticEmptyDefaultValue,
-  encode: exoticEmptyEncode,
-  encodeWithContext: exoticEmptyEncodeWithContext,
-  encodePartialWithContext: exoticEmptyEncodePartialWithContext,
-  decode: exoticEmptyDecode,
-  fromString: exoticEmptyFromString,
-  decodeWithContext: exoticEmptyDecodeWithContext,
-  decodePartialWithContext: exoticEmptyDecodePartialWithContext,
-  validateField: exoticEmptyValidateField,
-  validateFields: exoticEmptyValidateFields,
-  hasShape: exoticEmptyHasShape,
-  is: exoticEmptyIs
-};
+import * as ExoticEmpty from "./exotic-shapes/exotic-empty/index.js";
+export { ExoticEmpty };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class ExoticBlank {
@@ -1134,7 +1020,7 @@ export function exoticBlankIs(value: unknown): value is ExoticBlank {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export interface ExoticMethods {
+interface ExoticMethods {
     id: string;
     describe(): string;
     maybe?(): void;
@@ -1179,20 +1065,11 @@ export function exoticMethodsHashCode(value: ExoticMethods): number {
     });
 }
 
-export const ExoticMethods: {
-  readonly toString: typeof exoticMethodsToString;
-  readonly clone: typeof exoticMethodsClone;
-  readonly equals: typeof exoticMethodsEquals;
-  readonly hashCode: typeof exoticMethodsHashCode;
-} = {
-  toString: exoticMethodsToString,
-  clone: exoticMethodsClone,
-  equals: exoticMethodsEquals,
-  hashCode: exoticMethodsHashCode
-};
+import * as ExoticMethods from "./exotic-shapes/exotic-methods/index.js";
+export { ExoticMethods };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ExoticLabels = `a-${number}` | `b-${string}` | 'plain' | 5;
+type ExoticLabels = `a-${number}` | `b-${string}` | 'plain' | 5;
 
 export function exoticLabelsToString(value: ExoticLabels): string {
     return "ExoticLabels(" + __mf_structuralDebug(value) + ")";
@@ -1324,34 +1201,11 @@ export function exoticLabelsIs(value: unknown): value is ExoticLabels {
     return exoticLabelsHasShape(value) && exoticLabelsDecode(value).success;
 }
 
-export const ExoticLabels: {
-  readonly toString: typeof exoticLabelsToString;
-  readonly clone: typeof exoticLabelsClone;
-  readonly equals: typeof exoticLabelsEquals;
-  readonly hashCode: typeof exoticLabelsHashCode;
-  readonly encode: typeof exoticLabelsEncode;
-  readonly encodeWithContext: typeof exoticLabelsEncodeWithContext;
-  readonly decode: typeof exoticLabelsDecode;
-  readonly fromString: typeof exoticLabelsFromString;
-  readonly decodeWithContext: typeof exoticLabelsDecodeWithContext;
-  readonly hasShape: typeof exoticLabelsHasShape;
-  readonly is: typeof exoticLabelsIs;
-} = {
-  toString: exoticLabelsToString,
-  clone: exoticLabelsClone,
-  equals: exoticLabelsEquals,
-  hashCode: exoticLabelsHashCode,
-  encode: exoticLabelsEncode,
-  encodeWithContext: exoticLabelsEncodeWithContext,
-  decode: exoticLabelsDecode,
-  fromString: exoticLabelsFromString,
-  decodeWithContext: exoticLabelsDecodeWithContext,
-  hasShape: exoticLabelsHasShape,
-  is: exoticLabelsIs
-};
+import * as ExoticLabels from "./exotic-shapes/exotic-labels/index.js";
+export { ExoticLabels };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface ExoticTexts {
+interface ExoticTexts {
     either: `a-${number}` | `b-${string}`;
     list: `k-${number}`[];
     mapped: Map<`m-${bigint}`, string>;
@@ -1693,42 +1547,11 @@ export function exoticTextsIs(obj: unknown): obj is ExoticTexts {
     return exoticTextsHasShape(obj) && exoticTextsDecode(obj).success;
 }
 
-export const ExoticTexts: {
-  readonly toString: typeof exoticTextsToString;
-  readonly clone: typeof exoticTextsClone;
-  readonly equals: typeof exoticTextsEquals;
-  readonly hashCode: typeof exoticTextsHashCode;
-  readonly encode: typeof exoticTextsEncode;
-  readonly encodeWithContext: typeof exoticTextsEncodeWithContext;
-  readonly encodePartialWithContext: typeof exoticTextsEncodePartialWithContext;
-  readonly decode: typeof exoticTextsDecode;
-  readonly fromString: typeof exoticTextsFromString;
-  readonly decodeWithContext: typeof exoticTextsDecodeWithContext;
-  readonly decodePartialWithContext: typeof exoticTextsDecodePartialWithContext;
-  readonly validateField: typeof exoticTextsValidateField;
-  readonly validateFields: typeof exoticTextsValidateFields;
-  readonly hasShape: typeof exoticTextsHasShape;
-  readonly is: typeof exoticTextsIs;
-} = {
-  toString: exoticTextsToString,
-  clone: exoticTextsClone,
-  equals: exoticTextsEquals,
-  hashCode: exoticTextsHashCode,
-  encode: exoticTextsEncode,
-  encodeWithContext: exoticTextsEncodeWithContext,
-  encodePartialWithContext: exoticTextsEncodePartialWithContext,
-  decode: exoticTextsDecode,
-  fromString: exoticTextsFromString,
-  decodeWithContext: exoticTextsDecodeWithContext,
-  decodePartialWithContext: exoticTextsDecodePartialWithContext,
-  validateField: exoticTextsValidateField,
-  validateFields: exoticTextsValidateFields,
-  hasShape: exoticTextsHasShape,
-  is: exoticTextsIs
-};
+import * as ExoticTexts from "./exotic-shapes/exotic-texts/index.js";
+export { ExoticTexts };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticKeyed {
+interface ExoticKeyed {
     finite: Record<'a' | 'b', number>;
     counted: Record<number, string>;
     patterned: Record<`k-${number}`, boolean>;
@@ -2081,44 +1904,11 @@ export function exoticKeyedIs(obj: unknown): obj is ExoticKeyed {
     return exoticKeyedHasShape(obj) && exoticKeyedDecode(obj).success;
 }
 
-export const ExoticKeyed: {
-  readonly toString: typeof exoticKeyedToString;
-  readonly clone: typeof exoticKeyedClone;
-  readonly equals: typeof exoticKeyedEquals;
-  readonly hashCode: typeof exoticKeyedHashCode;
-  readonly defaultValue: typeof exoticKeyedDefaultValue;
-  readonly encode: typeof exoticKeyedEncode;
-  readonly encodeWithContext: typeof exoticKeyedEncodeWithContext;
-  readonly encodePartialWithContext: typeof exoticKeyedEncodePartialWithContext;
-  readonly decode: typeof exoticKeyedDecode;
-  readonly fromString: typeof exoticKeyedFromString;
-  readonly decodeWithContext: typeof exoticKeyedDecodeWithContext;
-  readonly decodePartialWithContext: typeof exoticKeyedDecodePartialWithContext;
-  readonly validateField: typeof exoticKeyedValidateField;
-  readonly validateFields: typeof exoticKeyedValidateFields;
-  readonly hasShape: typeof exoticKeyedHasShape;
-  readonly is: typeof exoticKeyedIs;
-} = {
-  toString: exoticKeyedToString,
-  clone: exoticKeyedClone,
-  equals: exoticKeyedEquals,
-  hashCode: exoticKeyedHashCode,
-  defaultValue: exoticKeyedDefaultValue,
-  encode: exoticKeyedEncode,
-  encodeWithContext: exoticKeyedEncodeWithContext,
-  encodePartialWithContext: exoticKeyedEncodePartialWithContext,
-  decode: exoticKeyedDecode,
-  fromString: exoticKeyedFromString,
-  decodeWithContext: exoticKeyedDecodeWithContext,
-  decodePartialWithContext: exoticKeyedDecodePartialWithContext,
-  validateField: exoticKeyedValidateField,
-  validateFields: exoticKeyedValidateFields,
-  hasShape: exoticKeyedHasShape,
-  is: exoticKeyedIs
-};
+import * as ExoticKeyed from "./exotic-shapes/exotic-keyed/index.js";
+export { ExoticKeyed };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticAccessors {
+interface ExoticAccessors {
     id: string;
     get size(): number;
     set size(value: number);
@@ -2388,44 +2178,11 @@ export function exoticAccessorsIs(obj: unknown): obj is ExoticAccessors {
     return exoticAccessorsHasShape(obj) && exoticAccessorsDecode(obj).success;
 }
 
-export const ExoticAccessors: {
-  readonly toString: typeof exoticAccessorsToString;
-  readonly clone: typeof exoticAccessorsClone;
-  readonly equals: typeof exoticAccessorsEquals;
-  readonly hashCode: typeof exoticAccessorsHashCode;
-  readonly defaultValue: typeof exoticAccessorsDefaultValue;
-  readonly encode: typeof exoticAccessorsEncode;
-  readonly encodeWithContext: typeof exoticAccessorsEncodeWithContext;
-  readonly encodePartialWithContext: typeof exoticAccessorsEncodePartialWithContext;
-  readonly decode: typeof exoticAccessorsDecode;
-  readonly fromString: typeof exoticAccessorsFromString;
-  readonly decodeWithContext: typeof exoticAccessorsDecodeWithContext;
-  readonly decodePartialWithContext: typeof exoticAccessorsDecodePartialWithContext;
-  readonly validateField: typeof exoticAccessorsValidateField;
-  readonly validateFields: typeof exoticAccessorsValidateFields;
-  readonly hasShape: typeof exoticAccessorsHasShape;
-  readonly is: typeof exoticAccessorsIs;
-} = {
-  toString: exoticAccessorsToString,
-  clone: exoticAccessorsClone,
-  equals: exoticAccessorsEquals,
-  hashCode: exoticAccessorsHashCode,
-  defaultValue: exoticAccessorsDefaultValue,
-  encode: exoticAccessorsEncode,
-  encodeWithContext: exoticAccessorsEncodeWithContext,
-  encodePartialWithContext: exoticAccessorsEncodePartialWithContext,
-  decode: exoticAccessorsDecode,
-  fromString: exoticAccessorsFromString,
-  decodeWithContext: exoticAccessorsDecodeWithContext,
-  decodePartialWithContext: exoticAccessorsDecodePartialWithContext,
-  validateField: exoticAccessorsValidateField,
-  validateFields: exoticAccessorsValidateFields,
-  hasShape: exoticAccessorsHasShape,
-  is: exoticAccessorsIs
-};
+import * as ExoticAccessors from "./exotic-shapes/exotic-accessors/index.js";
+export { ExoticAccessors };
 
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export type ExoticMethodAlias = {
+type ExoticMethodAlias = {
     id: string;
     run(): string;
 };
@@ -2465,20 +2222,11 @@ export function exoticMethodAliasHashCode(value: ExoticMethodAlias): number {
     });
 }
 
-export const ExoticMethodAlias: {
-  readonly toString: typeof exoticMethodAliasToString;
-  readonly clone: typeof exoticMethodAliasClone;
-  readonly equals: typeof exoticMethodAliasEquals;
-  readonly hashCode: typeof exoticMethodAliasHashCode;
-} = {
-  toString: exoticMethodAliasToString,
-  clone: exoticMethodAliasClone,
-  equals: exoticMethodAliasEquals,
-  hashCode: exoticMethodAliasHashCode
-};
+import * as ExoticMethodAlias from "./exotic-shapes/exotic-method-alias/index.js";
+export { ExoticMethodAlias };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticDeep {
+interface ExoticDeep {
     objects: {
         held: {
             held: {
@@ -3010,41 +2758,215 @@ export function exoticDeepIs(obj: unknown): obj is ExoticDeep {
     return exoticDeepHasShape(obj) && exoticDeepDecode(obj).success;
 }
 
-export const ExoticDeep: {
-  readonly toString: typeof exoticDeepToString;
-  readonly clone: typeof exoticDeepClone;
-  readonly equals: typeof exoticDeepEquals;
-  readonly hashCode: typeof exoticDeepHashCode;
-  readonly defaultValue: typeof exoticDeepDefaultValue;
-  readonly encode: typeof exoticDeepEncode;
-  readonly encodeWithContext: typeof exoticDeepEncodeWithContext;
-  readonly encodePartialWithContext: typeof exoticDeepEncodePartialWithContext;
-  readonly decode: typeof exoticDeepDecode;
-  readonly fromString: typeof exoticDeepFromString;
-  readonly decodeWithContext: typeof exoticDeepDecodeWithContext;
-  readonly decodePartialWithContext: typeof exoticDeepDecodePartialWithContext;
-  readonly validateField: typeof exoticDeepValidateField;
-  readonly validateFields: typeof exoticDeepValidateFields;
-  readonly hasShape: typeof exoticDeepHasShape;
-  readonly is: typeof exoticDeepIs;
-} = {
-  toString: exoticDeepToString,
-  clone: exoticDeepClone,
-  equals: exoticDeepEquals,
-  hashCode: exoticDeepHashCode,
-  defaultValue: exoticDeepDefaultValue,
-  encode: exoticDeepEncode,
-  encodeWithContext: exoticDeepEncodeWithContext,
-  encodePartialWithContext: exoticDeepEncodePartialWithContext,
-  decode: exoticDeepDecode,
-  fromString: exoticDeepFromString,
-  decodeWithContext: exoticDeepDecodeWithContext,
-  decodePartialWithContext: exoticDeepDecodePartialWithContext,
-  validateField: exoticDeepValidateField,
-  validateFields: exoticDeepValidateFields,
-  hasShape: exoticDeepHasShape,
-  is: exoticDeepIs
-};
+import * as ExoticDeep from "./exotic-shapes/exotic-deep/index.js";
+export { ExoticDeep };
+
+## Module exotic-shapes/exotic-scalars/index.ts
+
+export type { ExoticScalars as Type } from "../../exotic-shapes.js";
+export {
+  exoticScalarsToString as toString,
+  exoticScalarsClone as clone,
+  exoticScalarsEquals as equals,
+  exoticScalarsHashCode as hashCode,
+  exoticScalarsDefaultValue as defaultValue,
+  exoticScalarsEncode as encode,
+  exoticScalarsEncodeWithContext as encodeWithContext,
+  exoticScalarsEncodePartialWithContext as encodePartialWithContext,
+  exoticScalarsDecode as decode,
+  exoticScalarsFromString as fromString,
+  exoticScalarsDecodeWithContext as decodeWithContext,
+  exoticScalarsDecodePartialWithContext as decodePartialWithContext,
+  exoticScalarsValidateField as validateField,
+  exoticScalarsValidateFields as validateFields,
+  exoticScalarsHasShape as hasShape,
+  exoticScalarsIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-code/index.ts
+
+export type { ExoticCode as Type } from "../../exotic-shapes.js";
+export {
+  exoticCodeToString as toString,
+  exoticCodeClone as clone,
+  exoticCodeEquals as equals,
+  exoticCodeHashCode as hashCode,
+  exoticCodeEncode as encode,
+  exoticCodeEncodeWithContext as encodeWithContext,
+  exoticCodeDecode as decode,
+  exoticCodeIs as is,
+  exoticCodeDecodeWithContext as decodeWithContext,
+  exoticCodeHasShape as hasShape,
+  exoticCodeFromString as fromString
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-none/index.ts
+
+export type { ExoticNone as Type } from "../../exotic-shapes.js";
+export {
+  exoticNoneToString as toString,
+  exoticNoneClone as clone,
+  exoticNoneEquals as equals,
+  exoticNoneHashCode as hashCode,
+  exoticNoneDefaultValue as defaultValue,
+  exoticNoneEncode as encode,
+  exoticNoneEncodeWithContext as encodeWithContext,
+  exoticNoneDecode as decode,
+  exoticNoneIs as is,
+  exoticNoneDecodeWithContext as decodeWithContext,
+  exoticNoneHasShape as hasShape,
+  exoticNoneFromString as fromString
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-empty/index.ts
+
+export type { ExoticEmpty as Type } from "../../exotic-shapes.js";
+export {
+  exoticEmptyToString as toString,
+  exoticEmptyClone as clone,
+  exoticEmptyEquals as equals,
+  exoticEmptyHashCode as hashCode,
+  exoticEmptyDefaultValue as defaultValue,
+  exoticEmptyEncode as encode,
+  exoticEmptyEncodeWithContext as encodeWithContext,
+  exoticEmptyEncodePartialWithContext as encodePartialWithContext,
+  exoticEmptyDecode as decode,
+  exoticEmptyFromString as fromString,
+  exoticEmptyDecodeWithContext as decodeWithContext,
+  exoticEmptyDecodePartialWithContext as decodePartialWithContext,
+  exoticEmptyValidateField as validateField,
+  exoticEmptyValidateFields as validateFields,
+  exoticEmptyHasShape as hasShape,
+  exoticEmptyIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-methods/index.ts
+
+export type { ExoticMethods as Type } from "../../exotic-shapes.js";
+export {
+  exoticMethodsToString as toString,
+  exoticMethodsClone as clone,
+  exoticMethodsEquals as equals,
+  exoticMethodsHashCode as hashCode
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-labels/index.ts
+
+export type { ExoticLabels as Type } from "../../exotic-shapes.js";
+export {
+  exoticLabelsToString as toString,
+  exoticLabelsClone as clone,
+  exoticLabelsEquals as equals,
+  exoticLabelsHashCode as hashCode,
+  exoticLabelsEncode as encode,
+  exoticLabelsEncodeWithContext as encodeWithContext,
+  exoticLabelsDecode as decode,
+  exoticLabelsFromString as fromString,
+  exoticLabelsDecodeWithContext as decodeWithContext,
+  exoticLabelsHasShape as hasShape,
+  exoticLabelsIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-texts/index.ts
+
+export type { ExoticTexts as Type } from "../../exotic-shapes.js";
+export {
+  exoticTextsToString as toString,
+  exoticTextsClone as clone,
+  exoticTextsEquals as equals,
+  exoticTextsHashCode as hashCode,
+  exoticTextsEncode as encode,
+  exoticTextsEncodeWithContext as encodeWithContext,
+  exoticTextsEncodePartialWithContext as encodePartialWithContext,
+  exoticTextsDecode as decode,
+  exoticTextsFromString as fromString,
+  exoticTextsDecodeWithContext as decodeWithContext,
+  exoticTextsDecodePartialWithContext as decodePartialWithContext,
+  exoticTextsValidateField as validateField,
+  exoticTextsValidateFields as validateFields,
+  exoticTextsHasShape as hasShape,
+  exoticTextsIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-keyed/index.ts
+
+export type { ExoticKeyed as Type } from "../../exotic-shapes.js";
+export {
+  exoticKeyedToString as toString,
+  exoticKeyedClone as clone,
+  exoticKeyedEquals as equals,
+  exoticKeyedHashCode as hashCode,
+  exoticKeyedDefaultValue as defaultValue,
+  exoticKeyedEncode as encode,
+  exoticKeyedEncodeWithContext as encodeWithContext,
+  exoticKeyedEncodePartialWithContext as encodePartialWithContext,
+  exoticKeyedDecode as decode,
+  exoticKeyedFromString as fromString,
+  exoticKeyedDecodeWithContext as decodeWithContext,
+  exoticKeyedDecodePartialWithContext as decodePartialWithContext,
+  exoticKeyedValidateField as validateField,
+  exoticKeyedValidateFields as validateFields,
+  exoticKeyedHasShape as hasShape,
+  exoticKeyedIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-accessors/index.ts
+
+export type { ExoticAccessors as Type } from "../../exotic-shapes.js";
+export {
+  exoticAccessorsToString as toString,
+  exoticAccessorsClone as clone,
+  exoticAccessorsEquals as equals,
+  exoticAccessorsHashCode as hashCode,
+  exoticAccessorsDefaultValue as defaultValue,
+  exoticAccessorsEncode as encode,
+  exoticAccessorsEncodeWithContext as encodeWithContext,
+  exoticAccessorsEncodePartialWithContext as encodePartialWithContext,
+  exoticAccessorsDecode as decode,
+  exoticAccessorsFromString as fromString,
+  exoticAccessorsDecodeWithContext as decodeWithContext,
+  exoticAccessorsDecodePartialWithContext as decodePartialWithContext,
+  exoticAccessorsValidateField as validateField,
+  exoticAccessorsValidateFields as validateFields,
+  exoticAccessorsHasShape as hasShape,
+  exoticAccessorsIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-method-alias/index.ts
+
+export type { ExoticMethodAlias as Type } from "../../exotic-shapes.js";
+export {
+  exoticMethodAliasToString as toString,
+  exoticMethodAliasClone as clone,
+  exoticMethodAliasEquals as equals,
+  exoticMethodAliasHashCode as hashCode
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/exotic-deep/index.ts
+
+export type { ExoticDeep as Type } from "../../exotic-shapes.js";
+export {
+  exoticDeepToString as toString,
+  exoticDeepClone as clone,
+  exoticDeepEquals as equals,
+  exoticDeepHashCode as hashCode,
+  exoticDeepDefaultValue as defaultValue,
+  exoticDeepEncode as encode,
+  exoticDeepEncodeWithContext as encodeWithContext,
+  exoticDeepEncodePartialWithContext as encodePartialWithContext,
+  exoticDeepDecode as decode,
+  exoticDeepFromString as fromString,
+  exoticDeepDecodeWithContext as decodeWithContext,
+  exoticDeepDecodePartialWithContext as decodePartialWithContext,
+  exoticDeepValidateField as validateField,
+  exoticDeepValidateFields as validateFields,
+  exoticDeepHasShape as hasShape,
+  exoticDeepIs as is
+} from "../../exotic-shapes.js";
+
+## Module exotic-shapes/index.ts
+
+export { ExoticScalars, ExoticCode, ExoticNone, ExoticEmpty, ExoticMethods, ExoticLabels, ExoticTexts, ExoticKeyed, ExoticAccessors, ExoticMethodAlias, ExoticDeep } from "../exotic-shapes.js";
 
 ## DTS
 
@@ -3057,7 +2979,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 * are over, and a type nested as deep as a derive reads.
 */
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticScalars {
+interface ExoticScalars {
 	id: `id-${number}`;
 	tag: `${string}-${boolean}`;
 	held: object;
@@ -3113,26 +3035,10 @@ export declare function exoticScalarsValidateFields(partial: { readonly [K in ke
 }>;
 export declare function exoticScalarsHasShape(obj: unknown): boolean;
 export declare function exoticScalarsIs(obj: unknown): obj is ExoticScalars;
-export declare const ExoticScalars: {
-	readonly toString: typeof exoticScalarsToString;
-	readonly clone: typeof exoticScalarsClone;
-	readonly equals: typeof exoticScalarsEquals;
-	readonly hashCode: typeof exoticScalarsHashCode;
-	readonly defaultValue: typeof exoticScalarsDefaultValue;
-	readonly encode: typeof exoticScalarsEncode;
-	readonly encodeWithContext: typeof exoticScalarsEncodeWithContext;
-	readonly encodePartialWithContext: typeof exoticScalarsEncodePartialWithContext;
-	readonly decode: typeof exoticScalarsDecode;
-	readonly fromString: typeof exoticScalarsFromString;
-	readonly decodeWithContext: typeof exoticScalarsDecodeWithContext;
-	readonly decodePartialWithContext: typeof exoticScalarsDecodePartialWithContext;
-	readonly validateField: typeof exoticScalarsValidateField;
-	readonly validateFields: typeof exoticScalarsValidateFields;
-	readonly hasShape: typeof exoticScalarsHasShape;
-	readonly is: typeof exoticScalarsIs;
-};
+import * as ExoticScalars from "./exotic-shapes/exotic-scalars/index.js";
+export { ExoticScalars };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ExoticCode = `code-${bigint}`;
+type ExoticCode = `code-${bigint}`;
 export declare function exoticCodeToString(value: ExoticCode): string;
 export declare function exoticCodeClone(value: ExoticCode): ExoticCode;
 export declare function exoticCodeEquals(a: ExoticCode, b: ExoticCode): boolean;
@@ -3167,21 +3073,10 @@ export declare function exoticCodeFromString(text: string, opts?: __mf_DecodeOpt
 		message: string;
 	}>;
 };
-export declare const ExoticCode: {
-	readonly toString: typeof exoticCodeToString;
-	readonly clone: typeof exoticCodeClone;
-	readonly equals: typeof exoticCodeEquals;
-	readonly hashCode: typeof exoticCodeHashCode;
-	readonly encode: typeof exoticCodeEncode;
-	readonly encodeWithContext: typeof exoticCodeEncodeWithContext;
-	readonly decode: typeof exoticCodeDecode;
-	readonly is: typeof exoticCodeIs;
-	readonly decodeWithContext: typeof exoticCodeDecodeWithContext;
-	readonly hasShape: typeof exoticCodeHasShape;
-	readonly fromString: typeof exoticCodeFromString;
-};
+import * as ExoticCode from "./exotic-shapes/exotic-code/index.js";
+export { ExoticCode };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export type ExoticNone = [];
+type ExoticNone = [];
 export declare function exoticNoneToString(value: ExoticNone): string;
 export declare function exoticNoneClone(_value: ExoticNone): ExoticNone;
 export declare function exoticNoneEquals(_a: ExoticNone, _b: ExoticNone): boolean;
@@ -3217,22 +3112,10 @@ export declare function exoticNoneFromString(text: string, opts?: __mf_DecodeOpt
 		message: string;
 	}>;
 };
-export declare const ExoticNone: {
-	readonly toString: typeof exoticNoneToString;
-	readonly clone: typeof exoticNoneClone;
-	readonly equals: typeof exoticNoneEquals;
-	readonly hashCode: typeof exoticNoneHashCode;
-	readonly defaultValue: typeof exoticNoneDefaultValue;
-	readonly encode: typeof exoticNoneEncode;
-	readonly encodeWithContext: typeof exoticNoneEncodeWithContext;
-	readonly decode: typeof exoticNoneDecode;
-	readonly is: typeof exoticNoneIs;
-	readonly decodeWithContext: typeof exoticNoneDecodeWithContext;
-	readonly hasShape: typeof exoticNoneHasShape;
-	readonly fromString: typeof exoticNoneFromString;
-};
+import * as ExoticNone from "./exotic-shapes/exotic-none/index.js";
+export { ExoticNone };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export type ExoticEmpty = {};
+type ExoticEmpty = {};
 export declare function exoticEmptyToString(_value: ExoticEmpty): string;
 export declare function exoticEmptyClone(value: ExoticEmpty): ExoticEmpty;
 export declare function exoticEmptyEquals(a: ExoticEmpty, b: ExoticEmpty): boolean;
@@ -3282,24 +3165,8 @@ export declare function exoticEmptyValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function exoticEmptyHasShape(obj: unknown): boolean;
 export declare function exoticEmptyIs(obj: unknown): obj is ExoticEmpty;
-export declare const ExoticEmpty: {
-	readonly toString: typeof exoticEmptyToString;
-	readonly clone: typeof exoticEmptyClone;
-	readonly equals: typeof exoticEmptyEquals;
-	readonly hashCode: typeof exoticEmptyHashCode;
-	readonly defaultValue: typeof exoticEmptyDefaultValue;
-	readonly encode: typeof exoticEmptyEncode;
-	readonly encodeWithContext: typeof exoticEmptyEncodeWithContext;
-	readonly encodePartialWithContext: typeof exoticEmptyEncodePartialWithContext;
-	readonly decode: typeof exoticEmptyDecode;
-	readonly fromString: typeof exoticEmptyFromString;
-	readonly decodeWithContext: typeof exoticEmptyDecodeWithContext;
-	readonly decodePartialWithContext: typeof exoticEmptyDecodePartialWithContext;
-	readonly validateField: typeof exoticEmptyValidateField;
-	readonly validateFields: typeof exoticEmptyValidateFields;
-	readonly hasShape: typeof exoticEmptyHasShape;
-	readonly is: typeof exoticEmptyIs;
-};
+import * as ExoticEmpty from "./exotic-shapes/exotic-empty/index.js";
+export { ExoticEmpty };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class ExoticBlank {
 	#private;
@@ -3394,7 +3261,7 @@ export declare function exoticBlankDecodePartialWithContext(value: unknown, ctx:
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function exoticBlankIs(value: unknown): value is ExoticBlank;
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export interface ExoticMethods {
+interface ExoticMethods {
 	id: string;
 	describe(): string;
 	maybe?(): void;
@@ -3403,14 +3270,10 @@ export declare function exoticMethodsToString(value: ExoticMethods): string;
 export declare function exoticMethodsClone(value: ExoticMethods): ExoticMethods;
 export declare function exoticMethodsEquals(a: ExoticMethods, b: ExoticMethods): boolean;
 export declare function exoticMethodsHashCode(value: ExoticMethods): number;
-export declare const ExoticMethods: {
-	readonly toString: typeof exoticMethodsToString;
-	readonly clone: typeof exoticMethodsClone;
-	readonly equals: typeof exoticMethodsEquals;
-	readonly hashCode: typeof exoticMethodsHashCode;
-};
+import * as ExoticMethods from "./exotic-shapes/exotic-methods/index.js";
+export { ExoticMethods };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ExoticLabels = `a-${number}` | `b-${string}` | "plain" | 5;
+type ExoticLabels = `a-${number}` | `b-${string}` | "plain" | 5;
 export declare function exoticLabelsToString(value: ExoticLabels): string;
 export declare function exoticLabelsClone(value: ExoticLabels): ExoticLabels;
 export declare function exoticLabelsEquals(a: ExoticLabels, b: ExoticLabels): boolean;
@@ -3445,21 +3308,10 @@ export declare function exoticLabelsFromString(text: string, opts?: __mf_DecodeO
 export declare function exoticLabelsDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): ExoticLabels | __mf_PendingRef;
 export declare function exoticLabelsHasShape(value: unknown): boolean;
 export declare function exoticLabelsIs(value: unknown): value is ExoticLabels;
-export declare const ExoticLabels: {
-	readonly toString: typeof exoticLabelsToString;
-	readonly clone: typeof exoticLabelsClone;
-	readonly equals: typeof exoticLabelsEquals;
-	readonly hashCode: typeof exoticLabelsHashCode;
-	readonly encode: typeof exoticLabelsEncode;
-	readonly encodeWithContext: typeof exoticLabelsEncodeWithContext;
-	readonly decode: typeof exoticLabelsDecode;
-	readonly fromString: typeof exoticLabelsFromString;
-	readonly decodeWithContext: typeof exoticLabelsDecodeWithContext;
-	readonly hasShape: typeof exoticLabelsHasShape;
-	readonly is: typeof exoticLabelsIs;
-};
+import * as ExoticLabels from "./exotic-shapes/exotic-labels/index.js";
+export { ExoticLabels };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface ExoticTexts {
+interface ExoticTexts {
 	either: `a-${number}` | `b-${string}`;
 	list: `k-${number}`[];
 	mapped: Map<`m-${bigint}`, string>;
@@ -3514,25 +3366,10 @@ export declare function exoticTextsValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function exoticTextsHasShape(obj: unknown): boolean;
 export declare function exoticTextsIs(obj: unknown): obj is ExoticTexts;
-export declare const ExoticTexts: {
-	readonly toString: typeof exoticTextsToString;
-	readonly clone: typeof exoticTextsClone;
-	readonly equals: typeof exoticTextsEquals;
-	readonly hashCode: typeof exoticTextsHashCode;
-	readonly encode: typeof exoticTextsEncode;
-	readonly encodeWithContext: typeof exoticTextsEncodeWithContext;
-	readonly encodePartialWithContext: typeof exoticTextsEncodePartialWithContext;
-	readonly decode: typeof exoticTextsDecode;
-	readonly fromString: typeof exoticTextsFromString;
-	readonly decodeWithContext: typeof exoticTextsDecodeWithContext;
-	readonly decodePartialWithContext: typeof exoticTextsDecodePartialWithContext;
-	readonly validateField: typeof exoticTextsValidateField;
-	readonly validateFields: typeof exoticTextsValidateFields;
-	readonly hasShape: typeof exoticTextsHasShape;
-	readonly is: typeof exoticTextsIs;
-};
+import * as ExoticTexts from "./exotic-shapes/exotic-texts/index.js";
+export { ExoticTexts };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticKeyed {
+interface ExoticKeyed {
 	finite: Record<"a" | "b", number>;
 	counted: Record<number, string>;
 	patterned: Record<`k-${number}`, boolean>;
@@ -3587,26 +3424,10 @@ export declare function exoticKeyedValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function exoticKeyedHasShape(obj: unknown): boolean;
 export declare function exoticKeyedIs(obj: unknown): obj is ExoticKeyed;
-export declare const ExoticKeyed: {
-	readonly toString: typeof exoticKeyedToString;
-	readonly clone: typeof exoticKeyedClone;
-	readonly equals: typeof exoticKeyedEquals;
-	readonly hashCode: typeof exoticKeyedHashCode;
-	readonly defaultValue: typeof exoticKeyedDefaultValue;
-	readonly encode: typeof exoticKeyedEncode;
-	readonly encodeWithContext: typeof exoticKeyedEncodeWithContext;
-	readonly encodePartialWithContext: typeof exoticKeyedEncodePartialWithContext;
-	readonly decode: typeof exoticKeyedDecode;
-	readonly fromString: typeof exoticKeyedFromString;
-	readonly decodeWithContext: typeof exoticKeyedDecodeWithContext;
-	readonly decodePartialWithContext: typeof exoticKeyedDecodePartialWithContext;
-	readonly validateField: typeof exoticKeyedValidateField;
-	readonly validateFields: typeof exoticKeyedValidateFields;
-	readonly hasShape: typeof exoticKeyedHasShape;
-	readonly is: typeof exoticKeyedIs;
-};
+import * as ExoticKeyed from "./exotic-shapes/exotic-keyed/index.js";
+export { ExoticKeyed };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticAccessors {
+interface ExoticAccessors {
 	id: string;
 	get size(): number;
 	set size(value: number);
@@ -3661,26 +3482,10 @@ export declare function exoticAccessorsValidateFields(partial: { readonly [K in 
 }>;
 export declare function exoticAccessorsHasShape(obj: unknown): boolean;
 export declare function exoticAccessorsIs(obj: unknown): obj is ExoticAccessors;
-export declare const ExoticAccessors: {
-	readonly toString: typeof exoticAccessorsToString;
-	readonly clone: typeof exoticAccessorsClone;
-	readonly equals: typeof exoticAccessorsEquals;
-	readonly hashCode: typeof exoticAccessorsHashCode;
-	readonly defaultValue: typeof exoticAccessorsDefaultValue;
-	readonly encode: typeof exoticAccessorsEncode;
-	readonly encodeWithContext: typeof exoticAccessorsEncodeWithContext;
-	readonly encodePartialWithContext: typeof exoticAccessorsEncodePartialWithContext;
-	readonly decode: typeof exoticAccessorsDecode;
-	readonly fromString: typeof exoticAccessorsFromString;
-	readonly decodeWithContext: typeof exoticAccessorsDecodeWithContext;
-	readonly decodePartialWithContext: typeof exoticAccessorsDecodePartialWithContext;
-	readonly validateField: typeof exoticAccessorsValidateField;
-	readonly validateFields: typeof exoticAccessorsValidateFields;
-	readonly hasShape: typeof exoticAccessorsHasShape;
-	readonly is: typeof exoticAccessorsIs;
-};
+import * as ExoticAccessors from "./exotic-shapes/exotic-accessors/index.js";
+export { ExoticAccessors };
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export type ExoticMethodAlias = {
+type ExoticMethodAlias = {
 	id: string;
 	run(): string;
 };
@@ -3688,14 +3493,10 @@ export declare function exoticMethodAliasToString(value: ExoticMethodAlias): str
 export declare function exoticMethodAliasClone(value: ExoticMethodAlias): ExoticMethodAlias;
 export declare function exoticMethodAliasEquals(a: ExoticMethodAlias, b: ExoticMethodAlias): boolean;
 export declare function exoticMethodAliasHashCode(value: ExoticMethodAlias): number;
-export declare const ExoticMethodAlias: {
-	readonly toString: typeof exoticMethodAliasToString;
-	readonly clone: typeof exoticMethodAliasClone;
-	readonly equals: typeof exoticMethodAliasEquals;
-	readonly hashCode: typeof exoticMethodAliasHashCode;
-};
+import * as ExoticMethodAlias from "./exotic-shapes/exotic-method-alias/index.js";
+export { ExoticMethodAlias };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ExoticDeep {
+interface ExoticDeep {
 	objects: {
 		held: {
 			held: {
@@ -3780,24 +3581,8 @@ export declare function exoticDeepValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function exoticDeepHasShape(obj: unknown): boolean;
 export declare function exoticDeepIs(obj: unknown): obj is ExoticDeep;
-export declare const ExoticDeep: {
-	readonly toString: typeof exoticDeepToString;
-	readonly clone: typeof exoticDeepClone;
-	readonly equals: typeof exoticDeepEquals;
-	readonly hashCode: typeof exoticDeepHashCode;
-	readonly defaultValue: typeof exoticDeepDefaultValue;
-	readonly encode: typeof exoticDeepEncode;
-	readonly encodeWithContext: typeof exoticDeepEncodeWithContext;
-	readonly encodePartialWithContext: typeof exoticDeepEncodePartialWithContext;
-	readonly decode: typeof exoticDeepDecode;
-	readonly fromString: typeof exoticDeepFromString;
-	readonly decodeWithContext: typeof exoticDeepDecodeWithContext;
-	readonly decodePartialWithContext: typeof exoticDeepDecodePartialWithContext;
-	readonly validateField: typeof exoticDeepValidateField;
-	readonly validateFields: typeof exoticDeepValidateFields;
-	readonly hasShape: typeof exoticDeepHasShape;
-	readonly is: typeof exoticDeepIs;
-};
+import * as ExoticDeep from "./exotic-shapes/exotic-deep/index.js";
+export { ExoticDeep };
 
 ## Diagnostics
 
@@ -3805,115 +3590,126 @@ export declare const ExoticDeep: {
 
 ## Mapping
 
-original 0..533 -> expanded 1587..2120
-original 533..639 -> expanded 17789..17895
-original 639..740 -> expanded 23368..23469
-original 740..842 -> expanded 28957..29059
-original 842..941 -> expanded 38411..38510
-original 941..942 -> expanded 45771..45772
-original 942..1084 -> expanded 49924..50066
-original 1084..1219 -> expanded 51722..51857
-original 1219..1492 -> expanded 58198..58471
-original 1492..1754 -> expanded 76551..76813
-original 1754..1955 -> expanded 94974..95175
-original 1955..2074 -> expanded 109085..109204
-original 2074..3203 -> expanded 110720..111849
-original 3203..3204 -> expanded 142484..142485
+original 0..371 -> expanded 1587..1958
+original 378..533 -> expanded 1958..2113
+original 533..597 -> expanded 16260..16324
+original 604..639 -> expanded 16324..16359
+original 639..712 -> expanded 20988..21061
+original 719..740 -> expanded 21061..21082
+original 740..813 -> expanded 25630..25703
+original 820..842 -> expanded 25703..25725
+original 842..941 -> expanded 33615..33714
+original 941..942 -> expanded 40975..40976
+original 942..990 -> expanded 45128..45176
+original 997..1084 -> expanded 45176..45263
+original 1084..1148 -> expanded 46657..46721
+original 1155..1219 -> expanded 46721..46785
+original 1219..1283 -> expanded 52242..52306
+original 1290..1492 -> expanded 52306..52508
+original 1492..1565 -> expanded 69224..69297
+original 1572..1754 -> expanded 69297..69479
+original 1754..1827 -> expanded 86178..86251
+original 1834..1955 -> expanded 86251..86372
+original 1955..2003 -> expanded 98700..98748
+original 2010..2074 -> expanded 98748..98812
+original 2074..2147 -> expanded 100043..100116
+original 2154..3203 -> expanded 100116..101165
+original 3203..3204 -> expanded 130368..130369
 generated 0..1587 <- imports
-generated 2120..2611 <- Debug
-generated 2611..2893 <- Clone
-generated 2893..3340 <- PartialEq
-generated 3340..3908 <- Hash
-generated 3908..4099 <- Default
-generated 4099..7334 <- Encode
-generated 7334..16166 <- Decode
-generated 16166..17789 <- __convenience_const
-generated 17895..18024 <- Debug
-generated 18024..18132 <- Clone
-generated 18132..18279 <- PartialEq
-generated 18279..18385 <- Hash
-generated 18385..19394 <- Encode
-generated 19394..22432 <- Decode
-generated 22432..23368 <- __convenience_const
-generated 23469..23598 <- Debug
-generated 23598..23682 <- Clone
-generated 23682..23778 <- PartialEq
-generated 23778..23881 <- Hash
-generated 23881..23976 <- Default
-generated 23976..24796 <- Encode
-generated 24796..27925 <- Decode
-generated 27925..28957 <- __convenience_const
-generated 29059..29158 <- Debug
-generated 29158..29289 <- Clone
-generated 29289..29462 <- PartialEq
-generated 29462..29627 <- Hash
-generated 29627..29707 <- Default
-generated 29707..31728 <- Encode
-generated 31728..36854 <- Decode
-generated 36854..38411 <- __convenience_const
-generated 38510..38601 <- Debug
-generated 38601..38711 <- Clone
-generated 38711..38904 <- PartialEq
-generated 38904..39073 <- Hash
-generated 39073..39226 <- Default
-generated 39226..40645 <- Encode
-generated 40645..40974 <- Encode
-generated 40974..45771 <- Decode
-generated 45772..45883 <- Debug
-generated 45883..45991 <- Clone
-generated 45991..46108 <- PartialEq
-generated 46108..46217 <- Hash
-generated 46217..46316 <- Default
-generated 46316..47686 <- Encode
-generated 47686..49924 <- Decode
-generated 50066..50437 <- Debug
-generated 50437..50670 <- Clone
-generated 50670..51005 <- PartialEq
-generated 51005..51359 <- Hash
-generated 51359..51722 <- __convenience_const
-generated 51857..51992 <- Debug
-generated 51992..52106 <- Clone
-generated 52106..52259 <- PartialEq
-generated 52259..52369 <- Hash
-generated 52369..53684 <- Encode
-generated 53684..57216 <- Decode
-generated 57216..58198 <- __convenience_const
-generated 58471..58976 <- Debug
-generated 58976..59274 <- Clone
-generated 59274..60153 <- PartialEq
-generated 60153..61232 <- Hash
-generated 61232..64507 <- Encode
-generated 64507..75092 <- Decode
-generated 75092..76551 <- __convenience_const
-generated 76813..77295 <- Debug
-generated 77295..77610 <- Clone
-generated 77610..78070 <- PartialEq
-generated 78070..78501 <- Hash
-generated 78501..78689 <- Default
-generated 78689..81702 <- Encode
-generated 81702..93417 <- Decode
-generated 93417..94974 <- __convenience_const
-generated 95175..95544 <- Debug
-generated 95544..95766 <- Clone
-generated 95766..96247 <- PartialEq
-generated 96247..96765 <- Hash
-generated 96765..96913 <- Default
-generated 96913..99732 <- Encode
-generated 99732..107396 <- Decode
-generated 107396..109085 <- __convenience_const
-generated 109204..109528 <- Debug
-generated 109528..109715 <- Clone
-generated 109715..109993 <- PartialEq
-generated 109993..110321 <- Hash
-generated 110321..110720 <- __convenience_const
-generated 111849..112194 <- Debug
-generated 112194..112411 <- Clone
-generated 112411..112742 <- PartialEq
-generated 112742..113037 <- Hash
-generated 113037..113347 <- Default
-generated 113347..115873 <- Encode
-generated 115873..140960 <- Decode
-generated 140960..142484 <- __convenience_const
+generated 2113..2604 <- Debug
+generated 2604..2886 <- Clone
+generated 2886..3333 <- PartialEq
+generated 3333..3901 <- Hash
+generated 3901..4092 <- Default
+generated 4092..7327 <- Encode
+generated 7327..16159 <- Decode
+generated 16159..16260 <- __module
+generated 16359..16488 <- Debug
+generated 16488..16596 <- Clone
+generated 16596..16743 <- PartialEq
+generated 16743..16849 <- Hash
+generated 16849..17858 <- Encode
+generated 17858..20896 <- Decode
+generated 20896..20988 <- __module
+generated 21082..21211 <- Debug
+generated 21211..21295 <- Clone
+generated 21295..21391 <- PartialEq
+generated 21391..21494 <- Hash
+generated 21494..21589 <- Default
+generated 21589..22409 <- Encode
+generated 22409..25538 <- Decode
+generated 25538..25630 <- __module
+generated 25725..25824 <- Debug
+generated 25824..25955 <- Clone
+generated 25955..26128 <- PartialEq
+generated 26128..26293 <- Hash
+generated 26293..26373 <- Default
+generated 26373..28394 <- Encode
+generated 28394..33520 <- Decode
+generated 33520..33615 <- __module
+generated 33714..33805 <- Debug
+generated 33805..33915 <- Clone
+generated 33915..34108 <- PartialEq
+generated 34108..34277 <- Hash
+generated 34277..34430 <- Default
+generated 34430..35849 <- Encode
+generated 35849..36178 <- Encode
+generated 36178..40975 <- Decode
+generated 40976..41087 <- Debug
+generated 41087..41195 <- Clone
+generated 41195..41312 <- PartialEq
+generated 41312..41421 <- Hash
+generated 41421..41520 <- Default
+generated 41520..42890 <- Encode
+generated 42890..45128 <- Decode
+generated 45263..45634 <- Debug
+generated 45634..45867 <- Clone
+generated 45867..46202 <- PartialEq
+generated 46202..46556 <- Hash
+generated 46556..46657 <- __module
+generated 46785..46920 <- Debug
+generated 46920..47034 <- Clone
+generated 47034..47187 <- PartialEq
+generated 47187..47297 <- Hash
+generated 47297..48612 <- Encode
+generated 48612..52144 <- Decode
+generated 52144..52242 <- __module
+generated 52508..53013 <- Debug
+generated 53013..53311 <- Clone
+generated 53311..54190 <- PartialEq
+generated 54190..55269 <- Hash
+generated 55269..58544 <- Encode
+generated 58544..69129 <- Decode
+generated 69129..69224 <- __module
+generated 69479..69961 <- Debug
+generated 69961..70276 <- Clone
+generated 70276..70736 <- PartialEq
+generated 70736..71167 <- Hash
+generated 71167..71355 <- Default
+generated 71355..74368 <- Encode
+generated 74368..86083 <- Decode
+generated 86083..86178 <- __module
+generated 86372..86741 <- Debug
+generated 86741..86963 <- Clone
+generated 86963..87444 <- PartialEq
+generated 87444..87962 <- Hash
+generated 87962..88110 <- Default
+generated 88110..90929 <- Encode
+generated 90929..98593 <- Decode
+generated 98593..98700 <- __module
+generated 98812..99136 <- Debug
+generated 99136..99323 <- Clone
+generated 99323..99601 <- PartialEq
+generated 99601..99929 <- Hash
+generated 99929..100043 <- __module
+generated 101165..101510 <- Debug
+generated 101510..101727 <- Clone
+generated 101727..102058 <- PartialEq
+generated 102058..102353 <- Hash
+generated 102353..102663 <- Default
+generated 102663..105189 <- Encode
+generated 105189..130276 <- Decode
+generated 130276..130368 <- __module
 
 ## Metadata
 

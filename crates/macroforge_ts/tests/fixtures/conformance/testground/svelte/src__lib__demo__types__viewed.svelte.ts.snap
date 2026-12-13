@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Viewed {
+interface Viewed {
     durationSeconds: number | null;
     source: string | null;
 }
@@ -356,37 +356,32 @@ export function viewedFromFormData(formData: FormData): Exit.Exit<Viewed, Array<
     return toExit(viewedDecode(obj));
 }
 
-export const Viewed: {
-  readonly defaultValue: typeof viewedDefaultValue;
-  readonly encode: typeof viewedEncode;
-  readonly encodeWithContext: typeof viewedEncodeWithContext;
-  readonly encodePartialWithContext: typeof viewedEncodePartialWithContext;
-  readonly decode: typeof viewedDecode;
-  readonly fromString: typeof viewedFromString;
-  readonly decodeWithContext: typeof viewedDecodeWithContext;
-  readonly decodePartialWithContext: typeof viewedDecodePartialWithContext;
-  readonly validateField: typeof viewedValidateField;
-  readonly validateFields: typeof viewedValidateFields;
-  readonly hasShape: typeof viewedHasShape;
-  readonly is: typeof viewedIs;
-  readonly createForm: typeof viewedCreateForm;
-  readonly fromFormData: typeof viewedFromFormData;
-} = {
-  defaultValue: viewedDefaultValue,
-  encode: viewedEncode,
-  encodeWithContext: viewedEncodeWithContext,
-  encodePartialWithContext: viewedEncodePartialWithContext,
-  decode: viewedDecode,
-  fromString: viewedFromString,
-  decodeWithContext: viewedDecodeWithContext,
-  decodePartialWithContext: viewedDecodePartialWithContext,
-  validateField: viewedValidateField,
-  validateFields: viewedValidateFields,
-  hasShape: viewedHasShape,
-  is: viewedIs,
-  createForm: viewedCreateForm,
-  fromFormData: viewedFromFormData
-};
+import * as Viewed from "./viewed.svelte/viewed/index.js";
+export { Viewed };
+
+## Module viewed.svelte/viewed/index.ts
+
+export type { Viewed as Type } from "../../viewed.svelte.js";
+export {
+  viewedDefaultValue as defaultValue,
+  viewedEncode as encode,
+  viewedEncodeWithContext as encodeWithContext,
+  viewedEncodePartialWithContext as encodePartialWithContext,
+  viewedDecode as decode,
+  viewedFromString as fromString,
+  viewedDecodeWithContext as decodeWithContext,
+  viewedDecodePartialWithContext as decodePartialWithContext,
+  viewedValidateField as validateField,
+  viewedValidateFields as validateFields,
+  viewedHasShape as hasShape,
+  viewedIs as is,
+  viewedCreateForm as createForm,
+  viewedFromFormData as fromFormData
+} from "../../viewed.svelte.js";
+
+## Module viewed.svelte/index.ts
+
+export { Viewed } from "../viewed.svelte.js";
 
 ## DTS
 
@@ -395,7 +390,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Viewed {
+interface Viewed {
 	durationSeconds: number | null;
 	source: string | null;
 }
@@ -479,22 +474,8 @@ export declare function viewedFromFormData(formData: FormData): Exit.Exit<Viewed
 	field: string;
 	message: string;
 }>>;
-export declare const Viewed: {
-	readonly defaultValue: typeof viewedDefaultValue;
-	readonly encode: typeof viewedEncode;
-	readonly encodeWithContext: typeof viewedEncodeWithContext;
-	readonly encodePartialWithContext: typeof viewedEncodePartialWithContext;
-	readonly decode: typeof viewedDecode;
-	readonly fromString: typeof viewedFromString;
-	readonly decodeWithContext: typeof viewedDecodeWithContext;
-	readonly decodePartialWithContext: typeof viewedDecodePartialWithContext;
-	readonly validateField: typeof viewedValidateField;
-	readonly validateFields: typeof viewedValidateFields;
-	readonly hasShape: typeof viewedHasShape;
-	readonly is: typeof viewedIs;
-	readonly createForm: typeof viewedCreateForm;
-	readonly fromFormData: typeof viewedFromFormData;
-};
+import * as Viewed from "./viewed.svelte/viewed/index.js";
+export { Viewed };
 
 ## Diagnostics
 
@@ -503,14 +484,15 @@ export declare const Viewed: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..198 -> expanded 904..995
-original 198..199 -> expanded 16396..16397
+original 107..108 -> expanded 904..905
+original 115..198 -> expanded 905..988
+original 198..199 -> expanded 15176..15177
 generated 0..846 <- imports
-generated 995..1118 <- Default
-generated 1118..3620 <- Encode
-generated 3620..10330 <- Decode
-generated 10330..15104 <- Gigaform
-generated 15104..16396 <- __convenience_const
+generated 988..1111 <- Default
+generated 1111..3613 <- Encode
+generated 3613..10323 <- Decode
+generated 10323..15097 <- Gigaform
+generated 15097..15176 <- __module
 
 ## Metadata
 

@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface DataPath {
+interface DataPath {
     path: Array<string>;
     formatter: string | null;
 }
@@ -379,37 +379,32 @@ export function dataPathFromFormData(formData: FormData): Exit.Exit<DataPath, Ar
     return toExit(dataPathDecode(obj));
 }
 
-export const DataPath: {
-  readonly defaultValue: typeof dataPathDefaultValue;
-  readonly encode: typeof dataPathEncode;
-  readonly encodeWithContext: typeof dataPathEncodeWithContext;
-  readonly encodePartialWithContext: typeof dataPathEncodePartialWithContext;
-  readonly decode: typeof dataPathDecode;
-  readonly fromString: typeof dataPathFromString;
-  readonly decodeWithContext: typeof dataPathDecodeWithContext;
-  readonly decodePartialWithContext: typeof dataPathDecodePartialWithContext;
-  readonly validateField: typeof dataPathValidateField;
-  readonly validateFields: typeof dataPathValidateFields;
-  readonly hasShape: typeof dataPathHasShape;
-  readonly is: typeof dataPathIs;
-  readonly createForm: typeof dataPathCreateForm;
-  readonly fromFormData: typeof dataPathFromFormData;
-} = {
-  defaultValue: dataPathDefaultValue,
-  encode: dataPathEncode,
-  encodeWithContext: dataPathEncodeWithContext,
-  encodePartialWithContext: dataPathEncodePartialWithContext,
-  decode: dataPathDecode,
-  fromString: dataPathFromString,
-  decodeWithContext: dataPathDecodeWithContext,
-  decodePartialWithContext: dataPathDecodePartialWithContext,
-  validateField: dataPathValidateField,
-  validateFields: dataPathValidateFields,
-  hasShape: dataPathHasShape,
-  is: dataPathIs,
-  createForm: dataPathCreateForm,
-  fromFormData: dataPathFromFormData
-};
+import * as DataPath from "./data-path.svelte/data-path/index.js";
+export { DataPath };
+
+## Module data-path.svelte/data-path/index.ts
+
+export type { DataPath as Type } from "../../data-path.svelte.js";
+export {
+  dataPathDefaultValue as defaultValue,
+  dataPathEncode as encode,
+  dataPathEncodeWithContext as encodeWithContext,
+  dataPathEncodePartialWithContext as encodePartialWithContext,
+  dataPathDecode as decode,
+  dataPathFromString as fromString,
+  dataPathDecodeWithContext as decodeWithContext,
+  dataPathDecodePartialWithContext as decodePartialWithContext,
+  dataPathValidateField as validateField,
+  dataPathValidateFields as validateFields,
+  dataPathHasShape as hasShape,
+  dataPathIs as is,
+  dataPathCreateForm as createForm,
+  dataPathFromFormData as fromFormData
+} from "../../data-path.svelte.js";
+
+## Module data-path.svelte/index.ts
+
+export { DataPath } from "../data-path.svelte.js";
 
 ## DTS
 
@@ -418,7 +413,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface DataPath {
+interface DataPath {
 	path: Array<string>;
 	formatter: string | null;
 }
@@ -502,22 +497,8 @@ export declare function dataPathFromFormData(formData: FormData): Exit.Exit<Data
 	field: string;
 	message: string;
 }>>;
-export declare const DataPath: {
-	readonly defaultValue: typeof dataPathDefaultValue;
-	readonly encode: typeof dataPathEncode;
-	readonly encodeWithContext: typeof dataPathEncodeWithContext;
-	readonly encodePartialWithContext: typeof dataPathEncodePartialWithContext;
-	readonly decode: typeof dataPathDecode;
-	readonly fromString: typeof dataPathFromString;
-	readonly decodeWithContext: typeof dataPathDecodeWithContext;
-	readonly decodePartialWithContext: typeof dataPathDecodePartialWithContext;
-	readonly validateField: typeof dataPathValidateField;
-	readonly validateFields: typeof dataPathValidateFields;
-	readonly hasShape: typeof dataPathHasShape;
-	readonly is: typeof dataPathIs;
-	readonly createForm: typeof dataPathCreateForm;
-	readonly fromFormData: typeof dataPathFromFormData;
-};
+import * as DataPath from "./data-path.svelte/data-path/index.js";
+export { DataPath };
 
 ## Diagnostics
 
@@ -526,14 +507,15 @@ export declare const DataPath: {
 ## Mapping
 
 original 0..58 -> expanded 936..994
-original 107..192 -> expanded 994..1079
-original 192..193 -> expanded 17483..17484
+original 107..108 -> expanded 994..995
+original 115..192 -> expanded 995..1072
+original 192..193 -> expanded 16215..16216
 generated 0..936 <- imports
-generated 1079..1196 <- Default
-generated 1196..3696 <- Encode
-generated 3696..11062 <- Decode
-generated 11062..16133 <- Gigaform
-generated 16133..17483 <- __convenience_const
+generated 1072..1189 <- Default
+generated 1189..3689 <- Encode
+generated 3689..11055 <- Decode
+generated 11055..16126 <- Gigaform
+generated 16126..16215 <- __module
 
 ## Metadata
 

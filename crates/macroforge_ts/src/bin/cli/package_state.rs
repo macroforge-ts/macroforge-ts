@@ -174,6 +174,8 @@ pub(crate) struct PackageState {
     /// publish a module with its generated runtime missing.
     #[serde(default)]
     pub(crate) expanded_entries: Vec<String>,
+    /// Reused along with each unchanged expanded source.
+    pub(crate) generated_modules: BTreeMap<String, Vec<macroforge_ts::GeneratedModule>>,
 }
 
 impl PackageState {

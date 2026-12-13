@@ -41,7 +41,7 @@ import type { Site } from './site.svelte';
 import type { TaxRate } from './tax-rate.svelte';
 
 
-export interface Lead {
+interface Lead {
     
     id: string;
     
@@ -2387,37 +2387,32 @@ export function leadFromFormData(formData: FormData): Exit.Exit<Lead, Array<{ fi
     return toExit(leadDecode(obj));
 }
 
-export const Lead: {
-  readonly defaultValue: typeof leadDefaultValue;
-  readonly encode: typeof leadEncode;
-  readonly encodeWithContext: typeof leadEncodeWithContext;
-  readonly encodePartialWithContext: typeof leadEncodePartialWithContext;
-  readonly decode: typeof leadDecode;
-  readonly fromString: typeof leadFromString;
-  readonly decodeWithContext: typeof leadDecodeWithContext;
-  readonly decodePartialWithContext: typeof leadDecodePartialWithContext;
-  readonly validateField: typeof leadValidateField;
-  readonly validateFields: typeof leadValidateFields;
-  readonly hasShape: typeof leadHasShape;
-  readonly is: typeof leadIs;
-  readonly createForm: typeof leadCreateForm;
-  readonly fromFormData: typeof leadFromFormData;
-} = {
-  defaultValue: leadDefaultValue,
-  encode: leadEncode,
-  encodeWithContext: leadEncodeWithContext,
-  encodePartialWithContext: leadEncodePartialWithContext,
-  decode: leadDecode,
-  fromString: leadFromString,
-  decodeWithContext: leadDecodeWithContext,
-  decodePartialWithContext: leadDecodePartialWithContext,
-  validateField: leadValidateField,
-  validateFields: leadValidateFields,
-  hasShape: leadHasShape,
-  is: leadIs,
-  createForm: leadCreateForm,
-  fromFormData: leadFromFormData
-};
+import * as Lead from "./lead.svelte/lead/index.js";
+export { Lead };
+
+## Module lead.svelte/lead/index.ts
+
+export type { Lead as Type } from "../../lead.svelte.js";
+export {
+  leadDefaultValue as defaultValue,
+  leadEncode as encode,
+  leadEncodeWithContext as encodeWithContext,
+  leadEncodePartialWithContext as encodePartialWithContext,
+  leadDecode as decode,
+  leadFromString as fromString,
+  leadDecodeWithContext as decodeWithContext,
+  leadDecodePartialWithContext as decodePartialWithContext,
+  leadValidateField as validateField,
+  leadValidateFields as validateFields,
+  leadHasShape as hasShape,
+  leadIs as is,
+  leadCreateForm as createForm,
+  leadFromFormData as fromFormData
+} from "../../lead.svelte.js";
+
+## Module lead.svelte/index.ts
+
+export { Lead } from "../lead.svelte.js";
 
 ## DTS
 
@@ -2436,7 +2431,7 @@ import type { Represents } from "./represents.svelte";
 import type { Sector } from "./sector.svelte";
 import type { Site } from "./site.svelte";
 import type { TaxRate } from "./tax-rate.svelte";
-export interface Lead {
+interface Lead {
 	id: string;
 	number: number | null;
 	accepted: boolean;
@@ -2640,22 +2635,8 @@ export declare function leadFromFormData(formData: FormData): Exit.Exit<Lead, Ar
 	field: string;
 	message: string;
 }>>;
-export declare const Lead: {
-	readonly defaultValue: typeof leadDefaultValue;
-	readonly encode: typeof leadEncode;
-	readonly encodeWithContext: typeof leadEncodeWithContext;
-	readonly encodePartialWithContext: typeof leadEncodePartialWithContext;
-	readonly decode: typeof leadDecode;
-	readonly fromString: typeof leadFromString;
-	readonly decodeWithContext: typeof leadDecodeWithContext;
-	readonly decodePartialWithContext: typeof leadDecodePartialWithContext;
-	readonly validateField: typeof leadValidateField;
-	readonly validateFields: typeof leadValidateFields;
-	readonly hasShape: typeof leadHasShape;
-	readonly is: typeof leadIs;
-	readonly createForm: typeof leadCreateForm;
-	readonly fromFormData: typeof leadFromFormData;
-};
+import * as Lead from "./lead.svelte/lead/index.js";
+export { Lead };
 
 ## Diagnostics
 
@@ -2664,56 +2645,57 @@ export declare const Lead: {
 ## Mapping
 
 original 0..572 -> expanded 1915..2487
-original 621..650 -> expanded 2487..2516
-original 678..699 -> expanded 2516..2537
-original 727..759 -> expanded 2537..2569
-original 787..815 -> expanded 2569..2597
-original 883..913 -> expanded 2597..2627
-original 1106..1111 -> expanded 2627..2632
-original 1136..1165 -> expanded 2632..2661
-original 1214..1247 -> expanded 2661..2694
-original 1298..1333 -> expanded 2694..2729
-original 1397..1421 -> expanded 2729..2753
-original 1718..1723 -> expanded 2753..2758
-original 1746..1773 -> expanded 2758..2785
-original 1816..1821 -> expanded 2785..2790
-original 1862..1887 -> expanded 2790..2815
-original 1939..1976 -> expanded 2815..2852
-original 2004..2009 -> expanded 2852..2857
-original 2042..2071 -> expanded 2857..2886
-original 2118..2146 -> expanded 2886..2914
-original 2174..2209 -> expanded 2914..2949
-original 2309..2354 -> expanded 2949..2994
-original 2535..2540 -> expanded 2994..2999
-original 2570..2595 -> expanded 2999..3024
-original 2727..2759 -> expanded 3024..3056
-original 2812..2849 -> expanded 3056..3093
-original 2897..2920 -> expanded 3093..3116
-original 2991..3027 -> expanded 3116..3152
-original 3076..3081 -> expanded 3152..3157
-original 3100..3130 -> expanded 3157..3187
-original 3175..3180 -> expanded 3187..3192
-original 3221..3244 -> expanded 3192..3215
-original 3295..3326 -> expanded 3215..3246
-original 3374..3402 -> expanded 3246..3274
-original 3491..3536 -> expanded 3274..3319
-original 3564..3595 -> expanded 3319..3350
-original 3667..3672 -> expanded 3350..3355
-original 3713..3743 -> expanded 3355..3385
-original 3810..3815 -> expanded 3385..3390
-original 3856..3882 -> expanded 3390..3416
-original 3931..3962 -> expanded 3416..3447
-original 4035..4040 -> expanded 3447..3452
-original 4081..4112 -> expanded 3452..3483
-original 4153..4183 -> expanded 3483..3513
-original 4243..4288 -> expanded 3513..3558
-original 4288..4289 -> expanded 102809..102810
+original 621..622 -> expanded 2487..2488
+original 629..650 -> expanded 2488..2509
+original 678..699 -> expanded 2509..2530
+original 727..759 -> expanded 2530..2562
+original 787..815 -> expanded 2562..2590
+original 883..913 -> expanded 2590..2620
+original 1106..1111 -> expanded 2620..2625
+original 1136..1165 -> expanded 2625..2654
+original 1214..1247 -> expanded 2654..2687
+original 1298..1333 -> expanded 2687..2722
+original 1397..1421 -> expanded 2722..2746
+original 1718..1723 -> expanded 2746..2751
+original 1746..1773 -> expanded 2751..2778
+original 1816..1821 -> expanded 2778..2783
+original 1862..1887 -> expanded 2783..2808
+original 1939..1976 -> expanded 2808..2845
+original 2004..2009 -> expanded 2845..2850
+original 2042..2071 -> expanded 2850..2879
+original 2118..2146 -> expanded 2879..2907
+original 2174..2209 -> expanded 2907..2942
+original 2309..2354 -> expanded 2942..2987
+original 2535..2540 -> expanded 2987..2992
+original 2570..2595 -> expanded 2992..3017
+original 2727..2759 -> expanded 3017..3049
+original 2812..2849 -> expanded 3049..3086
+original 2897..2920 -> expanded 3086..3109
+original 2991..3027 -> expanded 3109..3145
+original 3076..3081 -> expanded 3145..3150
+original 3100..3130 -> expanded 3150..3180
+original 3175..3180 -> expanded 3180..3185
+original 3221..3244 -> expanded 3185..3208
+original 3295..3326 -> expanded 3208..3239
+original 3374..3402 -> expanded 3239..3267
+original 3491..3536 -> expanded 3267..3312
+original 3564..3595 -> expanded 3312..3343
+original 3667..3672 -> expanded 3343..3348
+original 3713..3743 -> expanded 3348..3378
+original 3810..3815 -> expanded 3378..3383
+original 3856..3882 -> expanded 3383..3409
+original 3931..3962 -> expanded 3409..3440
+original 4035..4040 -> expanded 3440..3445
+original 4081..4112 -> expanded 3445..3476
+original 4153..4183 -> expanded 3476..3506
+original 4243..4288 -> expanded 3506..3551
+original 4288..4289 -> expanded 101639..101640
 generated 0..1915 <- imports
-generated 3558..4420 <- Default
-generated 4420..14553 <- Encode
-generated 14553..53554 <- Decode
-generated 53554..101575 <- Gigaform
-generated 101575..102809 <- __convenience_const
+generated 3551..4413 <- Default
+generated 4413..14546 <- Encode
+generated 14546..53547 <- Decode
+generated 53547..101568 <- Gigaform
+generated 101568..101639 <- __module
 
 ## Metadata
 

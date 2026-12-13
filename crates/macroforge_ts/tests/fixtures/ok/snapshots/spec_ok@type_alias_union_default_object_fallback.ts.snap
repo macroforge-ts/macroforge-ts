@@ -14,7 +14,7 @@ true
 
 ## Output
 
-export type Status = { kind: 'Active'; data: string } | { kind: 'Inactive'; reason: string };
+type Status = { kind: 'Active'; data: string } | { kind: 'Inactive'; reason: string };
 
 export function statusDefaultValue(): Status {
     return ({
@@ -23,15 +23,23 @@ export function statusDefaultValue(): Status {
 });
 }
 
-export const Status: {
-  readonly defaultValue: typeof statusDefaultValue;
-} = {
-  defaultValue: statusDefaultValue
-};
+import * as Status from "./type_alias_union_default_object_fallback/status/index.js";
+export { Status };
+
+## Module type_alias_union_default_object_fallback/status/index.ts
+
+export type { Status as Type } from "../../type_alias_union_default_object_fallback.js";
+export {
+  statusDefaultValue as defaultValue
+} from "../../type_alias_union_default_object_fallback.js";
+
+## Module type_alias_union_default_object_fallback/index.ts
+
+export { Status } from "../type_alias_union_default_object_fallback.js";
 
 ## DTS
 
-export type Status = {
+type Status = {
 	kind: "Active";
 	data: string;
 } | {
@@ -39,9 +47,8 @@ export type Status = {
 	reason: string;
 };
 export declare function statusDefaultValue(): Status;
-export declare const Status: {
-	readonly defaultValue: typeof statusDefaultValue;
-};
+import * as Status from "./type_alias_union_default_object_fallback/status/index.js";
+export { Status };
 
 ## Diagnostics
 
@@ -49,10 +56,11 @@ export declare const Status: {
 
 ## Mapping
 
-original 23..117 -> expanded 0..94
-original 117..118 -> expanded 309..310
-generated 94..189 <- Default
-generated 189..309 <- __convenience_const
+original 23..24 -> expanded 0..1
+original 31..117 -> expanded 1..87
+original 117..118 -> expanded 288..289
+generated 87..182 <- Default
+generated 182..288 <- __module
 
 ## Metadata
 

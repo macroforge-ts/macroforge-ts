@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Sets up test fixtures that can't be committed to git (node_modules directories).
- * Run this before tests with `npm run pretest`.
+ * `deno task test` runs this through `deno task pretest`.
  */
 
 const fs = require('fs');

@@ -265,10 +265,11 @@ export interface Item { id: string; }
 interface Entry { name: string; }
 const entry: Entry = { name: 'x' };
 </script>
-<p>{entry.name}</p>`;
+<p>{Entry.toString(entry)}</p>`;
         const processed = await preprocess(source, [macroforgePreprocess()], {
             filename: 'Both.svelte'
         });
+        assert.doesNotMatch(processed.code, /Both\.svelte\/.*index\.js/);
         compile(processed.code, { filename: 'Both.svelte' });
     });
 

@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type Sector = /** @default */ 'Residential' | 'Commercial';
+type Sector = /** @default */ 'Residential' | 'Commercial';
 
 export function sectorDefaultValue(): Sector {
     return "Residential";
@@ -217,36 +217,35 @@ export function sectorFromFormData(formData: FormData): Exit.Exit<Sector, Array<
     return toExit(sectorDecode(obj));
 }
 
-export const Sector: {
-  readonly defaultValue: typeof sectorDefaultValue;
-  readonly encode: typeof sectorEncode;
-  readonly encodeWithContext: typeof sectorEncodeWithContext;
-  readonly decode: typeof sectorDecode;
-  readonly decodeWithContext: typeof sectorDecodeWithContext;
-  readonly hasShape: typeof sectorHasShape;
-  readonly is: typeof sectorIs;
-  readonly fromString: typeof sectorFromString;
-  readonly createForm: typeof sectorCreateForm;
-  readonly fromFormData: typeof sectorFromFormData;
-} = {
-  defaultValue: sectorDefaultValue,
-  encode: sectorEncode,
-  encodeWithContext: sectorEncodeWithContext,
-  decode: sectorDecode,
-  decodeWithContext: sectorDecodeWithContext,
-  hasShape: sectorHasShape,
-  is: sectorIs,
-  fromString: sectorFromString,
-  createForm: sectorCreateForm,
-  fromFormData: sectorFromFormData
-};
+import * as Sector from "./sector.svelte/sector/index.js";
+export { Sector };
+
+## Module sector.svelte/sector/index.ts
+
+export type { Sector as Type } from "../../sector.svelte.js";
+export {
+  sectorDefaultValue as defaultValue,
+  sectorEncode as encode,
+  sectorEncodeWithContext as encodeWithContext,
+  sectorDecode as decode,
+  sectorDecodeWithContext as decodeWithContext,
+  sectorHasShape as hasShape,
+  sectorIs as is,
+  sectorFromString as fromString,
+  sectorCreateForm as createForm,
+  sectorFromFormData as fromFormData
+} from "../../sector.svelte.js";
+
+## Module sector.svelte/index.ts
+
+export { Sector } from "../sector.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type Sector = "Residential" | "Commercial";
+type Sector = "Residential" | "Commercial";
 export declare function sectorDefaultValue(): Sector;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function sectorEncode(value: Sector, keepMetadata?: boolean): string;
@@ -333,18 +332,8 @@ export declare function sectorFromFormData(formData: FormData): Exit.Exit<Sector
 	field: string;
 	message: string;
 }>>;
-export declare const Sector: {
-	readonly defaultValue: typeof sectorDefaultValue;
-	readonly encode: typeof sectorEncode;
-	readonly encodeWithContext: typeof sectorEncodeWithContext;
-	readonly decode: typeof sectorDecode;
-	readonly decodeWithContext: typeof sectorDecodeWithContext;
-	readonly hasShape: typeof sectorHasShape;
-	readonly is: typeof sectorIs;
-	readonly fromString: typeof sectorFromString;
-	readonly createForm: typeof sectorCreateForm;
-	readonly fromFormData: typeof sectorFromFormData;
-};
+import * as Sector from "./sector.svelte/sector/index.js";
+export { Sector };
 
 ## Diagnostics
 
@@ -353,14 +342,15 @@ export declare const Sector: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..174 -> expanded 769..836
-original 174..175 -> expanded 9420..9421
+original 107..108 -> expanded 769..770
+original 115..174 -> expanded 770..829
+original 174..175 -> expanded 8660..8661
 generated 0..711 <- imports
-generated 836..912 <- Default
-generated 912..2197 <- Encode
-generated 2197..4274 <- Decode
-generated 4274..8588 <- Gigaform
-generated 8588..9420 <- __convenience_const
+generated 829..905 <- Default
+generated 905..2190 <- Encode
+generated 2190..4267 <- Decode
+generated 4267..8581 <- Gigaform
+generated 8581..8660 <- __module
 
 ## Metadata
 

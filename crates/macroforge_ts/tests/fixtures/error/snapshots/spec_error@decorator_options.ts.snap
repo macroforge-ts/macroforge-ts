@@ -41,7 +41,7 @@ import { structuralDebug as __mf_structuralDebug, debuggedWithin as __mf_debugge
 import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, encodeSelection as __mf_encodeSelection, encodedAs as __mf_encodedAs, encodedReference as __mf_encodedReference, EncodeContext as __mf_EncodeContext, fieldRequirement as __mf_fieldRequirement } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 
-export interface Options {
+interface Options {
     
     misspelled: string;
     
@@ -155,25 +155,12 @@ export function optionsCompare(a: Options, b: Options): number {
     });
 }
 
-export const Options: {
-  readonly toString: typeof optionsToString;
-  readonly clone: typeof optionsClone;
-  readonly equals: typeof optionsEquals;
-  readonly hashCode: typeof optionsHashCode;
-  readonly partialCompare: typeof optionsPartialCompare;
-  readonly compare: typeof optionsCompare;
-} = {
-  toString: optionsToString,
-  clone: optionsClone,
-  equals: optionsEquals,
-  hashCode: optionsHashCode,
-  partialCompare: optionsPartialCompare,
-  compare: optionsCompare
-};
+import * as Options from "./decorator_options/options/index.js";
+export { Options };
 
 
 /** @endec({ tagg: "kind", renameAll: "snake_case" }) */
-export interface Container {
+interface Container {
     id: string;
 }
 
@@ -220,23 +207,40 @@ function containerEncodeFields(value: Container, _ctx: __mf_EncodeContext, resul
     }
 }
 
-export const Container: {
-  readonly toString: typeof containerToString;
-  readonly encode: typeof containerEncode;
-  readonly encodeWithContext: typeof containerEncodeWithContext;
-  readonly encodePartialWithContext: typeof containerEncodePartialWithContext;
-} = {
-  toString: containerToString,
-  encode: containerEncode,
-  encodeWithContext: containerEncodeWithContext,
-  encodePartialWithContext: containerEncodePartialWithContext
-};
+import * as Container from "./decorator_options/container/index.js";
+export { Container };
+
+## Module decorator_options/options/index.ts
+
+export type { Options as Type } from "../../decorator_options.js";
+export {
+  optionsToString as toString,
+  optionsClone as clone,
+  optionsEquals as equals,
+  optionsHashCode as hashCode,
+  optionsPartialCompare as partialCompare,
+  optionsCompare as compare
+} from "../../decorator_options.js";
+
+## Module decorator_options/container/index.ts
+
+export type { Container as Type } from "../../decorator_options.js";
+export {
+  containerToString as toString,
+  containerEncode as encode,
+  containerEncodeWithContext as encodeWithContext,
+  containerEncodePartialWithContext as encodePartialWithContext
+} from "../../decorator_options.js";
+
+## Module decorator_options/index.ts
+
+export { Options, Container } from "../decorator_options.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
-export interface Options {
+interface Options {
 	misspelled: string;
 	unknown: string;
 	ordered: string;
@@ -255,16 +259,10 @@ export declare function optionsEquals(a: Options, b: Options): boolean;
 export declare function optionsHashCode(value: Options): number;
 export declare function optionsPartialCompare(a: Options, b: Options): number | null;
 export declare function optionsCompare(a: Options, b: Options): number;
-export declare const Options: {
-	readonly toString: typeof optionsToString;
-	readonly clone: typeof optionsClone;
-	readonly equals: typeof optionsEquals;
-	readonly hashCode: typeof optionsHashCode;
-	readonly partialCompare: typeof optionsPartialCompare;
-	readonly compare: typeof optionsCompare;
-};
+import * as Options from "./decorator_options/options/index.js";
+export { Options };
 /** @endec({ tagg: "kind", renameAll: "snake_case" }) */
-export interface Container {
+interface Container {
 	id: string;
 }
 export declare function containerToString(value: Container): string;
@@ -274,12 +272,8 @@ export declare function containerEncode(value: Container, keepMetadata?: boolean
 export declare function containerEncodeWithContext(value: Container, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function containerEncodePartialWithContext(value: Partial<Container>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof Container>): Record<string, unknown>;
-export declare const Container: {
-	readonly toString: typeof containerToString;
-	readonly encode: typeof containerEncode;
-	readonly encodeWithContext: typeof containerEncodeWithContext;
-	readonly encodePartialWithContext: typeof containerEncodePartialWithContext;
-};
+import * as Container from "./decorator_options/container/index.js";
+export { Container };
 
 ## Diagnostics
 
@@ -292,29 +286,31 @@ Error [5..73]: @default(1, 2) writes several values, and a default is one; write
 
 ## Mapping
 
-original 75..107 -> expanded 890..922
-original 135..164 -> expanded 922..951
-original 199..225 -> expanded 951..977
-original 253..279 -> expanded 977..1003
-original 306..332 -> expanded 1003..1029
-original 353..377 -> expanded 1029..1053
-original 432..456 -> expanded 1053..1077
-original 474..500 -> expanded 1077..1103
-original 536..577 -> expanded 1103..1144
-original 577..579 -> expanded 5897..5899
-original 608..712 -> expanded 5899..6003
-original 712..713 -> expanded 8833..8834
+original 75..76 -> expanded 890..891
+original 83..107 -> expanded 891..915
+original 135..164 -> expanded 915..944
+original 199..225 -> expanded 944..970
+original 253..279 -> expanded 970..996
+original 306..332 -> expanded 996..1022
+original 353..377 -> expanded 1022..1046
+original 432..456 -> expanded 1046..1070
+original 474..500 -> expanded 1070..1096
+original 536..577 -> expanded 1096..1137
+original 577..579 -> expanded 5499..5501
+original 608..666 -> expanded 5501..5559
+original 673..712 -> expanded 5559..5598
+original 712..713 -> expanded 8081..8082
 generated 0..890 <- imports
-generated 1144..1733 <- Debug
-generated 1733..2064 <- Clone
-generated 2064..2668 <- PartialEq
-generated 2668..3674 <- Hash
-generated 3674..4559 <- PartialOrd
-generated 4559..5420 <- Ord
-generated 5420..5897 <- __convenience_const
-generated 6003..6258 <- Debug
-generated 6258..8394 <- Encode
-generated 8394..8833 <- __convenience_const
+generated 1137..1726 <- Debug
+generated 1726..2057 <- Clone
+generated 2057..2661 <- PartialEq
+generated 2661..3667 <- Hash
+generated 3667..4552 <- PartialOrd
+generated 4552..5413 <- Ord
+generated 5413..5499 <- __module
+generated 5598..5853 <- Debug
+generated 5853..7989 <- Encode
+generated 7989..8081 <- __module
 
 ## Metadata
 

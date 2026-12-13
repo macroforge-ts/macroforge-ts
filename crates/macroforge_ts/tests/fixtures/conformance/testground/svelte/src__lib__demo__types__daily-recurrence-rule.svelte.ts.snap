@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface DailyRecurrenceRule {
+interface DailyRecurrenceRule {
     quantityOfDays: number;
 }
 
@@ -295,37 +295,32 @@ export function dailyRecurrenceRuleFromFormData(formData: FormData): Exit.Exit<D
     return toExit(dailyRecurrenceRuleDecode(obj));
 }
 
-export const DailyRecurrenceRule: {
-  readonly defaultValue: typeof dailyRecurrenceRuleDefaultValue;
-  readonly encode: typeof dailyRecurrenceRuleEncode;
-  readonly encodeWithContext: typeof dailyRecurrenceRuleEncodeWithContext;
-  readonly encodePartialWithContext: typeof dailyRecurrenceRuleEncodePartialWithContext;
-  readonly decode: typeof dailyRecurrenceRuleDecode;
-  readonly fromString: typeof dailyRecurrenceRuleFromString;
-  readonly decodeWithContext: typeof dailyRecurrenceRuleDecodeWithContext;
-  readonly decodePartialWithContext: typeof dailyRecurrenceRuleDecodePartialWithContext;
-  readonly validateField: typeof dailyRecurrenceRuleValidateField;
-  readonly validateFields: typeof dailyRecurrenceRuleValidateFields;
-  readonly hasShape: typeof dailyRecurrenceRuleHasShape;
-  readonly is: typeof dailyRecurrenceRuleIs;
-  readonly createForm: typeof dailyRecurrenceRuleCreateForm;
-  readonly fromFormData: typeof dailyRecurrenceRuleFromFormData;
-} = {
-  defaultValue: dailyRecurrenceRuleDefaultValue,
-  encode: dailyRecurrenceRuleEncode,
-  encodeWithContext: dailyRecurrenceRuleEncodeWithContext,
-  encodePartialWithContext: dailyRecurrenceRuleEncodePartialWithContext,
-  decode: dailyRecurrenceRuleDecode,
-  fromString: dailyRecurrenceRuleFromString,
-  decodeWithContext: dailyRecurrenceRuleDecodeWithContext,
-  decodePartialWithContext: dailyRecurrenceRuleDecodePartialWithContext,
-  validateField: dailyRecurrenceRuleValidateField,
-  validateFields: dailyRecurrenceRuleValidateFields,
-  hasShape: dailyRecurrenceRuleHasShape,
-  is: dailyRecurrenceRuleIs,
-  createForm: dailyRecurrenceRuleCreateForm,
-  fromFormData: dailyRecurrenceRuleFromFormData
-};
+import * as DailyRecurrenceRule from "./daily-recurrence-rule.svelte/daily-recurrence-rule/index.js";
+export { DailyRecurrenceRule };
+
+## Module daily-recurrence-rule.svelte/daily-recurrence-rule/index.ts
+
+export type { DailyRecurrenceRule as Type } from "../../daily-recurrence-rule.svelte.js";
+export {
+  dailyRecurrenceRuleDefaultValue as defaultValue,
+  dailyRecurrenceRuleEncode as encode,
+  dailyRecurrenceRuleEncodeWithContext as encodeWithContext,
+  dailyRecurrenceRuleEncodePartialWithContext as encodePartialWithContext,
+  dailyRecurrenceRuleDecode as decode,
+  dailyRecurrenceRuleFromString as fromString,
+  dailyRecurrenceRuleDecodeWithContext as decodeWithContext,
+  dailyRecurrenceRuleDecodePartialWithContext as decodePartialWithContext,
+  dailyRecurrenceRuleValidateField as validateField,
+  dailyRecurrenceRuleValidateFields as validateFields,
+  dailyRecurrenceRuleHasShape as hasShape,
+  dailyRecurrenceRuleIs as is,
+  dailyRecurrenceRuleCreateForm as createForm,
+  dailyRecurrenceRuleFromFormData as fromFormData
+} from "../../daily-recurrence-rule.svelte.js";
+
+## Module daily-recurrence-rule.svelte/index.ts
+
+export { DailyRecurrenceRule } from "../daily-recurrence-rule.svelte.js";
 
 ## DTS
 
@@ -334,7 +329,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface DailyRecurrenceRule {
+interface DailyRecurrenceRule {
 	quantityOfDays: number;
 }
 export declare function dailyRecurrenceRuleDefaultValue(): DailyRecurrenceRule;
@@ -414,22 +409,8 @@ export declare function dailyRecurrenceRuleFromFormData(formData: FormData): Exi
 	field: string;
 	message: string;
 }>>;
-export declare const DailyRecurrenceRule: {
-	readonly defaultValue: typeof dailyRecurrenceRuleDefaultValue;
-	readonly encode: typeof dailyRecurrenceRuleEncode;
-	readonly encodeWithContext: typeof dailyRecurrenceRuleEncodeWithContext;
-	readonly encodePartialWithContext: typeof dailyRecurrenceRuleEncodePartialWithContext;
-	readonly decode: typeof dailyRecurrenceRuleDecode;
-	readonly fromString: typeof dailyRecurrenceRuleFromString;
-	readonly decodeWithContext: typeof dailyRecurrenceRuleDecodeWithContext;
-	readonly decodePartialWithContext: typeof dailyRecurrenceRuleDecodePartialWithContext;
-	readonly validateField: typeof dailyRecurrenceRuleValidateField;
-	readonly validateFields: typeof dailyRecurrenceRuleValidateFields;
-	readonly hasShape: typeof dailyRecurrenceRuleHasShape;
-	readonly is: typeof dailyRecurrenceRuleIs;
-	readonly createForm: typeof dailyRecurrenceRuleCreateForm;
-	readonly fromFormData: typeof dailyRecurrenceRuleFromFormData;
-};
+import * as DailyRecurrenceRule from "./daily-recurrence-rule.svelte/daily-recurrence-rule/index.js";
+export { DailyRecurrenceRule };
 
 ## Diagnostics
 
@@ -438,14 +419,15 @@ export declare const DailyRecurrenceRule: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..176 -> expanded 904..973
-original 176..177 -> expanded 15481..15482
+original 107..108 -> expanded 904..905
+original 115..176 -> expanded 905..966
+original 176..177 -> expanded 13940..13941
 generated 0..846 <- imports
-generated 973..1096 <- Default
-generated 1096..3430 <- Encode
-generated 3430..9854 <- Decode
-generated 9854..13812 <- Gigaform
-generated 13812..15481 <- __convenience_const
+generated 966..1089 <- Default
+generated 1089..3423 <- Encode
+generated 3423..9847 <- Decode
+generated 9847..13805 <- Gigaform
+generated 13805..13940 <- __module
 
 ## Metadata
 

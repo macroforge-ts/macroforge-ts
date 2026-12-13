@@ -39,6 +39,8 @@ pub(crate) struct ExpansionOutcome {
     pub(crate) entries: Vec<String>,
     /// The type registry lookups each file expanded on this run made.
     pub(crate) registry_reads: BTreeMap<String, BTreeSet<RegistryRead>>,
+    /// Companion files for each newly expanded source.
+    pub(crate) generated_modules: BTreeMap<String, Vec<macroforge_ts::GeneratedModule>>,
 }
 
 /// Expands `targets` into `expanded_dir` and reconciles the tree with `files`.
@@ -88,6 +90,7 @@ pub(crate) fn run_expansion_pass(
 
     let mut expanded = 0usize;
     let mut registry_reads = BTreeMap::new();
+    let mut generated_modules = BTreeMap::new();
     let mut failures: Vec<String> = Vec::new();
 
     for (rel, result) in results {
@@ -104,6 +107,9 @@ pub(crate) fn run_expansion_pass(
             }
             Ok(Some(expansion)) => {
                 write_entry(expanded_dir, &rel, &expansion.code)?;
+                if !expansion.generated_modules.is_empty() {
+                    generated_modules.insert(rel.clone(), expansion.generated_modules);
+                }
                 registry_reads.insert(rel, expansion.registry_reads);
                 expanded += 1;
             }
@@ -127,6 +133,7 @@ pub(crate) fn run_expansion_pass(
         expanded,
         entries: collect_entries(expanded_dir)?,
         registry_reads,
+        generated_modules,
     })
 }
 

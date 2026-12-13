@@ -126,7 +126,7 @@
             "name": "ConfigLoadResult",
             "kind": "interface",
             "type": null,
-            "description": "Result from parsing a config file (as returned by the native `loadConfig`). Note that `loadMacroConfig` forwards only `keepDecorators`, `generateConvenienceConst`, and `hasForeignTypes` into its `MacroConfig` result; the remaining flags are informational for the caller."
+            "description": "Result from parsing a config file (as returned by the native `loadConfig`). Note that `loadMacroConfig` forwards only `keepDecorators`, `modules`, `generateConvenienceConst`, and `hasForeignTypes` into its `MacroConfig` result; the remaining flags are informational for the caller."
         },
         {
             "name": "CfgFlags",
@@ -214,13 +214,19 @@
             "examples": [
                 "```typescript\n// Basic usage (no parsing, just find the config path)\nconst config = loadMacroConfig('/project/src');\n// => { keepDecorators: false, configPath: '/project/macroforge.config.js' }\n\n// With Rust binary parser\nconst config = loadMacroConfig('/project/src', rustTransformer.loadConfig);\n// => { keepDecorators: true, configPath: '...', hasForeignTypes: true }\n```"
             ],
-            "remarks": "Starting from the given directory, this function walks up the filesystem hierarchy looking for a macroforge config file. The first one found is parsed using the provided loader function (if any), which extracts configuration including foreign type handlers. The returned `MacroConfig` is a subset: only `keepDecorators`, `generateConvenienceConst`, `configPath`, and `hasForeignTypes` are ever populated. The macro-behavior sections (`cfg`, `deprecated`, `mustUse`, `nonExhaustive`) and the `vite` section are NOT surfaced here: the native engine consumes them itself from its cache keyed by `configPath` (pass `configPath` through in `ExpandOptions`), and the Vite plugin re-imports the config file to read its `vite` section. If the loader function throws, the error is swallowed and the fallback (defaults plus `configPath`) is returned."
+            "remarks": "Starting from the given directory, this function walks up the filesystem hierarchy looking for a macroforge config file. The first one found is parsed using the provided loader function (if any), which extracts configuration including foreign type handlers. The returned `MacroConfig` is a subset: only `keepDecorators`, `modules`, `generateConvenienceConst`, `configPath`, and `hasForeignTypes` are ever populated. The macro-behavior sections (`cfg`, `deprecated`, `mustUse`, `nonExhaustive`) and the `vite` section are NOT surfaced here: the native engine consumes them itself from its cache keyed by `configPath` (pass `configPath` through in `ExpandOptions`), and the Vite plugin re-imports the config file to read its `vite` section. If the loader function throws, the error is swallowed and the fallback (defaults plus `configPath`) is returned."
         },
         {
             "name": "TYPESCRIPT_EXTENSIONS",
             "kind": "const",
             "type": "readonly string[]",
             "description": "The extensions of a TypeScript module, a declaration file among them."
+        },
+        {
+            "name": "GeneratedModule",
+            "kind": "interface",
+            "type": null,
+            "description": "A companion module returned by the expansion engine."
         },
         {
             "name": "JAVASCRIPT_EXTENSIONS",

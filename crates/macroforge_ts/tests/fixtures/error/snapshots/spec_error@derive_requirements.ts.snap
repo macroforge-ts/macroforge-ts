@@ -33,7 +33,7 @@ export interface OnlyEq {
 }
 
 
-export interface OnlyPartialOrd {
+interface OnlyPartialOrd {
     id: number;
 }
 
@@ -44,14 +44,11 @@ export function onlyPartialOrdPartialCompare(a: OnlyPartialOrd, b: OnlyPartialOr
     });
 }
 
-export const OnlyPartialOrd: {
-  readonly partialCompare: typeof onlyPartialOrdPartialCompare;
-} = {
-  partialCompare: onlyPartialOrdPartialCompare
-};
+import * as OnlyPartialOrd from "./derive_requirements/only-partial-ord/index.js";
+export { OnlyPartialOrd };
 
 
-export interface OrdWithoutEq {
+interface OrdWithoutEq {
     id: number;
 }
 
@@ -76,39 +73,48 @@ export function ordWithoutEqCompare(a: OrdWithoutEq, b: OrdWithoutEq): number {
     });
 }
 
-export const OrdWithoutEq: {
-  readonly equals: typeof ordWithoutEqEquals;
-  readonly partialCompare: typeof ordWithoutEqPartialCompare;
-  readonly compare: typeof ordWithoutEqCompare;
-} = {
-  equals: ordWithoutEqEquals,
-  partialCompare: ordWithoutEqPartialCompare,
-  compare: ordWithoutEqCompare
-};
+import * as OrdWithoutEq from "./derive_requirements/ord-without-eq/index.js";
+export { OrdWithoutEq };
+
+## Module derive_requirements/only-partial-ord/index.ts
+
+export type { OnlyPartialOrd as Type } from "../../derive_requirements.js";
+export {
+  onlyPartialOrdPartialCompare as partialCompare
+} from "../../derive_requirements.js";
+
+## Module derive_requirements/ord-without-eq/index.ts
+
+export type { OrdWithoutEq as Type } from "../../derive_requirements.js";
+export {
+  ordWithoutEqEquals as equals,
+  ordWithoutEqPartialCompare as partialCompare,
+  ordWithoutEqCompare as compare
+} from "../../derive_requirements.js";
+
+## Module derive_requirements/index.ts
+
+export { OnlyPartialOrd, OrdWithoutEq } from "../derive_requirements.js";
 
 ## DTS
 
 export interface OnlyEq {
 	id: number;
 }
-export interface OnlyPartialOrd {
+interface OnlyPartialOrd {
 	id: number;
 }
 export declare function onlyPartialOrdPartialCompare(a: OnlyPartialOrd, b: OnlyPartialOrd): number | null;
-export declare const OnlyPartialOrd: {
-	readonly partialCompare: typeof onlyPartialOrdPartialCompare;
-};
-export interface OrdWithoutEq {
+import * as OnlyPartialOrd from "./derive_requirements/only-partial-ord/index.js";
+export { OnlyPartialOrd };
+interface OrdWithoutEq {
 	id: number;
 }
 export declare function ordWithoutEqEquals(a: OrdWithoutEq, b: OrdWithoutEq): boolean;
 export declare function ordWithoutEqPartialCompare(a: OrdWithoutEq, b: OrdWithoutEq): number | null;
 export declare function ordWithoutEqCompare(a: OrdWithoutEq, b: OrdWithoutEq): number;
-export declare const OrdWithoutEq: {
-	readonly equals: typeof ordWithoutEqEquals;
-	readonly partialCompare: typeof ordWithoutEqPartialCompare;
-	readonly compare: typeof ordWithoutEqCompare;
-};
+import * as OrdWithoutEq from "./derive_requirements/ord-without-eq/index.js";
+export { OrdWithoutEq };
 
 ## Diagnostics
 
@@ -122,17 +128,19 @@ Error [180..183]: `Ord` requires `Eq`, which `OrdWithoutEq` does not derive
 ## Mapping
 
 original 18..64 -> expanded 118..164
-original 90..142 -> expanded 164..216
-original 142..144 -> expanded 663..665
-original 186..236 -> expanded 665..715
-original 236..237 -> expanded 1808..1809
+original 90..91 -> expanded 164..165
+original 98..142 -> expanded 165..209
+original 142..144 -> expanded 615..617
+original 186..187 -> expanded 617..618
+original 194..236 -> expanded 618..660
+original 236..237 -> expanded 1556..1557
 generated 0..118 <- imports
-generated 216..511 <- PartialOrd
-generated 511..663 <- __convenience_const
-generated 715..942 <- PartialEq
-generated 942..1231 <- PartialOrd
-generated 1231..1506 <- Ord
-generated 1506..1808 <- __convenience_const
+generated 209..504 <- PartialOrd
+generated 504..615 <- __module
+generated 660..887 <- PartialEq
+generated 887..1176 <- PartialOrd
+generated 1176..1451 <- Ord
+generated 1451..1556 <- __module
 
 ## Metadata
 

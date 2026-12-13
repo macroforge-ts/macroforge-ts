@@ -15,7 +15,7 @@ true
 import type { Encoder as __mf_Encoder, Decoder as __mf_Decoder, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import { memberCoder as __mf_memberCoder, encodedMember as __mf_encodedMember, encodedAs as __mf_encodedAs, encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, member as __mf_member, EncodeContext as __mf_EncodeContext, derivedEncoder as __mf_derivedEncoder, decodedText as __mf_decodedText, guardedDecoder as __mf_guardedDecoder, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 
-export type RecordLink<T> = /** @default */ string | T;
+type RecordLink<T> = /** @default */ string | T;
 
 export function recordLinkDefaultValue<T>(): RecordLink<T> {
     return "";
@@ -122,31 +122,32 @@ export function recordLinkIs<T>(value: unknown, __isT: (value: unknown) => value
     return recordLinkHasShape(value) && recordLinkDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const RecordLink: {
-  readonly defaultValue: typeof recordLinkDefaultValue;
-  readonly encode: typeof recordLinkEncode;
-  readonly encodeWithContext: typeof recordLinkEncodeWithContext;
-  readonly decode: typeof recordLinkDecode;
-  readonly fromString: typeof recordLinkFromString;
-  readonly decodeWithContext: typeof recordLinkDecodeWithContext;
-  readonly hasShape: typeof recordLinkHasShape;
-  readonly is: typeof recordLinkIs;
-} = {
-  defaultValue: recordLinkDefaultValue,
-  encode: recordLinkEncode,
-  encodeWithContext: recordLinkEncodeWithContext,
-  decode: recordLinkDecode,
-  fromString: recordLinkFromString,
-  decodeWithContext: recordLinkDecodeWithContext,
-  hasShape: recordLinkHasShape,
-  is: recordLinkIs
-};
+import * as RecordLink from "./record-link.svelte/record-link/index.js";
+export { RecordLink };
+
+## Module record-link.svelte/record-link/index.ts
+
+export type { RecordLink as Type } from "../../record-link.svelte.js";
+export {
+  recordLinkDefaultValue as defaultValue,
+  recordLinkEncode as encode,
+  recordLinkEncodeWithContext as encodeWithContext,
+  recordLinkDecode as decode,
+  recordLinkFromString as fromString,
+  recordLinkDecodeWithContext as decodeWithContext,
+  recordLinkHasShape as hasShape,
+  recordLinkIs as is
+} from "../../record-link.svelte.js";
+
+## Module record-link.svelte/index.ts
+
+export { RecordLink } from "../record-link.svelte.js";
 
 ## DTS
 
 import type { Encoder as __mf_Encoder, Decoder as __mf_Decoder, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
-export type RecordLink<T> = string | T;
+type RecordLink<T> = string | T;
 export declare function recordLinkDefaultValue<T>(): RecordLink<T>;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function recordLinkEncode<T>(value: RecordLink<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
@@ -178,16 +179,8 @@ export declare function recordLinkFromString<T>(text: string, opts?: __mf_Decode
 export declare function recordLinkDecodeWithContext<T>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): RecordLink<T> | __mf_PendingRef;
 export declare function recordLinkHasShape(_value: unknown): boolean;
 export declare function recordLinkIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is RecordLink<T>;
-export declare const RecordLink: {
-	readonly defaultValue: typeof recordLinkDefaultValue;
-	readonly encode: typeof recordLinkEncode;
-	readonly encodeWithContext: typeof recordLinkEncodeWithContext;
-	readonly decode: typeof recordLinkDecode;
-	readonly fromString: typeof recordLinkFromString;
-	readonly decodeWithContext: typeof recordLinkDecodeWithContext;
-	readonly hasShape: typeof recordLinkHasShape;
-	readonly is: typeof recordLinkIs;
-};
+import * as RecordLink from "./record-link.svelte/record-link/index.js";
+export { RecordLink };
 
 ## Diagnostics
 
@@ -195,13 +188,14 @@ export declare const RecordLink: {
 
 ## Mapping
 
-original 39..95 -> expanded 641..697
-original 95..96 -> expanded 6043..6044
+original 39..40 -> expanded 641..642
+original 47..95 -> expanded 642..690
+original 95..96 -> expanded 5401..5402
 generated 0..641 <- imports
-generated 697..776 <- Default
-generated 776..2162 <- Encode
-generated 2162..5311 <- Decode
-generated 5311..6043 <- __convenience_const
+generated 690..769 <- Default
+generated 769..2155 <- Encode
+generated 2155..5304 <- Decode
+generated 5304..5401 <- __module
 
 ## Metadata
 

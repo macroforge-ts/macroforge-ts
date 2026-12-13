@@ -19,8 +19,7 @@ macroforge.config.ts
 
 ```
 export default {
-  keepDecorators: false,
-  generateConvenienceConst: true,
+  modules: { style: 'type-under' },
 };
 ```
 
@@ -80,20 +79,34 @@ decorators are removed after expansion since they serve only as build-time direc
 decorators are kept in the output, which can be useful for debugging or when using runtime
 reflection.
 
-### generateConvenienceConst
+### modules
 
-Type
+Derived interfaces and type aliases get ES modules. With `style: 'class-like'` (the default), an
+import like `UserProfile` names both the type and its helpers. With `style: 'type-under'`, annotate
+values with `UserProfile.Type`. Both styles expose the original prefixed functions and the short
+names below.
 
-`boolean`
+TypeScript
 
-Default
+```
+import { UserProfile } from './models.js';
+const user: UserProfile.Type = UserProfile.defaultValue();
+const copy = UserProfile.clone(user);
 
-`true`
+// Direct import of the generated module:
+import * as Profile from './models/user-profile/index.js';
+const another: Profile.Type = Profile.clone(copy);
+```
 
-Whether to generate a convenience const for non-class types. When `true`, generates an
-`export const TypeName = { ... } as const;` that groups all generated functions for a type into a
-single namespace-like object. For example:
-`export const User = { clone: userClone, encode: userEncode } as const;`.
+For `models.ts`, `folderCase: 'kebab-case'` (default) writes `models/user-profile/index.ts`. Use
+`'PascalCase'` for `models/UserProfile/index.ts`. A directory index re-exports the public groups.
+For bundlers such as esbuild that retain every helper through a namespace re-export, import the type
+module directly or use `userProfileClone`. When calling `expandSync` yourself, emit each
+`generatedModules` entry's `code` at its `path` relative to the expanded file's directory.
+
+`generateConvenienceConst` is deprecated. Remove it to use the defaults. `false` still disables
+grouping; `true` now generates modules for interfaces and aliases. Enum helpers still use namespace
+merging.
 
 ### foreignTypes
 
@@ -140,7 +153,7 @@ Each foreign type handler supports the following properties:
   it from the other members.
 - `clone`, `toString`, `equals`, `hashCode`, `partialCompare`, `compare`: what `Clone`, `Debug`,
   `PartialEq`, `Hash`, `PartialOrd` and `Ord` call on a field of this type. A derive that needs one
-  the type does not configure fails to expand. See [Foreign Types](/docs/endec/foreign-types).
+  the type does not configure fails to expand. See [Foreign Types](../../docs/endec/foreign-types).
 - `aliases`: Array of `{ name: string, from: string }` objects for alternative type-package pairs.
 
 ### vite
@@ -182,8 +195,8 @@ export default {
 
 ### cfg
 
-Build flags consumed by the `@cfg` attribute macro. See [Attribute Macros](/docs/attributes) for the
-annotation syntax.
+Build flags consumed by the `@cfg` attribute macro. See [Attribute Macros](../../docs/attributes)
+for the annotation syntax.
 
 macroforge.config.ts
 
@@ -258,8 +271,8 @@ export default {
 
 ### buildtime
 
-Sandbox settings for `@buildtime` evaluation. See [Buildtime Evaluation](/docs/buildtime) for the
-API.
+Sandbox settings for `@buildtime` evaluation. See [Buildtime Evaluation](../../docs/buildtime) for
+the API.
 
 macroforge.config.ts
 

@@ -244,25 +244,22 @@ export function accountIs(obj: unknown): obj is Account {
     return accountHasShape(obj) && accountDecode(obj).success;
 }
 
-const Account: {
-  readonly decode: typeof accountDecode;
-  readonly fromString: typeof accountFromString;
-  readonly decodeWithContext: typeof accountDecodeWithContext;
-  readonly decodePartialWithContext: typeof accountDecodePartialWithContext;
-  readonly validateField: typeof accountValidateField;
-  readonly validateFields: typeof accountValidateFields;
-  readonly hasShape: typeof accountHasShape;
-  readonly is: typeof accountIs;
-} = {
-  decode: accountDecode,
-  fromString: accountFromString,
-  decodeWithContext: accountDecodeWithContext,
-  decodePartialWithContext: accountDecodePartialWithContext,
-  validateField: accountValidateField,
-  validateFields: accountValidateFields,
-  hasShape: accountHasShape,
-  is: accountIs
-};
+import * as Account from "./decode_missing_reported_once/account/index.js";
+export type { Account as __mf_AccountType };
+
+## Module decode_missing_reported_once/account/index.ts
+
+export type { __mf_AccountType as Type } from "../../decode_missing_reported_once.js";
+export {
+  accountDecode as decode,
+  accountFromString as fromString,
+  accountDecodeWithContext as decodeWithContext,
+  accountDecodePartialWithContext as decodePartialWithContext,
+  accountValidateField as validateField,
+  accountValidateFields as validateFields,
+  accountHasShape as hasShape,
+  accountIs as is
+} from "../../decode_missing_reported_once.js";
 
 ## DTS
 
@@ -314,7 +311,8 @@ export declare function accountValidateFields(partial: { readonly [K in keyof Ac
 }>;
 export declare function accountHasShape(obj: unknown): boolean;
 export declare function accountIs(obj: unknown): obj is Account;
-export {};
+import * as Account from "./decode_missing_reported_once/account/index.js";
+export type { Account as __mf_AccountType };
 
 ## Diagnostics
 
@@ -323,10 +321,10 @@ export {};
 ## Mapping
 
 original 22..172 -> expanded 509..659
-original 172..173 -> expanded 11269..11270
+original 172..173 -> expanded 10653..10654
 generated 0..509 <- imports
 generated 659..10531 <- Decode
-generated 10531..11269 <- __convenience_const
+generated 10531..10653 <- __module
 
 ## Metadata
 

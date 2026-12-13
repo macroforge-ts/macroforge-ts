@@ -25,7 +25,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { EdgeItem, EdgeProfile } from './edge-types';
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord) */
-export interface OptionTraits {
+interface OptionTraits {
     id: string;
     /** @debug({ rename: "shown" }) */
     label: string;
@@ -111,24 +111,11 @@ export function optionTraitsCompare(a: OptionTraits, b: OptionTraits): number {
     });
 }
 
-export const OptionTraits: {
-  readonly toString: typeof optionTraitsToString;
-  readonly clone: typeof optionTraitsClone;
-  readonly equals: typeof optionTraitsEquals;
-  readonly hashCode: typeof optionTraitsHashCode;
-  readonly partialCompare: typeof optionTraitsPartialCompare;
-  readonly compare: typeof optionTraitsCompare;
-} = {
-  toString: optionTraitsToString,
-  clone: optionTraitsClone,
-  equals: optionTraitsEquals,
-  hashCode: optionTraitsHashCode,
-  partialCompare: optionTraitsPartialCompare,
-  compare: optionTraitsCompare
-};
+import * as OptionTraits from "./option-shapes/option-traits/index.js";
+export { OptionTraits };
 
 /** @derive(Default) */
-export interface OptionDefaults {
+interface OptionDefaults {
     /** @default("light") */
     theme: string;
     /** @default(10) */
@@ -166,11 +153,8 @@ export function optionDefaultsDefaultValue(): OptionDefaults {
     };
 }
 
-export const OptionDefaults: {
-  readonly defaultValue: typeof optionDefaultsDefaultValue;
-} = {
-  defaultValue: optionDefaultsDefaultValue
-};
+import * as OptionDefaults from "./option-shapes/option-defaults/index.js";
+export { OptionDefaults };
 
 /** @derive(Default) */
 export class OptionDefaultsClass {
@@ -204,7 +188,7 @@ export function lowerCase(raw: unknown): string {
 }
 
 /** @derive(Encode, Decode) */
-export interface OptionFields {
+interface OptionFields {
     /** @endec({ rename: "user_name" }) */
     name: string;
     /** @endec({ skip: true }) */
@@ -634,35 +618,12 @@ export function optionFieldsIs(obj: unknown): obj is OptionFields {
     return optionFieldsHasShape(obj) && optionFieldsDecode(obj).success;
 }
 
-export const OptionFields: {
-  readonly encode: typeof optionFieldsEncode;
-  readonly encodeWithContext: typeof optionFieldsEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionFieldsEncodePartialWithContext;
-  readonly decode: typeof optionFieldsDecode;
-  readonly fromString: typeof optionFieldsFromString;
-  readonly decodeWithContext: typeof optionFieldsDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionFieldsDecodePartialWithContext;
-  readonly validateField: typeof optionFieldsValidateField;
-  readonly validateFields: typeof optionFieldsValidateFields;
-  readonly hasShape: typeof optionFieldsHasShape;
-  readonly is: typeof optionFieldsIs;
-} = {
-  encode: optionFieldsEncode,
-  encodeWithContext: optionFieldsEncodeWithContext,
-  encodePartialWithContext: optionFieldsEncodePartialWithContext,
-  decode: optionFieldsDecode,
-  fromString: optionFieldsFromString,
-  decodeWithContext: optionFieldsDecodeWithContext,
-  decodePartialWithContext: optionFieldsDecodePartialWithContext,
-  validateField: optionFieldsValidateField,
-  validateFields: optionFieldsValidateFields,
-  hasShape: optionFieldsHasShape,
-  is: optionFieldsIs
-};
+import * as OptionFields from "./option-shapes/option-fields/index.js";
+export { OptionFields };
 
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "SCREAMING_SNAKE_CASE" }) */
-export interface OptionScreaming {
+interface OptionScreaming {
     firstName: string;
     /** @endec({ rename: "kept" }) */
     lastName: string;
@@ -882,35 +843,12 @@ export function optionScreamingIs(obj: unknown): obj is OptionScreaming {
     return optionScreamingHasShape(obj) && optionScreamingDecode(obj).success;
 }
 
-export const OptionScreaming: {
-  readonly encode: typeof optionScreamingEncode;
-  readonly encodeWithContext: typeof optionScreamingEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionScreamingEncodePartialWithContext;
-  readonly decode: typeof optionScreamingDecode;
-  readonly fromString: typeof optionScreamingFromString;
-  readonly decodeWithContext: typeof optionScreamingDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionScreamingDecodePartialWithContext;
-  readonly validateField: typeof optionScreamingValidateField;
-  readonly validateFields: typeof optionScreamingValidateFields;
-  readonly hasShape: typeof optionScreamingHasShape;
-  readonly is: typeof optionScreamingIs;
-} = {
-  encode: optionScreamingEncode,
-  encodeWithContext: optionScreamingEncodeWithContext,
-  encodePartialWithContext: optionScreamingEncodePartialWithContext,
-  decode: optionScreamingDecode,
-  fromString: optionScreamingFromString,
-  decodeWithContext: optionScreamingDecodeWithContext,
-  decodePartialWithContext: optionScreamingDecodePartialWithContext,
-  validateField: optionScreamingValidateField,
-  validateFields: optionScreamingValidateFields,
-  hasShape: optionScreamingHasShape,
-  is: optionScreamingIs
-};
+import * as OptionScreaming from "./option-shapes/option-screaming/index.js";
+export { OptionScreaming };
 
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "kebab-case" }) */
-export interface OptionKebab {
+interface OptionKebab {
     firstName: string;
     isActive: boolean;
     items: EdgeItem[];
@@ -1144,31 +1082,8 @@ export function optionKebabIs(obj: unknown): obj is OptionKebab {
     return optionKebabHasShape(obj) && optionKebabDecode(obj).success;
 }
 
-export const OptionKebab: {
-  readonly encode: typeof optionKebabEncode;
-  readonly encodeWithContext: typeof optionKebabEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionKebabEncodePartialWithContext;
-  readonly decode: typeof optionKebabDecode;
-  readonly fromString: typeof optionKebabFromString;
-  readonly decodeWithContext: typeof optionKebabDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionKebabDecodePartialWithContext;
-  readonly validateField: typeof optionKebabValidateField;
-  readonly validateFields: typeof optionKebabValidateFields;
-  readonly hasShape: typeof optionKebabHasShape;
-  readonly is: typeof optionKebabIs;
-} = {
-  encode: optionKebabEncode,
-  encodeWithContext: optionKebabEncodeWithContext,
-  encodePartialWithContext: optionKebabEncodePartialWithContext,
-  decode: optionKebabDecode,
-  fromString: optionKebabFromString,
-  decodeWithContext: optionKebabDecodeWithContext,
-  decodePartialWithContext: optionKebabDecodePartialWithContext,
-  validateField: optionKebabValidateField,
-  validateFields: optionKebabValidateFields,
-  hasShape: optionKebabHasShape,
-  is: optionKebabIs
-};
+import * as OptionKebab from "./option-shapes/option-kebab/index.js";
+export { OptionKebab };
 
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "PascalCase" }) */
@@ -1434,7 +1349,7 @@ export function optionPascalIs(value: unknown): value is OptionPascal {
 
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "camelCase" }) */
-export interface OptionCamel {
+interface OptionCamel {
     first_name: string;
     home_town: string;
 }
@@ -1634,34 +1549,11 @@ export function optionCamelIs(obj: unknown): obj is OptionCamel {
     return optionCamelHasShape(obj) && optionCamelDecode(obj).success;
 }
 
-export const OptionCamel: {
-  readonly encode: typeof optionCamelEncode;
-  readonly encodeWithContext: typeof optionCamelEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionCamelEncodePartialWithContext;
-  readonly decode: typeof optionCamelDecode;
-  readonly fromString: typeof optionCamelFromString;
-  readonly decodeWithContext: typeof optionCamelDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionCamelDecodePartialWithContext;
-  readonly validateField: typeof optionCamelValidateField;
-  readonly validateFields: typeof optionCamelValidateFields;
-  readonly hasShape: typeof optionCamelHasShape;
-  readonly is: typeof optionCamelIs;
-} = {
-  encode: optionCamelEncode,
-  encodeWithContext: optionCamelEncodeWithContext,
-  encodePartialWithContext: optionCamelEncodePartialWithContext,
-  decode: optionCamelDecode,
-  fromString: optionCamelFromString,
-  decodeWithContext: optionCamelDecodeWithContext,
-  decodePartialWithContext: optionCamelDecodePartialWithContext,
-  validateField: optionCamelValidateField,
-  validateFields: optionCamelValidateFields,
-  hasShape: optionCamelHasShape,
-  is: optionCamelIs
-};
+import * as OptionCamel from "./option-shapes/option-camel/index.js";
+export { OptionCamel };
 
 /** @derive(Encode, Decode) */
-export interface OptionFlattened {
+interface OptionFlattened {
     title: string;
     /** @endec(flatten) */
     item: EdgeItem;
@@ -1900,34 +1792,11 @@ export function optionFlattenedIs(obj: unknown): obj is OptionFlattened {
     return optionFlattenedHasShape(obj) && optionFlattenedDecode(obj).success;
 }
 
-export const OptionFlattened: {
-  readonly encode: typeof optionFlattenedEncode;
-  readonly encodeWithContext: typeof optionFlattenedEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionFlattenedEncodePartialWithContext;
-  readonly decode: typeof optionFlattenedDecode;
-  readonly fromString: typeof optionFlattenedFromString;
-  readonly decodeWithContext: typeof optionFlattenedDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionFlattenedDecodePartialWithContext;
-  readonly validateField: typeof optionFlattenedValidateField;
-  readonly validateFields: typeof optionFlattenedValidateFields;
-  readonly hasShape: typeof optionFlattenedHasShape;
-  readonly is: typeof optionFlattenedIs;
-} = {
-  encode: optionFlattenedEncode,
-  encodeWithContext: optionFlattenedEncodeWithContext,
-  encodePartialWithContext: optionFlattenedEncodePartialWithContext,
-  decode: optionFlattenedDecode,
-  fromString: optionFlattenedFromString,
-  decodeWithContext: optionFlattenedDecodeWithContext,
-  decodePartialWithContext: optionFlattenedDecodePartialWithContext,
-  validateField: optionFlattenedValidateField,
-  validateFields: optionFlattenedValidateFields,
-  hasShape: optionFlattenedHasShape,
-  is: optionFlattenedIs
-};
+import * as OptionFlattened from "./option-shapes/option-flattened/index.js";
+export { OptionFlattened };
 
 /** @derive(Encode, Decode) */
-export interface OptionFlattenedOptional {
+interface OptionFlattenedOptional {
     title: string;
     /** @endec(flatten) */
     item?: EdgeItem;
@@ -2177,35 +2046,12 @@ export function optionFlattenedOptionalIs(obj: unknown): obj is OptionFlattenedO
     return optionFlattenedOptionalHasShape(obj) && optionFlattenedOptionalDecode(obj).success;
 }
 
-export const OptionFlattenedOptional: {
-  readonly encode: typeof optionFlattenedOptionalEncode;
-  readonly encodeWithContext: typeof optionFlattenedOptionalEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionFlattenedOptionalEncodePartialWithContext;
-  readonly decode: typeof optionFlattenedOptionalDecode;
-  readonly fromString: typeof optionFlattenedOptionalFromString;
-  readonly decodeWithContext: typeof optionFlattenedOptionalDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionFlattenedOptionalDecodePartialWithContext;
-  readonly validateField: typeof optionFlattenedOptionalValidateField;
-  readonly validateFields: typeof optionFlattenedOptionalValidateFields;
-  readonly hasShape: typeof optionFlattenedOptionalHasShape;
-  readonly is: typeof optionFlattenedOptionalIs;
-} = {
-  encode: optionFlattenedOptionalEncode,
-  encodeWithContext: optionFlattenedOptionalEncodeWithContext,
-  encodePartialWithContext: optionFlattenedOptionalEncodePartialWithContext,
-  decode: optionFlattenedOptionalDecode,
-  fromString: optionFlattenedOptionalFromString,
-  decodeWithContext: optionFlattenedOptionalDecodeWithContext,
-  decodePartialWithContext: optionFlattenedOptionalDecodePartialWithContext,
-  validateField: optionFlattenedOptionalValidateField,
-  validateFields: optionFlattenedOptionalValidateFields,
-  hasShape: optionFlattenedOptionalHasShape,
-  is: optionFlattenedOptionalIs
-};
+import * as OptionFlattenedOptional from "./option-shapes/option-flattened-optional/index.js";
+export { OptionFlattenedOptional };
 
 /** @derive(Encode, Decode) */
 /** @endec({ denyUnknownFields: true, renameAll: "snake_case" }) */
-export interface OptionStrict {
+interface OptionStrict {
     firstName: string;
     item: EdgeItem;
     nested?: EdgeItem;
@@ -2460,35 +2306,12 @@ export function optionStrictIs(obj: unknown): obj is OptionStrict {
     return optionStrictHasShape(obj) && optionStrictDecode(obj).success;
 }
 
-export const OptionStrict: {
-  readonly encode: typeof optionStrictEncode;
-  readonly encodeWithContext: typeof optionStrictEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionStrictEncodePartialWithContext;
-  readonly decode: typeof optionStrictDecode;
-  readonly fromString: typeof optionStrictFromString;
-  readonly decodeWithContext: typeof optionStrictDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionStrictDecodePartialWithContext;
-  readonly validateField: typeof optionStrictValidateField;
-  readonly validateFields: typeof optionStrictValidateFields;
-  readonly hasShape: typeof optionStrictHasShape;
-  readonly is: typeof optionStrictIs;
-} = {
-  encode: optionStrictEncode,
-  encodeWithContext: optionStrictEncodeWithContext,
-  encodePartialWithContext: optionStrictEncodePartialWithContext,
-  decode: optionStrictDecode,
-  fromString: optionStrictFromString,
-  decodeWithContext: optionStrictDecodeWithContext,
-  decodePartialWithContext: optionStrictDecodePartialWithContext,
-  validateField: optionStrictValidateField,
-  validateFields: optionStrictValidateFields,
-  hasShape: optionStrictHasShape,
-  is: optionStrictIs
-};
+import * as OptionStrict from "./option-shapes/option-strict/index.js";
+export { OptionStrict };
 
 /** @derive(Encode, Decode) */
 /** @endec({ tag: "kind" }) */
-export interface OptionTagged {
+interface OptionTagged {
     name: string;
     child: OptionTagged | null;
 }
@@ -2706,34 +2529,11 @@ export function optionTaggedIs(obj: unknown): obj is OptionTagged {
     return optionTaggedHasShape(obj) && optionTaggedDecode(obj).success;
 }
 
-export const OptionTagged: {
-  readonly encode: typeof optionTaggedEncode;
-  readonly encodeWithContext: typeof optionTaggedEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionTaggedEncodePartialWithContext;
-  readonly decode: typeof optionTaggedDecode;
-  readonly fromString: typeof optionTaggedFromString;
-  readonly decodeWithContext: typeof optionTaggedDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionTaggedDecodePartialWithContext;
-  readonly validateField: typeof optionTaggedValidateField;
-  readonly validateFields: typeof optionTaggedValidateFields;
-  readonly hasShape: typeof optionTaggedHasShape;
-  readonly is: typeof optionTaggedIs;
-} = {
-  encode: optionTaggedEncode,
-  encodeWithContext: optionTaggedEncodeWithContext,
-  encodePartialWithContext: optionTaggedEncodePartialWithContext,
-  decode: optionTaggedDecode,
-  fromString: optionTaggedFromString,
-  decodeWithContext: optionTaggedDecodeWithContext,
-  decodePartialWithContext: optionTaggedDecodePartialWithContext,
-  validateField: optionTaggedValidateField,
-  validateFields: optionTaggedValidateFields,
-  hasShape: optionTaggedHasShape,
-  is: optionTaggedIs
-};
+import * as OptionTagged from "./option-shapes/option-tagged/index.js";
+export { OptionTagged };
 
 /** @derive(Encode, Decode) */
-export interface OptionValidated {
+interface OptionValidated {
     /** @endec({ validate: ["email"] }) */
     email: string;
     /** @endec({ validate: ["nonEmpty"] }) */
@@ -3202,34 +3002,11 @@ export function optionValidatedIs(obj: unknown): obj is OptionValidated {
     return optionValidatedHasShape(obj) && optionValidatedDecode(obj).success;
 }
 
-export const OptionValidated: {
-  readonly encode: typeof optionValidatedEncode;
-  readonly encodeWithContext: typeof optionValidatedEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionValidatedEncodePartialWithContext;
-  readonly decode: typeof optionValidatedDecode;
-  readonly fromString: typeof optionValidatedFromString;
-  readonly decodeWithContext: typeof optionValidatedDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionValidatedDecodePartialWithContext;
-  readonly validateField: typeof optionValidatedValidateField;
-  readonly validateFields: typeof optionValidatedValidateFields;
-  readonly hasShape: typeof optionValidatedHasShape;
-  readonly is: typeof optionValidatedIs;
-} = {
-  encode: optionValidatedEncode,
-  encodeWithContext: optionValidatedEncodeWithContext,
-  encodePartialWithContext: optionValidatedEncodePartialWithContext,
-  decode: optionValidatedDecode,
-  fromString: optionValidatedFromString,
-  decodeWithContext: optionValidatedDecodeWithContext,
-  decodePartialWithContext: optionValidatedDecodePartialWithContext,
-  validateField: optionValidatedValidateField,
-  validateFields: optionValidatedValidateFields,
-  hasShape: optionValidatedHasShape,
-  is: optionValidatedIs
-};
+import * as OptionValidated from "./option-shapes/option-validated/index.js";
+export { OptionValidated };
 
 /** @derive(Encode, Decode) */
-export interface OptionKinds {
+interface OptionKinds {
     text: string;
     count: number;
     flag: boolean;
@@ -3969,34 +3746,11 @@ export function optionKindsIs(obj: unknown): obj is OptionKinds {
     return optionKindsHasShape(obj) && optionKindsDecode(obj).success;
 }
 
-export const OptionKinds: {
-  readonly encode: typeof optionKindsEncode;
-  readonly encodeWithContext: typeof optionKindsEncodeWithContext;
-  readonly encodePartialWithContext: typeof optionKindsEncodePartialWithContext;
-  readonly decode: typeof optionKindsDecode;
-  readonly fromString: typeof optionKindsFromString;
-  readonly decodeWithContext: typeof optionKindsDecodeWithContext;
-  readonly decodePartialWithContext: typeof optionKindsDecodePartialWithContext;
-  readonly validateField: typeof optionKindsValidateField;
-  readonly validateFields: typeof optionKindsValidateFields;
-  readonly hasShape: typeof optionKindsHasShape;
-  readonly is: typeof optionKindsIs;
-} = {
-  encode: optionKindsEncode,
-  encodeWithContext: optionKindsEncodeWithContext,
-  encodePartialWithContext: optionKindsEncodePartialWithContext,
-  decode: optionKindsDecode,
-  fromString: optionKindsFromString,
-  decodeWithContext: optionKindsDecodeWithContext,
-  decodePartialWithContext: optionKindsDecodePartialWithContext,
-  validateField: optionKindsValidateField,
-  validateFields: optionKindsValidateFields,
-  hasShape: optionKindsHasShape,
-  is: optionKindsIs
-};
+import * as OptionKinds from "./option-shapes/option-kinds/index.js";
+export { OptionKinds };
 
 /** @derive(Default) */
-export interface OptionDefaultKinds {
+interface OptionDefaultKinds {
     required: Required<EdgeItem>;
     partial: Partial<EdgeItem>;
     picked: Pick<EdgeItem, 'id'>;
@@ -4030,11 +3784,8 @@ export function optionDefaultKindsDefaultValue(): OptionDefaultKinds {
     };
 }
 
-export const OptionDefaultKinds: {
-  readonly defaultValue: typeof optionDefaultKindsDefaultValue;
-} = {
-  defaultValue: optionDefaultKindsDefaultValue
-};
+import * as OptionDefaultKinds from "./option-shapes/option-default-kinds/index.js";
+export { OptionDefaultKinds };
 
 /** @derive(Default, Encode, Decode) */
 export class OptionKindsClass {
@@ -4652,6 +4403,206 @@ export function optionKindsClassIs(value: unknown): value is OptionKindsClass {
     return OptionKindsClass.is(value);
 }
 
+## Module option-shapes/option-traits/index.ts
+
+export type { OptionTraits as Type } from "../../option-shapes.js";
+export {
+  optionTraitsToString as toString,
+  optionTraitsClone as clone,
+  optionTraitsEquals as equals,
+  optionTraitsHashCode as hashCode,
+  optionTraitsPartialCompare as partialCompare,
+  optionTraitsCompare as compare
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-defaults/index.ts
+
+export type { OptionDefaults as Type } from "../../option-shapes.js";
+export {
+  optionDefaultsDefaultValue as defaultValue
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-fields/index.ts
+
+export type { OptionFields as Type } from "../../option-shapes.js";
+export {
+  optionFieldsEncode as encode,
+  optionFieldsEncodeWithContext as encodeWithContext,
+  optionFieldsEncodePartialWithContext as encodePartialWithContext,
+  optionFieldsDecode as decode,
+  optionFieldsFromString as fromString,
+  optionFieldsDecodeWithContext as decodeWithContext,
+  optionFieldsDecodePartialWithContext as decodePartialWithContext,
+  optionFieldsValidateField as validateField,
+  optionFieldsValidateFields as validateFields,
+  optionFieldsHasShape as hasShape,
+  optionFieldsIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-screaming/index.ts
+
+export type { OptionScreaming as Type } from "../../option-shapes.js";
+export {
+  optionScreamingEncode as encode,
+  optionScreamingEncodeWithContext as encodeWithContext,
+  optionScreamingEncodePartialWithContext as encodePartialWithContext,
+  optionScreamingDecode as decode,
+  optionScreamingFromString as fromString,
+  optionScreamingDecodeWithContext as decodeWithContext,
+  optionScreamingDecodePartialWithContext as decodePartialWithContext,
+  optionScreamingValidateField as validateField,
+  optionScreamingValidateFields as validateFields,
+  optionScreamingHasShape as hasShape,
+  optionScreamingIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-kebab/index.ts
+
+export type { OptionKebab as Type } from "../../option-shapes.js";
+export {
+  optionKebabEncode as encode,
+  optionKebabEncodeWithContext as encodeWithContext,
+  optionKebabEncodePartialWithContext as encodePartialWithContext,
+  optionKebabDecode as decode,
+  optionKebabFromString as fromString,
+  optionKebabDecodeWithContext as decodeWithContext,
+  optionKebabDecodePartialWithContext as decodePartialWithContext,
+  optionKebabValidateField as validateField,
+  optionKebabValidateFields as validateFields,
+  optionKebabHasShape as hasShape,
+  optionKebabIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-camel/index.ts
+
+export type { OptionCamel as Type } from "../../option-shapes.js";
+export {
+  optionCamelEncode as encode,
+  optionCamelEncodeWithContext as encodeWithContext,
+  optionCamelEncodePartialWithContext as encodePartialWithContext,
+  optionCamelDecode as decode,
+  optionCamelFromString as fromString,
+  optionCamelDecodeWithContext as decodeWithContext,
+  optionCamelDecodePartialWithContext as decodePartialWithContext,
+  optionCamelValidateField as validateField,
+  optionCamelValidateFields as validateFields,
+  optionCamelHasShape as hasShape,
+  optionCamelIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-flattened/index.ts
+
+export type { OptionFlattened as Type } from "../../option-shapes.js";
+export {
+  optionFlattenedEncode as encode,
+  optionFlattenedEncodeWithContext as encodeWithContext,
+  optionFlattenedEncodePartialWithContext as encodePartialWithContext,
+  optionFlattenedDecode as decode,
+  optionFlattenedFromString as fromString,
+  optionFlattenedDecodeWithContext as decodeWithContext,
+  optionFlattenedDecodePartialWithContext as decodePartialWithContext,
+  optionFlattenedValidateField as validateField,
+  optionFlattenedValidateFields as validateFields,
+  optionFlattenedHasShape as hasShape,
+  optionFlattenedIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-flattened-optional/index.ts
+
+export type { OptionFlattenedOptional as Type } from "../../option-shapes.js";
+export {
+  optionFlattenedOptionalEncode as encode,
+  optionFlattenedOptionalEncodeWithContext as encodeWithContext,
+  optionFlattenedOptionalEncodePartialWithContext as encodePartialWithContext,
+  optionFlattenedOptionalDecode as decode,
+  optionFlattenedOptionalFromString as fromString,
+  optionFlattenedOptionalDecodeWithContext as decodeWithContext,
+  optionFlattenedOptionalDecodePartialWithContext as decodePartialWithContext,
+  optionFlattenedOptionalValidateField as validateField,
+  optionFlattenedOptionalValidateFields as validateFields,
+  optionFlattenedOptionalHasShape as hasShape,
+  optionFlattenedOptionalIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-strict/index.ts
+
+export type { OptionStrict as Type } from "../../option-shapes.js";
+export {
+  optionStrictEncode as encode,
+  optionStrictEncodeWithContext as encodeWithContext,
+  optionStrictEncodePartialWithContext as encodePartialWithContext,
+  optionStrictDecode as decode,
+  optionStrictFromString as fromString,
+  optionStrictDecodeWithContext as decodeWithContext,
+  optionStrictDecodePartialWithContext as decodePartialWithContext,
+  optionStrictValidateField as validateField,
+  optionStrictValidateFields as validateFields,
+  optionStrictHasShape as hasShape,
+  optionStrictIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-tagged/index.ts
+
+export type { OptionTagged as Type } from "../../option-shapes.js";
+export {
+  optionTaggedEncode as encode,
+  optionTaggedEncodeWithContext as encodeWithContext,
+  optionTaggedEncodePartialWithContext as encodePartialWithContext,
+  optionTaggedDecode as decode,
+  optionTaggedFromString as fromString,
+  optionTaggedDecodeWithContext as decodeWithContext,
+  optionTaggedDecodePartialWithContext as decodePartialWithContext,
+  optionTaggedValidateField as validateField,
+  optionTaggedValidateFields as validateFields,
+  optionTaggedHasShape as hasShape,
+  optionTaggedIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-validated/index.ts
+
+export type { OptionValidated as Type } from "../../option-shapes.js";
+export {
+  optionValidatedEncode as encode,
+  optionValidatedEncodeWithContext as encodeWithContext,
+  optionValidatedEncodePartialWithContext as encodePartialWithContext,
+  optionValidatedDecode as decode,
+  optionValidatedFromString as fromString,
+  optionValidatedDecodeWithContext as decodeWithContext,
+  optionValidatedDecodePartialWithContext as decodePartialWithContext,
+  optionValidatedValidateField as validateField,
+  optionValidatedValidateFields as validateFields,
+  optionValidatedHasShape as hasShape,
+  optionValidatedIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-kinds/index.ts
+
+export type { OptionKinds as Type } from "../../option-shapes.js";
+export {
+  optionKindsEncode as encode,
+  optionKindsEncodeWithContext as encodeWithContext,
+  optionKindsEncodePartialWithContext as encodePartialWithContext,
+  optionKindsDecode as decode,
+  optionKindsFromString as fromString,
+  optionKindsDecodeWithContext as decodeWithContext,
+  optionKindsDecodePartialWithContext as decodePartialWithContext,
+  optionKindsValidateField as validateField,
+  optionKindsValidateFields as validateFields,
+  optionKindsHasShape as hasShape,
+  optionKindsIs as is
+} from "../../option-shapes.js";
+
+## Module option-shapes/option-default-kinds/index.ts
+
+export type { OptionDefaultKinds as Type } from "../../option-shapes.js";
+export {
+  optionDefaultKindsDefaultValue as defaultValue
+} from "../../option-shapes.js";
+
+## Module option-shapes/index.ts
+
+export { OptionTraits, OptionDefaults, OptionFields, OptionScreaming, OptionKebab, OptionCamel, OptionFlattened, OptionFlattenedOptional, OptionStrict, OptionTagged, OptionValidated, OptionKinds, OptionDefaultKinds } from "../option-shapes.js";
+
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
@@ -4663,7 +4614,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 */
 import type { EdgeItem, EdgeProfile } from "./edge-types";
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord) */
-export interface OptionTraits {
+interface OptionTraits {
 	id: string;
 	/** @debug({ rename: "shown" }) */
 	label: string;
@@ -4680,16 +4631,10 @@ export declare function optionTraitsEquals(a: OptionTraits, b: OptionTraits): bo
 export declare function optionTraitsHashCode(value: OptionTraits): number;
 export declare function optionTraitsPartialCompare(a: OptionTraits, b: OptionTraits): number | null;
 export declare function optionTraitsCompare(a: OptionTraits, b: OptionTraits): number;
-export declare const OptionTraits: {
-	readonly toString: typeof optionTraitsToString;
-	readonly clone: typeof optionTraitsClone;
-	readonly equals: typeof optionTraitsEquals;
-	readonly hashCode: typeof optionTraitsHashCode;
-	readonly partialCompare: typeof optionTraitsPartialCompare;
-	readonly compare: typeof optionTraitsCompare;
-};
+import * as OptionTraits from "./option-shapes/option-traits/index.js";
+export { OptionTraits };
 /** @derive(Default) */
-export interface OptionDefaults {
+interface OptionDefaults {
 	/** @default("light") */
 	theme: string;
 	/** @default(10) */
@@ -4710,9 +4655,8 @@ export interface OptionDefaults {
 	optional?: string;
 }
 export declare function optionDefaultsDefaultValue(): OptionDefaults;
-export declare const OptionDefaults: {
-	readonly defaultValue: typeof optionDefaultsDefaultValue;
-};
+import * as OptionDefaults from "./option-shapes/option-defaults/index.js";
+export { OptionDefaults };
 /** @derive(Default) */
 export declare class OptionDefaultsClass {
 	/** @default("light") */
@@ -4727,7 +4671,7 @@ export declare function optionDefaultsClassDefaultValue(): OptionDefaultsClass;
 export declare function upperCase(text: string): string;
 export declare function lowerCase(raw: unknown): string;
 /** @derive(Encode, Decode) */
-export interface OptionFields {
+interface OptionFields {
 	/** @endec({ rename: "user_name" }) */
 	name: string;
 	/** @endec({ skip: true }) */
@@ -4797,22 +4741,11 @@ export declare function optionFieldsValidateFields(partial: { readonly [K in key
 }>;
 export declare function optionFieldsHasShape(obj: unknown): boolean;
 export declare function optionFieldsIs(obj: unknown): obj is OptionFields;
-export declare const OptionFields: {
-	readonly encode: typeof optionFieldsEncode;
-	readonly encodeWithContext: typeof optionFieldsEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionFieldsEncodePartialWithContext;
-	readonly decode: typeof optionFieldsDecode;
-	readonly fromString: typeof optionFieldsFromString;
-	readonly decodeWithContext: typeof optionFieldsDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionFieldsDecodePartialWithContext;
-	readonly validateField: typeof optionFieldsValidateField;
-	readonly validateFields: typeof optionFieldsValidateFields;
-	readonly hasShape: typeof optionFieldsHasShape;
-	readonly is: typeof optionFieldsIs;
-};
+import * as OptionFields from "./option-shapes/option-fields/index.js";
+export { OptionFields };
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "SCREAMING_SNAKE_CASE" }) */
-export interface OptionScreaming {
+interface OptionScreaming {
 	firstName: string;
 	/** @endec({ rename: "kept" }) */
 	lastName: string;
@@ -4862,22 +4795,11 @@ export declare function optionScreamingValidateFields(partial: { readonly [K in 
 }>;
 export declare function optionScreamingHasShape(obj: unknown): boolean;
 export declare function optionScreamingIs(obj: unknown): obj is OptionScreaming;
-export declare const OptionScreaming: {
-	readonly encode: typeof optionScreamingEncode;
-	readonly encodeWithContext: typeof optionScreamingEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionScreamingEncodePartialWithContext;
-	readonly decode: typeof optionScreamingDecode;
-	readonly fromString: typeof optionScreamingFromString;
-	readonly decodeWithContext: typeof optionScreamingDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionScreamingDecodePartialWithContext;
-	readonly validateField: typeof optionScreamingValidateField;
-	readonly validateFields: typeof optionScreamingValidateFields;
-	readonly hasShape: typeof optionScreamingHasShape;
-	readonly is: typeof optionScreamingIs;
-};
+import * as OptionScreaming from "./option-shapes/option-screaming/index.js";
+export { OptionScreaming };
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "kebab-case" }) */
-export interface OptionKebab {
+interface OptionKebab {
 	firstName: string;
 	isActive: boolean;
 	items: EdgeItem[];
@@ -4926,19 +4848,8 @@ export declare function optionKebabValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function optionKebabHasShape(obj: unknown): boolean;
 export declare function optionKebabIs(obj: unknown): obj is OptionKebab;
-export declare const OptionKebab: {
-	readonly encode: typeof optionKebabEncode;
-	readonly encodeWithContext: typeof optionKebabEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionKebabEncodePartialWithContext;
-	readonly decode: typeof optionKebabDecode;
-	readonly fromString: typeof optionKebabFromString;
-	readonly decodeWithContext: typeof optionKebabDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionKebabDecodePartialWithContext;
-	readonly validateField: typeof optionKebabValidateField;
-	readonly validateFields: typeof optionKebabValidateFields;
-	readonly hasShape: typeof optionKebabHasShape;
-	readonly is: typeof optionKebabIs;
-};
+import * as OptionKebab from "./option-shapes/option-kebab/index.js";
+export { OptionKebab };
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "PascalCase" }) */
 export declare class OptionPascal {
@@ -5030,7 +4941,7 @@ export declare function optionPascalDecodePartialWithContext(value: unknown, ctx
 export declare function optionPascalIs(value: unknown): value is OptionPascal;
 /** @derive(Encode, Decode) */
 /** @endec({ renameAll: "camelCase" }) */
-export interface OptionCamel {
+interface OptionCamel {
 	first_name: string;
 	home_town: string;
 }
@@ -5078,21 +4989,10 @@ export declare function optionCamelValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function optionCamelHasShape(obj: unknown): boolean;
 export declare function optionCamelIs(obj: unknown): obj is OptionCamel;
-export declare const OptionCamel: {
-	readonly encode: typeof optionCamelEncode;
-	readonly encodeWithContext: typeof optionCamelEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionCamelEncodePartialWithContext;
-	readonly decode: typeof optionCamelDecode;
-	readonly fromString: typeof optionCamelFromString;
-	readonly decodeWithContext: typeof optionCamelDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionCamelDecodePartialWithContext;
-	readonly validateField: typeof optionCamelValidateField;
-	readonly validateFields: typeof optionCamelValidateFields;
-	readonly hasShape: typeof optionCamelHasShape;
-	readonly is: typeof optionCamelIs;
-};
+import * as OptionCamel from "./option-shapes/option-camel/index.js";
+export { OptionCamel };
 /** @derive(Encode, Decode) */
-export interface OptionFlattened {
+interface OptionFlattened {
 	title: string;
 	/** @endec(flatten) */
 	item: EdgeItem;
@@ -5143,21 +5043,10 @@ export declare function optionFlattenedValidateFields(partial: { readonly [K in 
 }>;
 export declare function optionFlattenedHasShape(obj: unknown): boolean;
 export declare function optionFlattenedIs(obj: unknown): obj is OptionFlattened;
-export declare const OptionFlattened: {
-	readonly encode: typeof optionFlattenedEncode;
-	readonly encodeWithContext: typeof optionFlattenedEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionFlattenedEncodePartialWithContext;
-	readonly decode: typeof optionFlattenedDecode;
-	readonly fromString: typeof optionFlattenedFromString;
-	readonly decodeWithContext: typeof optionFlattenedDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionFlattenedDecodePartialWithContext;
-	readonly validateField: typeof optionFlattenedValidateField;
-	readonly validateFields: typeof optionFlattenedValidateFields;
-	readonly hasShape: typeof optionFlattenedHasShape;
-	readonly is: typeof optionFlattenedIs;
-};
+import * as OptionFlattened from "./option-shapes/option-flattened/index.js";
+export { OptionFlattened };
 /** @derive(Encode, Decode) */
-export interface OptionFlattenedOptional {
+interface OptionFlattenedOptional {
 	title: string;
 	/** @endec(flatten) */
 	item?: EdgeItem;
@@ -5208,22 +5097,11 @@ export declare function optionFlattenedOptionalValidateFields(partial: { readonl
 }>;
 export declare function optionFlattenedOptionalHasShape(obj: unknown): boolean;
 export declare function optionFlattenedOptionalIs(obj: unknown): obj is OptionFlattenedOptional;
-export declare const OptionFlattenedOptional: {
-	readonly encode: typeof optionFlattenedOptionalEncode;
-	readonly encodeWithContext: typeof optionFlattenedOptionalEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionFlattenedOptionalEncodePartialWithContext;
-	readonly decode: typeof optionFlattenedOptionalDecode;
-	readonly fromString: typeof optionFlattenedOptionalFromString;
-	readonly decodeWithContext: typeof optionFlattenedOptionalDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionFlattenedOptionalDecodePartialWithContext;
-	readonly validateField: typeof optionFlattenedOptionalValidateField;
-	readonly validateFields: typeof optionFlattenedOptionalValidateFields;
-	readonly hasShape: typeof optionFlattenedOptionalHasShape;
-	readonly is: typeof optionFlattenedOptionalIs;
-};
+import * as OptionFlattenedOptional from "./option-shapes/option-flattened-optional/index.js";
+export { OptionFlattenedOptional };
 /** @derive(Encode, Decode) */
 /** @endec({ denyUnknownFields: true, renameAll: "snake_case" }) */
-export interface OptionStrict {
+interface OptionStrict {
 	firstName: string;
 	item: EdgeItem;
 	nested?: EdgeItem;
@@ -5272,22 +5150,11 @@ export declare function optionStrictValidateFields(partial: { readonly [K in key
 }>;
 export declare function optionStrictHasShape(obj: unknown): boolean;
 export declare function optionStrictIs(obj: unknown): obj is OptionStrict;
-export declare const OptionStrict: {
-	readonly encode: typeof optionStrictEncode;
-	readonly encodeWithContext: typeof optionStrictEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionStrictEncodePartialWithContext;
-	readonly decode: typeof optionStrictDecode;
-	readonly fromString: typeof optionStrictFromString;
-	readonly decodeWithContext: typeof optionStrictDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionStrictDecodePartialWithContext;
-	readonly validateField: typeof optionStrictValidateField;
-	readonly validateFields: typeof optionStrictValidateFields;
-	readonly hasShape: typeof optionStrictHasShape;
-	readonly is: typeof optionStrictIs;
-};
+import * as OptionStrict from "./option-shapes/option-strict/index.js";
+export { OptionStrict };
 /** @derive(Encode, Decode) */
 /** @endec({ tag: "kind" }) */
-export interface OptionTagged {
+interface OptionTagged {
 	name: string;
 	child: OptionTagged | null;
 }
@@ -5335,21 +5202,10 @@ export declare function optionTaggedValidateFields(partial: { readonly [K in key
 }>;
 export declare function optionTaggedHasShape(obj: unknown): boolean;
 export declare function optionTaggedIs(obj: unknown): obj is OptionTagged;
-export declare const OptionTagged: {
-	readonly encode: typeof optionTaggedEncode;
-	readonly encodeWithContext: typeof optionTaggedEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionTaggedEncodePartialWithContext;
-	readonly decode: typeof optionTaggedDecode;
-	readonly fromString: typeof optionTaggedFromString;
-	readonly decodeWithContext: typeof optionTaggedDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionTaggedDecodePartialWithContext;
-	readonly validateField: typeof optionTaggedValidateField;
-	readonly validateFields: typeof optionTaggedValidateFields;
-	readonly hasShape: typeof optionTaggedHasShape;
-	readonly is: typeof optionTaggedIs;
-};
+import * as OptionTagged from "./option-shapes/option-tagged/index.js";
+export { OptionTagged };
 /** @derive(Encode, Decode) */
-export interface OptionValidated {
+interface OptionValidated {
 	/** @endec({ validate: ["email"] }) */
 	email: string;
 	/** @endec({ validate: ["nonEmpty"] }) */
@@ -5411,21 +5267,10 @@ export declare function optionValidatedValidateFields(partial: { readonly [K in 
 }>;
 export declare function optionValidatedHasShape(obj: unknown): boolean;
 export declare function optionValidatedIs(obj: unknown): obj is OptionValidated;
-export declare const OptionValidated: {
-	readonly encode: typeof optionValidatedEncode;
-	readonly encodeWithContext: typeof optionValidatedEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionValidatedEncodePartialWithContext;
-	readonly decode: typeof optionValidatedDecode;
-	readonly fromString: typeof optionValidatedFromString;
-	readonly decodeWithContext: typeof optionValidatedDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionValidatedDecodePartialWithContext;
-	readonly validateField: typeof optionValidatedValidateField;
-	readonly validateFields: typeof optionValidatedValidateFields;
-	readonly hasShape: typeof optionValidatedHasShape;
-	readonly is: typeof optionValidatedIs;
-};
+import * as OptionValidated from "./option-shapes/option-validated/index.js";
+export { OptionValidated };
 /** @derive(Encode, Decode) */
-export interface OptionKinds {
+interface OptionKinds {
 	text: string;
 	count: number;
 	flag: boolean;
@@ -5496,21 +5341,10 @@ export declare function optionKindsValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function optionKindsHasShape(obj: unknown): boolean;
 export declare function optionKindsIs(obj: unknown): obj is OptionKinds;
-export declare const OptionKinds: {
-	readonly encode: typeof optionKindsEncode;
-	readonly encodeWithContext: typeof optionKindsEncodeWithContext;
-	readonly encodePartialWithContext: typeof optionKindsEncodePartialWithContext;
-	readonly decode: typeof optionKindsDecode;
-	readonly fromString: typeof optionKindsFromString;
-	readonly decodeWithContext: typeof optionKindsDecodeWithContext;
-	readonly decodePartialWithContext: typeof optionKindsDecodePartialWithContext;
-	readonly validateField: typeof optionKindsValidateField;
-	readonly validateFields: typeof optionKindsValidateFields;
-	readonly hasShape: typeof optionKindsHasShape;
-	readonly is: typeof optionKindsIs;
-};
+import * as OptionKinds from "./option-shapes/option-kinds/index.js";
+export { OptionKinds };
 /** @derive(Default) */
-export interface OptionDefaultKinds {
+interface OptionDefaultKinds {
 	required: Required<EdgeItem>;
 	partial: Partial<EdgeItem>;
 	picked: Pick<EdgeItem, "id">;
@@ -5531,9 +5365,8 @@ export interface OptionDefaultKinds {
 	nested: Map<string, Set<number>>;
 }
 export declare function optionDefaultKindsDefaultValue(): OptionDefaultKinds;
-export declare const OptionDefaultKinds: {
-	readonly defaultValue: typeof optionDefaultKindsDefaultValue;
-};
+import * as OptionDefaultKinds from "./option-shapes/option-default-kinds/index.js";
+export { OptionDefaultKinds };
 /** @derive(Default, Encode, Decode) */
 export declare class OptionKindsClass {
 	#private;
@@ -5657,82 +5490,95 @@ export declare function optionKindsClassIs(value: unknown): value is OptionKinds
 
 ## Mapping
 
-original 0..680 -> expanded 1585..2265
-original 680..1188 -> expanded 5500..6008
-original 1188..1439 -> expanded 6496..6747
-original 1439..1440 -> expanded 7071..7072
-original 1440..2512 -> expanded 7195..8267
-original 2512..2743 -> expanded 28575..28806
-original 2743..2920 -> expanded 40581..40758
-original 2920..3088 -> expanded 52953..53121
-original 3088..3089 -> expanded 62022..62023
-original 3089..3243 -> expanded 65659..65813
-original 3243..3431 -> expanded 76350..76538
-original 3431..3637 -> expanded 88899..89105
-original 3637..3837 -> expanded 102657..102857
-original 3837..3984 -> expanded 115748..115895
-original 3984..4627 -> expanded 127190..127833
-original 4627..5235 -> expanded 152195..152803
-original 5235..5710 -> expanded 189163..189638
-original 5710..6103 -> expanded 190220..190613
-original 6103..6104 -> expanded 215569..215570
-original 6104..6105 -> expanded 219432..219433
+original 0..363 -> expanded 1585..1948
+original 370..680 -> expanded 1948..2258
+original 680..706 -> expanded 5049..5075
+original 713..1188 -> expanded 5075..5550
+original 1188..1439 -> expanded 5998..6249
+original 1439..1440 -> expanded 6573..6574
+original 1440..1648 -> expanded 6697..6905
+original 1655..2512 -> expanded 6905..7762
+original 2512..2598 -> expanded 26994..27080
+original 2605..2743 -> expanded 27080..27218
+original 2743..2819 -> expanded 37857..37933
+original 2826..2920 -> expanded 37933..38027
+original 2920..3088 -> expanded 49166..49334
+original 3088..3089 -> expanded 58235..58236
+original 3089..3164 -> expanded 61872..61947
+original 3171..3243 -> expanded 61947..62019
+original 3243..3276 -> expanded 71500..71533
+original 3283..3431 -> expanded 71533..71681
+original 3431..3464 -> expanded 82906..82939
+original 3471..3637 -> expanded 82939..83105
+original 3637..3738 -> expanded 95362..95463
+original 3745..3837 -> expanded 95463..95555
+original 3837..3901 -> expanded 107370..107434
+original 3908..3984 -> expanded 107434..107510
+original 3984..4017 -> expanded 117729..117762
+original 4024..4627 -> expanded 117762..118365
+original 4627..4660 -> expanded 141591..141624
+original 4667..5235 -> expanded 141624..142192
+original 5235..5261 -> expanded 177496..177522
+original 5268..5710 -> expanded 177522..177964
+original 5710..6103 -> expanded 178507..178900
+original 6103..6104 -> expanded 203856..203857
+original 6104..6105 -> expanded 207719..207720
 generated 0..1585 <- imports
-generated 2265..2686 <- Debug
-generated 2686..2932 <- Clone
-generated 2932..3307 <- PartialEq
-generated 3307..3956 <- Hash
-generated 3956..4467 <- PartialOrd
-generated 4467..4958 <- Ord
-generated 4958..5500 <- __convenience_const
-generated 6008..6352 <- Default
-generated 6352..6496 <- __convenience_const
-generated 6747..7071 <- Default
-generated 7072..7195 <- Default
-generated 8267..12797 <- Encode
-generated 12797..27401 <- Decode
-generated 27401..28575 <- __convenience_const
-generated 28806..31682 <- Encode
-generated 31682..39338 <- Decode
-generated 39338..40581 <- __convenience_const
-generated 40758..43606 <- Encode
-generated 43606..51802 <- Decode
-generated 51802..52953 <- __convenience_const
-generated 53121..55085 <- Encode
-generated 55085..55416 <- Encode
-generated 55416..62022 <- Decode
-generated 62023..63403 <- Encode
-generated 63403..65659 <- Decode
-generated 65813..68380 <- Encode
-generated 68380..75199 <- Decode
-generated 75199..76350 <- __convenience_const
-generated 76538..79754 <- Encode
-generated 79754..87656 <- Decode
-generated 87656..88899 <- __convenience_const
-generated 89105..92242 <- Encode
-generated 92242..101230 <- Decode
-generated 101230..102657 <- __convenience_const
-generated 102857..105713 <- Encode
-generated 105713..114574 <- Decode
-generated 114574..115748 <- __convenience_const
-generated 115895..118498 <- Encode
-generated 118498..126016 <- Decode
-generated 126016..127190 <- __convenience_const
-generated 127833..131934 <- Encode
-generated 131934..150952 <- Decode
-generated 150952..152195 <- __convenience_const
-generated 152803..160536 <- Encode
-generated 160536..188012 <- Decode
-generated 188012..189163 <- __convenience_const
-generated 189638..190064 <- Default
-generated 190064..190220 <- __convenience_const
-generated 190613..191362 <- Default
-generated 191362..196002 <- Encode
-generated 196002..196341 <- Encode
-generated 196341..215569 <- Decode
-generated 215570..215684 <- Default
-generated 215684..217104 <- Encode
-generated 217104..219432 <- Decode
+generated 2258..2679 <- Debug
+generated 2679..2925 <- Clone
+generated 2925..3300 <- PartialEq
+generated 3300..3949 <- Hash
+generated 3949..4460 <- PartialOrd
+generated 4460..4951 <- Ord
+generated 4951..5049 <- __module
+generated 5550..5894 <- Default
+generated 5894..5998 <- __module
+generated 6249..6573 <- Default
+generated 6574..6697 <- Default
+generated 7762..12292 <- Encode
+generated 12292..26896 <- Decode
+generated 26896..26994 <- __module
+generated 27218..30094 <- Encode
+generated 30094..37750 <- Decode
+generated 37750..37857 <- __module
+generated 38027..40875 <- Encode
+generated 40875..49071 <- Decode
+generated 49071..49166 <- __module
+generated 49334..51298 <- Encode
+generated 51298..51629 <- Encode
+generated 51629..58235 <- Decode
+generated 58236..59616 <- Encode
+generated 59616..61872 <- Decode
+generated 62019..64586 <- Encode
+generated 64586..71405 <- Decode
+generated 71405..71500 <- __module
+generated 71681..74897 <- Encode
+generated 74897..82799 <- Decode
+generated 82799..82906 <- __module
+generated 83105..86242 <- Encode
+generated 86242..95230 <- Decode
+generated 95230..95362 <- __module
+generated 95555..98411 <- Encode
+generated 98411..107272 <- Decode
+generated 107272..107370 <- __module
+generated 107510..110113 <- Encode
+generated 110113..117631 <- Decode
+generated 117631..117729 <- __module
+generated 118365..122466 <- Encode
+generated 122466..141484 <- Decode
+generated 141484..141591 <- __module
+generated 142192..149925 <- Encode
+generated 149925..177401 <- Decode
+generated 177401..177496 <- __module
+generated 177964..178390 <- Default
+generated 178390..178507 <- __module
+generated 178900..179649 <- Default
+generated 179649..184289 <- Encode
+generated 184289..184628 <- Encode
+generated 184628..203856 <- Decode
+generated 203857..203971 <- Default
+generated 203971..205391 <- Encode
+generated 205391..207719 <- Decode
 
 ## Metadata
 

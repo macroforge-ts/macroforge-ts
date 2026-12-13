@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type JobTitle =
+type JobTitle =
     | /** @default */ 'Technician'
     | 'SalesRepresentative'
     | 'HumanResources'
@@ -259,36 +259,35 @@ export function jobTitleFromFormData(formData: FormData): Exit.Exit<JobTitle, Ar
     return toExit(jobTitleDecode(obj));
 }
 
-export const JobTitle: {
-  readonly defaultValue: typeof jobTitleDefaultValue;
-  readonly encode: typeof jobTitleEncode;
-  readonly encodeWithContext: typeof jobTitleEncodeWithContext;
-  readonly decode: typeof jobTitleDecode;
-  readonly decodeWithContext: typeof jobTitleDecodeWithContext;
-  readonly hasShape: typeof jobTitleHasShape;
-  readonly is: typeof jobTitleIs;
-  readonly fromString: typeof jobTitleFromString;
-  readonly createForm: typeof jobTitleCreateForm;
-  readonly fromFormData: typeof jobTitleFromFormData;
-} = {
-  defaultValue: jobTitleDefaultValue,
-  encode: jobTitleEncode,
-  encodeWithContext: jobTitleEncodeWithContext,
-  decode: jobTitleDecode,
-  decodeWithContext: jobTitleDecodeWithContext,
-  hasShape: jobTitleHasShape,
-  is: jobTitleIs,
-  fromString: jobTitleFromString,
-  createForm: jobTitleCreateForm,
-  fromFormData: jobTitleFromFormData
-};
+import * as JobTitle from "./job-title.svelte/job-title/index.js";
+export { JobTitle };
+
+## Module job-title.svelte/job-title/index.ts
+
+export type { JobTitle as Type } from "../../job-title.svelte.js";
+export {
+  jobTitleDefaultValue as defaultValue,
+  jobTitleEncode as encode,
+  jobTitleEncodeWithContext as encodeWithContext,
+  jobTitleDecode as decode,
+  jobTitleDecodeWithContext as decodeWithContext,
+  jobTitleHasShape as hasShape,
+  jobTitleIs as is,
+  jobTitleFromString as fromString,
+  jobTitleCreateForm as createForm,
+  jobTitleFromFormData as fromFormData
+} from "../../job-title.svelte.js";
+
+## Module job-title.svelte/index.ts
+
+export { JobTitle } from "../job-title.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type JobTitle = "Technician" | "SalesRepresentative" | "HumanResources" | "InformationTechnology";
+type JobTitle = "Technician" | "SalesRepresentative" | "HumanResources" | "InformationTechnology";
 export declare function jobTitleDefaultValue(): JobTitle;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function jobTitleEncode(value: JobTitle, keepMetadata?: boolean): string;
@@ -399,18 +398,8 @@ export declare function jobTitleFromFormData(formData: FormData): Exit.Exit<JobT
 	field: string;
 	message: string;
 }>>;
-export declare const JobTitle: {
-	readonly defaultValue: typeof jobTitleDefaultValue;
-	readonly encode: typeof jobTitleEncode;
-	readonly encodeWithContext: typeof jobTitleEncodeWithContext;
-	readonly decode: typeof jobTitleDecode;
-	readonly decodeWithContext: typeof jobTitleDecodeWithContext;
-	readonly hasShape: typeof jobTitleHasShape;
-	readonly is: typeof jobTitleIs;
-	readonly fromString: typeof jobTitleFromString;
-	readonly createForm: typeof jobTitleCreateForm;
-	readonly fromFormData: typeof jobTitleFromFormData;
-};
+import * as JobTitle from "./job-title.svelte/job-title/index.js";
+export { JobTitle };
 
 ## Diagnostics
 
@@ -419,14 +408,15 @@ export declare const JobTitle: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..247 -> expanded 769..909
-original 247..248 -> expanded 11928..11929
+original 107..108 -> expanded 769..770
+original 115..247 -> expanded 770..902
+original 247..248 -> expanded 11136..11137
 generated 0..711 <- imports
-generated 909..988 <- Default
-generated 988..2283 <- Encode
-generated 2283..4723 <- Decode
-generated 4723..11054 <- Gigaform
-generated 11054..11928 <- __convenience_const
+generated 902..981 <- Default
+generated 981..2276 <- Encode
+generated 2276..4716 <- Decode
+generated 4716..11047 <- Gigaform
+generated 11047..11136 <- __module
 
 ## Metadata
 

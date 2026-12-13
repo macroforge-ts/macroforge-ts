@@ -4,6 +4,7 @@ import * as path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { cliBinary } from '../test-utils.mjs';
+import { denoModules } from '../../../../packages/deno-plugin/src/modules.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +14,7 @@ const vanillaCacheDir = path.join(vanillaRoot, '.macroforge', 'cache');
 
 // Warm the cache once for all validator tests
 let cacheWarmed = false;
+let entries;
 
 function warmCache() {
     if (cacheWarmed) return;
@@ -30,6 +32,8 @@ function warmCache() {
         );
     }
     cacheWarmed = true;
+    entries =
+        JSON.parse(fs.readFileSync(path.join(vanillaCacheDir, 'manifest.json'), 'utf8')).entries;
 }
 
 // Module cache for compiled files
@@ -65,6 +69,13 @@ export async function expandAndCompile(filePath) {
     }
 
     const tempFile = path.join(tempDir, path.basename(filePath));
+    const modules = entries[relPath]?.generatedModules ?? [];
+    expandedCode = denoModules(expandedCode, filePath, modules);
+    for (const file of modules) {
+        const target = path.join(tempDir, file.path);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, file.code);
+    }
     fs.writeFileSync(tempFile, expandedCode);
 
     // Sibling modules the expanded code imports, such as a `custom` validator's

@@ -21,7 +21,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KindedPoint {
+interface KindedPoint {
     x: number;
     y: number;
 }
@@ -263,41 +263,34 @@ export function kindedPointIs(obj: unknown): obj is KindedPoint {
     return kindedPointHasShape(obj) && kindedPointDecode(obj).success;
 }
 
-export const KindedPoint: {
-  readonly toString: typeof kindedPointToString;
-  readonly clone: typeof kindedPointClone;
-  readonly equals: typeof kindedPointEquals;
-  readonly hashCode: typeof kindedPointHashCode;
-  readonly defaultValue: typeof kindedPointDefaultValue;
-  readonly encode: typeof kindedPointEncode;
-  readonly encodeWithContext: typeof kindedPointEncodeWithContext;
-  readonly encodePartialWithContext: typeof kindedPointEncodePartialWithContext;
-  readonly decode: typeof kindedPointDecode;
-  readonly fromString: typeof kindedPointFromString;
-  readonly decodeWithContext: typeof kindedPointDecodeWithContext;
-  readonly decodePartialWithContext: typeof kindedPointDecodePartialWithContext;
-  readonly validateField: typeof kindedPointValidateField;
-  readonly validateFields: typeof kindedPointValidateFields;
-  readonly hasShape: typeof kindedPointHasShape;
-  readonly is: typeof kindedPointIs;
-} = {
-  toString: kindedPointToString,
-  clone: kindedPointClone,
-  equals: kindedPointEquals,
-  hashCode: kindedPointHashCode,
-  defaultValue: kindedPointDefaultValue,
-  encode: kindedPointEncode,
-  encodeWithContext: kindedPointEncodeWithContext,
-  encodePartialWithContext: kindedPointEncodePartialWithContext,
-  decode: kindedPointDecode,
-  fromString: kindedPointFromString,
-  decodeWithContext: kindedPointDecodeWithContext,
-  decodePartialWithContext: kindedPointDecodePartialWithContext,
-  validateField: kindedPointValidateField,
-  validateFields: kindedPointValidateFields,
-  hasShape: kindedPointHasShape,
-  is: kindedPointIs
-};
+import * as KindedPoint from "./module-kinds/kinded-point/index.mjs";
+export { KindedPoint };
+
+## Module module-kinds/kinded-point/index.mts
+
+export type { KindedPoint as Type } from "../../module-kinds.mjs";
+export {
+  kindedPointToString as toString,
+  kindedPointClone as clone,
+  kindedPointEquals as equals,
+  kindedPointHashCode as hashCode,
+  kindedPointDefaultValue as defaultValue,
+  kindedPointEncode as encode,
+  kindedPointEncodeWithContext as encodeWithContext,
+  kindedPointEncodePartialWithContext as encodePartialWithContext,
+  kindedPointDecode as decode,
+  kindedPointFromString as fromString,
+  kindedPointDecodeWithContext as decodeWithContext,
+  kindedPointDecodePartialWithContext as decodePartialWithContext,
+  kindedPointValidateField as validateField,
+  kindedPointValidateFields as validateFields,
+  kindedPointHasShape as hasShape,
+  kindedPointIs as is
+} from "../../module-kinds.mjs";
+
+## Module module-kinds/index.mts
+
+export { KindedPoint } from "../module-kinds.mjs";
 
 ## DTS
 
@@ -308,7 +301,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 * TypeScript module that imports it by the `.mjs` name it compiles to.
 */
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KindedPoint {
+interface KindedPoint {
 	x: number;
 	y: number;
 }
@@ -361,24 +354,8 @@ export declare function kindedPointValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function kindedPointHasShape(obj: unknown): boolean;
 export declare function kindedPointIs(obj: unknown): obj is KindedPoint;
-export declare const KindedPoint: {
-	readonly toString: typeof kindedPointToString;
-	readonly clone: typeof kindedPointClone;
-	readonly equals: typeof kindedPointEquals;
-	readonly hashCode: typeof kindedPointHashCode;
-	readonly defaultValue: typeof kindedPointDefaultValue;
-	readonly encode: typeof kindedPointEncode;
-	readonly encodeWithContext: typeof kindedPointEncodeWithContext;
-	readonly encodePartialWithContext: typeof kindedPointEncodePartialWithContext;
-	readonly decode: typeof kindedPointDecode;
-	readonly fromString: typeof kindedPointFromString;
-	readonly decodeWithContext: typeof kindedPointDecodeWithContext;
-	readonly decodePartialWithContext: typeof kindedPointDecodePartialWithContext;
-	readonly validateField: typeof kindedPointValidateField;
-	readonly validateFields: typeof kindedPointValidateFields;
-	readonly hasShape: typeof kindedPointHasShape;
-	readonly is: typeof kindedPointIs;
-};
+import * as KindedPoint from "./module-kinds/kinded-point/index.mjs";
+export { KindedPoint };
 
 ## Diagnostics
 
@@ -386,17 +363,18 @@ export declare const KindedPoint: {
 
 ## Mapping
 
-original 0..289 -> expanded 871..1160
-original 289..290 -> expanded 13243..13244
+original 0..227 -> expanded 871..1098
+original 234..289 -> expanded 1098..1153
+original 289..290 -> expanded 11774..11775
 generated 0..871 <- imports
-generated 1160..1460 <- Debug
-generated 1460..1617 <- Clone
-generated 1617..1951 <- PartialEq
-generated 1951..2438 <- Hash
-generated 2438..2546 <- Default
-generated 2546..5047 <- Encode
-generated 5047..11686 <- Decode
-generated 11686..13243 <- __convenience_const
+generated 1153..1453 <- Debug
+generated 1453..1610 <- Clone
+generated 1610..1944 <- PartialEq
+generated 1944..2431 <- Hash
+generated 2431..2539 <- Default
+generated 2539..5040 <- Encode
+generated 5040..11679 <- Decode
+generated 11679..11774 <- __module
 
 ## Metadata
 

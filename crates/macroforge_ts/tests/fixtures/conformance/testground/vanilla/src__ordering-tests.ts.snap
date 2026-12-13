@@ -19,7 +19,7 @@ import { equalWithin as __mf_equalWithin, structuralCompare as __mf_structuralCo
  */
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export interface Scores {
+interface Scores {
     values: number[];
 }
 
@@ -72,18 +72,11 @@ export function scoresCompare(a: Scores, b: Scores): number {
     });
 }
 
-export const Scores: {
-  readonly equals: typeof scoresEquals;
-  readonly partialCompare: typeof scoresPartialCompare;
-  readonly compare: typeof scoresCompare;
-} = {
-  equals: scoresEquals,
-  partialCompare: scoresPartialCompare,
-  compare: scoresCompare
-};
+import * as Scores from "./ordering-tests/scores/index.js";
+export { Scores };
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Entry = [name: string, rank: number, ...tags: string[]];
+type Entry = [name: string, rank: number, ...tags: string[]];
 
 export function entryEquals(a: Entry, b: Entry): boolean {
     if (a === b) return true;
@@ -152,18 +145,11 @@ export function entryCompare(a: Entry, b: Entry): number {
     return 0;
 }
 
-export const Entry: {
-  readonly equals: typeof entryEquals;
-  readonly partialCompare: typeof entryPartialCompare;
-  readonly compare: typeof entryCompare;
-} = {
-  equals: entryEquals,
-  partialCompare: entryPartialCompare,
-  compare: entryCompare
-};
+import * as Entry from "./ordering-tests/entry/index.js";
+export { Entry };
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Span = [start: number, end?: number];
+type Span = [start: number, end?: number];
 
 export function spanEquals(a: Span, b: Span): boolean {
     if (a === b) return true;
@@ -200,18 +186,11 @@ export function spanCompare(a: Span, b: Span): number {
     return a.length < b.length ? -1 : a.length > b.length ? 1 : 0;
 }
 
-export const Span: {
-  readonly equals: typeof spanEquals;
-  readonly partialCompare: typeof spanPartialCompare;
-  readonly compare: typeof spanCompare;
-} = {
-  equals: spanEquals,
-  partialCompare: spanPartialCompare,
-  compare: spanCompare
-};
+import * as Span from "./ordering-tests/span/index.js";
+export { Span };
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Grid = [number[], Date];
+type Grid = [number[], Date];
 
 export function gridEquals(a: Grid, b: Grid): boolean {
     if (a === b) return true;
@@ -274,15 +253,8 @@ export function gridCompare(a: Grid, b: Grid): number {
     return a.length < b.length ? -1 : a.length > b.length ? 1 : 0;
 }
 
-export const Grid: {
-  readonly equals: typeof gridEquals;
-  readonly partialCompare: typeof gridPartialCompare;
-  readonly compare: typeof gridCompare;
-} = {
-  equals: gridEquals,
-  partialCompare: gridPartialCompare,
-  compare: gridCompare
-};
+import * as Grid from "./ordering-tests/grid/index.js";
+export { Grid };
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
 export class Version {
@@ -406,6 +378,46 @@ export function releaseCompare(a: Release, b: Release): number {
     return Release.compare(a, b);
 }
 
+## Module ordering-tests/scores/index.ts
+
+export type { Scores as Type } from "../../ordering-tests.js";
+export {
+  scoresEquals as equals,
+  scoresPartialCompare as partialCompare,
+  scoresCompare as compare
+} from "../../ordering-tests.js";
+
+## Module ordering-tests/entry/index.ts
+
+export type { Entry as Type } from "../../ordering-tests.js";
+export {
+  entryEquals as equals,
+  entryPartialCompare as partialCompare,
+  entryCompare as compare
+} from "../../ordering-tests.js";
+
+## Module ordering-tests/span/index.ts
+
+export type { Span as Type } from "../../ordering-tests.js";
+export {
+  spanEquals as equals,
+  spanPartialCompare as partialCompare,
+  spanCompare as compare
+} from "../../ordering-tests.js";
+
+## Module ordering-tests/grid/index.ts
+
+export type { Grid as Type } from "../../ordering-tests.js";
+export {
+  gridEquals as equals,
+  gridPartialCompare as partialCompare,
+  gridCompare as compare
+} from "../../ordering-tests.js";
+
+## Module ordering-tests/index.ts
+
+export { Scores, Entry, Span, Grid } from "../ordering-tests.js";
+
 ## DTS
 
 /**
@@ -413,47 +425,35 @@ export function releaseCompare(a: Release, b: Release): number {
 * whose array field holds another class deriving Ord.
 */
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export interface Scores {
+interface Scores {
 	values: number[];
 }
 export declare function scoresEquals(a: Scores, b: Scores): boolean;
 export declare function scoresPartialCompare(a: Scores, b: Scores): number | null;
 export declare function scoresCompare(a: Scores, b: Scores): number;
-export declare const Scores: {
-	readonly equals: typeof scoresEquals;
-	readonly partialCompare: typeof scoresPartialCompare;
-	readonly compare: typeof scoresCompare;
-};
+import * as Scores from "./ordering-tests/scores/index.js";
+export { Scores };
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Entry = [name: string, rank: number, ...tags: string[]];
+type Entry = [name: string, rank: number, ...tags: string[]];
 export declare function entryEquals(a: Entry, b: Entry): boolean;
 export declare function entryPartialCompare(a: Entry, b: Entry): number | null;
 export declare function entryCompare(a: Entry, b: Entry): number;
-export declare const Entry: {
-	readonly equals: typeof entryEquals;
-	readonly partialCompare: typeof entryPartialCompare;
-	readonly compare: typeof entryCompare;
-};
+import * as Entry from "./ordering-tests/entry/index.js";
+export { Entry };
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Span = [start: number, end?: number];
+type Span = [start: number, end?: number];
 export declare function spanEquals(a: Span, b: Span): boolean;
 export declare function spanPartialCompare(a: Span, b: Span): number | null;
 export declare function spanCompare(a: Span, b: Span): number;
-export declare const Span: {
-	readonly equals: typeof spanEquals;
-	readonly partialCompare: typeof spanPartialCompare;
-	readonly compare: typeof spanCompare;
-};
+import * as Span from "./ordering-tests/span/index.js";
+export { Span };
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Grid = [number[], Date];
+type Grid = [number[], Date];
 export declare function gridEquals(a: Grid, b: Grid): boolean;
 export declare function gridPartialCompare(a: Grid, b: Grid): number | null;
 export declare function gridCompare(a: Grid, b: Grid): number;
-export declare const Grid: {
-	readonly equals: typeof gridEquals;
-	readonly partialCompare: typeof gridPartialCompare;
-	readonly compare: typeof gridCompare;
-};
+import * as Grid from "./ordering-tests/grid/index.js";
+export { Grid };
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
 export declare class Version {
 	major: number;
@@ -482,44 +482,48 @@ export declare function releaseCompare(a: Release, b: Release): number;
 
 ## Mapping
 
-original 0..235 -> expanded 206..441
-original 235..352 -> expanded 2931..3048
-original 352..450 -> expanded 5991..6089
-original 450..535 -> expanded 7888..7973
-original 535..653 -> expanded 11428..11546
-original 653..654 -> expanded 13194..13195
-original 654..756 -> expanded 13521..13623
-original 756..757 -> expanded 15803..15804
-original 757..758 -> expanded 16130..16131
+original 0..186 -> expanded 206..392
+original 193..235 -> expanded 392..434
+original 235..284 -> expanded 2744..2793
+original 291..352 -> expanded 2793..2854
+original 352..401 -> expanded 5621..5670
+original 408..450 -> expanded 5670..5712
+original 450..499 -> expanded 7339..7388
+original 506..535 -> expanded 7388..7417
+original 535..653 -> expanded 10700..10818
+original 653..654 -> expanded 12466..12467
+original 654..756 -> expanded 12793..12895
+original 756..757 -> expanded 15075..15076
+original 757..758 -> expanded 15402..15403
 generated 0..206 <- imports
-generated 441..873 <- PartialEq
-generated 873..1822 <- PartialOrd
-generated 1822..2671 <- Ord
-generated 2671..2931 <- __convenience_const
-generated 3048..3180 <- PartialEq
-generated 3180..4464 <- PartialOrd
-generated 4464..5738 <- Ord
-generated 5738..5991 <- __convenience_const
-generated 6089..6218 <- PartialEq
-generated 6218..6933 <- PartialOrd
-generated 6933..7642 <- Ord
-generated 7642..7888 <- __convenience_const
-generated 7973..8478 <- PartialEq
-generated 8478..9833 <- PartialOrd
-generated 9833..11182 <- Ord
-generated 11182..11428 <- __convenience_const
-generated 11546..11956 <- PartialEq
-generated 11956..12582 <- PartialOrd
-generated 12582..13194 <- Ord
-generated 13195..13296 <- PartialEq
-generated 13296..13419 <- PartialOrd
-generated 13419..13521 <- Ord
-generated 13623..14070 <- PartialEq
-generated 14070..14996 <- PartialOrd
-generated 14996..15803 <- Ord
-generated 15804..15905 <- PartialEq
-generated 15905..16028 <- PartialOrd
-generated 16028..16130 <- Ord
+generated 434..866 <- PartialEq
+generated 866..1815 <- PartialOrd
+generated 1815..2664 <- Ord
+generated 2664..2744 <- __module
+generated 2854..2986 <- PartialEq
+generated 2986..4270 <- PartialOrd
+generated 4270..5544 <- Ord
+generated 5544..5621 <- __module
+generated 5712..5841 <- PartialEq
+generated 5841..6556 <- PartialOrd
+generated 6556..7265 <- Ord
+generated 7265..7339 <- __module
+generated 7417..7922 <- PartialEq
+generated 7922..9277 <- PartialOrd
+generated 9277..10626 <- Ord
+generated 10626..10700 <- __module
+generated 10818..11228 <- PartialEq
+generated 11228..11854 <- PartialOrd
+generated 11854..12466 <- Ord
+generated 12467..12568 <- PartialEq
+generated 12568..12691 <- PartialOrd
+generated 12691..12793 <- Ord
+generated 12895..13342 <- PartialEq
+generated 13342..14268 <- PartialOrd
+generated 14268..15075 <- Ord
+generated 15076..15177 <- PartialEq
+generated 15177..15300 <- PartialOrd
+generated 15300..15402 <- Ord
 
 ## Metadata
 

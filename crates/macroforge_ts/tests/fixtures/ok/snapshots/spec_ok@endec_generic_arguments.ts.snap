@@ -352,31 +352,8 @@ export function boxIs<T>(obj: unknown, __isT: (value: unknown) => value is T): o
     return boxHasShape(obj) && boxDecode(obj, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-const Box: {
-  readonly encode: typeof boxEncode;
-  readonly encodeWithContext: typeof boxEncodeWithContext;
-  readonly encodePartialWithContext: typeof boxEncodePartialWithContext;
-  readonly decode: typeof boxDecode;
-  readonly fromString: typeof boxFromString;
-  readonly decodeWithContext: typeof boxDecodeWithContext;
-  readonly decodePartialWithContext: typeof boxDecodePartialWithContext;
-  readonly validateField: typeof boxValidateField;
-  readonly validateFields: typeof boxValidateFields;
-  readonly hasShape: typeof boxHasShape;
-  readonly is: typeof boxIs;
-} = {
-  encode: boxEncode,
-  encodeWithContext: boxEncodeWithContext,
-  encodePartialWithContext: boxEncodePartialWithContext,
-  decode: boxDecode,
-  fromString: boxFromString,
-  decodeWithContext: boxDecodeWithContext,
-  decodePartialWithContext: boxDecodePartialWithContext,
-  validateField: boxValidateField,
-  validateFields: boxValidateFields,
-  hasShape: boxHasShape,
-  is: boxIs
-};
+import * as Box from "./endec_generic_arguments/box/index.js";
+export type { Box as __mf_BoxType };
 
 
 class Stack<T> {
@@ -770,23 +747,8 @@ export function outcomeIs<Value, Failure>(value: unknown, __isValue: (value: unk
     return outcomeHasShape(value) && outcomeDecode(value, undefined, __mf_guardedDecoder(__isValue, "Value"), __mf_guardedDecoder(__isFailure, "Failure")).success;
 }
 
-const Outcome: {
-  readonly encode: typeof outcomeEncode;
-  readonly encodeWithContext: typeof outcomeEncodeWithContext;
-  readonly decode: typeof outcomeDecode;
-  readonly fromString: typeof outcomeFromString;
-  readonly decodeWithContext: typeof outcomeDecodeWithContext;
-  readonly hasShape: typeof outcomeHasShape;
-  readonly is: typeof outcomeIs;
-} = {
-  encode: outcomeEncode,
-  encodeWithContext: outcomeEncodeWithContext,
-  decode: outcomeDecode,
-  fromString: outcomeFromString,
-  decodeWithContext: outcomeDecodeWithContext,
-  hasShape: outcomeHasShape,
-  is: outcomeIs
-};
+import * as Outcome from "./endec_generic_arguments/outcome/index.js";
+export type { Outcome as __mf_OutcomeType };
 
 
 type Maybe<T> = T | null;
@@ -895,23 +857,8 @@ export function maybeIs<T>(value: unknown, __isT: (value: unknown) => value is T
     return maybeHasShape(value) && maybeDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-const Maybe: {
-  readonly encode: typeof maybeEncode;
-  readonly encodeWithContext: typeof maybeEncodeWithContext;
-  readonly decode: typeof maybeDecode;
-  readonly fromString: typeof maybeFromString;
-  readonly decodeWithContext: typeof maybeDecodeWithContext;
-  readonly hasShape: typeof maybeHasShape;
-  readonly is: typeof maybeIs;
-} = {
-  encode: maybeEncode,
-  encodeWithContext: maybeEncodeWithContext,
-  decode: maybeDecode,
-  fromString: maybeFromString,
-  decodeWithContext: maybeDecodeWithContext,
-  hasShape: maybeHasShape,
-  is: maybeIs
-};
+import * as Maybe from "./endec_generic_arguments/maybe/index.js";
+export type { Maybe as __mf_MaybeType };
 
 
 type Pair<Left, Right> = [Left, Right];
@@ -1098,23 +1045,8 @@ export function pairFromString<Left, Right>(text: string, opts?: __mf_DecodeOpti
     return __mf_decodedText(text, (value) => pairDecode<Left, Right>(value, opts, __decodeLeft, __decodeRight));
 }
 
-const Pair: {
-  readonly encode: typeof pairEncode;
-  readonly encodeWithContext: typeof pairEncodeWithContext;
-  readonly decode: typeof pairDecode;
-  readonly is: typeof pairIs;
-  readonly decodeWithContext: typeof pairDecodeWithContext;
-  readonly hasShape: typeof pairHasShape;
-  readonly fromString: typeof pairFromString;
-} = {
-  encode: pairEncode,
-  encodeWithContext: pairEncodeWithContext,
-  decode: pairDecode,
-  is: pairIs,
-  decodeWithContext: pairDecodeWithContext,
-  hasShape: pairHasShape,
-  fromString: pairFromString
-};
+import * as Pair from "./endec_generic_arguments/pair/index.js";
+export type { Pair as __mf_PairType };
 
 
 interface Wrapper<T> {
@@ -1300,31 +1232,8 @@ export function wrapperIs<T>(obj: unknown, __isT: (value: unknown) => value is T
     return wrapperHasShape(obj) && wrapperDecode(obj, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-const Wrapper: {
-  readonly encode: typeof wrapperEncode;
-  readonly encodeWithContext: typeof wrapperEncodeWithContext;
-  readonly encodePartialWithContext: typeof wrapperEncodePartialWithContext;
-  readonly decode: typeof wrapperDecode;
-  readonly fromString: typeof wrapperFromString;
-  readonly decodeWithContext: typeof wrapperDecodeWithContext;
-  readonly decodePartialWithContext: typeof wrapperDecodePartialWithContext;
-  readonly validateField: typeof wrapperValidateField;
-  readonly validateFields: typeof wrapperValidateFields;
-  readonly hasShape: typeof wrapperHasShape;
-  readonly is: typeof wrapperIs;
-} = {
-  encode: wrapperEncode,
-  encodeWithContext: wrapperEncodeWithContext,
-  encodePartialWithContext: wrapperEncodePartialWithContext,
-  decode: wrapperDecode,
-  fromString: wrapperFromString,
-  decodeWithContext: wrapperDecodeWithContext,
-  decodePartialWithContext: wrapperDecodePartialWithContext,
-  validateField: wrapperValidateField,
-  validateFields: wrapperValidateFields,
-  hasShape: wrapperHasShape,
-  is: wrapperIs
-};
+import * as Wrapper from "./endec_generic_arguments/wrapper/index.js";
+export type { Wrapper as __mf_WrapperType };
 
 
 interface Shelf {
@@ -1757,31 +1666,98 @@ export function shelfIs(obj: unknown): obj is Shelf {
     return shelfHasShape(obj) && shelfDecode(obj).success;
 }
 
-const Shelf: {
-  readonly encode: typeof shelfEncode;
-  readonly encodeWithContext: typeof shelfEncodeWithContext;
-  readonly encodePartialWithContext: typeof shelfEncodePartialWithContext;
-  readonly decode: typeof shelfDecode;
-  readonly fromString: typeof shelfFromString;
-  readonly decodeWithContext: typeof shelfDecodeWithContext;
-  readonly decodePartialWithContext: typeof shelfDecodePartialWithContext;
-  readonly validateField: typeof shelfValidateField;
-  readonly validateFields: typeof shelfValidateFields;
-  readonly hasShape: typeof shelfHasShape;
-  readonly is: typeof shelfIs;
-} = {
-  encode: shelfEncode,
-  encodeWithContext: shelfEncodeWithContext,
-  encodePartialWithContext: shelfEncodePartialWithContext,
-  decode: shelfDecode,
-  fromString: shelfFromString,
-  decodeWithContext: shelfDecodeWithContext,
-  decodePartialWithContext: shelfDecodePartialWithContext,
-  validateField: shelfValidateField,
-  validateFields: shelfValidateFields,
-  hasShape: shelfHasShape,
-  is: shelfIs
-};
+import * as Shelf from "./endec_generic_arguments/shelf/index.js";
+export type { Shelf as __mf_ShelfType };
+
+## Module endec_generic_arguments/box/index.ts
+
+export type { __mf_BoxType as Type } from "../../endec_generic_arguments.js";
+export {
+  boxEncode as encode,
+  boxEncodeWithContext as encodeWithContext,
+  boxEncodePartialWithContext as encodePartialWithContext,
+  boxDecode as decode,
+  boxFromString as fromString,
+  boxDecodeWithContext as decodeWithContext,
+  boxDecodePartialWithContext as decodePartialWithContext,
+  boxValidateField as validateField,
+  boxValidateFields as validateFields,
+  boxHasShape as hasShape,
+  boxIs as is
+} from "../../endec_generic_arguments.js";
+
+## Module endec_generic_arguments/outcome/index.ts
+
+export type { __mf_OutcomeType as Type } from "../../endec_generic_arguments.js";
+export {
+  outcomeEncode as encode,
+  outcomeEncodeWithContext as encodeWithContext,
+  outcomeDecode as decode,
+  outcomeFromString as fromString,
+  outcomeDecodeWithContext as decodeWithContext,
+  outcomeHasShape as hasShape,
+  outcomeIs as is
+} from "../../endec_generic_arguments.js";
+
+## Module endec_generic_arguments/maybe/index.ts
+
+export type { __mf_MaybeType as Type } from "../../endec_generic_arguments.js";
+export {
+  maybeEncode as encode,
+  maybeEncodeWithContext as encodeWithContext,
+  maybeDecode as decode,
+  maybeFromString as fromString,
+  maybeDecodeWithContext as decodeWithContext,
+  maybeHasShape as hasShape,
+  maybeIs as is
+} from "../../endec_generic_arguments.js";
+
+## Module endec_generic_arguments/pair/index.ts
+
+export type { __mf_PairType as Type } from "../../endec_generic_arguments.js";
+export {
+  pairEncode as encode,
+  pairEncodeWithContext as encodeWithContext,
+  pairDecode as decode,
+  pairIs as is,
+  pairDecodeWithContext as decodeWithContext,
+  pairHasShape as hasShape,
+  pairFromString as fromString
+} from "../../endec_generic_arguments.js";
+
+## Module endec_generic_arguments/wrapper/index.ts
+
+export type { __mf_WrapperType as Type } from "../../endec_generic_arguments.js";
+export {
+  wrapperEncode as encode,
+  wrapperEncodeWithContext as encodeWithContext,
+  wrapperEncodePartialWithContext as encodePartialWithContext,
+  wrapperDecode as decode,
+  wrapperFromString as fromString,
+  wrapperDecodeWithContext as decodeWithContext,
+  wrapperDecodePartialWithContext as decodePartialWithContext,
+  wrapperValidateField as validateField,
+  wrapperValidateFields as validateFields,
+  wrapperHasShape as hasShape,
+  wrapperIs as is
+} from "../../endec_generic_arguments.js";
+
+## Module endec_generic_arguments/shelf/index.ts
+
+export type { __mf_ShelfType as Type } from "../../endec_generic_arguments.js";
+export {
+  shelfEncode as encode,
+  shelfEncodeWithContext as encodeWithContext,
+  shelfEncodePartialWithContext as encodePartialWithContext,
+  shelfDecode as decode,
+  shelfFromString as fromString,
+  shelfDecodeWithContext as decodeWithContext,
+  shelfDecodePartialWithContext as decodePartialWithContext,
+  shelfValidateField as validateField,
+  shelfValidateFields as validateFields,
+  shelfHasShape as hasShape,
+  shelfIs as is
+} from "../../endec_generic_arguments.js";
 
 ## DTS
 
@@ -1840,6 +1816,8 @@ export declare function boxValidateFields<T>(partial: { readonly [K in keyof Box
 }>;
 export declare function boxHasShape(obj: unknown): boolean;
 export declare function boxIs<T>(obj: unknown, __isT: (value: unknown) => value is T): obj is Box<T>;
+import * as Box from "./endec_generic_arguments/box/index.js";
+export type { Box as __mf_BoxType };
 declare class Stack<T> {
 	#private;
 	items: T[];
@@ -1986,6 +1964,8 @@ export declare function outcomeIs<
 	Value,
 	Failure
 >(value: unknown, __isValue: (value: unknown) => value is Value, __isFailure: (value: unknown) => value is Failure): value is Outcome<Value, Failure>;
+import * as Outcome from "./endec_generic_arguments/outcome/index.js";
+export type { Outcome as __mf_OutcomeType };
 type Maybe<T> = T | null;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function maybeEncode<T>(value: Maybe<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
@@ -2017,6 +1997,8 @@ export declare function maybeFromString<T>(text: string, opts?: __mf_DecodeOptio
 export declare function maybeDecodeWithContext<T>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): Maybe<T> | __mf_PendingRef;
 export declare function maybeHasShape(_value: unknown): boolean;
 export declare function maybeIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is Maybe<T>;
+import * as Maybe from "./endec_generic_arguments/maybe/index.js";
+export type { Maybe as __mf_MaybeType };
 type Pair<
 	Left,
 	Right
@@ -2069,6 +2051,8 @@ export declare function pairFromString<
 		message: string;
 	}>;
 };
+import * as Pair from "./endec_generic_arguments/pair/index.js";
+export type { Pair as __mf_PairType };
 interface Wrapper<T> {
 	inner: Box<T>;
 }
@@ -2119,6 +2103,8 @@ export declare function wrapperValidateFields<T>(partial: { readonly [K in keyof
 }>;
 export declare function wrapperHasShape(obj: unknown): boolean;
 export declare function wrapperIs<T>(obj: unknown, __isT: (value: unknown) => value is T): obj is Wrapper<T>;
+import * as Wrapper from "./endec_generic_arguments/wrapper/index.js";
+export type { Wrapper as __mf_WrapperType };
 interface Shelf {
 	dated: Box<Date>;
 	stack: Stack<Box<Date>>;
@@ -2173,7 +2159,8 @@ export declare function shelfValidateFields(partial: { readonly [K in keyof Shel
 }>;
 export declare function shelfHasShape(obj: unknown): boolean;
 export declare function shelfIs(obj: unknown): obj is Shelf;
-export {};
+import * as Shelf from "./endec_generic_arguments/shelf/index.js";
+export type { Shelf as __mf_ShelfType };
 
 ## Diagnostics
 
@@ -2182,44 +2169,44 @@ export {};
 ## Mapping
 
 original 30..115 -> expanded 1205..1290
-original 115..117 -> expanded 16379..16381
-original 147..186 -> expanded 16381..16420
-original 186..187 -> expanded 24962..24963
-original 187..189 -> expanded 28804..28806
-original 219..312 -> expanded 28806..28899
-original 312..314 -> expanded 37477..37479
-original 344..370 -> expanded 37479..37505
-original 370..372 -> expanded 42646..42648
-original 402..442 -> expanded 42648..42688
-original 442..444 -> expanded 51191..51193
-original 474..518 -> expanded 51193..51237
-original 518..520 -> expanded 61438..61440
-original 550..803 -> expanded 61440..61693
-original 803..804 -> expanded 82950..82951
+original 115..117 -> expanded 15520..15522
+original 147..186 -> expanded 15522..15561
+original 186..187 -> expanded 24103..24104
+original 187..189 -> expanded 27945..27947
+original 219..312 -> expanded 27947..28040
+original 312..314 -> expanded 36151..36153
+original 344..370 -> expanded 36153..36179
+original 370..372 -> expanded 40875..40877
+original 402..442 -> expanded 40877..40917
+original 442..444 -> expanded 48986..48988
+original 474..518 -> expanded 48988..49032
+original 518..520 -> expanded 58298..58300
+original 550..803 -> expanded 58300..58553
+original 803..804 -> expanded 78913..78914
 generated 0..1205 <- imports
 generated 1290..4621 <- Encode
 generated 4621..15419 <- Decode
-generated 15419..16379 <- __convenience_const
-generated 16420..18156 <- Encode
-generated 18156..18519 <- Encode
-generated 18519..24962 <- Decode
-generated 24963..26420 <- Encode
-generated 26420..28804 <- Decode
-generated 28899..31878 <- Encode
-generated 31878..36893 <- Decode
-generated 36893..37477 <- __convenience_const
-generated 37505..39049 <- Encode
-generated 39049..42092 <- Decode
-generated 42092..42646 <- __convenience_const
-generated 42688..44343 <- Encode
-generated 44343..50652 <- Decode
-generated 50652..51191 <- __convenience_const
-generated 51237..53645 <- Encode
-generated 53645..60386 <- Decode
-generated 60386..61438 <- __convenience_const
-generated 61693..66109 <- Encode
-generated 66109..81944 <- Decode
-generated 81944..82950 <- __convenience_const
+generated 15419..15520 <- __module
+generated 15561..17297 <- Encode
+generated 17297..17660 <- Encode
+generated 17660..24103 <- Decode
+generated 24104..25561 <- Encode
+generated 25561..27945 <- Decode
+generated 28040..31019 <- Encode
+generated 31019..36034 <- Decode
+generated 36034..36151 <- __module
+generated 36179..37723 <- Encode
+generated 37723..40766 <- Decode
+generated 40766..40875 <- __module
+generated 40917..42572 <- Encode
+generated 42572..48881 <- Decode
+generated 48881..48986 <- __module
+generated 49032..51440 <- Encode
+generated 51440..58181 <- Decode
+generated 58181..58298 <- __module
+generated 58553..62969 <- Encode
+generated 62969..78804 <- Decode
+generated 78804..78913 <- __module
 
 ## Metadata
 

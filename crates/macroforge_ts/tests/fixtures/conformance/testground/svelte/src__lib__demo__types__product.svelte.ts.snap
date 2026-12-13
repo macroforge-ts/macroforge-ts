@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { ProductDefaults } from './product-defaults.svelte';
 
 
-export interface Product {
+interface Product {
     
     id: string;
     
@@ -831,37 +831,32 @@ export function productFromFormData(formData: FormData): Exit.Exit<Product, Arra
     return toExit(productDecode(obj));
 }
 
-export const Product: {
-  readonly defaultValue: typeof productDefaultValue;
-  readonly encode: typeof productEncode;
-  readonly encodeWithContext: typeof productEncodeWithContext;
-  readonly encodePartialWithContext: typeof productEncodePartialWithContext;
-  readonly decode: typeof productDecode;
-  readonly fromString: typeof productFromString;
-  readonly decodeWithContext: typeof productDecodeWithContext;
-  readonly decodePartialWithContext: typeof productDecodePartialWithContext;
-  readonly validateField: typeof productValidateField;
-  readonly validateFields: typeof productValidateFields;
-  readonly hasShape: typeof productHasShape;
-  readonly is: typeof productIs;
-  readonly createForm: typeof productCreateForm;
-  readonly fromFormData: typeof productFromFormData;
-} = {
-  defaultValue: productDefaultValue,
-  encode: productEncode,
-  encodeWithContext: productEncodeWithContext,
-  encodePartialWithContext: productEncodePartialWithContext,
-  decode: productDecode,
-  fromString: productFromString,
-  decodeWithContext: productDecodeWithContext,
-  decodePartialWithContext: productDecodePartialWithContext,
-  validateField: productValidateField,
-  validateFields: productValidateFields,
-  hasShape: productHasShape,
-  is: productIs,
-  createForm: productCreateForm,
-  fromFormData: productFromFormData
-};
+import * as Product from "./product.svelte/product/index.js";
+export { Product };
+
+## Module product.svelte/product/index.ts
+
+export type { Product as Type } from "../../product.svelte.js";
+export {
+  productDefaultValue as defaultValue,
+  productEncode as encode,
+  productEncodeWithContext as encodeWithContext,
+  productEncodePartialWithContext as encodePartialWithContext,
+  productDecode as decode,
+  productFromString as fromString,
+  productDecodeWithContext as decodeWithContext,
+  productDecodePartialWithContext as decodePartialWithContext,
+  productValidateField as validateField,
+  productValidateFields as validateFields,
+  productHasShape as hasShape,
+  productIs as is,
+  productCreateForm as createForm,
+  productFromFormData as fromFormData
+} from "../../product.svelte.js";
+
+## Module product.svelte/index.ts
+
+export { Product } from "../product.svelte.js";
 
 ## DTS
 
@@ -871,7 +866,7 @@ import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { ProductDefaults } from "./product-defaults.svelte";
-export interface Product {
+interface Product {
 	id: string;
 	name: string;
 	quickCode: string;
@@ -987,22 +982,8 @@ export declare function productFromFormData(formData: FormData): Exit.Exit<Produ
 	field: string;
 	message: string;
 }>>;
-export declare const Product: {
-	readonly defaultValue: typeof productDefaultValue;
-	readonly encode: typeof productEncode;
-	readonly encodeWithContext: typeof productEncodeWithContext;
-	readonly encodePartialWithContext: typeof productEncodePartialWithContext;
-	readonly decode: typeof productDecode;
-	readonly fromString: typeof productFromString;
-	readonly decodeWithContext: typeof productDecodeWithContext;
-	readonly decodePartialWithContext: typeof productDecodePartialWithContext;
-	readonly validateField: typeof productValidateField;
-	readonly validateFields: typeof productValidateFields;
-	readonly hasShape: typeof productHasShape;
-	readonly is: typeof productIs;
-	readonly createForm: typeof productCreateForm;
-	readonly fromFormData: typeof productFromFormData;
-};
+import * as Product from "./product.svelte/product/index.js";
+export { Product };
 
 ## Diagnostics
 
@@ -1011,25 +992,26 @@ export declare const Product: {
 ## Mapping
 
 original 0..125 -> expanded 987..1112
-original 174..206 -> expanded 1112..1144
-original 234..255 -> expanded 1144..1165
-original 296..301 -> expanded 1165..1170
-original 342..365 -> expanded 1170..1193
-original 412..417 -> expanded 1193..1198
-original 458..486 -> expanded 1198..1226
-original 551..582 -> expanded 1226..1257
-original 650..684 -> expanded 1257..1291
-original 748..778 -> expanded 1291..1321
-original 823..849 -> expanded 1321..1347
-original 898..928 -> expanded 1347..1377
-original 975..1031 -> expanded 1377..1433
-original 1031..1032 -> expanded 35759..35760
+original 174..175 -> expanded 1112..1113
+original 182..206 -> expanded 1113..1137
+original 234..255 -> expanded 1137..1158
+original 296..301 -> expanded 1158..1163
+original 342..365 -> expanded 1163..1186
+original 412..417 -> expanded 1186..1191
+original 458..486 -> expanded 1191..1219
+original 551..582 -> expanded 1219..1250
+original 650..684 -> expanded 1250..1284
+original 748..778 -> expanded 1284..1314
+original 823..849 -> expanded 1314..1340
+original 898..928 -> expanded 1340..1370
+original 975..1031 -> expanded 1370..1426
+original 1031..1032 -> expanded 34514..34515
 generated 0..987 <- imports
-generated 1433..1751 <- Default
-generated 1751..6142 <- Encode
-generated 6142..20169 <- Decode
-generated 20169..34438 <- Gigaform
-generated 34438..35759 <- __convenience_const
+generated 1426..1744 <- Default
+generated 1744..6135 <- Encode
+generated 6135..20162 <- Decode
+generated 20162..34431 <- Gigaform
+generated 34431..34514 <- __module
 
 ## Metadata
 

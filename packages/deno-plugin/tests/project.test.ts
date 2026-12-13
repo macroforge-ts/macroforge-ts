@@ -19,6 +19,56 @@ async function cacheProject(root: string) {
     assert(written.success, new TextDecoder().decode(written.stderr));
 }
 
+Deno.test('parent, index and direct imports share one helper; obsolete groups disappear', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        const source = join(root, 'models.ts');
+        await Deno.writeTextFile(source, GOOD.replaceAll('Good', 'UserProfile'));
+        await cacheProject(root);
+        const options = { root, outDir: 'out', copyPassthrough: true };
+        const [event] = await expandProject(options);
+        assert(!event.failed, JSON.stringify(event.diagnostics));
+        const direct = join(root, 'out/models/user-profile/index.ts');
+        const barrel = join(root, 'out/models/index.ts');
+        const user = await import(direct);
+        const parent = await import(event.dest);
+        assertEquals(user.defaultValue(), { count: 0 });
+        assert(user.defaultValue === parent.UserProfile.defaultValue);
+        assert(user.defaultValue === parent.userProfileDefaultValue);
+        assert((await import(barrel)).UserProfile === parent.UserProfile);
+        await Deno.writeTextFile(source, 'export interface UserProfile { count: number }');
+        await expandProject(options);
+        assert(!await isWritten(direct));
+        assert(!await isWritten(barrel));
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
+
+Deno.test('a case-only folder change keeps the new module on disk', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        await Deno.writeTextFile(join(root, 'models.ts'), GOOD);
+        await cacheProject(root);
+        const options = { root, outDir: 'out' };
+        await expandProject(options);
+        assert(await isWritten(join(root, 'out/models/good/index.ts')));
+        await Deno.writeTextFile(
+            join(root, 'macroforge.config.ts'),
+            'export default { modules: { folderCase: "PascalCase" } };'
+        );
+        const events = await expandProject(options);
+        assertEquals(events.filter((event) => event.failed), []);
+        const entries = await Array.fromAsync(Deno.readDir(join(root, 'out/models')));
+        assertEquals(entries.filter((entry) => entry.isDirectory).map((entry) => entry.name), [
+            'Good'
+        ]);
+        assert(await isWritten(join(root, 'out/models/Good/index.ts')));
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
+
 /** Whether a file is at `file`. */
 async function isWritten(file: string): Promise<boolean> {
     try {
@@ -157,6 +207,12 @@ Deno.test('watching without an event callback still updates the mirror', async (
                     )
                 )
             );
+            assert(await eventually(() => isWritten(join(root, 'out/models/updated/index.ts'))));
+            assert(
+                await eventually(async () =>
+                    !await isWritten(join(root, 'out/models/good/index.ts'))
+                )
+            );
         } finally {
             stop();
         }
@@ -205,6 +261,42 @@ Deno.test('the watcher reports a change that fails and follows a file that is re
 /** The native CLI built from this checkout, which writes a project's registries. */
 const cli = Deno.env.get('MACROFORGE_CLI') ??
     new URL('../../../target/debug/macroforge', import.meta.url).pathname;
+
+Deno.test('type-under resolves aliased parent and direct imports across derived files', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        await Deno.writeTextFile(join(root, 'deno.json'), '{}\n');
+        await Deno.writeTextFile(
+            join(root, 'macroforge.config.ts'),
+            'export default { modules: { style: "type-under", folderCase: "PascalCase" } };'
+        );
+        await Deno.writeTextFile(join(root, 'models.ts'), GOOD.replaceAll('Good', 'UserProfile'));
+        await Deno.writeTextFile(
+            join(root, 'pair.ts'),
+            `import * as Direct from "./models/UserProfile/index.ts";
+import { UserProfile as Parent } from "./models.ts";
+/** @derive(Default) */
+export interface Pair {
+    first: Direct.Type;
+    second: Parent.Type;
+}
+export const pair: Pair.Type = Pair.defaultValue();
+`
+        );
+        await cacheProject(root);
+        const events = await expandProject({ root, outDir: 'out' });
+        assertEquals(events.filter((event) => event.failed), []);
+        const checked = await new Deno.Command(Deno.execPath(), {
+            args: ['run', '--check', 'out/pair.ts'],
+            cwd: root
+        }).output();
+        assert(checked.success, new TextDecoder().decode(checked.stderr));
+        const { pair } = await import(join(root, 'out/pair.ts'));
+        assertEquals(pair, { first: { count: 0 }, second: { count: 0 } });
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
 
 Deno.test('a project is expanded with the registry the CLI wrote for it', async () => {
     const root = await Deno.realPath(await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' }));

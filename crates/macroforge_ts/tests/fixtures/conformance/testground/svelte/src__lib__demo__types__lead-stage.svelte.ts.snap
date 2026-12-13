@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type LeadStage =
+type LeadStage =
     | /** @default */ 'Open'
     | 'InitialContact'
     | 'Qualified'
@@ -279,36 +279,35 @@ export function leadStageFromFormData(formData: FormData): Exit.Exit<LeadStage, 
     return toExit(leadStageDecode(obj));
 }
 
-export const LeadStage: {
-  readonly defaultValue: typeof leadStageDefaultValue;
-  readonly encode: typeof leadStageEncode;
-  readonly encodeWithContext: typeof leadStageEncodeWithContext;
-  readonly decode: typeof leadStageDecode;
-  readonly decodeWithContext: typeof leadStageDecodeWithContext;
-  readonly hasShape: typeof leadStageHasShape;
-  readonly is: typeof leadStageIs;
-  readonly fromString: typeof leadStageFromString;
-  readonly createForm: typeof leadStageCreateForm;
-  readonly fromFormData: typeof leadStageFromFormData;
-} = {
-  defaultValue: leadStageDefaultValue,
-  encode: leadStageEncode,
-  encodeWithContext: leadStageEncodeWithContext,
-  decode: leadStageDecode,
-  decodeWithContext: leadStageDecodeWithContext,
-  hasShape: leadStageHasShape,
-  is: leadStageIs,
-  fromString: leadStageFromString,
-  createForm: leadStageCreateForm,
-  fromFormData: leadStageFromFormData
-};
+import * as LeadStage from "./lead-stage.svelte/lead-stage/index.js";
+export { LeadStage };
+
+## Module lead-stage.svelte/lead-stage/index.ts
+
+export type { LeadStage as Type } from "../../lead-stage.svelte.js";
+export {
+  leadStageDefaultValue as defaultValue,
+  leadStageEncode as encode,
+  leadStageEncodeWithContext as encodeWithContext,
+  leadStageDecode as decode,
+  leadStageDecodeWithContext as decodeWithContext,
+  leadStageHasShape as hasShape,
+  leadStageIs as is,
+  leadStageFromString as fromString,
+  leadStageCreateForm as createForm,
+  leadStageFromFormData as fromFormData
+} from "../../lead-stage.svelte.js";
+
+## Module lead-stage.svelte/index.ts
+
+export { LeadStage } from "../lead-stage.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type LeadStage = "Open" | "InitialContact" | "Qualified" | "Estimate" | "Negotiation";
+type LeadStage = "Open" | "InitialContact" | "Qualified" | "Estimate" | "Negotiation";
 export declare function leadStageDefaultValue(): LeadStage;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function leadStageEncode(value: LeadStage, keepMetadata?: boolean): string;
@@ -431,18 +430,8 @@ export declare function leadStageFromFormData(formData: FormData): Exit.Exit<Lea
 	field: string;
 	message: string;
 }>>;
-export declare const LeadStage: {
-	readonly defaultValue: typeof leadStageDefaultValue;
-	readonly encode: typeof leadStageEncode;
-	readonly encodeWithContext: typeof leadStageEncodeWithContext;
-	readonly decode: typeof leadStageDecode;
-	readonly decodeWithContext: typeof leadStageDecodeWithContext;
-	readonly hasShape: typeof leadStageHasShape;
-	readonly is: typeof leadStageIs;
-	readonly fromString: typeof leadStageFromString;
-	readonly createForm: typeof leadStageCreateForm;
-	readonly fromFormData: typeof leadStageFromFormData;
-};
+import * as LeadStage from "./lead-stage.svelte/lead-stage/index.js";
+export { LeadStage };
 
 ## Diagnostics
 
@@ -451,14 +440,15 @@ export declare const LeadStage: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..239 -> expanded 769..901
-original 239..240 -> expanded 12118..12119
+original 107..108 -> expanded 769..770
+original 115..239 -> expanded 770..894
+original 239..240 -> expanded 11309..11310
 generated 0..711 <- imports
-generated 901..976 <- Default
-generated 976..2276 <- Encode
-generated 2276..4700 <- Decode
-generated 4700..11223 <- Gigaform
-generated 11223..12118 <- __convenience_const
+generated 894..969 <- Default
+generated 969..2269 <- Encode
+generated 2269..4693 <- Decode
+generated 4693..11216 <- Gigaform
+generated 11216..11309 <- __module
 
 ## Metadata
 

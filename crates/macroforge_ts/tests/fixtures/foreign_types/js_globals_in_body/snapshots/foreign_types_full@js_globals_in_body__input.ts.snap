@@ -24,7 +24,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { DateTime } from 'effect';
 
 
-export interface Event {
+interface Event {
     at: DateTime.Utc;
 }
 
@@ -197,40 +197,37 @@ export function eventIs(obj: unknown): obj is Event {
     return eventHasShape(obj) && eventDecode(obj).success;
 }
 
-export const Event: {
-  readonly defaultValue: typeof eventDefaultValue;
-  readonly encode: typeof eventEncode;
-  readonly encodeWithContext: typeof eventEncodeWithContext;
-  readonly encodePartialWithContext: typeof eventEncodePartialWithContext;
-  readonly decode: typeof eventDecode;
-  readonly fromString: typeof eventFromString;
-  readonly decodeWithContext: typeof eventDecodeWithContext;
-  readonly decodePartialWithContext: typeof eventDecodePartialWithContext;
-  readonly validateField: typeof eventValidateField;
-  readonly validateFields: typeof eventValidateFields;
-  readonly hasShape: typeof eventHasShape;
-  readonly is: typeof eventIs;
-} = {
-  defaultValue: eventDefaultValue,
-  encode: eventEncode,
-  encodeWithContext: eventEncodeWithContext,
-  encodePartialWithContext: eventEncodePartialWithContext,
-  decode: eventDecode,
-  fromString: eventFromString,
-  decodeWithContext: eventDecodeWithContext,
-  decodePartialWithContext: eventDecodePartialWithContext,
-  validateField: eventValidateField,
-  validateFields: eventValidateFields,
-  hasShape: eventHasShape,
-  is: eventIs
-};
+import * as Event from "./input/event/index.js";
+export { Event };
+
+## Module input/event/index.ts
+
+export type { Event as Type } from "../../input.js";
+export {
+  eventDefaultValue as defaultValue,
+  eventEncode as encode,
+  eventEncodeWithContext as encodeWithContext,
+  eventEncodePartialWithContext as encodePartialWithContext,
+  eventDecode as decode,
+  eventFromString as fromString,
+  eventDecodeWithContext as decodeWithContext,
+  eventDecodePartialWithContext as decodePartialWithContext,
+  eventValidateField as validateField,
+  eventValidateFields as validateFields,
+  eventHasShape as hasShape,
+  eventIs as is
+} from "../../input.js";
+
+## Module input/index.ts
+
+export { Event } from "../input.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import { DateTime } from "effect";
-export interface Event {
+interface Event {
 	at: DateTime.Utc;
 }
 export declare function eventDefaultValue(): Event;
@@ -278,20 +275,8 @@ export declare function eventValidateFields(partial: { readonly [K in keyof Even
 }>;
 export declare function eventHasShape(obj: unknown): boolean;
 export declare function eventIs(obj: unknown): obj is Event;
-export declare const Event: {
-	readonly defaultValue: typeof eventDefaultValue;
-	readonly encode: typeof eventEncode;
-	readonly encodeWithContext: typeof eventEncodeWithContext;
-	readonly encodePartialWithContext: typeof eventEncodePartialWithContext;
-	readonly decode: typeof eventDecode;
-	readonly fromString: typeof eventFromString;
-	readonly decodeWithContext: typeof eventDecodeWithContext;
-	readonly decodePartialWithContext: typeof eventDecodePartialWithContext;
-	readonly validateField: typeof eventValidateField;
-	readonly validateFields: typeof eventValidateFields;
-	readonly hasShape: typeof eventHasShape;
-	readonly is: typeof eventIs;
-};
+import * as Event from "./input/event/index.js";
+export { Event };
 
 ## Diagnostics
 
@@ -300,13 +285,14 @@ export declare const Event: {
 ## Mapping
 
 original 0..36 -> expanded 815..851
-original 75..124 -> expanded 851..900
-original 124..125 -> expanded 9906..9907
+original 75..76 -> expanded 851..852
+original 83..124 -> expanded 852..893
+original 124..125 -> expanded 8868..8869
 generated 0..815 <- imports
-generated 900..1013 <- Default
-generated 1013..3119 <- Encode
-generated 3119..8807 <- Decode
-generated 8807..9906 <- __convenience_const
+generated 893..1006 <- Default
+generated 1006..3112 <- Encode
+generated 3112..8800 <- Decode
+generated 8800..8868 <- __module
 
 ## Metadata
 

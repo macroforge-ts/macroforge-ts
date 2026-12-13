@@ -419,7 +419,7 @@ Tally 9bf5a2202afaaa72
 Timeline e548942a2a943dc8
 Totals 9c88ab09fe84cbee
 TrimmedValidator 9bf8dacd392c5c12
-Trip 7afc70bb49c8eeb0
+Trip 49c7c780be66e817
 TypeAliasDeriveResults 9675095ce6119b5d
 Uint8Validator 48a8d39e4b6099c6
 UncapitalizedValidator 8b23108f5c9c0785
@@ -843,7 +843,7 @@ src/validators/nested-decode-tests.ts::Outcome 5ebc1bf0cdef8d91
 src/validators/nested-decode-tests.ts::Pair 4423b25ff8c4e6ec
 src/validators/nested-decode-tests.ts::Point 7b64e001d344be32
 src/validators/nested-decode-tests.ts::Route d842c3764989a8d3
-src/validators/newtype-consumer.ts::Trip 7afc70bb49c8eeb0
+src/validators/newtype-consumer.ts::Trip 49c7c780be66e817
 src/validators/newtype-validator-tests.ts::Cents 9ab8a4b935ee9178
 src/validators/newtype-validator-tests.ts::Meters 657810f868b628f1
 src/validators/newtype-validator-tests.ts::Port 3d25df6b6843ebba

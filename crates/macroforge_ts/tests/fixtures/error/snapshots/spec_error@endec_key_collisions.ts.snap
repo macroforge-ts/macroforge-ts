@@ -255,31 +255,8 @@ export function innerIs(obj: unknown): obj is Inner {
     return innerHasShape(obj) && innerDecode(obj).success;
 }
 
-const Inner: {
-  readonly encode: typeof innerEncode;
-  readonly encodeWithContext: typeof innerEncodeWithContext;
-  readonly encodePartialWithContext: typeof innerEncodePartialWithContext;
-  readonly decode: typeof innerDecode;
-  readonly fromString: typeof innerFromString;
-  readonly decodeWithContext: typeof innerDecodeWithContext;
-  readonly decodePartialWithContext: typeof innerDecodePartialWithContext;
-  readonly validateField: typeof innerValidateField;
-  readonly validateFields: typeof innerValidateFields;
-  readonly hasShape: typeof innerHasShape;
-  readonly is: typeof innerIs;
-} = {
-  encode: innerEncode,
-  encodeWithContext: innerEncodeWithContext,
-  encodePartialWithContext: innerEncodePartialWithContext,
-  decode: innerDecode,
-  fromString: innerFromString,
-  decodeWithContext: innerDecodeWithContext,
-  decodePartialWithContext: innerDecodePartialWithContext,
-  validateField: innerValidateField,
-  validateFields: innerValidateFields,
-  hasShape: innerHasShape,
-  is: innerIs
-};
+import * as Inner from "./endec_key_collisions/inner/index.js";
+export type { Inner as __mf_InnerType };
 
 
 interface Flat {
@@ -287,6 +264,23 @@ interface Flat {
     
     inner: Inner;
 }
+
+## Module endec_key_collisions/inner/index.ts
+
+export type { __mf_InnerType as Type } from "../../endec_key_collisions.js";
+export {
+  innerEncode as encode,
+  innerEncodeWithContext as encodeWithContext,
+  innerEncodePartialWithContext as encodePartialWithContext,
+  innerDecode as decode,
+  innerFromString as fromString,
+  innerDecodeWithContext as decodeWithContext,
+  innerDecodePartialWithContext as decodePartialWithContext,
+  innerValidateField as validateField,
+  innerValidateFields as validateFields,
+  innerHasShape as hasShape,
+  innerIs as is
+} from "../../endec_key_collisions.js";
 
 ## DTS
 
@@ -340,7 +334,8 @@ export declare function innerValidateFields(partial: { readonly [K in keyof Inne
 }>;
 export declare function innerHasShape(obj: unknown): boolean;
 export declare function innerIs(obj: unknown): obj is Inner;
-export {};
+import * as Inner from "./endec_key_collisions/inner/index.js";
+export type { Inner as __mf_InnerType };
 
 ## Diagnostics
 
@@ -357,13 +352,13 @@ original 30..55 -> expanded 687..712
 original 88..129 -> expanded 712..753
 original 159..269 -> expanded 753..863
 original 299..353 -> expanded 863..917
-original 353..355 -> expanded 10753..10755
-original 385..423 -> expanded 10755..10793
-original 445..466 -> expanded 10793..10814
+original 353..355 -> expanded 9853..9855
+original 385..423 -> expanded 9855..9893
+original 445..466 -> expanded 9893..9914
 generated 0..687 <- imports
 generated 917..3344 <- Encode
 generated 3344..9747 <- Decode
-generated 9747..10753 <- __convenience_const
+generated 9747..9853 <- __module
 
 ## Metadata
 

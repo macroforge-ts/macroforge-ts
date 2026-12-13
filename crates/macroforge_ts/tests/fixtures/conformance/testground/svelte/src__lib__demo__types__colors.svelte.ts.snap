@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Colors {
+interface Colors {
     
     main: string;
     
@@ -449,37 +449,32 @@ export function colorsFromFormData(formData: FormData): Exit.Exit<Colors, Array<
     return toExit(colorsDecode(obj));
 }
 
-export const Colors: {
-  readonly defaultValue: typeof colorsDefaultValue;
-  readonly encode: typeof colorsEncode;
-  readonly encodeWithContext: typeof colorsEncodeWithContext;
-  readonly encodePartialWithContext: typeof colorsEncodePartialWithContext;
-  readonly decode: typeof colorsDecode;
-  readonly fromString: typeof colorsFromString;
-  readonly decodeWithContext: typeof colorsDecodeWithContext;
-  readonly decodePartialWithContext: typeof colorsDecodePartialWithContext;
-  readonly validateField: typeof colorsValidateField;
-  readonly validateFields: typeof colorsValidateFields;
-  readonly hasShape: typeof colorsHasShape;
-  readonly is: typeof colorsIs;
-  readonly createForm: typeof colorsCreateForm;
-  readonly fromFormData: typeof colorsFromFormData;
-} = {
-  defaultValue: colorsDefaultValue,
-  encode: colorsEncode,
-  encodeWithContext: colorsEncodeWithContext,
-  encodePartialWithContext: colorsEncodePartialWithContext,
-  decode: colorsDecode,
-  fromString: colorsFromString,
-  decodeWithContext: colorsDecodeWithContext,
-  decodePartialWithContext: colorsDecodePartialWithContext,
-  validateField: colorsValidateField,
-  validateFields: colorsValidateFields,
-  hasShape: colorsHasShape,
-  is: colorsIs,
-  createForm: colorsCreateForm,
-  fromFormData: colorsFromFormData
-};
+import * as Colors from "./colors.svelte/colors/index.js";
+export { Colors };
+
+## Module colors.svelte/colors/index.ts
+
+export type { Colors as Type } from "../../colors.svelte.js";
+export {
+  colorsDefaultValue as defaultValue,
+  colorsEncode as encode,
+  colorsEncodeWithContext as encodeWithContext,
+  colorsEncodePartialWithContext as encodePartialWithContext,
+  colorsDecode as decode,
+  colorsFromString as fromString,
+  colorsDecodeWithContext as decodeWithContext,
+  colorsDecodePartialWithContext as decodePartialWithContext,
+  colorsValidateField as validateField,
+  colorsValidateFields as validateFields,
+  colorsHasShape as hasShape,
+  colorsIs as is,
+  colorsCreateForm as createForm,
+  colorsFromFormData as fromFormData
+} from "../../colors.svelte.js";
+
+## Module colors.svelte/index.ts
+
+export { Colors } from "../colors.svelte.js";
 
 ## DTS
 
@@ -488,7 +483,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Colors {
+interface Colors {
 	main: string;
 	hover: string;
 	active: string;
@@ -576,22 +571,8 @@ export declare function colorsFromFormData(formData: FormData): Exit.Exit<Colors
 	field: string;
 	message: string;
 }>>;
-export declare const Colors: {
-	readonly defaultValue: typeof colorsDefaultValue;
-	readonly encode: typeof colorsEncode;
-	readonly encodeWithContext: typeof colorsEncodeWithContext;
-	readonly encodePartialWithContext: typeof colorsEncodePartialWithContext;
-	readonly decode: typeof colorsDecode;
-	readonly fromString: typeof colorsFromString;
-	readonly decodeWithContext: typeof colorsDecodeWithContext;
-	readonly decodePartialWithContext: typeof colorsDecodePartialWithContext;
-	readonly validateField: typeof colorsValidateField;
-	readonly validateFields: typeof colorsValidateFields;
-	readonly hasShape: typeof colorsHasShape;
-	readonly is: typeof colorsIs;
-	readonly createForm: typeof colorsCreateForm;
-	readonly fromFormData: typeof colorsFromFormData;
-};
+import * as Colors from "./colors.svelte/colors/index.js";
+export { Colors };
 
 ## Diagnostics
 
@@ -600,17 +581,18 @@ export declare const Colors: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..138 -> expanded 904..935
-original 179..202 -> expanded 935..958
-original 243..267 -> expanded 958..982
-original 308..330 -> expanded 982..1004
-original 330..331 -> expanded 20349..20350
+original 107..108 -> expanded 904..905
+original 115..138 -> expanded 905..928
+original 179..202 -> expanded 928..951
+original 243..267 -> expanded 951..975
+original 308..330 -> expanded 975..997
+original 330..331 -> expanded 19129..19130
 generated 0..846 <- imports
-generated 1004..1131 <- Default
-generated 1131..3817 <- Encode
-generated 3817..13703 <- Decode
-generated 13703..19057 <- Gigaform
-generated 19057..20349 <- __convenience_const
+generated 997..1124 <- Default
+generated 1124..3810 <- Encode
+generated 3810..13696 <- Decode
+generated 13696..19050 <- Gigaform
+generated 19050..19129 <- __module
 
 ## Metadata
 

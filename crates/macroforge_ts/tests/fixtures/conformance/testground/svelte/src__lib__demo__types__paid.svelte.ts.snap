@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Paid {
+interface Paid {
     amount: number | null;
     currency: string | null;
     paymentMethod: string | null;
@@ -405,37 +405,32 @@ export function paidFromFormData(formData: FormData): Exit.Exit<Paid, Array<{ fi
     return toExit(paidDecode(obj));
 }
 
-export const Paid: {
-  readonly defaultValue: typeof paidDefaultValue;
-  readonly encode: typeof paidEncode;
-  readonly encodeWithContext: typeof paidEncodeWithContext;
-  readonly encodePartialWithContext: typeof paidEncodePartialWithContext;
-  readonly decode: typeof paidDecode;
-  readonly fromString: typeof paidFromString;
-  readonly decodeWithContext: typeof paidDecodeWithContext;
-  readonly decodePartialWithContext: typeof paidDecodePartialWithContext;
-  readonly validateField: typeof paidValidateField;
-  readonly validateFields: typeof paidValidateFields;
-  readonly hasShape: typeof paidHasShape;
-  readonly is: typeof paidIs;
-  readonly createForm: typeof paidCreateForm;
-  readonly fromFormData: typeof paidFromFormData;
-} = {
-  defaultValue: paidDefaultValue,
-  encode: paidEncode,
-  encodeWithContext: paidEncodeWithContext,
-  encodePartialWithContext: paidEncodePartialWithContext,
-  decode: paidDecode,
-  fromString: paidFromString,
-  decodeWithContext: paidDecodeWithContext,
-  decodePartialWithContext: paidDecodePartialWithContext,
-  validateField: paidValidateField,
-  validateFields: paidValidateFields,
-  hasShape: paidHasShape,
-  is: paidIs,
-  createForm: paidCreateForm,
-  fromFormData: paidFromFormData
-};
+import * as Paid from "./paid.svelte/paid/index.js";
+export { Paid };
+
+## Module paid.svelte/paid/index.ts
+
+export type { Paid as Type } from "../../paid.svelte.js";
+export {
+  paidDefaultValue as defaultValue,
+  paidEncode as encode,
+  paidEncodeWithContext as encodeWithContext,
+  paidEncodePartialWithContext as encodePartialWithContext,
+  paidDecode as decode,
+  paidFromString as fromString,
+  paidDecodeWithContext as decodeWithContext,
+  paidDecodePartialWithContext as decodePartialWithContext,
+  paidValidateField as validateField,
+  paidValidateFields as validateFields,
+  paidHasShape as hasShape,
+  paidIs as is,
+  paidCreateForm as createForm,
+  paidFromFormData as fromFormData
+} from "../../paid.svelte.js";
+
+## Module paid.svelte/index.ts
+
+export { Paid } from "../paid.svelte.js";
 
 ## DTS
 
@@ -444,7 +439,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Paid {
+interface Paid {
 	amount: number | null;
 	currency: string | null;
 	paymentMethod: string | null;
@@ -532,22 +527,8 @@ export declare function paidFromFormData(formData: FormData): Exit.Exit<Paid, Ar
 	field: string;
 	message: string;
 }>>;
-export declare const Paid: {
-	readonly defaultValue: typeof paidDefaultValue;
-	readonly encode: typeof paidEncode;
-	readonly encodeWithContext: typeof paidEncodeWithContext;
-	readonly encodePartialWithContext: typeof paidEncodePartialWithContext;
-	readonly decode: typeof paidDecode;
-	readonly fromString: typeof paidFromString;
-	readonly decodeWithContext: typeof paidDecodeWithContext;
-	readonly decodePartialWithContext: typeof paidDecodePartialWithContext;
-	readonly validateField: typeof paidValidateField;
-	readonly validateFields: typeof paidValidateFields;
-	readonly hasShape: typeof paidHasShape;
-	readonly is: typeof paidIs;
-	readonly createForm: typeof paidCreateForm;
-	readonly fromFormData: typeof paidFromFormData;
-};
+import * as Paid from "./paid.svelte/paid/index.js";
+export { Paid };
 
 ## Diagnostics
 
@@ -556,14 +537,15 @@ export declare const Paid: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..223 -> expanded 904..1020
-original 223..224 -> expanded 18098..18099
+original 107..108 -> expanded 904..905
+original 115..223 -> expanded 905..1013
+original 223..224 -> expanded 16928..16929
 generated 0..846 <- imports
-generated 1020..1161 <- Default
-generated 1161..3865 <- Encode
-generated 3865..11098 <- Decode
-generated 11098..16864 <- Gigaform
-generated 16864..18098 <- __convenience_const
+generated 1013..1154 <- Default
+generated 1154..3858 <- Encode
+generated 3858..11091 <- Decode
+generated 11091..16857 <- Gigaform
+generated 16857..16928 <- __module
 
 ## Metadata
 

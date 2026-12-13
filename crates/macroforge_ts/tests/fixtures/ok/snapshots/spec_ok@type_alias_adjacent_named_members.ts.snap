@@ -197,31 +197,8 @@ export function circleIs(obj: unknown): obj is Circle {
     return circleHasShape(obj) && circleDecode(obj).success;
 }
 
-const Circle: {
-  readonly encode: typeof circleEncode;
-  readonly encodeWithContext: typeof circleEncodeWithContext;
-  readonly encodePartialWithContext: typeof circleEncodePartialWithContext;
-  readonly decode: typeof circleDecode;
-  readonly fromString: typeof circleFromString;
-  readonly decodeWithContext: typeof circleDecodeWithContext;
-  readonly decodePartialWithContext: typeof circleDecodePartialWithContext;
-  readonly validateField: typeof circleValidateField;
-  readonly validateFields: typeof circleValidateFields;
-  readonly hasShape: typeof circleHasShape;
-  readonly is: typeof circleIs;
-} = {
-  encode: circleEncode,
-  encodeWithContext: circleEncodeWithContext,
-  encodePartialWithContext: circleEncodePartialWithContext,
-  decode: circleDecode,
-  fromString: circleFromString,
-  decodeWithContext: circleDecodeWithContext,
-  decodePartialWithContext: circleDecodePartialWithContext,
-  validateField: circleValidateField,
-  validateFields: circleValidateFields,
-  hasShape: circleHasShape,
-  is: circleIs
-};
+import * as Circle from "./type_alias_adjacent_named_members/circle/index.js";
+export type { Circle as __mf_CircleType };
 
 
 interface Square {
@@ -393,31 +370,8 @@ export function squareIs(obj: unknown): obj is Square {
     return squareHasShape(obj) && squareDecode(obj).success;
 }
 
-const Square: {
-  readonly encode: typeof squareEncode;
-  readonly encodeWithContext: typeof squareEncodeWithContext;
-  readonly encodePartialWithContext: typeof squareEncodePartialWithContext;
-  readonly decode: typeof squareDecode;
-  readonly fromString: typeof squareFromString;
-  readonly decodeWithContext: typeof squareDecodeWithContext;
-  readonly decodePartialWithContext: typeof squareDecodePartialWithContext;
-  readonly validateField: typeof squareValidateField;
-  readonly validateFields: typeof squareValidateFields;
-  readonly hasShape: typeof squareHasShape;
-  readonly is: typeof squareIs;
-} = {
-  encode: squareEncode,
-  encodeWithContext: squareEncodeWithContext,
-  encodePartialWithContext: squareEncodePartialWithContext,
-  decode: squareDecode,
-  fromString: squareFromString,
-  decodeWithContext: squareDecodeWithContext,
-  decodePartialWithContext: squareDecodePartialWithContext,
-  validateField: squareValidateField,
-  validateFields: squareValidateFields,
-  hasShape: squareHasShape,
-  is: squareIs
-};
+import * as Square from "./type_alias_adjacent_named_members/square/index.js";
+export type { Square as __mf_SquareType };
 
 
 type Shape = Circle | Square;
@@ -549,23 +503,55 @@ export function shapeIs(value: unknown): value is Shape {
     return shapeHasShape(value) && shapeDecode(value).success;
 }
 
-const Shape: {
-  readonly encode: typeof shapeEncode;
-  readonly encodeWithContext: typeof shapeEncodeWithContext;
-  readonly decode: typeof shapeDecode;
-  readonly fromString: typeof shapeFromString;
-  readonly decodeWithContext: typeof shapeDecodeWithContext;
-  readonly hasShape: typeof shapeHasShape;
-  readonly is: typeof shapeIs;
-} = {
-  encode: shapeEncode,
-  encodeWithContext: shapeEncodeWithContext,
-  decode: shapeDecode,
-  fromString: shapeFromString,
-  decodeWithContext: shapeDecodeWithContext,
-  hasShape: shapeHasShape,
-  is: shapeIs
-};
+import * as Shape from "./type_alias_adjacent_named_members/shape/index.js";
+export type { Shape as __mf_ShapeType };
+
+## Module type_alias_adjacent_named_members/circle/index.ts
+
+export type { __mf_CircleType as Type } from "../../type_alias_adjacent_named_members.js";
+export {
+  circleEncode as encode,
+  circleEncodeWithContext as encodeWithContext,
+  circleEncodePartialWithContext as encodePartialWithContext,
+  circleDecode as decode,
+  circleFromString as fromString,
+  circleDecodeWithContext as decodeWithContext,
+  circleDecodePartialWithContext as decodePartialWithContext,
+  circleValidateField as validateField,
+  circleValidateFields as validateFields,
+  circleHasShape as hasShape,
+  circleIs as is
+} from "../../type_alias_adjacent_named_members.js";
+
+## Module type_alias_adjacent_named_members/square/index.ts
+
+export type { __mf_SquareType as Type } from "../../type_alias_adjacent_named_members.js";
+export {
+  squareEncode as encode,
+  squareEncodeWithContext as encodeWithContext,
+  squareEncodePartialWithContext as encodePartialWithContext,
+  squareDecode as decode,
+  squareFromString as fromString,
+  squareDecodeWithContext as decodeWithContext,
+  squareDecodePartialWithContext as decodePartialWithContext,
+  squareValidateField as validateField,
+  squareValidateFields as validateFields,
+  squareHasShape as hasShape,
+  squareIs as is
+} from "../../type_alias_adjacent_named_members.js";
+
+## Module type_alias_adjacent_named_members/shape/index.ts
+
+export type { __mf_ShapeType as Type } from "../../type_alias_adjacent_named_members.js";
+export {
+  shapeEncode as encode,
+  shapeEncodeWithContext as encodeWithContext,
+  shapeDecode as decode,
+  shapeFromString as fromString,
+  shapeDecodeWithContext as decodeWithContext,
+  shapeHasShape as hasShape,
+  shapeIs as is
+} from "../../type_alias_adjacent_named_members.js";
 
 ## DTS
 
@@ -618,6 +604,8 @@ export declare function circleValidateFields(partial: { readonly [K in keyof Cir
 }>;
 export declare function circleHasShape(obj: unknown): boolean;
 export declare function circleIs(obj: unknown): obj is Circle;
+import * as Circle from "./type_alias_adjacent_named_members/circle/index.js";
+export type { Circle as __mf_CircleType };
 interface Square {
 	side: number;
 }
@@ -665,6 +653,8 @@ export declare function squareValidateFields(partial: { readonly [K in keyof Squ
 }>;
 export declare function squareHasShape(obj: unknown): boolean;
 export declare function squareIs(obj: unknown): obj is Square;
+import * as Square from "./type_alias_adjacent_named_members/square/index.js";
+export type { Square as __mf_SquareType };
 type Shape = Circle | Square;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function shapeEncode(value: Shape, keepMetadata?: boolean): string;
@@ -696,7 +686,8 @@ export declare function shapeFromString(text: string, opts?: __mf_DecodeOptions)
 export declare function shapeDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Shape | __mf_PendingRef;
 export declare function shapeHasShape(value: unknown): boolean;
 export declare function shapeIs(value: unknown): value is Shape;
-export {};
+import * as Shape from "./type_alias_adjacent_named_members/shape/index.js";
+export type { Shape as __mf_ShapeType };
 
 ## Diagnostics
 
@@ -705,21 +696,21 @@ export {};
 ## Mapping
 
 original 30..71 -> expanded 819..860
-original 71..73 -> expanded 9816..9818
-original 103..142 -> expanded 9818..9857
-original 142..144 -> expanded 18771..18773
-original 222..252 -> expanded 18773..18803
-original 252..253 -> expanded 25279..25280
+original 71..73 -> expanded 8910..8912
+original 103..142 -> expanded 8912..8951
+original 142..144 -> expanded 16959..16961
+original 222..252 -> expanded 16961..16991
+original 252..253 -> expanded 23032..23033
 generated 0..819 <- imports
 generated 860..2967 <- Encode
 generated 2967..8787 <- Decode
-generated 8787..9816 <- __convenience_const
-generated 9857..11956 <- Encode
-generated 11956..17742 <- Decode
-generated 17742..18771 <- __convenience_const
-generated 18803..20820 <- Encode
-generated 20820..24725 <- Decode
-generated 24725..25279 <- __convenience_const
+generated 8787..8910 <- __module
+generated 8951..11050 <- Encode
+generated 11050..16836 <- Decode
+generated 16836..16959 <- __module
+generated 16991..19008 <- Encode
+generated 19008..22913 <- Decode
+generated 22913..23032 <- __module
 
 ## Metadata
 

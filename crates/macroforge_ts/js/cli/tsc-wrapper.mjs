@@ -16,6 +16,7 @@ import path from "node:path";
 import {
   createExpandOptions,
   expandSourceResult,
+  generatedFiles,
   isMacroSourceFile,
   loadProjectModule,
   loadProjectTypeScript,
@@ -55,6 +56,11 @@ const options = { ...parsed.options, noEmit: true };
 
 const plugin = new macros.NativePlugin();
 const expandOptions = createExpandOptions(macros);
+const generated = generatedFiles(ts.sys, (file, text) =>
+  macros.hasMacroAnnotations(text, file)
+    ? expandSourceResult(plugin, file, text, expandOptions).generatedModules
+    : [],
+);
 const host = ts.createCompilerHost(options);
 const originalGetSourceFile = host.getSourceFile.bind(host);
 
@@ -69,6 +75,7 @@ host.getSourceFile = (fileName, languageVersion, ...rest) => {
     const sourceText = ts.sys.readFile(fileName);
     if (sourceText !== undefined) {
       const result = expandSourceResult(plugin, fileName, sourceText, expandOptions);
+      generated.register(fileName, result.generatedModules);
       if (result.sourceMapping) {
         expandedFiles.set(fileName, {
           original: ts.createSourceFile(fileName, sourceText, languageVersion, true),

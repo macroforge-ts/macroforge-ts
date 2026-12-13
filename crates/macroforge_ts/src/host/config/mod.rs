@@ -24,8 +24,7 @@
 //! import { DateTime } from "effect";
 //!
 //! export default {
-//!   keepDecorators: false,
-//!   generateConvenienceConst: true,
+//!   modules: { style: "type-under" },
 //!   foreignTypes: {
 //!     "DateTime.DateTime": {
 //!       from: ["effect"],
@@ -93,6 +92,7 @@
 mod attribute_blocks;
 pub mod hoist;
 mod hoist_module;
+pub(crate) use hoist_module::top_level_names;
 mod loader;
 pub mod manifest;
 mod resolve;
@@ -193,8 +193,11 @@ pub struct MacroConfig {
     /// Whether to preserve `@derive` decorators in the output code.
     pub keep_decorators: bool,
 
-    /// Whether to generate a convenience const for non-class types.
+    /// Deprecated grouping switch for non-class types.
     pub generate_convenience_const: bool,
+
+    /// Layout of generated ES modules.
+    pub modules: macroforge_ts_syn::config::ModulesConfig,
 
     /// Maximum number of diagnostics one expansion reports.
     pub max_diagnostics: usize,
@@ -204,6 +207,7 @@ impl Default for MacroConfig {
     fn default() -> Self {
         Self {
             keep_decorators: false,
+            modules: Default::default(),
             generate_convenience_const:
                 macroforge_ts_syn::config::default_generate_convenience_const(),
             max_diagnostics: 100,
@@ -215,6 +219,7 @@ impl From<MacroforgeConfig> for MacroConfig {
     fn from(cfg: MacroforgeConfig) -> Self {
         MacroConfig {
             keep_decorators: cfg.keep_decorators,
+            modules: cfg.modules,
             generate_convenience_const: cfg.generate_convenience_const,
             ..Default::default()
         }

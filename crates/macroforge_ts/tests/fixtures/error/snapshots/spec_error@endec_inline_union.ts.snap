@@ -209,31 +209,8 @@ export function circleIs(obj: unknown): obj is Circle {
     return circleHasShape(obj) && circleDecode(obj).success;
 }
 
-const Circle: {
-  readonly encode: typeof circleEncode;
-  readonly encodeWithContext: typeof circleEncodeWithContext;
-  readonly encodePartialWithContext: typeof circleEncodePartialWithContext;
-  readonly decode: typeof circleDecode;
-  readonly fromString: typeof circleFromString;
-  readonly decodeWithContext: typeof circleDecodeWithContext;
-  readonly decodePartialWithContext: typeof circleDecodePartialWithContext;
-  readonly validateField: typeof circleValidateField;
-  readonly validateFields: typeof circleValidateFields;
-  readonly hasShape: typeof circleHasShape;
-  readonly is: typeof circleIs;
-} = {
-  encode: circleEncode,
-  encodeWithContext: circleEncodeWithContext,
-  encodePartialWithContext: circleEncodePartialWithContext,
-  decode: circleDecode,
-  fromString: circleFromString,
-  decodeWithContext: circleDecodeWithContext,
-  decodePartialWithContext: circleDecodePartialWithContext,
-  validateField: circleValidateField,
-  validateFields: circleValidateFields,
-  hasShape: circleHasShape,
-  is: circleIs
-};
+import * as Circle from "./endec_inline_union/circle/index.js";
+export type { Circle as __mf_CircleType };
 
 
 interface Square {
@@ -405,31 +382,8 @@ export function squareIs(obj: unknown): obj is Square {
     return squareHasShape(obj) && squareDecode(obj).success;
 }
 
-const Square: {
-  readonly encode: typeof squareEncode;
-  readonly encodeWithContext: typeof squareEncodeWithContext;
-  readonly encodePartialWithContext: typeof squareEncodePartialWithContext;
-  readonly decode: typeof squareDecode;
-  readonly fromString: typeof squareFromString;
-  readonly decodeWithContext: typeof squareDecodeWithContext;
-  readonly decodePartialWithContext: typeof squareDecodePartialWithContext;
-  readonly validateField: typeof squareValidateField;
-  readonly validateFields: typeof squareValidateFields;
-  readonly hasShape: typeof squareHasShape;
-  readonly is: typeof squareIs;
-} = {
-  encode: squareEncode,
-  encodeWithContext: squareEncodeWithContext,
-  encodePartialWithContext: squareEncodePartialWithContext,
-  decode: squareDecode,
-  fromString: squareFromString,
-  decodeWithContext: squareDecodeWithContext,
-  decodePartialWithContext: squareDecodePartialWithContext,
-  validateField: squareValidateField,
-  validateFields: squareValidateFields,
-  hasShape: squareHasShape,
-  is: squareIs
-};
+import * as Square from "./endec_inline_union/square/index.js";
+export type { Square as __mf_SquareType };
 
 
 interface Canvas {
@@ -446,6 +400,40 @@ interface Canvas {
     nested: Circle | null | (null | true)[];
     grouped: (Circle | null) | (null | true)[];
 }
+
+## Module endec_inline_union/circle/index.ts
+
+export type { __mf_CircleType as Type } from "../../endec_inline_union.js";
+export {
+  circleEncode as encode,
+  circleEncodeWithContext as encodeWithContext,
+  circleEncodePartialWithContext as encodePartialWithContext,
+  circleDecode as decode,
+  circleFromString as fromString,
+  circleDecodeWithContext as decodeWithContext,
+  circleDecodePartialWithContext as decodePartialWithContext,
+  circleValidateField as validateField,
+  circleValidateFields as validateFields,
+  circleHasShape as hasShape,
+  circleIs as is
+} from "../../endec_inline_union.js";
+
+## Module endec_inline_union/square/index.ts
+
+export type { __mf_SquareType as Type } from "../../endec_inline_union.js";
+export {
+  squareEncode as encode,
+  squareEncodeWithContext as encodeWithContext,
+  squareEncodePartialWithContext as encodePartialWithContext,
+  squareDecode as decode,
+  squareFromString as fromString,
+  squareDecodeWithContext as decodeWithContext,
+  squareDecodePartialWithContext as decodePartialWithContext,
+  squareValidateField as validateField,
+  squareValidateFields as validateFields,
+  squareHasShape as hasShape,
+  squareIs as is
+} from "../../endec_inline_union.js";
 
 ## DTS
 
@@ -498,6 +486,8 @@ export declare function circleValidateFields(partial: { readonly [K in keyof Cir
 }>;
 export declare function circleHasShape(obj: unknown): boolean;
 export declare function circleIs(obj: unknown): obj is Circle;
+import * as Circle from "./endec_inline_union/circle/index.js";
+export type { Circle as __mf_CircleType };
 interface Square {
 	side: number;
 }
@@ -545,7 +535,8 @@ export declare function squareValidateFields(partial: { readonly [K in keyof Squ
 }>;
 export declare function squareHasShape(obj: unknown): boolean;
 export declare function squareIs(obj: unknown): obj is Square;
-export {};
+import * as Square from "./endec_inline_union/square/index.js";
+export type { Square as __mf_SquareType };
 
 ## Diagnostics
 
@@ -577,17 +568,17 @@ Error [566..609]: @derive(Decode): `Circle | (null | true)[]` holds `Circle`, wh
 ## Mapping
 
 original 30..71 -> expanded 687..728
-original 71..73 -> expanded 9684..9686
-original 103..142 -> expanded 9686..9725
-original 142..144 -> expanded 18639..18641
-original 174..611 -> expanded 18641..19078
+original 71..73 -> expanded 8763..8765
+original 103..142 -> expanded 8765..8804
+original 142..144 -> expanded 16797..16799
+original 174..611 -> expanded 16799..17236
 generated 0..687 <- imports
 generated 728..2835 <- Encode
 generated 2835..8655 <- Decode
-generated 8655..9684 <- __convenience_const
-generated 9725..11824 <- Encode
-generated 11824..17610 <- Decode
-generated 17610..18639 <- __convenience_const
+generated 8655..8763 <- __module
+generated 8804..10903 <- Encode
+generated 10903..16689 <- Decode
+generated 16689..16797 <- __module
 
 ## Metadata
 

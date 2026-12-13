@@ -9,6 +9,14 @@
 /** The extensions of a TypeScript module, a declaration file among them. */
 export const TYPESCRIPT_EXTENSIONS: readonly string[] = ['.ts', '.tsx', '.mts', '.cts'];
 
+/** A companion module returned by the expansion engine. */
+export interface GeneratedModule {
+    /** Relative to the source file's directory. */
+    path: string;
+    /** Re-exports valid in both TypeScript and declaration output. */
+    code: string;
+}
+
 /** The extensions of a JavaScript module. */
 export const JAVASCRIPT_EXTENSIONS: readonly string[] = ['.js', '.jsx', '.mjs', '.cjs'];
 

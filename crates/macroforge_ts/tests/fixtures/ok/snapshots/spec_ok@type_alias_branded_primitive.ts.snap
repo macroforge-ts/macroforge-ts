@@ -108,25 +108,22 @@ export function metersDefaultValue(): Meters {
     return 0 as Meters;
 }
 
-const Meters: {
-  readonly encode: typeof metersEncode;
-  readonly encodeWithContext: typeof metersEncodeWithContext;
-  readonly decode: typeof metersDecode;
-  readonly decodeWithContext: typeof metersDecodeWithContext;
-  readonly hasShape: typeof metersHasShape;
-  readonly is: typeof metersIs;
-  readonly fromString: typeof metersFromString;
-  readonly defaultValue: typeof metersDefaultValue;
-} = {
-  encode: metersEncode,
-  encodeWithContext: metersEncodeWithContext,
-  decode: metersDecode,
-  decodeWithContext: metersDecodeWithContext,
-  hasShape: metersHasShape,
-  is: metersIs,
-  fromString: metersFromString,
-  defaultValue: metersDefaultValue
-};
+import * as Meters from "./type_alias_branded_primitive/meters/index.js";
+export type { Meters as __mf_MetersType };
+
+## Module type_alias_branded_primitive/meters/index.ts
+
+export type { __mf_MetersType as Type } from "../../type_alias_branded_primitive.js";
+export {
+  metersEncode as encode,
+  metersEncodeWithContext as encodeWithContext,
+  metersDecode as decode,
+  metersDecodeWithContext as decodeWithContext,
+  metersHasShape as hasShape,
+  metersIs as is,
+  metersFromString as fromString,
+  metersDefaultValue as defaultValue
+} from "../../type_alias_branded_primitive.js";
 
 ## DTS
 
@@ -167,7 +164,8 @@ export declare function metersFromString(text: string, opts?: __mf_DecodeOptions
 	}>;
 };
 export declare function metersDefaultValue(): Meters;
-export {};
+import * as Meters from "./type_alias_branded_primitive/meters/index.js";
+export type { Meters as __mf_MetersType };
 
 ## Diagnostics
 
@@ -177,12 +175,12 @@ export {};
 
 original 0..43 -> expanded 297..340
 original 128..188 -> expanded 340..400
-original 188..189 -> expanded 4395..4396
+original 188..189 -> expanded 3856..3857
 generated 0..297 <- imports
 generated 400..1108 <- Encode
 generated 1108..3664 <- Decode
 generated 3664..3738 <- Default
-generated 3738..4395 <- __convenience_const
+generated 3738..3856 <- __module
 
 ## Metadata
 

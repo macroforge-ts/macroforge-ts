@@ -191,8 +191,8 @@ fn mark_pure(edits: &mut Edits, expression: &Expression<'_>) {
     }
 }
 
-/// Every name the module's top level binds: imports and declarations.
-fn top_level_names<'a>(program: &'a Program<'a>) -> HashSet<&'a str> {
+/// Value bindings that a generated import or export cannot reuse.
+pub(crate) fn top_level_names<'a>(program: &'a Program<'a>) -> HashSet<&'a str> {
     let mut names = HashSet::new();
     for statement in &program.body {
         match statement {
@@ -218,7 +218,13 @@ fn top_level_names<'a>(program: &'a Program<'a>) -> HashSet<&'a str> {
                     names.insert(id.name.as_str());
                 }
             }
+            Statement::TSNamespaceDeclaration(module) => {
+                names.insert(module.id.name.as_str());
+            }
             Statement::ExportDeclaration(export) => match &export.declaration {
+                Declaration::TSNamespaceDeclaration(module) => {
+                    names.insert(module.id.name.as_str());
+                }
                 Declaration::VariableDeclaration(declaration) => {
                     for declarator in &declaration.declarations {
                         for identifier in declarator.id.get_binding_identifiers() {

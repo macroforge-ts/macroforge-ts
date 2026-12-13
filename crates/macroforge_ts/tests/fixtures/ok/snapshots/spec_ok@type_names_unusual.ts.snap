@@ -37,7 +37,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A type's functions are named after it whatever its name opens with. */
 
-export interface _Hidden {
+interface _Hidden {
     id: string;
 }
 
@@ -231,42 +231,11 @@ export function _hiddenIs(obj: unknown): obj is _Hidden {
     return _hiddenHasShape(obj) && _hiddenDecode(obj).success;
 }
 
-export const _Hidden: {
-  readonly toString: typeof _hiddenToString;
-  readonly clone: typeof _hiddenClone;
-  readonly equals: typeof _hiddenEquals;
-  readonly defaultValue: typeof _hiddenDefaultValue;
-  readonly encode: typeof _hiddenEncode;
-  readonly encodeWithContext: typeof _hiddenEncodeWithContext;
-  readonly encodePartialWithContext: typeof _hiddenEncodePartialWithContext;
-  readonly decode: typeof _hiddenDecode;
-  readonly fromString: typeof _hiddenFromString;
-  readonly decodeWithContext: typeof _hiddenDecodeWithContext;
-  readonly decodePartialWithContext: typeof _hiddenDecodePartialWithContext;
-  readonly validateField: typeof _hiddenValidateField;
-  readonly validateFields: typeof _hiddenValidateFields;
-  readonly hasShape: typeof _hiddenHasShape;
-  readonly is: typeof _hiddenIs;
-} = {
-  toString: _hiddenToString,
-  clone: _hiddenClone,
-  equals: _hiddenEquals,
-  defaultValue: _hiddenDefaultValue,
-  encode: _hiddenEncode,
-  encodeWithContext: _hiddenEncodeWithContext,
-  encodePartialWithContext: _hiddenEncodePartialWithContext,
-  decode: _hiddenDecode,
-  fromString: _hiddenFromString,
-  decodeWithContext: _hiddenDecodeWithContext,
-  decodePartialWithContext: _hiddenDecodePartialWithContext,
-  validateField: _hiddenValidateField,
-  validateFields: _hiddenValidateFields,
-  hasShape: _hiddenHasShape,
-  is: _hiddenIs
-};
+import * as _Hidden from "./type_names_unusual/-hidden/index.js";
+export { _Hidden };
 
 
-export interface _1 {
+interface _1 {
     id: string;
 }
 
@@ -460,42 +429,11 @@ export function _1Is(obj: unknown): obj is _1 {
     return _1HasShape(obj) && _1Decode(obj).success;
 }
 
-export const _1: {
-  readonly toString: typeof _1ToString;
-  readonly clone: typeof _1Clone;
-  readonly equals: typeof _1Equals;
-  readonly defaultValue: typeof _1DefaultValue;
-  readonly encode: typeof _1Encode;
-  readonly encodeWithContext: typeof _1EncodeWithContext;
-  readonly encodePartialWithContext: typeof _1EncodePartialWithContext;
-  readonly decode: typeof _1Decode;
-  readonly fromString: typeof _1FromString;
-  readonly decodeWithContext: typeof _1DecodeWithContext;
-  readonly decodePartialWithContext: typeof _1DecodePartialWithContext;
-  readonly validateField: typeof _1ValidateField;
-  readonly validateFields: typeof _1ValidateFields;
-  readonly hasShape: typeof _1HasShape;
-  readonly is: typeof _1Is;
-} = {
-  toString: _1ToString,
-  clone: _1Clone,
-  equals: _1Equals,
-  defaultValue: _1DefaultValue,
-  encode: _1Encode,
-  encodeWithContext: _1EncodeWithContext,
-  encodePartialWithContext: _1EncodePartialWithContext,
-  decode: _1Decode,
-  fromString: _1FromString,
-  decodeWithContext: _1DecodeWithContext,
-  decodePartialWithContext: _1DecodePartialWithContext,
-  validateField: _1ValidateField,
-  validateFields: _1ValidateFields,
-  hasShape: _1HasShape,
-  is: _1Is
-};
+import * as _1 from "./type_names_unusual/-1/index.js";
+export { _1 };
 
 
-export type HTTPStatus = 'ok' | 'gone';
+type HTTPStatus = 'ok' | 'gone';
 
 export function httpStatusToString(value: HTTPStatus): string {
     return "HTTPStatus(" + String(value) + ")";
@@ -574,32 +512,11 @@ export function httpStatusFromString(text: string): { success: true; value: HTTP
     return __mf_decodedText(text, (value) => httpStatusDecode(value));
 }
 
-export const HTTPStatus: {
-  readonly toString: typeof httpStatusToString;
-  readonly clone: typeof httpStatusClone;
-  readonly equals: typeof httpStatusEquals;
-  readonly encode: typeof httpStatusEncode;
-  readonly encodeWithContext: typeof httpStatusEncodeWithContext;
-  readonly decode: typeof httpStatusDecode;
-  readonly decodeWithContext: typeof httpStatusDecodeWithContext;
-  readonly hasShape: typeof httpStatusHasShape;
-  readonly is: typeof httpStatusIs;
-  readonly fromString: typeof httpStatusFromString;
-} = {
-  toString: httpStatusToString,
-  clone: httpStatusClone,
-  equals: httpStatusEquals,
-  encode: httpStatusEncode,
-  encodeWithContext: httpStatusEncodeWithContext,
-  decode: httpStatusDecode,
-  decodeWithContext: httpStatusDecodeWithContext,
-  hasShape: httpStatusHasShape,
-  is: httpStatusIs,
-  fromString: httpStatusFromString
-};
+import * as HTTPStatus from "./type_names_unusual/http-status/index.js";
+export { HTTPStatus };
 
 
-export interface Holder {
+interface Holder {
     hidden: _Hidden;
     first: _1;
     status: HTTPStatus | null;
@@ -901,46 +818,98 @@ export function holderIs(obj: unknown): obj is Holder {
     return holderHasShape(obj) && holderDecode(obj).success;
 }
 
-export const Holder: {
-  readonly toString: typeof holderToString;
-  readonly clone: typeof holderClone;
-  readonly equals: typeof holderEquals;
-  readonly defaultValue: typeof holderDefaultValue;
-  readonly encode: typeof holderEncode;
-  readonly encodeWithContext: typeof holderEncodeWithContext;
-  readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-  readonly decode: typeof holderDecode;
-  readonly fromString: typeof holderFromString;
-  readonly decodeWithContext: typeof holderDecodeWithContext;
-  readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-  readonly validateField: typeof holderValidateField;
-  readonly validateFields: typeof holderValidateFields;
-  readonly hasShape: typeof holderHasShape;
-  readonly is: typeof holderIs;
-} = {
-  toString: holderToString,
-  clone: holderClone,
-  equals: holderEquals,
-  defaultValue: holderDefaultValue,
-  encode: holderEncode,
-  encodeWithContext: holderEncodeWithContext,
-  encodePartialWithContext: holderEncodePartialWithContext,
-  decode: holderDecode,
-  fromString: holderFromString,
-  decodeWithContext: holderDecodeWithContext,
-  decodePartialWithContext: holderDecodePartialWithContext,
-  validateField: holderValidateField,
-  validateFields: holderValidateFields,
-  hasShape: holderHasShape,
-  is: holderIs
-};
+import * as Holder from "./type_names_unusual/holder/index.js";
+export { Holder };
+
+## Module type_names_unusual/-hidden/index.ts
+
+export type { _Hidden as Type } from "../../type_names_unusual.js";
+export {
+  _hiddenToString as toString,
+  _hiddenClone as clone,
+  _hiddenEquals as equals,
+  _hiddenDefaultValue as defaultValue,
+  _hiddenEncode as encode,
+  _hiddenEncodeWithContext as encodeWithContext,
+  _hiddenEncodePartialWithContext as encodePartialWithContext,
+  _hiddenDecode as decode,
+  _hiddenFromString as fromString,
+  _hiddenDecodeWithContext as decodeWithContext,
+  _hiddenDecodePartialWithContext as decodePartialWithContext,
+  _hiddenValidateField as validateField,
+  _hiddenValidateFields as validateFields,
+  _hiddenHasShape as hasShape,
+  _hiddenIs as is
+} from "../../type_names_unusual.js";
+
+## Module type_names_unusual/-1/index.ts
+
+export type { _1 as Type } from "../../type_names_unusual.js";
+export {
+  _1ToString as toString,
+  _1Clone as clone,
+  _1Equals as equals,
+  _1DefaultValue as defaultValue,
+  _1Encode as encode,
+  _1EncodeWithContext as encodeWithContext,
+  _1EncodePartialWithContext as encodePartialWithContext,
+  _1Decode as decode,
+  _1FromString as fromString,
+  _1DecodeWithContext as decodeWithContext,
+  _1DecodePartialWithContext as decodePartialWithContext,
+  _1ValidateField as validateField,
+  _1ValidateFields as validateFields,
+  _1HasShape as hasShape,
+  _1Is as is
+} from "../../type_names_unusual.js";
+
+## Module type_names_unusual/http-status/index.ts
+
+export type { HTTPStatus as Type } from "../../type_names_unusual.js";
+export {
+  httpStatusToString as toString,
+  httpStatusClone as clone,
+  httpStatusEquals as equals,
+  httpStatusEncode as encode,
+  httpStatusEncodeWithContext as encodeWithContext,
+  httpStatusDecode as decode,
+  httpStatusDecodeWithContext as decodeWithContext,
+  httpStatusHasShape as hasShape,
+  httpStatusIs as is,
+  httpStatusFromString as fromString
+} from "../../type_names_unusual.js";
+
+## Module type_names_unusual/holder/index.ts
+
+export type { Holder as Type } from "../../type_names_unusual.js";
+export {
+  holderToString as toString,
+  holderClone as clone,
+  holderEquals as equals,
+  holderDefaultValue as defaultValue,
+  holderEncode as encode,
+  holderEncodeWithContext as encodeWithContext,
+  holderEncodePartialWithContext as encodePartialWithContext,
+  holderDecode as decode,
+  holderFromString as fromString,
+  holderDecodeWithContext as decodeWithContext,
+  holderDecodePartialWithContext as decodePartialWithContext,
+  holderValidateField as validateField,
+  holderValidateFields as validateFields,
+  holderHasShape as hasShape,
+  holderIs as is
+} from "../../type_names_unusual.js";
+
+## Module type_names_unusual/index.ts
+
+export { _Hidden, _1, HTTPStatus, Holder } from "../type_names_unusual.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A type's functions are named after it whatever its name opens with. */
-export interface _Hidden {
+interface _Hidden {
 	id: string;
 }
 export declare function _hiddenToString(value: _Hidden): string;
@@ -991,24 +960,9 @@ export declare function _hiddenValidateFields(partial: { readonly [K in keyof _H
 }>;
 export declare function _hiddenHasShape(obj: unknown): boolean;
 export declare function _hiddenIs(obj: unknown): obj is _Hidden;
-export declare const _Hidden: {
-	readonly toString: typeof _hiddenToString;
-	readonly clone: typeof _hiddenClone;
-	readonly equals: typeof _hiddenEquals;
-	readonly defaultValue: typeof _hiddenDefaultValue;
-	readonly encode: typeof _hiddenEncode;
-	readonly encodeWithContext: typeof _hiddenEncodeWithContext;
-	readonly encodePartialWithContext: typeof _hiddenEncodePartialWithContext;
-	readonly decode: typeof _hiddenDecode;
-	readonly fromString: typeof _hiddenFromString;
-	readonly decodeWithContext: typeof _hiddenDecodeWithContext;
-	readonly decodePartialWithContext: typeof _hiddenDecodePartialWithContext;
-	readonly validateField: typeof _hiddenValidateField;
-	readonly validateFields: typeof _hiddenValidateFields;
-	readonly hasShape: typeof _hiddenHasShape;
-	readonly is: typeof _hiddenIs;
-};
-export interface _1 {
+import * as _Hidden from "./type_names_unusual/-hidden/index.js";
+export { _Hidden };
+interface _1 {
 	id: string;
 }
 export declare function _1ToString(value: _1): string;
@@ -1059,24 +1013,9 @@ export declare function _1ValidateFields(partial: { readonly [K in keyof _1]?: u
 }>;
 export declare function _1HasShape(obj: unknown): boolean;
 export declare function _1Is(obj: unknown): obj is _1;
-export declare const _1: {
-	readonly toString: typeof _1ToString;
-	readonly clone: typeof _1Clone;
-	readonly equals: typeof _1Equals;
-	readonly defaultValue: typeof _1DefaultValue;
-	readonly encode: typeof _1Encode;
-	readonly encodeWithContext: typeof _1EncodeWithContext;
-	readonly encodePartialWithContext: typeof _1EncodePartialWithContext;
-	readonly decode: typeof _1Decode;
-	readonly fromString: typeof _1FromString;
-	readonly decodeWithContext: typeof _1DecodeWithContext;
-	readonly decodePartialWithContext: typeof _1DecodePartialWithContext;
-	readonly validateField: typeof _1ValidateField;
-	readonly validateFields: typeof _1ValidateFields;
-	readonly hasShape: typeof _1HasShape;
-	readonly is: typeof _1Is;
-};
-export type HTTPStatus = "ok" | "gone";
+import * as _1 from "./type_names_unusual/-1/index.js";
+export { _1 };
+type HTTPStatus = "ok" | "gone";
 export declare function httpStatusToString(value: HTTPStatus): string;
 export declare function httpStatusClone(value: HTTPStatus): HTTPStatus;
 export declare function httpStatusEquals(a: HTTPStatus, b: HTTPStatus): boolean;
@@ -1110,19 +1049,9 @@ export declare function httpStatusFromString(text: string): {
 		message: string;
 	}>;
 };
-export declare const HTTPStatus: {
-	readonly toString: typeof httpStatusToString;
-	readonly clone: typeof httpStatusClone;
-	readonly equals: typeof httpStatusEquals;
-	readonly encode: typeof httpStatusEncode;
-	readonly encodeWithContext: typeof httpStatusEncodeWithContext;
-	readonly decode: typeof httpStatusDecode;
-	readonly decodeWithContext: typeof httpStatusDecodeWithContext;
-	readonly hasShape: typeof httpStatusHasShape;
-	readonly is: typeof httpStatusIs;
-	readonly fromString: typeof httpStatusFromString;
-};
-export interface Holder {
+import * as HTTPStatus from "./type_names_unusual/http-status/index.js";
+export { HTTPStatus };
+interface Holder {
 	hidden: _Hidden;
 	first: _1;
 	status: HTTPStatus | null;
@@ -1175,23 +1104,8 @@ export declare function holderValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function holderHasShape(obj: unknown): boolean;
 export declare function holderIs(obj: unknown): obj is Holder;
-export declare const Holder: {
-	readonly toString: typeof holderToString;
-	readonly clone: typeof holderClone;
-	readonly equals: typeof holderEquals;
-	readonly defaultValue: typeof holderDefaultValue;
-	readonly encode: typeof holderEncode;
-	readonly encodeWithContext: typeof holderEncodeWithContext;
-	readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-	readonly decode: typeof holderDecode;
-	readonly fromString: typeof holderFromString;
-	readonly decodeWithContext: typeof holderDecodeWithContext;
-	readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-	readonly validateField: typeof holderValidateField;
-	readonly validateFields: typeof holderValidateFields;
-	readonly hasShape: typeof holderHasShape;
-	readonly is: typeof holderIs;
-};
+import * as Holder from "./type_names_unusual/holder/index.js";
+export { Holder };
 
 ## Diagnostics
 
@@ -1200,42 +1114,46 @@ Error [297..354]: @derive(Default) on union type 'HTTPStatus' requires @default 
 ## Mapping
 
 original 0..75 -> expanded 1093..1168
-original 139..184 -> expanded 1168..1213
-original 184..186 -> expanded 11062..11064
-original 250..290 -> expanded 11064..11104
-original 290..292 -> expanded 20483..20485
-original 356..396 -> expanded 20485..20525
-original 396..398 -> expanded 25046..25048
-original 462..557 -> expanded 25048..25143
-original 557..558 -> expanded 39550..39551
+original 139..140 -> expanded 1168..1169
+original 147..184 -> expanded 1169..1206
+original 184..186 -> expanded 9791..9793
+original 250..251 -> expanded 9793..9794
+original 258..290 -> expanded 9794..9826
+original 290..292 -> expanded 18081..18083
+original 356..357 -> expanded 18083..18084
+original 364..396 -> expanded 18084..18116
+original 396..398 -> expanded 21878..21880
+original 462..463 -> expanded 21880..21881
+original 470..557 -> expanded 21881..21968
+original 557..558 -> expanded 35139..35140
 generated 0..1093 <- imports
-generated 1213..1462 <- Debug
-generated 1462..1591 <- Clone
-generated 1591..1769 <- PartialEq
-generated 1769..1857 <- Default
-generated 1857..3963 <- Encode
-generated 3963..9711 <- Decode
-generated 9711..11062 <- __convenience_const
-generated 11104..11338 <- Debug
-generated 11338..11447 <- Clone
-generated 11447..11610 <- PartialEq
-generated 11610..11688 <- Default
-generated 11688..13719 <- Encode
-generated 13719..19287 <- Decode
-generated 19287..20483 <- __convenience_const
-generated 20525..20640 <- Debug
-generated 20640..20726 <- Clone
-generated 20726..20823 <- PartialEq
-generated 20823..22128 <- Encode
-generated 22128..24190 <- Decode
-generated 24190..25046 <- __convenience_const
-generated 25143..25539 <- Debug
-generated 25539..25783 <- Clone
-generated 25783..26161 <- PartialEq
-generated 26161..26325 <- Default
-generated 26325..29140 <- Encode
-generated 29140..38230 <- Decode
-generated 38230..39550 <- __convenience_const
+generated 1206..1455 <- Debug
+generated 1455..1584 <- Clone
+generated 1584..1762 <- PartialEq
+generated 1762..1850 <- Default
+generated 1850..3956 <- Encode
+generated 3956..9704 <- Decode
+generated 9704..9791 <- __module
+generated 9826..10060 <- Debug
+generated 10060..10169 <- Clone
+generated 10169..10332 <- PartialEq
+generated 10332..10410 <- Default
+generated 10410..12441 <- Encode
+generated 12441..18009 <- Decode
+generated 18009..18081 <- __module
+generated 18116..18231 <- Debug
+generated 18231..18317 <- Clone
+generated 18317..18414 <- PartialEq
+generated 18414..19719 <- Encode
+generated 19719..21781 <- Decode
+generated 21781..21878 <- __module
+generated 21968..22364 <- Debug
+generated 22364..22608 <- Clone
+generated 22608..22986 <- PartialEq
+generated 22986..23150 <- Default
+generated 23150..25965 <- Encode
+generated 25965..35055 <- Decode
+generated 35055..35139 <- __module
 
 ## Metadata
 

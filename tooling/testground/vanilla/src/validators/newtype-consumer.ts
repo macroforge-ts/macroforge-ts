@@ -1,6 +1,6 @@
 /**
  * Consumes newtypes from another module, so the type-check covers exported
- * brands, their convenience consts and guard narrowing across files.
+ * brands, their generated modules and guard narrowing across files.
  */
 
 import { Meters, type Run, Username } from './newtype-validator-tests.ts';

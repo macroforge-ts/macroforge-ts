@@ -24,7 +24,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { EdgeItem } from 'src/edge-cases/edge-types';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NamePaths {
+interface NamePaths {
     held: EdgeItem;
     listed: EdgeItem[];
     maybe: EdgeItem | null;
@@ -340,41 +340,34 @@ export function namePathsIs(obj: unknown): obj is NamePaths {
     return namePathsHasShape(obj) && namePathsDecode(obj).success;
 }
 
-export const NamePaths: {
-  readonly toString: typeof namePathsToString;
-  readonly clone: typeof namePathsClone;
-  readonly equals: typeof namePathsEquals;
-  readonly hashCode: typeof namePathsHashCode;
-  readonly defaultValue: typeof namePathsDefaultValue;
-  readonly encode: typeof namePathsEncode;
-  readonly encodeWithContext: typeof namePathsEncodeWithContext;
-  readonly encodePartialWithContext: typeof namePathsEncodePartialWithContext;
-  readonly decode: typeof namePathsDecode;
-  readonly fromString: typeof namePathsFromString;
-  readonly decodeWithContext: typeof namePathsDecodeWithContext;
-  readonly decodePartialWithContext: typeof namePathsDecodePartialWithContext;
-  readonly validateField: typeof namePathsValidateField;
-  readonly validateFields: typeof namePathsValidateFields;
-  readonly hasShape: typeof namePathsHasShape;
-  readonly is: typeof namePathsIs;
-} = {
-  toString: namePathsToString,
-  clone: namePathsClone,
-  equals: namePathsEquals,
-  hashCode: namePathsHashCode,
-  defaultValue: namePathsDefaultValue,
-  encode: namePathsEncode,
-  encodeWithContext: namePathsEncodeWithContext,
-  encodePartialWithContext: namePathsEncodePartialWithContext,
-  decode: namePathsDecode,
-  fromString: namePathsFromString,
-  decodeWithContext: namePathsDecodeWithContext,
-  decodePartialWithContext: namePathsDecodePartialWithContext,
-  validateField: namePathsValidateField,
-  validateFields: namePathsValidateFields,
-  hasShape: namePathsHasShape,
-  is: namePathsIs
-};
+import * as NamePaths from "./name-paths/name-paths/index.js";
+export { NamePaths };
+
+## Module name-paths/name-paths/index.ts
+
+export type { NamePaths as Type } from "../../name-paths.js";
+export {
+  namePathsToString as toString,
+  namePathsClone as clone,
+  namePathsEquals as equals,
+  namePathsHashCode as hashCode,
+  namePathsDefaultValue as defaultValue,
+  namePathsEncode as encode,
+  namePathsEncodeWithContext as encodeWithContext,
+  namePathsEncodePartialWithContext as encodePartialWithContext,
+  namePathsDecode as decode,
+  namePathsFromString as fromString,
+  namePathsDecodeWithContext as decodeWithContext,
+  namePathsDecodePartialWithContext as decodePartialWithContext,
+  namePathsValidateField as validateField,
+  namePathsValidateFields as validateFields,
+  namePathsHasShape as hasShape,
+  namePathsIs as is
+} from "../../name-paths.js";
+
+## Module name-paths/index.ts
+
+export { NamePaths } from "../name-paths.js";
 
 ## DTS
 
@@ -386,7 +379,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 */
 import type { EdgeItem } from "src/edge-cases/edge-types";
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NamePaths {
+interface NamePaths {
 	held: EdgeItem;
 	listed: EdgeItem[];
 	maybe: EdgeItem | null;
@@ -440,24 +433,8 @@ export declare function namePathsValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function namePathsHasShape(obj: unknown): boolean;
 export declare function namePathsIs(obj: unknown): obj is NamePaths;
-export declare const NamePaths: {
-	readonly toString: typeof namePathsToString;
-	readonly clone: typeof namePathsClone;
-	readonly equals: typeof namePathsEquals;
-	readonly hashCode: typeof namePathsHashCode;
-	readonly defaultValue: typeof namePathsDefaultValue;
-	readonly encode: typeof namePathsEncode;
-	readonly encodeWithContext: typeof namePathsEncodeWithContext;
-	readonly encodePartialWithContext: typeof namePathsEncodePartialWithContext;
-	readonly decode: typeof namePathsDecode;
-	readonly fromString: typeof namePathsFromString;
-	readonly decodeWithContext: typeof namePathsDecodeWithContext;
-	readonly decodePartialWithContext: typeof namePathsDecodePartialWithContext;
-	readonly validateField: typeof namePathsValidateField;
-	readonly validateFields: typeof namePathsValidateFields;
-	readonly hasShape: typeof namePathsHasShape;
-	readonly is: typeof namePathsIs;
-};
+import * as NamePaths from "./name-paths/name-paths/index.js";
+export { NamePaths };
 
 ## Diagnostics
 
@@ -465,17 +442,18 @@ export declare const NamePaths: {
 
 ## Mapping
 
-original 0..392 -> expanded 1091..1483
-original 392..393 -> expanded 17216..17217
+original 0..290 -> expanded 1091..1381
+original 297..392 -> expanded 1381..1476
+original 392..393 -> expanded 15804..15805
 generated 0..1091 <- imports
-generated 1483..1945 <- Debug
-generated 1945..2238 <- Clone
-generated 2238..2872 <- PartialEq
-generated 2872..3313 <- Hash
-generated 3313..3468 <- Default
-generated 3468..6350 <- Encode
-generated 6350..15725 <- Decode
-generated 15725..17216 <- __convenience_const
+generated 1476..1938 <- Debug
+generated 1938..2231 <- Clone
+generated 2231..2865 <- PartialEq
+generated 2865..3306 <- Hash
+generated 3306..3461 <- Default
+generated 3461..6343 <- Encode
+generated 6343..15718 <- Decode
+generated 15718..15804 <- __module
 
 ## Metadata
 

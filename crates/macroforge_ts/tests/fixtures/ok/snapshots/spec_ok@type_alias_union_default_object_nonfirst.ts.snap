@@ -17,7 +17,7 @@ true
 
 ## Output
 
-export type PropValue = { type: 'String'; value: string } | /** @default */ {
+type PropValue = { type: 'String'; value: string } | /** @default */ {
     type: 'Number';
     value: number;
 };
@@ -29,15 +29,23 @@ export function propValueDefaultValue(): PropValue {
 });
 }
 
-export const PropValue: {
-  readonly defaultValue: typeof propValueDefaultValue;
-} = {
-  defaultValue: propValueDefaultValue
-};
+import * as PropValue from "./type_alias_union_default_object_nonfirst/prop-value/index.js";
+export { PropValue };
+
+## Module type_alias_union_default_object_nonfirst/prop-value/index.ts
+
+export type { PropValue as Type } from "../../type_alias_union_default_object_nonfirst.js";
+export {
+  propValueDefaultValue as defaultValue
+} from "../../type_alias_union_default_object_nonfirst.js";
+
+## Module type_alias_union_default_object_nonfirst/index.ts
+
+export { PropValue } from "../type_alias_union_default_object_nonfirst.js";
 
 ## DTS
 
-export type PropValue = {
+type PropValue = {
 	type: "String";
 	value: string;
 } | {
@@ -45,9 +53,8 @@ export type PropValue = {
 	value: number;
 };
 export declare function propValueDefaultValue(): PropValue;
-export declare const PropValue: {
-	readonly defaultValue: typeof propValueDefaultValue;
-};
+import * as PropValue from "./type_alias_union_default_object_nonfirst/prop-value/index.js";
+export { PropValue };
 
 ## Diagnostics
 
@@ -55,10 +62,11 @@ export declare const PropValue: {
 
 ## Mapping
 
-original 23..143 -> expanded 0..120
-original 143..144 -> expanded 350..351
-generated 120..221 <- Default
-generated 221..350 <- __convenience_const
+original 23..24 -> expanded 0..1
+original 31..143 -> expanded 1..113
+original 143..144 -> expanded 330..331
+generated 113..214 <- Default
+generated 214..330 <- __module
 
 ## Metadata
 

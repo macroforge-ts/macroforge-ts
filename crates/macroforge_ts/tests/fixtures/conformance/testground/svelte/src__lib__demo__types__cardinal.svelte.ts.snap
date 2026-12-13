@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Cardinal {
+interface Cardinal {
     north: number;
     east: number;
     south: number;
@@ -466,37 +466,32 @@ export function cardinalFromFormData(formData: FormData): Exit.Exit<Cardinal, Ar
     return toExit(cardinalDecode(obj));
 }
 
-export const Cardinal: {
-  readonly defaultValue: typeof cardinalDefaultValue;
-  readonly encode: typeof cardinalEncode;
-  readonly encodeWithContext: typeof cardinalEncodeWithContext;
-  readonly encodePartialWithContext: typeof cardinalEncodePartialWithContext;
-  readonly decode: typeof cardinalDecode;
-  readonly fromString: typeof cardinalFromString;
-  readonly decodeWithContext: typeof cardinalDecodeWithContext;
-  readonly decodePartialWithContext: typeof cardinalDecodePartialWithContext;
-  readonly validateField: typeof cardinalValidateField;
-  readonly validateFields: typeof cardinalValidateFields;
-  readonly hasShape: typeof cardinalHasShape;
-  readonly is: typeof cardinalIs;
-  readonly createForm: typeof cardinalCreateForm;
-  readonly fromFormData: typeof cardinalFromFormData;
-} = {
-  defaultValue: cardinalDefaultValue,
-  encode: cardinalEncode,
-  encodeWithContext: cardinalEncodeWithContext,
-  encodePartialWithContext: cardinalEncodePartialWithContext,
-  decode: cardinalDecode,
-  fromString: cardinalFromString,
-  decodeWithContext: cardinalDecodeWithContext,
-  decodePartialWithContext: cardinalDecodePartialWithContext,
-  validateField: cardinalValidateField,
-  validateFields: cardinalValidateFields,
-  hasShape: cardinalHasShape,
-  is: cardinalIs,
-  createForm: cardinalCreateForm,
-  fromFormData: cardinalFromFormData
-};
+import * as Cardinal from "./cardinal.svelte/cardinal/index.js";
+export { Cardinal };
+
+## Module cardinal.svelte/cardinal/index.ts
+
+export type { Cardinal as Type } from "../../cardinal.svelte.js";
+export {
+  cardinalDefaultValue as defaultValue,
+  cardinalEncode as encode,
+  cardinalEncodeWithContext as encodeWithContext,
+  cardinalEncodePartialWithContext as encodePartialWithContext,
+  cardinalDecode as decode,
+  cardinalFromString as fromString,
+  cardinalDecodeWithContext as decodeWithContext,
+  cardinalDecodePartialWithContext as decodePartialWithContext,
+  cardinalValidateField as validateField,
+  cardinalValidateFields as validateFields,
+  cardinalHasShape as hasShape,
+  cardinalIs as is,
+  cardinalCreateForm as createForm,
+  cardinalFromFormData as fromFormData
+} from "../../cardinal.svelte.js";
+
+## Module cardinal.svelte/index.ts
+
+export { Cardinal } from "../cardinal.svelte.js";
 
 ## DTS
 
@@ -505,7 +500,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Cardinal {
+interface Cardinal {
 	north: number;
 	east: number;
 	south: number;
@@ -597,22 +592,8 @@ export declare function cardinalFromFormData(formData: FormData): Exit.Exit<Card
 	field: string;
 	message: string;
 }>>;
-export declare const Cardinal: {
-	readonly defaultValue: typeof cardinalDefaultValue;
-	readonly encode: typeof cardinalEncode;
-	readonly encodeWithContext: typeof cardinalEncodeWithContext;
-	readonly encodePartialWithContext: typeof cardinalEncodePartialWithContext;
-	readonly decode: typeof cardinalDecode;
-	readonly fromString: typeof cardinalFromString;
-	readonly decodeWithContext: typeof cardinalDecodeWithContext;
-	readonly decodePartialWithContext: typeof cardinalDecodePartialWithContext;
-	readonly validateField: typeof cardinalValidateField;
-	readonly validateFields: typeof cardinalValidateFields;
-	readonly hasShape: typeof cardinalHasShape;
-	readonly is: typeof cardinalIs;
-	readonly createForm: typeof cardinalCreateForm;
-	readonly fromFormData: typeof cardinalFromFormData;
-};
+import * as Cardinal from "./cardinal.svelte/cardinal/index.js";
+export { Cardinal };
 
 ## Diagnostics
 
@@ -621,14 +602,15 @@ export declare const Cardinal: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..211 -> expanded 904..1008
-original 211..212 -> expanded 20429..20430
+original 107..108 -> expanded 904..905
+original 115..211 -> expanded 905..1001
+original 211..212 -> expanded 19159..19160
 generated 0..846 <- imports
-generated 1008..1152 <- Default
-generated 1152..4088 <- Encode
-generated 4088..11994 <- Decode
-generated 11994..19079 <- Gigaform
-generated 19079..20429 <- __convenience_const
+generated 1001..1145 <- Default
+generated 1145..4081 <- Encode
+generated 4081..11987 <- Decode
+generated 11987..19072 <- Gigaform
+generated 19072..19159 <- __module
 
 ## Metadata
 

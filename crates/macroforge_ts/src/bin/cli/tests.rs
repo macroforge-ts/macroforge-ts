@@ -397,6 +397,7 @@ fn test_warm_cache_backfills_normalized_hash() {
     manifest.entries.insert(
         "src/test.ts".to_string(),
         CacheEntry {
+            generated_modules: vec![],
             source_hash: source_hash.clone(),
             has_macros: false,
             normalized_hash: String::new(), // empty = old manifest
@@ -435,6 +436,7 @@ fn test_manifest_entries_are_written_in_path_order() {
         manifest.entries.insert(
             path.to_string(),
             CacheEntry {
+                generated_modules: vec![],
                 source_hash: path.to_string(),
                 has_macros: true,
                 normalized_hash: path.to_string(),
@@ -1080,6 +1082,7 @@ fn recorded_state(files: &[&str]) -> PackageState {
         declarative_hash: "declarative-a".to_string(),
         module_reads: Default::default(),
         expanded_entries: files.iter().map(|rel| (*rel).to_string()).collect(),
+        generated_modules: Default::default(),
     }
 }
 

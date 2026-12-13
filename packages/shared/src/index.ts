@@ -39,6 +39,7 @@ export {
 export {
     DECLARATION_ENDINGS,
     declarationFileOf,
+    type GeneratedModule,
     JAVASCRIPT_EXTENSIONS,
     TYPESCRIPT_EXTENSIONS
 } from './source-file.ts';

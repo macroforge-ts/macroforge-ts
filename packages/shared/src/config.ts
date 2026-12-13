@@ -22,14 +22,16 @@ export const CONFIG_FILES = [
  * Result from parsing a config file (as returned by the native `loadConfig`).
  *
  * Note that `loadMacroConfig` forwards only `keepDecorators`,
- * `generateConvenienceConst`, and `hasForeignTypes` into its `MacroConfig`
+ * `modules`, `generateConvenienceConst`, and `hasForeignTypes` into its `MacroConfig`
  * result; the remaining flags are informational for the caller.
  */
 export interface ConfigLoadResult {
     /** Value of `keepDecorators` from the config file (false when unset). */
     keepDecorators: boolean;
-    /** Value of `generateConvenienceConst` from the config file (true when unset). */
+    /** @deprecated Use `modules` to configure grouping. */
     generateConvenienceConst: boolean;
+    /** Resolved ES module settings. */
+    modules?: MacroConfig['modules'];
     /** True when the config registers at least one foreign type handler. */
     hasForeignTypes: boolean;
     /** Number of foreign type handlers registered by the config. */
@@ -170,16 +172,17 @@ export interface MacroConfig {
     keepDecorators: boolean;
 
     /**
-     * Whether to generate a convenience const for non-class types.
-     *
-     * @remarks
-     * When `true` (default), generates an `export const TypeName = { ... } as const;`
-     * that groups all generated functions for a type into a single namespace-like object.
-     * For example: `export const User = { clone: userClone, encode: userEncode } as const;`
-     *
-     * When `false`, only the standalone functions are generated without the grouping const.
+     * @deprecated Use `modules` instead. `false` still selects standalone functions only.
      */
     generateConvenienceConst?: boolean;
+
+    /** ES modules generated for derived interfaces and type aliases. */
+    modules?: {
+        /** `class-like` (default) exposes User as a type and value; `type-under` uses User.Type. */
+        style?: 'class-like' | 'type-under';
+        /** Directory spelling, e.g. `user-profile` (default) or `UserProfile`. */
+        folderCase?: 'kebab-case' | 'PascalCase';
+    };
 
     /**
      * Path to the config file (used to cache and retrieve foreign types).
@@ -281,7 +284,7 @@ export function findConfigFile(startDir: string): string | null {
  * foreign type handlers.
  *
  * The returned `MacroConfig` is a subset: only `keepDecorators`,
- * `generateConvenienceConst`, `configPath`, and `hasForeignTypes` are ever
+ * `modules`, `generateConvenienceConst`, `configPath`, and `hasForeignTypes` are ever
  * populated. The macro-behavior sections (`cfg`, `deprecated`, `mustUse`,
  * `nonExhaustive`) and the `vite` section are NOT surfaced here: the native
  * engine consumes them itself from its cache keyed by `configPath` (pass
@@ -331,6 +334,7 @@ export function loadMacroConfig(
             return {
                 keepDecorators: result.keepDecorators,
                 generateConvenienceConst: result.generateConvenienceConst,
+                modules: result.modules,
                 configPath,
                 hasForeignTypes: result.hasForeignTypes
             };

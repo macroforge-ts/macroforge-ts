@@ -23,7 +23,7 @@ import { structuralClone as __mf_structuralClone, structuralEquals as __mf_struc
 import type { Named, Dated } from './elsewhere';
 
 
-export type Both = Named & Dated;
+type Both = Named & Dated;
 
 export function bothClone(value: Both): Both {
     return __mf_structuralClone(value);
@@ -34,27 +34,32 @@ export function bothEquals(a: Both, b: Both): boolean {
     return __mf_structuralEquals(a, b);
 }
 
-export const Both: {
-  readonly clone: typeof bothClone;
-  readonly equals: typeof bothEquals;
-} = {
-  clone: bothClone,
-  equals: bothEquals
-};
+import * as Both from "./endec_unread_intersection/both/index.js";
+export { Both };
 
 
 export type Mixed = Named & { extra: number };
 
+## Module endec_unread_intersection/both/index.ts
+
+export type { Both as Type } from "../../endec_unread_intersection.js";
+export {
+  bothClone as clone,
+  bothEquals as equals
+} from "../../endec_unread_intersection.js";
+
+## Module endec_unread_intersection/index.ts
+
+export { Both } from "../endec_unread_intersection.js";
+
 ## DTS
 
 import type { Named, Dated } from "./elsewhere";
-export type Both = Named & Dated;
+type Both = Named & Dated;
 export declare function bothClone(value: Both): Both;
 export declare function bothEquals(a: Both, b: Both): boolean;
-export declare const Both: {
-	readonly clone: typeof bothClone;
-	readonly equals: typeof bothEquals;
-};
+import * as Both from "./endec_unread_intersection/both/index.js";
+export { Both };
 export type Mixed = Named & {
 	extra: number;
 };
@@ -69,13 +74,14 @@ Error [173..212]: @derive(Decode): type 'Mixed' is an intersection with a member
 ## Mapping
 
 original 0..50 -> expanded 130..180
-original 98..132 -> expanded 180..214
-original 132..134 -> expanded 579..581
-original 164..212 -> expanded 581..629
+original 98..99 -> expanded 180..181
+original 106..132 -> expanded 181..207
+original 132..134 -> expanded 511..513
+original 164..212 -> expanded 513..561
 generated 0..130 <- imports
-generated 214..304 <- Clone
-generated 304..433 <- PartialEq
-generated 433..579 <- __convenience_const
+generated 207..297 <- Clone
+generated 297..426 <- PartialEq
+generated 426..511 <- __module
 
 ## Metadata
 

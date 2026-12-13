@@ -36,7 +36,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /** Each element of a tuple is coded as its own type, an optional one and the rest among them. */
 
-export type Row = [label: string, count?: number, ...flags: boolean[]];
+type Row = [label: string, count?: number, ...flags: boolean[]];
 
 export function rowToString(value: Row): string {
     return "Row(" + __mf_structuralDebug(value) + ")";
@@ -259,36 +259,11 @@ export function rowFromString(text: string, opts?: __mf_DecodeOptions): { succes
     return __mf_decodedText(text, (value) => rowDecode(value, opts));
 }
 
-export const Row: {
-  readonly toString: typeof rowToString;
-  readonly clone: typeof rowClone;
-  readonly equals: typeof rowEquals;
-  readonly hashCode: typeof rowHashCode;
-  readonly defaultValue: typeof rowDefaultValue;
-  readonly encode: typeof rowEncode;
-  readonly encodeWithContext: typeof rowEncodeWithContext;
-  readonly decode: typeof rowDecode;
-  readonly is: typeof rowIs;
-  readonly decodeWithContext: typeof rowDecodeWithContext;
-  readonly hasShape: typeof rowHasShape;
-  readonly fromString: typeof rowFromString;
-} = {
-  toString: rowToString,
-  clone: rowClone,
-  equals: rowEquals,
-  hashCode: rowHashCode,
-  defaultValue: rowDefaultValue,
-  encode: rowEncode,
-  encodeWithContext: rowEncodeWithContext,
-  decode: rowDecode,
-  is: rowIs,
-  decodeWithContext: rowDecodeWithContext,
-  hasShape: rowHasShape,
-  fromString: rowFromString
-};
+import * as Row from "./tuple_optional_and_rest/row/index.js";
+export { Row };
 
 
-export interface Named {
+interface Named {
     name: string;
 }
 
@@ -457,34 +432,11 @@ export function namedIs(obj: unknown): obj is Named {
     return namedHasShape(obj) && namedDecode(obj).success;
 }
 
-export const Named: {
-  readonly encode: typeof namedEncode;
-  readonly encodeWithContext: typeof namedEncodeWithContext;
-  readonly encodePartialWithContext: typeof namedEncodePartialWithContext;
-  readonly decode: typeof namedDecode;
-  readonly fromString: typeof namedFromString;
-  readonly decodeWithContext: typeof namedDecodeWithContext;
-  readonly decodePartialWithContext: typeof namedDecodePartialWithContext;
-  readonly validateField: typeof namedValidateField;
-  readonly validateFields: typeof namedValidateFields;
-  readonly hasShape: typeof namedHasShape;
-  readonly is: typeof namedIs;
-} = {
-  encode: namedEncode,
-  encodeWithContext: namedEncodeWithContext,
-  encodePartialWithContext: namedEncodePartialWithContext,
-  decode: namedDecode,
-  fromString: namedFromString,
-  decodeWithContext: namedDecodeWithContext,
-  decodePartialWithContext: namedDecodePartialWithContext,
-  validateField: namedValidateField,
-  validateFields: namedValidateFields,
-  hasShape: namedHasShape,
-  is: namedIs
-};
+import * as Named from "./tuple_optional_and_rest/named/index.js";
+export { Named };
 
 
-export interface Dated {
+interface Dated {
     at: Date;
 }
 
@@ -656,34 +608,11 @@ export function datedIs(obj: unknown): obj is Dated {
     return datedHasShape(obj) && datedDecode(obj).success;
 }
 
-export const Dated: {
-  readonly encode: typeof datedEncode;
-  readonly encodeWithContext: typeof datedEncodeWithContext;
-  readonly encodePartialWithContext: typeof datedEncodePartialWithContext;
-  readonly decode: typeof datedDecode;
-  readonly fromString: typeof datedFromString;
-  readonly decodeWithContext: typeof datedDecodeWithContext;
-  readonly decodePartialWithContext: typeof datedDecodePartialWithContext;
-  readonly validateField: typeof datedValidateField;
-  readonly validateFields: typeof datedValidateFields;
-  readonly hasShape: typeof datedHasShape;
-  readonly is: typeof datedIs;
-} = {
-  encode: datedEncode,
-  encodeWithContext: datedEncodeWithContext,
-  encodePartialWithContext: datedEncodePartialWithContext,
-  decode: datedDecode,
-  fromString: datedFromString,
-  decodeWithContext: datedDecodeWithContext,
-  decodePartialWithContext: datedDecodePartialWithContext,
-  validateField: datedValidateField,
-  validateFields: datedValidateFields,
-  hasShape: datedHasShape,
-  is: datedIs
-};
+import * as Dated from "./tuple_optional_and_rest/dated/index.js";
+export { Dated };
 
 
-export interface Holder {
+interface Holder {
     mixed: [Named, ...Dated[]];
     later: [Named, Dated?, ...Date[]];
 }
@@ -916,38 +845,88 @@ export function holderIs(obj: unknown): obj is Holder {
     return holderHasShape(obj) && holderDecode(obj).success;
 }
 
-export const Holder: {
-  readonly encode: typeof holderEncode;
-  readonly encodeWithContext: typeof holderEncodeWithContext;
-  readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-  readonly decode: typeof holderDecode;
-  readonly fromString: typeof holderFromString;
-  readonly decodeWithContext: typeof holderDecodeWithContext;
-  readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-  readonly validateField: typeof holderValidateField;
-  readonly validateFields: typeof holderValidateFields;
-  readonly hasShape: typeof holderHasShape;
-  readonly is: typeof holderIs;
-} = {
-  encode: holderEncode,
-  encodeWithContext: holderEncodeWithContext,
-  encodePartialWithContext: holderEncodePartialWithContext,
-  decode: holderDecode,
-  fromString: holderFromString,
-  decodeWithContext: holderDecodeWithContext,
-  decodePartialWithContext: holderDecodePartialWithContext,
-  validateField: holderValidateField,
-  validateFields: holderValidateFields,
-  hasShape: holderHasShape,
-  is: holderIs
-};
+import * as Holder from "./tuple_optional_and_rest/holder/index.js";
+export { Holder };
+
+## Module tuple_optional_and_rest/row/index.ts
+
+export type { Row as Type } from "../../tuple_optional_and_rest.js";
+export {
+  rowToString as toString,
+  rowClone as clone,
+  rowEquals as equals,
+  rowHashCode as hashCode,
+  rowDefaultValue as defaultValue,
+  rowEncode as encode,
+  rowEncodeWithContext as encodeWithContext,
+  rowDecode as decode,
+  rowIs as is,
+  rowDecodeWithContext as decodeWithContext,
+  rowHasShape as hasShape,
+  rowFromString as fromString
+} from "../../tuple_optional_and_rest.js";
+
+## Module tuple_optional_and_rest/named/index.ts
+
+export type { Named as Type } from "../../tuple_optional_and_rest.js";
+export {
+  namedEncode as encode,
+  namedEncodeWithContext as encodeWithContext,
+  namedEncodePartialWithContext as encodePartialWithContext,
+  namedDecode as decode,
+  namedFromString as fromString,
+  namedDecodeWithContext as decodeWithContext,
+  namedDecodePartialWithContext as decodePartialWithContext,
+  namedValidateField as validateField,
+  namedValidateFields as validateFields,
+  namedHasShape as hasShape,
+  namedIs as is
+} from "../../tuple_optional_and_rest.js";
+
+## Module tuple_optional_and_rest/dated/index.ts
+
+export type { Dated as Type } from "../../tuple_optional_and_rest.js";
+export {
+  datedEncode as encode,
+  datedEncodeWithContext as encodeWithContext,
+  datedEncodePartialWithContext as encodePartialWithContext,
+  datedDecode as decode,
+  datedFromString as fromString,
+  datedDecodeWithContext as decodeWithContext,
+  datedDecodePartialWithContext as decodePartialWithContext,
+  datedValidateField as validateField,
+  datedValidateFields as validateFields,
+  datedHasShape as hasShape,
+  datedIs as is
+} from "../../tuple_optional_and_rest.js";
+
+## Module tuple_optional_and_rest/holder/index.ts
+
+export type { Holder as Type } from "../../tuple_optional_and_rest.js";
+export {
+  holderEncode as encode,
+  holderEncodeWithContext as encodeWithContext,
+  holderEncodePartialWithContext as encodePartialWithContext,
+  holderDecode as decode,
+  holderFromString as fromString,
+  holderDecodeWithContext as decodeWithContext,
+  holderDecodePartialWithContext as decodePartialWithContext,
+  holderValidateField as validateField,
+  holderValidateFields as validateFields,
+  holderHasShape as hasShape,
+  holderIs as is
+} from "../../tuple_optional_and_rest.js";
+
+## Module tuple_optional_and_rest/index.ts
+
+export { Row, Named, Dated, Holder } from "../tuple_optional_and_rest.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /** Each element of a tuple is coded as its own type, an optional one and the rest among them. */
-export type Row = [label: string, count?: number, ...flags: boolean[]];
+type Row = [label: string, count?: number, ...flags: boolean[]];
 export declare function rowToString(value: Row): string;
 export declare function rowClone(value: Row): Row;
 export declare function rowEquals(a: Row, b: Row): boolean;
@@ -983,21 +962,9 @@ export declare function rowFromString(text: string, opts?: __mf_DecodeOptions): 
 		message: string;
 	}>;
 };
-export declare const Row: {
-	readonly toString: typeof rowToString;
-	readonly clone: typeof rowClone;
-	readonly equals: typeof rowEquals;
-	readonly hashCode: typeof rowHashCode;
-	readonly defaultValue: typeof rowDefaultValue;
-	readonly encode: typeof rowEncode;
-	readonly encodeWithContext: typeof rowEncodeWithContext;
-	readonly decode: typeof rowDecode;
-	readonly is: typeof rowIs;
-	readonly decodeWithContext: typeof rowDecodeWithContext;
-	readonly hasShape: typeof rowHasShape;
-	readonly fromString: typeof rowFromString;
-};
-export interface Named {
+import * as Row from "./tuple_optional_and_rest/row/index.js";
+export { Row };
+interface Named {
 	name: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1044,20 +1011,9 @@ export declare function namedValidateFields(partial: { readonly [K in keyof Name
 }>;
 export declare function namedHasShape(obj: unknown): boolean;
 export declare function namedIs(obj: unknown): obj is Named;
-export declare const Named: {
-	readonly encode: typeof namedEncode;
-	readonly encodeWithContext: typeof namedEncodeWithContext;
-	readonly encodePartialWithContext: typeof namedEncodePartialWithContext;
-	readonly decode: typeof namedDecode;
-	readonly fromString: typeof namedFromString;
-	readonly decodeWithContext: typeof namedDecodeWithContext;
-	readonly decodePartialWithContext: typeof namedDecodePartialWithContext;
-	readonly validateField: typeof namedValidateField;
-	readonly validateFields: typeof namedValidateFields;
-	readonly hasShape: typeof namedHasShape;
-	readonly is: typeof namedIs;
-};
-export interface Dated {
+import * as Named from "./tuple_optional_and_rest/named/index.js";
+export { Named };
+interface Dated {
 	at: Date;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1104,20 +1060,9 @@ export declare function datedValidateFields(partial: { readonly [K in keyof Date
 }>;
 export declare function datedHasShape(obj: unknown): boolean;
 export declare function datedIs(obj: unknown): obj is Dated;
-export declare const Dated: {
-	readonly encode: typeof datedEncode;
-	readonly encodeWithContext: typeof datedEncodeWithContext;
-	readonly encodePartialWithContext: typeof datedEncodePartialWithContext;
-	readonly decode: typeof datedDecode;
-	readonly fromString: typeof datedFromString;
-	readonly decodeWithContext: typeof datedDecodeWithContext;
-	readonly decodePartialWithContext: typeof datedDecodePartialWithContext;
-	readonly validateField: typeof datedValidateField;
-	readonly validateFields: typeof datedValidateFields;
-	readonly hasShape: typeof datedHasShape;
-	readonly is: typeof datedIs;
-};
-export interface Holder {
+import * as Dated from "./tuple_optional_and_rest/dated/index.js";
+export { Dated };
+interface Holder {
 	mixed: [Named, ...Dated[]];
 	later: [Named, Dated?, ...Date[]];
 }
@@ -1165,19 +1110,8 @@ export declare function holderValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function holderHasShape(obj: unknown): boolean;
 export declare function holderIs(obj: unknown): obj is Holder;
-export declare const Holder: {
-	readonly encode: typeof holderEncode;
-	readonly encodeWithContext: typeof holderEncodeWithContext;
-	readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-	readonly decode: typeof holderDecode;
-	readonly fromString: typeof holderFromString;
-	readonly decodeWithContext: typeof holderDecodeWithContext;
-	readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-	readonly validateField: typeof holderValidateField;
-	readonly validateFields: typeof holderValidateFields;
-	readonly hasShape: typeof holderHasShape;
-	readonly is: typeof holderIs;
-};
+import * as Holder from "./tuple_optional_and_rest/holder/index.js";
+export { Holder };
 
 ## Diagnostics
 
@@ -1186,32 +1120,36 @@ export declare const Holder: {
 ## Mapping
 
 original 0..98 -> expanded 1031..1129
-original 168..240 -> expanded 1129..1201
-original 240..242 -> expanded 10111..10113
-original 272..317 -> expanded 10113..10158
-original 317..319 -> expanded 18963..18965
-original 349..390 -> expanded 18965..19006
-original 390..392 -> expanded 28002..28004
-original 422..521 -> expanded 28004..28103
-original 521..522 -> expanded 40439..40440
+original 168..169 -> expanded 1129..1130
+original 176..240 -> expanded 1130..1194
+original 240..242 -> expanded 9327..9329
+original 272..273 -> expanded 9329..9330
+original 280..317 -> expanded 9330..9367
+original 317..319 -> expanded 17245..17247
+original 349..350 -> expanded 17247..17248
+original 357..390 -> expanded 17248..17281
+original 390..392 -> expanded 25350..25352
+original 422..423 -> expanded 25352..25353
+original 430..521 -> expanded 25353..25444
+original 521..522 -> expanded 36833..36834
 generated 0..1031 <- imports
-generated 1201..1309 <- Debug
-generated 1309..1396 <- Clone
-generated 1396..1522 <- PartialEq
-generated 1522..1614 <- Hash
-generated 1614..1740 <- Default
-generated 1740..3553 <- Encode
-generated 3553..9254 <- Decode
-generated 9254..10111 <- __convenience_const
-generated 10158..12242 <- Encode
-generated 12242..17950 <- Decode
-generated 17950..18963 <- __convenience_const
-generated 19006..21096 <- Encode
-generated 21096..26989 <- Decode
-generated 26989..28002 <- __convenience_const
-generated 28103..30946 <- Encode
-generated 30946..39403 <- Decode
-generated 39403..40439 <- __convenience_const
+generated 1194..1302 <- Debug
+generated 1302..1389 <- Clone
+generated 1389..1515 <- PartialEq
+generated 1515..1607 <- Hash
+generated 1607..1733 <- Default
+generated 1733..3546 <- Encode
+generated 3546..9247 <- Decode
+generated 9247..9327 <- __module
+generated 9367..11451 <- Encode
+generated 11451..17159 <- Decode
+generated 17159..17245 <- __module
+generated 17281..19371 <- Encode
+generated 19371..25264 <- Decode
+generated 25264..25350 <- __module
+generated 25444..28287 <- Encode
+generated 28287..36744 <- Decode
+generated 36744..36833 <- __module
 
 ## Metadata
 

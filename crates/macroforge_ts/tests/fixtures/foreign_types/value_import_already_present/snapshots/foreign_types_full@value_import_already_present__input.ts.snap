@@ -24,7 +24,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { DateTime } from 'effect';
 
 
-export interface Tick {
+interface Tick {
     at: DateTime.Utc;
 }
 
@@ -197,40 +197,37 @@ export function tickIs(obj: unknown): obj is Tick {
     return tickHasShape(obj) && tickDecode(obj).success;
 }
 
-export const Tick: {
-  readonly defaultValue: typeof tickDefaultValue;
-  readonly encode: typeof tickEncode;
-  readonly encodeWithContext: typeof tickEncodeWithContext;
-  readonly encodePartialWithContext: typeof tickEncodePartialWithContext;
-  readonly decode: typeof tickDecode;
-  readonly fromString: typeof tickFromString;
-  readonly decodeWithContext: typeof tickDecodeWithContext;
-  readonly decodePartialWithContext: typeof tickDecodePartialWithContext;
-  readonly validateField: typeof tickValidateField;
-  readonly validateFields: typeof tickValidateFields;
-  readonly hasShape: typeof tickHasShape;
-  readonly is: typeof tickIs;
-} = {
-  defaultValue: tickDefaultValue,
-  encode: tickEncode,
-  encodeWithContext: tickEncodeWithContext,
-  encodePartialWithContext: tickEncodePartialWithContext,
-  decode: tickDecode,
-  fromString: tickFromString,
-  decodeWithContext: tickDecodeWithContext,
-  decodePartialWithContext: tickDecodePartialWithContext,
-  validateField: tickValidateField,
-  validateFields: tickValidateFields,
-  hasShape: tickHasShape,
-  is: tickIs
-};
+import * as Tick from "./input/tick/index.js";
+export { Tick };
+
+## Module input/tick/index.ts
+
+export type { Tick as Type } from "../../input.js";
+export {
+  tickDefaultValue as defaultValue,
+  tickEncode as encode,
+  tickEncodeWithContext as encodeWithContext,
+  tickEncodePartialWithContext as encodePartialWithContext,
+  tickDecode as decode,
+  tickFromString as fromString,
+  tickDecodeWithContext as decodeWithContext,
+  tickDecodePartialWithContext as decodePartialWithContext,
+  tickValidateField as validateField,
+  tickValidateFields as validateFields,
+  tickHasShape as hasShape,
+  tickIs as is
+} from "../../input.js";
+
+## Module input/index.ts
+
+export { Tick } from "../input.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import { DateTime } from "effect";
-export interface Tick {
+interface Tick {
 	at: DateTime.Utc;
 }
 export declare function tickDefaultValue(): Tick;
@@ -278,20 +275,8 @@ export declare function tickValidateFields(partial: { readonly [K in keyof Tick]
 }>;
 export declare function tickHasShape(obj: unknown): boolean;
 export declare function tickIs(obj: unknown): obj is Tick;
-export declare const Tick: {
-	readonly defaultValue: typeof tickDefaultValue;
-	readonly encode: typeof tickEncode;
-	readonly encodeWithContext: typeof tickEncodeWithContext;
-	readonly encodePartialWithContext: typeof tickEncodePartialWithContext;
-	readonly decode: typeof tickDecode;
-	readonly fromString: typeof tickFromString;
-	readonly decodeWithContext: typeof tickDecodeWithContext;
-	readonly decodePartialWithContext: typeof tickDecodePartialWithContext;
-	readonly validateField: typeof tickValidateField;
-	readonly validateFields: typeof tickValidateFields;
-	readonly hasShape: typeof tickHasShape;
-	readonly is: typeof tickIs;
-};
+import * as Tick from "./input/tick/index.js";
+export { Tick };
 
 ## Diagnostics
 
@@ -300,13 +285,14 @@ export declare const Tick: {
 ## Mapping
 
 original 0..36 -> expanded 815..851
-original 75..123 -> expanded 851..899
-original 123..124 -> expanded 9828..9829
+original 75..76 -> expanded 851..852
+original 83..123 -> expanded 852..892
+original 123..124 -> expanded 8812..8813
 generated 0..815 <- imports
-generated 899..1010 <- Default
-generated 1010..3101 <- Encode
-generated 3101..8754 <- Decode
-generated 8754..9828 <- __convenience_const
+generated 892..1003 <- Default
+generated 1003..3094 <- Encode
+generated 3094..8747 <- Decode
+generated 8747..8812 <- __module
 
 ## Metadata
 

@@ -88,6 +88,9 @@
   // Transformed TypeScript code
   code: string;
 
+  // ES modules to emit relative to the transformed file's directory
+  generatedModules: Array<{ path: string; code: string }>;
+
   // Generated type declarations (.d.ts content)
   types?: string;
 

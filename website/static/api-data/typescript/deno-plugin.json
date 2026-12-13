@@ -71,6 +71,30 @@
                 }
             ],
             "returns": "Promise<ExpandResult>"
+        },
+        {
+            "name": "denoModules",
+            "kind": "function",
+            "type": "(code: string, filepath: string, files: GeneratedModule[]) => string",
+            "description": "Adjust compiled-module references for direct execution by Deno.",
+            "params": [
+                {
+                    "name": "code",
+                    "type": "string",
+                    "description": ""
+                },
+                {
+                    "name": "filepath",
+                    "type": "string",
+                    "description": ""
+                },
+                {
+                    "name": "files",
+                    "type": "GeneratedModule[]",
+                    "description": ""
+                }
+            ],
+            "returns": "string"
         }
     ]
 }

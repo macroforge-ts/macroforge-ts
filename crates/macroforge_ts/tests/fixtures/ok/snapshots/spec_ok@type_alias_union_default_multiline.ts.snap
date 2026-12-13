@@ -17,25 +17,32 @@ true
 
 ## Output
 
-export type MultilineUnion = TypeA | TypeB | TypeC;
+type MultilineUnion = TypeA | TypeB | TypeC;
 
 export function multilineUnionDefaultValue(): MultilineUnion {
     return TypeA.defaultValue();
 }
 
-export const MultilineUnion: {
-  readonly defaultValue: typeof multilineUnionDefaultValue;
-} = {
-  defaultValue: multilineUnionDefaultValue
-};
+import * as MultilineUnion from "./type_alias_union_default_multiline/multiline-union/index.js";
+export { MultilineUnion };
+
+## Module type_alias_union_default_multiline/multiline-union/index.ts
+
+export type { MultilineUnion as Type } from "../../type_alias_union_default_multiline.js";
+export {
+  multilineUnionDefaultValue as defaultValue
+} from "../../type_alias_union_default_multiline.js";
+
+## Module type_alias_union_default_multiline/index.ts
+
+export { MultilineUnion } from "../type_alias_union_default_multiline.js";
 
 ## DTS
 
-export type MultilineUnion = TypeA | TypeB | TypeC;
+type MultilineUnion = TypeA | TypeB | TypeC;
 export declare function multilineUnionDefaultValue(): MultilineUnion;
-export declare const MultilineUnion: {
-	readonly defaultValue: typeof multilineUnionDefaultValue;
-};
+import * as MultilineUnion from "./type_alias_union_default_multiline/multiline-union/index.js";
+export { MultilineUnion };
 
 ## Diagnostics
 
@@ -43,10 +50,11 @@ export declare const MultilineUnion: {
 
 ## Mapping
 
-original 61..113 -> expanded 0..52
-original 113..114 -> expanded 295..296
-generated 52..151 <- Default
-generated 151..295 <- __convenience_const
+original 61..62 -> expanded 0..1
+original 69..113 -> expanded 1..45
+original 113..114 -> expanded 269..270
+generated 45..144 <- Default
+generated 144..269 <- __module
 
 ## Metadata
 

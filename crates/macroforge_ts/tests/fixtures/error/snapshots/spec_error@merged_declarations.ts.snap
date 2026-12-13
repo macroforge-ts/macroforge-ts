@@ -47,7 +47,7 @@ import { debuggedWithin as __mf_debuggedWithin, equalWithin as __mf_equalWithin,
 import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, encodeSelection as __mf_encodeSelection, encodedAs as __mf_encodedAs, encodedReference as __mf_encodedReference, EncodeContext as __mf_EncodeContext, fieldRequirement as __mf_fieldRequirement, decodedText as __mf_decodedText, ownMembers as __mf_ownMembers, holdsAll as __mf_holdsAll, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 
-export interface Merged {
+interface Merged {
     first: string;
 }
 
@@ -231,35 +231,8 @@ export function mergedIs(obj: unknown): obj is Merged {
     return mergedHasShape(obj) && mergedDecode(obj).success;
 }
 
-export const Merged: {
-  readonly toString: typeof mergedToString;
-  readonly equals: typeof mergedEquals;
-  readonly encode: typeof mergedEncode;
-  readonly encodeWithContext: typeof mergedEncodeWithContext;
-  readonly encodePartialWithContext: typeof mergedEncodePartialWithContext;
-  readonly decode: typeof mergedDecode;
-  readonly fromString: typeof mergedFromString;
-  readonly decodeWithContext: typeof mergedDecodeWithContext;
-  readonly decodePartialWithContext: typeof mergedDecodePartialWithContext;
-  readonly validateField: typeof mergedValidateField;
-  readonly validateFields: typeof mergedValidateFields;
-  readonly hasShape: typeof mergedHasShape;
-  readonly is: typeof mergedIs;
-} = {
-  toString: mergedToString,
-  equals: mergedEquals,
-  encode: mergedEncode,
-  encodeWithContext: mergedEncodeWithContext,
-  encodePartialWithContext: mergedEncodePartialWithContext,
-  decode: mergedDecode,
-  fromString: mergedFromString,
-  decodeWithContext: mergedDecodeWithContext,
-  decodePartialWithContext: mergedDecodePartialWithContext,
-  validateField: mergedValidateField,
-  validateFields: mergedValidateFields,
-  hasShape: mergedHasShape,
-  is: mergedIs
-};
+import * as Merged from "./merged_declarations/merged/index.js";
+export { Merged };
 
 export interface Merged {
     second: number;
@@ -317,7 +290,7 @@ export enum Level {
 }
 
 
-export interface Single {
+interface Single {
     only: string;
 }
 
@@ -329,17 +302,44 @@ export function singleToString(value: Single): string {
     });
 }
 
-export const Single: {
-  readonly toString: typeof singleToString;
-} = {
-  toString: singleToString
-};
+import * as Single from "./merged_declarations/single/index.js";
+export { Single };
+
+## Module merged_declarations/merged/index.ts
+
+export type { Merged as Type } from "../../merged_declarations.js";
+export {
+  mergedToString as toString,
+  mergedEquals as equals,
+  mergedEncode as encode,
+  mergedEncodeWithContext as encodeWithContext,
+  mergedEncodePartialWithContext as encodePartialWithContext,
+  mergedDecode as decode,
+  mergedFromString as fromString,
+  mergedDecodeWithContext as decodeWithContext,
+  mergedDecodePartialWithContext as decodePartialWithContext,
+  mergedValidateField as validateField,
+  mergedValidateFields as validateFields,
+  mergedHasShape as hasShape,
+  mergedIs as is
+} from "../../merged_declarations.js";
+
+## Module merged_declarations/single/index.ts
+
+export type { Single as Type } from "../../merged_declarations.js";
+export {
+  singleToString as toString
+} from "../../merged_declarations.js";
+
+## Module merged_declarations/index.ts
+
+export { Merged, Single } from "../merged_declarations.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
-export interface Merged {
+interface Merged {
 	first: string;
 }
 export declare function mergedToString(value: Merged): string;
@@ -388,21 +388,8 @@ export declare function mergedValidateFields(partial: { readonly [K in keyof Mer
 }>;
 export declare function mergedHasShape(obj: unknown): boolean;
 export declare function mergedIs(obj: unknown): obj is Merged;
-export declare const Merged: {
-	readonly toString: typeof mergedToString;
-	readonly equals: typeof mergedEquals;
-	readonly encode: typeof mergedEncode;
-	readonly encodeWithContext: typeof mergedEncodeWithContext;
-	readonly encodePartialWithContext: typeof mergedEncodePartialWithContext;
-	readonly decode: typeof mergedDecode;
-	readonly fromString: typeof mergedFromString;
-	readonly decodeWithContext: typeof mergedDecodeWithContext;
-	readonly decodePartialWithContext: typeof mergedDecodePartialWithContext;
-	readonly validateField: typeof mergedValidateField;
-	readonly validateFields: typeof mergedValidateFields;
-	readonly hasShape: typeof mergedHasShape;
-	readonly is: typeof mergedIs;
-};
+import * as Merged from "./merged_declarations/merged/index.js";
+export { Merged };
 export interface Merged {
 	second: number;
 }
@@ -426,13 +413,12 @@ export declare namespace Level {
 export declare enum Level {
 	High = 1
 }
-export interface Single {
+interface Single {
 	only: string;
 }
 export declare function singleToString(value: Single): string;
-export declare const Single: {
-	readonly toString: typeof singleToString;
-};
+import * as Single from "./merged_declarations/single/index.js";
+export { Single };
 
 ## Diagnostics
 
@@ -445,29 +431,31 @@ Error [272..286]: 'Level' is declared 2 times in this module, which TypeScript m
 
 ## Mapping
 
-original 48..95 -> expanded 836..883
-original 95..146 -> expanded 10351..10402
-original 174..218 -> expanded 10402..10446
-original 218..219 -> expanded 10819..10820
-original 219..267 -> expanded 10988..11036
-original 288..318 -> expanded 11036..11066
-original 318..356 -> expanded 11358..11396
-original 377..423 -> expanded 11396..11442
-original 423..424 -> expanded 11796..11797
+original 48..49 -> expanded 836..837
+original 56..95 -> expanded 837..876
+original 95..146 -> expanded 9257..9308
+original 174..218 -> expanded 9308..9352
+original 218..219 -> expanded 9725..9726
+original 219..267 -> expanded 9894..9942
+original 288..318 -> expanded 9942..9972
+original 318..356 -> expanded 10264..10302
+original 377..378 -> expanded 10302..10303
+original 385..423 -> expanded 10303..10341
+original 423..424 -> expanded 10676..10677
 generated 0..836 <- imports
-generated 883..1135 <- Debug
-generated 1135..1316 <- PartialEq
-generated 1316..3419 <- Encode
-generated 3419..9179 <- Decode
-generated 9179..10351 <- __convenience_const
-generated 10446..10705 <- Debug
-generated 10705..10819 <- Clone
-generated 10820..10908 <- Debug
-generated 10908..10988 <- Clone
-generated 11066..11267 <- Debug
-generated 11267..11358 <- __convenience_const
-generated 11442..11692 <- Debug
-generated 11692..11796 <- __convenience_const
+generated 876..1128 <- Debug
+generated 1128..1309 <- PartialEq
+generated 1309..3412 <- Encode
+generated 3412..9172 <- Decode
+generated 9172..9257 <- __module
+generated 9352..9611 <- Debug
+generated 9611..9725 <- Clone
+generated 9726..9814 <- Debug
+generated 9814..9894 <- Clone
+generated 9972..10173 <- Debug
+generated 10173..10264 <- __convenience_const
+generated 10341..10591 <- Debug
+generated 10591..10676 <- __module
 
 ## Metadata
 

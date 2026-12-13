@@ -188,27 +188,23 @@ export function shapeEventIs(__v: unknown): __v is Extract<Shape, { kind: "event
     return __mf_member(__v, "kind") === "event";
 }
 
-const Shape: {
-  readonly encode: typeof shapeEncode;
-  readonly encodeWithContext: typeof shapeEncodeWithContext;
-  readonly decode: typeof shapeDecode;
-  readonly fromString: typeof shapeFromString;
-  readonly decodeWithContext: typeof shapeDecodeWithContext;
-  readonly hasShape: typeof shapeHasShape;
-  readonly is: typeof shapeIs;
-  readonly circleIs: typeof shapeCircleIs;
-  readonly eventIs: typeof shapeEventIs;
-} = {
-  encode: shapeEncode,
-  encodeWithContext: shapeEncodeWithContext,
-  decode: shapeDecode,
-  fromString: shapeFromString,
-  decodeWithContext: shapeDecodeWithContext,
-  hasShape: shapeHasShape,
-  is: shapeIs,
-  circleIs: shapeCircleIs,
-  eventIs: shapeEventIs
-};
+import * as Shape from "./type_alias_tagged_union_fields/shape/index.js";
+export type { Shape as __mf_ShapeType };
+
+## Module type_alias_tagged_union_fields/shape/index.ts
+
+export type { __mf_ShapeType as Type } from "../../type_alias_tagged_union_fields.js";
+export {
+  shapeEncode as encode,
+  shapeEncodeWithContext as encodeWithContext,
+  shapeDecode as decode,
+  shapeFromString as fromString,
+  shapeDecodeWithContext as decodeWithContext,
+  shapeHasShape as hasShape,
+  shapeIs as is,
+  shapeCircleIs as circleIs,
+  shapeEventIs as eventIs
+} from "../../type_alias_tagged_union_fields.js";
 
 ## DTS
 
@@ -258,7 +254,8 @@ export declare function shapeCircleIs(__v: unknown): __v is Extract<Shape, {
 export declare function shapeEventIs(__v: unknown): __v is Extract<Shape, {
 	kind: "event";
 }>;
-export {};
+import * as Shape from "./type_alias_tagged_union_fields/shape/index.js";
+export type { Shape as __mf_ShapeType };
 
 ## Diagnostics
 
@@ -267,11 +264,11 @@ export {};
 ## Mapping
 
 original 61..165 -> expanded 760..864
-original 165..166 -> expanded 8170..8171
+original 165..166 -> expanded 7596..7597
 generated 0..760 <- imports
 generated 864..3509 <- Encode
 generated 3509..7480 <- Decode
-generated 7480..8170 <- __convenience_const
+generated 7480..7596 <- __module
 
 ## Metadata
 

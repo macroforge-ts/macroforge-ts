@@ -152,6 +152,7 @@ impl CoreEngine {
         Ok(LoadConfigResult {
             keep_decorators: config.keep_decorators,
             generate_convenience_const: config.generate_convenience_const,
+            modules: config.modules,
             has_foreign_types,
             foreign_type_count,
             has_cfg_flags,

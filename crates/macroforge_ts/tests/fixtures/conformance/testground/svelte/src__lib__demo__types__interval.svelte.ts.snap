@@ -29,7 +29,7 @@ import type { WeeklyRecurrenceRule } from './weekly-recurrence-rule.svelte';
 import type { YearlyRecurrenceRule } from './yearly-recurrence-rule.svelte';
 
 
-export type Interval =
+type Interval =
     | /** @default */ DailyRecurrenceRule
     | WeeklyRecurrenceRule
     | MonthlyRecurrenceRule
@@ -389,29 +389,28 @@ export function intervalFromFormData(formData: FormData): Exit.Exit<Interval, Ar
     return toExit(intervalDecode(obj));
 }
 
-export const Interval: {
-  readonly defaultValue: typeof intervalDefaultValue;
-  readonly encode: typeof intervalEncode;
-  readonly encodeWithContext: typeof intervalEncodeWithContext;
-  readonly decode: typeof intervalDecode;
-  readonly fromString: typeof intervalFromString;
-  readonly decodeWithContext: typeof intervalDecodeWithContext;
-  readonly hasShape: typeof intervalHasShape;
-  readonly is: typeof intervalIs;
-  readonly createForm: typeof intervalCreateForm;
-  readonly fromFormData: typeof intervalFromFormData;
-} = {
-  defaultValue: intervalDefaultValue,
-  encode: intervalEncode,
-  encodeWithContext: intervalEncodeWithContext,
-  decode: intervalDecode,
-  fromString: intervalFromString,
-  decodeWithContext: intervalDecodeWithContext,
-  hasShape: intervalHasShape,
-  is: intervalIs,
-  createForm: intervalCreateForm,
-  fromFormData: intervalFromFormData
-};
+import * as Interval from "./interval.svelte/interval/index.js";
+export { Interval };
+
+## Module interval.svelte/interval/index.ts
+
+export type { Interval as Type } from "../../interval.svelte.js";
+export {
+  intervalDefaultValue as defaultValue,
+  intervalEncode as encode,
+  intervalEncodeWithContext as encodeWithContext,
+  intervalDecode as decode,
+  intervalFromString as fromString,
+  intervalDecodeWithContext as decodeWithContext,
+  intervalHasShape as hasShape,
+  intervalIs as is,
+  intervalCreateForm as createForm,
+  intervalFromFormData as fromFormData
+} from "../../interval.svelte.js";
+
+## Module interval.svelte/index.ts
+
+export { Interval } from "../interval.svelte.js";
 
 ## DTS
 
@@ -423,7 +422,7 @@ import type { DailyRecurrenceRule } from "./daily-recurrence-rule.svelte";
 import type { MonthlyRecurrenceRule } from "./monthly-recurrence-rule.svelte";
 import type { WeeklyRecurrenceRule } from "./weekly-recurrence-rule.svelte";
 import type { YearlyRecurrenceRule } from "./yearly-recurrence-rule.svelte";
-export type Interval = DailyRecurrenceRule | WeeklyRecurrenceRule | MonthlyRecurrenceRule | YearlyRecurrenceRule;
+type Interval = DailyRecurrenceRule | WeeklyRecurrenceRule | MonthlyRecurrenceRule | YearlyRecurrenceRule;
 export declare function intervalDefaultValue(): Interval;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function intervalEncode(value: Interval, keepMetadata?: boolean): string;
@@ -534,18 +533,8 @@ export declare function intervalFromFormData(formData: FormData): Exit.Exit<Inte
 	field: string;
 	message: string;
 }>>;
-export declare const Interval: {
-	readonly defaultValue: typeof intervalDefaultValue;
-	readonly encode: typeof intervalEncode;
-	readonly encodeWithContext: typeof intervalEncodeWithContext;
-	readonly decode: typeof intervalDecode;
-	readonly fromString: typeof intervalFromString;
-	readonly decodeWithContext: typeof intervalDecodeWithContext;
-	readonly hasShape: typeof intervalHasShape;
-	readonly is: typeof intervalIs;
-	readonly createForm: typeof intervalCreateForm;
-	readonly fromFormData: typeof intervalFromFormData;
-};
+import * as Interval from "./interval.svelte/interval/index.js";
+export { Interval };
 
 ## Diagnostics
 
@@ -554,14 +543,15 @@ export declare const Interval: {
 ## Mapping
 
 original 0..367 -> expanded 1479..1846
-original 416..564 -> expanded 1846..1994
-original 564..565 -> expanded 19740..19741
+original 416..417 -> expanded 1846..1847
+original 424..564 -> expanded 1847..1987
+original 564..565 -> expanded 18946..18947
 generated 0..1479 <- imports
-generated 1994..2094 <- Default
-generated 2094..5282 <- Encode
-generated 5282..12246 <- Decode
-generated 12246..18866 <- Gigaform
-generated 18866..19740 <- __convenience_const
+generated 1987..2087 <- Default
+generated 2087..5275 <- Encode
+generated 5275..12239 <- Decode
+generated 12239..18859 <- Gigaform
+generated 18859..18946 <- __module
 
 ## Metadata
 

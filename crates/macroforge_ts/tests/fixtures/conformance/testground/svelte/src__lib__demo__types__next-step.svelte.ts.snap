@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type NextStep =
+type NextStep =
     | /** @default */ 'InitialContact'
     | 'Qualified'
     | 'Estimate'
@@ -259,36 +259,35 @@ export function nextStepFromFormData(formData: FormData): Exit.Exit<NextStep, Ar
     return toExit(nextStepDecode(obj));
 }
 
-export const NextStep: {
-  readonly defaultValue: typeof nextStepDefaultValue;
-  readonly encode: typeof nextStepEncode;
-  readonly encodeWithContext: typeof nextStepEncodeWithContext;
-  readonly decode: typeof nextStepDecode;
-  readonly decodeWithContext: typeof nextStepDecodeWithContext;
-  readonly hasShape: typeof nextStepHasShape;
-  readonly is: typeof nextStepIs;
-  readonly fromString: typeof nextStepFromString;
-  readonly createForm: typeof nextStepCreateForm;
-  readonly fromFormData: typeof nextStepFromFormData;
-} = {
-  defaultValue: nextStepDefaultValue,
-  encode: nextStepEncode,
-  encodeWithContext: nextStepEncodeWithContext,
-  decode: nextStepDecode,
-  decodeWithContext: nextStepDecodeWithContext,
-  hasShape: nextStepHasShape,
-  is: nextStepIs,
-  fromString: nextStepFromString,
-  createForm: nextStepCreateForm,
-  fromFormData: nextStepFromFormData
-};
+import * as NextStep from "./next-step.svelte/next-step/index.js";
+export { NextStep };
+
+## Module next-step.svelte/next-step/index.ts
+
+export type { NextStep as Type } from "../../next-step.svelte.js";
+export {
+  nextStepDefaultValue as defaultValue,
+  nextStepEncode as encode,
+  nextStepEncodeWithContext as encodeWithContext,
+  nextStepDecode as decode,
+  nextStepDecodeWithContext as decodeWithContext,
+  nextStepHasShape as hasShape,
+  nextStepIs as is,
+  nextStepFromString as fromString,
+  nextStepCreateForm as createForm,
+  nextStepFromFormData as fromFormData
+} from "../../next-step.svelte.js";
+
+## Module next-step.svelte/index.ts
+
+export { NextStep } from "../next-step.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type NextStep = "InitialContact" | "Qualified" | "Estimate" | "Negotiation";
+type NextStep = "InitialContact" | "Qualified" | "Estimate" | "Negotiation";
 export declare function nextStepDefaultValue(): NextStep;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function nextStepEncode(value: NextStep, keepMetadata?: boolean): string;
@@ -399,18 +398,8 @@ export declare function nextStepFromFormData(formData: FormData): Exit.Exit<Next
 	field: string;
 	message: string;
 }>>;
-export declare const NextStep: {
-	readonly defaultValue: typeof nextStepDefaultValue;
-	readonly encode: typeof nextStepEncode;
-	readonly encodeWithContext: typeof nextStepEncodeWithContext;
-	readonly decode: typeof nextStepDecode;
-	readonly decodeWithContext: typeof nextStepDecodeWithContext;
-	readonly hasShape: typeof nextStepHasShape;
-	readonly is: typeof nextStepIs;
-	readonly fromString: typeof nextStepFromString;
-	readonly createForm: typeof nextStepCreateForm;
-	readonly fromFormData: typeof nextStepFromFormData;
-};
+import * as NextStep from "./next-step.svelte/next-step/index.js";
+export { NextStep };
 
 ## Diagnostics
 
@@ -419,14 +408,15 @@ export declare const NextStep: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..225 -> expanded 769..887
-original 225..226 -> expanded 11346..11347
+original 107..108 -> expanded 769..770
+original 115..225 -> expanded 770..880
+original 225..226 -> expanded 10554..10555
 generated 0..711 <- imports
-generated 887..970 <- Default
-generated 970..2265 <- Encode
-generated 2265..4595 <- Decode
-generated 4595..10472 <- Gigaform
-generated 10472..11346 <- __convenience_const
+generated 880..963 <- Default
+generated 963..2258 <- Encode
+generated 2258..4588 <- Decode
+generated 4588..10465 <- Gigaform
+generated 10465..10554 <- __module
 
 ## Metadata
 

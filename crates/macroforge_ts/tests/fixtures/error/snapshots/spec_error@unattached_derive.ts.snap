@@ -79,7 +79,7 @@ export interface Member {
 
 
 
-export interface Spaced {
+interface Spaced {
     a: string;
 }
 
@@ -91,15 +91,12 @@ export function spacedToString(value: Spaced): string {
     });
 }
 
-export const Spaced: {
-  readonly toString: typeof spacedToString;
-} = {
-  toString: spacedToString
-};
+import * as Spaced from "./unattached_derive/spaced/index.js";
+export { Spaced };
 
 
 /** A description. */
-export interface Stacked {
+interface Stacked {
     a: string;
 }
 
@@ -111,11 +108,8 @@ export function stackedToString(value: Stacked): string {
     });
 }
 
-export const Stacked: {
-  readonly toString: typeof stackedToString;
-} = {
-  toString: stackedToString
-};
+import * as Stacked from "./unattached_derive/stacked/index.js";
+export { Stacked };
 
 export namespace Outer {
     /** @derive(Debug) */
@@ -131,6 +125,24 @@ export function local(): string {
     }
     return new Local().a;
 }
+
+## Module unattached_derive/spaced/index.ts
+
+export type { Spaced as Type } from "../../unattached_derive.js";
+export {
+  spacedToString as toString
+} from "../../unattached_derive.js";
+
+## Module unattached_derive/stacked/index.ts
+
+export type { Stacked as Type } from "../../unattached_derive.js";
+export {
+  stackedToString as toString
+} from "../../unattached_derive.js";
+
+## Module unattached_derive/index.ts
+
+export { Spaced, Stacked } from "../unattached_derive.js";
 
 ## DTS
 
@@ -148,21 +160,19 @@ export interface Member {
 	/** @derive(Debug) */
 	field: string;
 }
-export interface Spaced {
+interface Spaced {
 	a: string;
 }
 export declare function spacedToString(value: Spaced): string;
-export declare const Spaced: {
-	readonly toString: typeof spacedToString;
-};
+import * as Spaced from "./unattached_derive/spaced/index.js";
+export { Spaced };
 /** A description. */
-export interface Stacked {
+interface Stacked {
 	a: string;
 }
 export declare function stackedToString(value: Stacked): string;
-export declare const Stacked: {
-	readonly toString: typeof stackedToString;
-};
+import * as Stacked from "./unattached_derive/stacked/index.js";
+export { Stacked };
 export declare namespace Outer {
 	interface Inside {
 		a: string;
@@ -188,15 +198,17 @@ Error [603..624]: this `@derive` is on a type declared inside a namespace or a b
 ## Mapping
 
 original 0..295 -> expanded 85..380
-original 316..360 -> expanded 380..424
-original 360..362 -> expanded 772..774
-original 383..449 -> expanded 774..840
-original 449..708 -> expanded 1194..1453
+original 316..318 -> expanded 380..382
+original 325..360 -> expanded 382..417
+original 360..362 -> expanded 744..746
+original 383..406 -> expanded 746..769
+original 413..449 -> expanded 769..805
+original 449..708 -> expanded 1138..1397
 generated 0..85 <- imports
-generated 424..668 <- Debug
-generated 668..772 <- __convenience_const
-generated 840..1087 <- Debug
-generated 1087..1194 <- __convenience_const
+generated 417..661 <- Debug
+generated 661..744 <- __module
+generated 805..1052 <- Debug
+generated 1052..1138 <- __module
 
 ## Metadata
 

@@ -26,7 +26,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { DateTime } from 'effect';
 
 
-export interface Foo {
+interface Foo {
     
     id: string;
     createdAt: DateTime.Utc;
@@ -232,40 +232,37 @@ export function fooIs(obj: unknown): obj is Foo {
     return fooHasShape(obj) && fooDecode(obj).success;
 }
 
-export const Foo: {
-  readonly defaultValue: typeof fooDefaultValue;
-  readonly encode: typeof fooEncode;
-  readonly encodeWithContext: typeof fooEncodeWithContext;
-  readonly encodePartialWithContext: typeof fooEncodePartialWithContext;
-  readonly decode: typeof fooDecode;
-  readonly fromString: typeof fooFromString;
-  readonly decodeWithContext: typeof fooDecodeWithContext;
-  readonly decodePartialWithContext: typeof fooDecodePartialWithContext;
-  readonly validateField: typeof fooValidateField;
-  readonly validateFields: typeof fooValidateFields;
-  readonly hasShape: typeof fooHasShape;
-  readonly is: typeof fooIs;
-} = {
-  defaultValue: fooDefaultValue,
-  encode: fooEncode,
-  encodeWithContext: fooEncodeWithContext,
-  encodePartialWithContext: fooEncodePartialWithContext,
-  decode: fooDecode,
-  fromString: fooFromString,
-  decodeWithContext: fooDecodeWithContext,
-  decodePartialWithContext: fooDecodePartialWithContext,
-  validateField: fooValidateField,
-  validateFields: fooValidateFields,
-  hasShape: fooHasShape,
-  is: fooIs
-};
+import * as Foo from "./input/foo/index.js";
+export { Foo };
+
+## Module input/foo/index.ts
+
+export type { Foo as Type } from "../../input.js";
+export {
+  fooDefaultValue as defaultValue,
+  fooEncode as encode,
+  fooEncodeWithContext as encodeWithContext,
+  fooEncodePartialWithContext as encodePartialWithContext,
+  fooDecode as decode,
+  fooFromString as fromString,
+  fooDecodeWithContext as decodeWithContext,
+  fooDecodePartialWithContext as decodePartialWithContext,
+  fooValidateField as validateField,
+  fooValidateFields as validateFields,
+  fooHasShape as hasShape,
+  fooIs as is
+} from "../../input.js";
+
+## Module input/index.ts
+
+export { Foo } from "../input.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import { DateTime } from "effect";
-export interface Foo {
+interface Foo {
 	id: string;
 	createdAt: DateTime.Utc;
 }
@@ -314,20 +311,8 @@ export declare function fooValidateFields(partial: { readonly [K in keyof Foo]?:
 }>;
 export declare function fooHasShape(obj: unknown): boolean;
 export declare function fooIs(obj: unknown): obj is Foo;
-export declare const Foo: {
-	readonly defaultValue: typeof fooDefaultValue;
-	readonly encode: typeof fooEncode;
-	readonly encodeWithContext: typeof fooEncodeWithContext;
-	readonly encodePartialWithContext: typeof fooEncodePartialWithContext;
-	readonly decode: typeof fooDecode;
-	readonly fromString: typeof fooFromString;
-	readonly decodeWithContext: typeof fooDecodeWithContext;
-	readonly decodePartialWithContext: typeof fooDecodePartialWithContext;
-	readonly validateField: typeof fooValidateField;
-	readonly validateFields: typeof fooValidateFields;
-	readonly hasShape: typeof fooHasShape;
-	readonly is: typeof fooIs;
-};
+import * as Foo from "./input/foo/index.js";
+export { Foo };
 
 ## Diagnostics
 
@@ -336,14 +321,15 @@ export declare const Foo: {
 ## Mapping
 
 original 0..36 -> expanded 815..851
-original 75..103 -> expanded 851..879
-original 134..181 -> expanded 879..926
-original 181..182 -> expanded 10946..10947
+original 75..76 -> expanded 851..852
+original 83..103 -> expanded 852..872
+original 134..181 -> expanded 872..919
+original 181..182 -> expanded 9952..9953
 generated 0..815 <- imports
-generated 926..1070 <- Default
-generated 1070..3517 <- Encode
-generated 3517..9897 <- Decode
-generated 9897..10946 <- __convenience_const
+generated 919..1063 <- Default
+generated 1063..3510 <- Encode
+generated 3510..9890 <- Decode
+generated 9890..9952 <- __module
 
 ## Metadata
 

@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface CompanyName {
+interface CompanyName {
     
     
     companyName: string;
@@ -308,37 +308,32 @@ export function companyNameFromFormData(formData: FormData): Exit.Exit<CompanyNa
     return toExit(companyNameDecode(obj));
 }
 
-export const CompanyName: {
-  readonly defaultValue: typeof companyNameDefaultValue;
-  readonly encode: typeof companyNameEncode;
-  readonly encodeWithContext: typeof companyNameEncodeWithContext;
-  readonly encodePartialWithContext: typeof companyNameEncodePartialWithContext;
-  readonly decode: typeof companyNameDecode;
-  readonly fromString: typeof companyNameFromString;
-  readonly decodeWithContext: typeof companyNameDecodeWithContext;
-  readonly decodePartialWithContext: typeof companyNameDecodePartialWithContext;
-  readonly validateField: typeof companyNameValidateField;
-  readonly validateFields: typeof companyNameValidateFields;
-  readonly hasShape: typeof companyNameHasShape;
-  readonly is: typeof companyNameIs;
-  readonly createForm: typeof companyNameCreateForm;
-  readonly fromFormData: typeof companyNameFromFormData;
-} = {
-  defaultValue: companyNameDefaultValue,
-  encode: companyNameEncode,
-  encodeWithContext: companyNameEncodeWithContext,
-  encodePartialWithContext: companyNameEncodePartialWithContext,
-  decode: companyNameDecode,
-  fromString: companyNameFromString,
-  decodeWithContext: companyNameDecodeWithContext,
-  decodePartialWithContext: companyNameDecodePartialWithContext,
-  validateField: companyNameValidateField,
-  validateFields: companyNameValidateFields,
-  hasShape: companyNameHasShape,
-  is: companyNameIs,
-  createForm: companyNameCreateForm,
-  fromFormData: companyNameFromFormData
-};
+import * as CompanyName from "./company-name.svelte/company-name/index.js";
+export { CompanyName };
+
+## Module company-name.svelte/company-name/index.ts
+
+export type { CompanyName as Type } from "../../company-name.svelte.js";
+export {
+  companyNameDefaultValue as defaultValue,
+  companyNameEncode as encode,
+  companyNameEncodeWithContext as encodeWithContext,
+  companyNameEncodePartialWithContext as encodePartialWithContext,
+  companyNameDecode as decode,
+  companyNameFromString as fromString,
+  companyNameDecodeWithContext as decodeWithContext,
+  companyNameDecodePartialWithContext as decodePartialWithContext,
+  companyNameValidateField as validateField,
+  companyNameValidateFields as validateFields,
+  companyNameHasShape as hasShape,
+  companyNameIs as is,
+  companyNameCreateForm as createForm,
+  companyNameFromFormData as fromFormData
+} from "../../company-name.svelte.js";
+
+## Module company-name.svelte/index.ts
+
+export { CompanyName } from "../company-name.svelte.js";
 
 ## DTS
 
@@ -347,7 +342,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface CompanyName {
+interface CompanyName {
 	companyName: string;
 }
 export declare function companyNameDefaultValue(): CompanyName;
@@ -427,22 +422,8 @@ export declare function companyNameFromFormData(formData: FormData): Exit.Exit<C
 	field: string;
 	message: string;
 }>>;
-export declare const CompanyName: {
-	readonly defaultValue: typeof companyNameDefaultValue;
-	readonly encode: typeof companyNameEncode;
-	readonly encodeWithContext: typeof companyNameEncodeWithContext;
-	readonly encodePartialWithContext: typeof companyNameEncodePartialWithContext;
-	readonly decode: typeof companyNameDecode;
-	readonly fromString: typeof companyNameFromString;
-	readonly decodeWithContext: typeof companyNameDecodeWithContext;
-	readonly decodePartialWithContext: typeof companyNameDecodePartialWithContext;
-	readonly validateField: typeof companyNameValidateField;
-	readonly validateFields: typeof companyNameValidateFields;
-	readonly hasShape: typeof companyNameHasShape;
-	readonly is: typeof companyNameIs;
-	readonly createForm: typeof companyNameCreateForm;
-	readonly fromFormData: typeof companyNameFromFormData;
-};
+import * as CompanyName from "./company-name.svelte/company-name/index.js";
+export { CompanyName };
 
 ## Diagnostics
 
@@ -451,16 +432,17 @@ export declare const CompanyName: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..143 -> expanded 904..940
-original 192..197 -> expanded 940..945
-original 238..265 -> expanded 945..972
-original 265..266 -> expanded 15245..15246
+original 107..108 -> expanded 904..905
+original 115..143 -> expanded 905..933
+original 192..197 -> expanded 933..938
+original 238..265 -> expanded 938..965
+original 265..266 -> expanded 13902..13903
 generated 0..846 <- imports
-generated 972..1077 <- Default
-generated 1077..3279 <- Encode
-generated 3279..10332 <- Decode
-generated 10332..13808 <- Gigaform
-generated 13808..15245 <- __convenience_const
+generated 965..1070 <- Default
+generated 1070..3272 <- Encode
+generated 3272..10325 <- Decode
+generated 10325..13801 <- Gigaform
+generated 13801..13902 <- __module
 
 ## Metadata
 

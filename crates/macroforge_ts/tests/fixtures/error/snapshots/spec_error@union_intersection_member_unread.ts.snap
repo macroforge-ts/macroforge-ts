@@ -53,7 +53,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A union member that is an intersection no coder reads is an error, not a member left out. */
 
-export interface Account {
+interface Account {
     id: string;
 }
 
@@ -222,34 +222,11 @@ export function accountIs(obj: unknown): obj is Account {
     return accountHasShape(obj) && accountDecode(obj).success;
 }
 
-export const Account: {
-  readonly encode: typeof accountEncode;
-  readonly encodeWithContext: typeof accountEncodeWithContext;
-  readonly encodePartialWithContext: typeof accountEncodePartialWithContext;
-  readonly decode: typeof accountDecode;
-  readonly fromString: typeof accountFromString;
-  readonly decodeWithContext: typeof accountDecodeWithContext;
-  readonly decodePartialWithContext: typeof accountDecodePartialWithContext;
-  readonly validateField: typeof accountValidateField;
-  readonly validateFields: typeof accountValidateFields;
-  readonly hasShape: typeof accountHasShape;
-  readonly is: typeof accountIs;
-} = {
-  encode: accountEncode,
-  encodeWithContext: accountEncodeWithContext,
-  encodePartialWithContext: accountEncodePartialWithContext,
-  decode: accountDecode,
-  fromString: accountFromString,
-  decodeWithContext: accountDecodeWithContext,
-  decodePartialWithContext: accountDecodePartialWithContext,
-  validateField: accountValidateField,
-  validateFields: accountValidateFields,
-  hasShape: accountHasShape,
-  is: accountIs
-};
+import * as Account from "./union_intersection_member_unread/account/index.js";
+export { Account };
 
 
-export interface Owner {
+interface Owner {
     name: string;
 }
 
@@ -418,31 +395,8 @@ export function ownerIs(obj: unknown): obj is Owner {
     return ownerHasShape(obj) && ownerDecode(obj).success;
 }
 
-export const Owner: {
-  readonly encode: typeof ownerEncode;
-  readonly encodeWithContext: typeof ownerEncodeWithContext;
-  readonly encodePartialWithContext: typeof ownerEncodePartialWithContext;
-  readonly decode: typeof ownerDecode;
-  readonly fromString: typeof ownerFromString;
-  readonly decodeWithContext: typeof ownerDecodeWithContext;
-  readonly decodePartialWithContext: typeof ownerDecodePartialWithContext;
-  readonly validateField: typeof ownerValidateField;
-  readonly validateFields: typeof ownerValidateFields;
-  readonly hasShape: typeof ownerHasShape;
-  readonly is: typeof ownerIs;
-} = {
-  encode: ownerEncode,
-  encodeWithContext: ownerEncodeWithContext,
-  encodePartialWithContext: ownerEncodePartialWithContext,
-  decode: ownerDecode,
-  fromString: ownerFromString,
-  decodeWithContext: ownerDecodeWithContext,
-  decodePartialWithContext: ownerDecodePartialWithContext,
-  validateField: ownerValidateField,
-  validateFields: ownerValidateFields,
-  hasShape: ownerHasShape,
-  is: ownerIs
-};
+import * as Owner from "./union_intersection_member_unread/owner/index.js";
+export { Owner };
 
 /** The tag of the union is `__type`, and the member is tagged by `kind`. */
 
@@ -465,7 +419,7 @@ export type NoFields = ({ kind: 'when' } & Date) | ({ kind: 'many' } & Account[]
 
 /** A member of the form is read, on either side of the `&`. */
 
-export type Read = ({ kind: 'account' } & Account) | (Owner & { kind: "owner" });
+type Read = ({ kind: 'account' } & Account) | (Owner & { kind: "owner" });
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function readEncode(value: Read, keepMetadata?: boolean): string {
@@ -594,34 +548,68 @@ export function readOwnerIs(__v: unknown): __v is Extract<Read, { kind: "owner" 
     return __mf_member(__v, "kind") === "owner";
 }
 
-export const Read: {
-  readonly encode: typeof readEncode;
-  readonly encodeWithContext: typeof readEncodeWithContext;
-  readonly decode: typeof readDecode;
-  readonly fromString: typeof readFromString;
-  readonly decodeWithContext: typeof readDecodeWithContext;
-  readonly hasShape: typeof readHasShape;
-  readonly is: typeof readIs;
-  readonly accountIs: typeof readAccountIs;
-  readonly ownerIs: typeof readOwnerIs;
-} = {
-  encode: readEncode,
-  encodeWithContext: readEncodeWithContext,
-  decode: readDecode,
-  fromString: readFromString,
-  decodeWithContext: readDecodeWithContext,
-  hasShape: readHasShape,
-  is: readIs,
-  accountIs: readAccountIs,
-  ownerIs: readOwnerIs
-};
+import * as Read from "./union_intersection_member_unread/read/index.js";
+export { Read };
+
+## Module union_intersection_member_unread/account/index.ts
+
+export type { Account as Type } from "../../union_intersection_member_unread.js";
+export {
+  accountEncode as encode,
+  accountEncodeWithContext as encodeWithContext,
+  accountEncodePartialWithContext as encodePartialWithContext,
+  accountDecode as decode,
+  accountFromString as fromString,
+  accountDecodeWithContext as decodeWithContext,
+  accountDecodePartialWithContext as decodePartialWithContext,
+  accountValidateField as validateField,
+  accountValidateFields as validateFields,
+  accountHasShape as hasShape,
+  accountIs as is
+} from "../../union_intersection_member_unread.js";
+
+## Module union_intersection_member_unread/owner/index.ts
+
+export type { Owner as Type } from "../../union_intersection_member_unread.js";
+export {
+  ownerEncode as encode,
+  ownerEncodeWithContext as encodeWithContext,
+  ownerEncodePartialWithContext as encodePartialWithContext,
+  ownerDecode as decode,
+  ownerFromString as fromString,
+  ownerDecodeWithContext as decodeWithContext,
+  ownerDecodePartialWithContext as decodePartialWithContext,
+  ownerValidateField as validateField,
+  ownerValidateFields as validateFields,
+  ownerHasShape as hasShape,
+  ownerIs as is
+} from "../../union_intersection_member_unread.js";
+
+## Module union_intersection_member_unread/read/index.ts
+
+export type { Read as Type } from "../../union_intersection_member_unread.js";
+export {
+  readEncode as encode,
+  readEncodeWithContext as encodeWithContext,
+  readDecode as decode,
+  readFromString as fromString,
+  readDecodeWithContext as decodeWithContext,
+  readHasShape as hasShape,
+  readIs as is,
+  readAccountIs as accountIs,
+  readOwnerIs as ownerIs
+} from "../../union_intersection_member_unread.js";
+
+## Module union_intersection_member_unread/index.ts
+
+export { Account, Owner, Read } from "../union_intersection_member_unread.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A union member that is an intersection no coder reads is an error, not a member left out. */
-export interface Account {
+interface Account {
 	id: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -668,20 +656,9 @@ export declare function accountValidateFields(partial: { readonly [K in keyof Ac
 }>;
 export declare function accountHasShape(obj: unknown): boolean;
 export declare function accountIs(obj: unknown): obj is Account;
-export declare const Account: {
-	readonly encode: typeof accountEncode;
-	readonly encodeWithContext: typeof accountEncodeWithContext;
-	readonly encodePartialWithContext: typeof accountEncodePartialWithContext;
-	readonly decode: typeof accountDecode;
-	readonly fromString: typeof accountFromString;
-	readonly decodeWithContext: typeof accountDecodeWithContext;
-	readonly decodePartialWithContext: typeof accountDecodePartialWithContext;
-	readonly validateField: typeof accountValidateField;
-	readonly validateFields: typeof accountValidateFields;
-	readonly hasShape: typeof accountHasShape;
-	readonly is: typeof accountIs;
-};
-export interface Owner {
+import * as Account from "./union_intersection_member_unread/account/index.js";
+export { Account };
+interface Owner {
 	name: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -728,19 +705,8 @@ export declare function ownerValidateFields(partial: { readonly [K in keyof Owne
 }>;
 export declare function ownerHasShape(obj: unknown): boolean;
 export declare function ownerIs(obj: unknown): obj is Owner;
-export declare const Owner: {
-	readonly encode: typeof ownerEncode;
-	readonly encodeWithContext: typeof ownerEncodeWithContext;
-	readonly encodePartialWithContext: typeof ownerEncodePartialWithContext;
-	readonly decode: typeof ownerDecode;
-	readonly fromString: typeof ownerFromString;
-	readonly decodeWithContext: typeof ownerDecodeWithContext;
-	readonly decodePartialWithContext: typeof ownerDecodePartialWithContext;
-	readonly validateField: typeof ownerValidateField;
-	readonly validateFields: typeof ownerValidateFields;
-	readonly hasShape: typeof ownerHasShape;
-	readonly is: typeof ownerIs;
-};
+import * as Owner from "./union_intersection_member_unread/owner/index.js";
+export { Owner };
 /** The tag of the union is `__type`, and the member is tagged by `kind`. */
 export type OtherTag = ({
 	kind: "account";
@@ -772,7 +738,7 @@ export type NoFields = ({
 	kind: "owner";
 } & Owner);
 /** A member of the form is read, on either side of the `&`. */
-export type Read = ({
+type Read = ({
 	kind: "account";
 } & Account) | (Owner & {
 	kind: "owner";
@@ -813,17 +779,8 @@ export declare function readAccountIs(__v: unknown): __v is Extract<Read, {
 export declare function readOwnerIs(__v: unknown): __v is Extract<Read, {
 	kind: "owner";
 }>;
-export declare const Read: {
-	readonly encode: typeof readEncode;
-	readonly encodeWithContext: typeof readEncodeWithContext;
-	readonly decode: typeof readDecode;
-	readonly fromString: typeof readFromString;
-	readonly decodeWithContext: typeof readDecodeWithContext;
-	readonly hasShape: typeof readHasShape;
-	readonly is: typeof readIs;
-	readonly accountIs: typeof readAccountIs;
-	readonly ownerIs: typeof readOwnerIs;
-};
+import * as Read from "./union_intersection_member_unread/read/index.js";
+export { Read };
 
 ## Diagnostics
 
@@ -838,28 +795,31 @@ Error [984..1089]: @derive(Decode) on 'NoFields': a member of the union is an in
 ## Mapping
 
 original 0..97 -> expanded 916..1013
-original 127..172 -> expanded 1013..1058
-original 172..174 -> expanded 9971..9973
-original 204..249 -> expanded 9973..10018
-original 249..328 -> expanded 18823..18902
-original 358..446 -> expanded 18902..18990
-original 468..532 -> expanded 18990..19054
-original 554..628 -> expanded 19054..19128
-original 681..785 -> expanded 19128..19232
-original 838..922 -> expanded 19232..19316
-original 975..1154 -> expanded 19316..19495
-original 1215..1297 -> expanded 19495..19577
-original 1297..1298 -> expanded 25982..25983
+original 127..128 -> expanded 1013..1014
+original 135..172 -> expanded 1014..1051
+original 172..174 -> expanded 9006..9008
+original 204..205 -> expanded 9008..9009
+original 212..249 -> expanded 9009..9046
+original 249..328 -> expanded 16933..17012
+original 358..446 -> expanded 17012..17100
+original 468..532 -> expanded 17100..17164
+original 554..628 -> expanded 17164..17238
+original 681..785 -> expanded 17238..17342
+original 838..922 -> expanded 17342..17426
+original 975..1154 -> expanded 17426..17605
+original 1215..1216 -> expanded 17605..17606
+original 1223..1297 -> expanded 17606..17680
+original 1297..1298 -> expanded 23495..23496
 generated 0..916 <- imports
-generated 1058..3164 <- Encode
-generated 3164..8912 <- Decode
-generated 8912..9971 <- __convenience_const
-generated 10018..12102 <- Encode
-generated 12102..17810 <- Decode
-generated 17810..18823 <- __convenience_const
-generated 19577..21424 <- Encode
-generated 21424..25300 <- Decode
-generated 25300..25982 <- __convenience_const
+generated 1051..3157 <- Encode
+generated 3157..8905 <- Decode
+generated 8905..9006 <- __module
+generated 9046..11130 <- Encode
+generated 11130..16838 <- Decode
+generated 16838..16933 <- __module
+generated 17680..19527 <- Encode
+generated 19527..23403 <- Decode
+generated 23403..23495 <- __module
 
 ## Metadata
 

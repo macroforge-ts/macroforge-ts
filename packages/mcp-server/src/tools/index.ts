@@ -31,6 +31,7 @@
 // falls back to the sibling declaration and deno does not, so point deno at it.
 // @ts-types="@modelcontextprotocol/sdk/server/index"
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import type { GeneratedModule } from '@macroforge/shared';
 // @ts-types="@modelcontextprotocol/sdk/types"
 import {
     CallToolRequestSchema,
@@ -526,6 +527,9 @@ async function handleExpandCode(args: { code: string; filename?: string }) {
 
         // Format human-readable text
         let text = `## Expanded Code\n\n\`\`\`typescript\n${result.code}\n\`\`\``;
+        for (const file of result.generatedModules ?? []) {
+            text += `\n\n### ${file.path}\n\n\`\`\`typescript\n${file.code}\n\`\`\``;
+        }
 
         if (diagnostics.length > 0) {
             text += '\n\n## Diagnostics\n\n';
@@ -753,7 +757,7 @@ interface MacroforgeModule {
      * Synchronously expands Macroforge macros in TypeScript code.
      *
      * The native `ExpandResult` also carries `types`, `metadata`,
-     * `sourceMapping`, and `buildtimeDependencies` fields; only `code` and
+     * `sourceMapping`, and `buildtimeDependencies` fields; only `code`, `generatedModules` and
      * `diagnostics` are consumed here.
      *
      * @param code - TypeScript source code with @derive decorators
@@ -763,6 +767,7 @@ interface MacroforgeModule {
      */
     expandSync: (code: string, filename: string, options: object) => {
         code: string;
+        generatedModules?: GeneratedModule[];
         types?: string | null;
         metadata?: string | null;
         diagnostics?: Diagnostic[];

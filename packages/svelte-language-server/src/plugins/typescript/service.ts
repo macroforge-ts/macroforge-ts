@@ -1,4 +1,5 @@
-import { basename, dirname } from 'path';
+import { basename, dirname, resolve } from 'path';
+import { TYPESCRIPT_EXTENSIONS } from '@macroforge/shared';
 import { fileURLToPath } from 'url';
 import ts from 'typescript';
 import {
@@ -19,7 +20,11 @@ import {
     pathToUrl,
     urlToPath
 } from '../../utils.ts';
-import { DocumentSnapshot, type SvelteSnapshotOptions } from './DocumentSnapshot.ts';
+import {
+    DocumentSnapshot,
+    JSOrTSDocumentSnapshot,
+    type SvelteSnapshotOptions
+} from './DocumentSnapshot.ts';
 import { createSvelteModuleLoader } from './module-loader.ts';
 import { GlobalSnapshotsManager, SnapshotManager } from './SnapshotManager.ts';
 import {
@@ -379,10 +384,38 @@ async function createLanguageService(
     await configLoader.loadConfigs(workspacePath);
     Logger.log('createLanguageService: loaded configs');
 
+    // Read from the owner's current snapshot so edits and deleted derives
+    // are reflected without adding synthetic files to the global manager.
+    function companion(file: string) {
+        if (!/[/\\]index\.[cm]?ts$/.test(file) || tsSystem.fileExists(file)) return;
+        const dir = dirname(file);
+        for (const stem of [dirname(dir), dir]) {
+            for (const ext of TYPESCRIPT_EXTENSIONS) {
+                const owner = stem + ext;
+                if (!tsSystem.fileExists(owner)) continue;
+                const doc: DocumentSnapshot = snapshotManager.get(owner) ?? createSnapshot(owner);
+                const found = doc.generatedModules?.find((item) =>
+                    normalizePath(resolve(dirname(owner), item.path)) === normalizePath(file)
+                );
+                if (found) return new JSOrTSDocumentSnapshot(doc.version, file, found.code);
+            }
+        }
+    }
+    const moduleSystem: ts.System = {
+        ...tsSystem,
+        fileExists: (file) => tsSystem.fileExists(file) || !!companion(file),
+        readFile: (file, encoding) =>
+            tsSystem.readFile(file, encoding) ?? companion(file)?.getFullText(),
+        directoryExists: (dir) =>
+            tsSystem.directoryExists(dir) ||
+            TYPESCRIPT_EXTENSIONS.some((ext) =>
+                tsSystem.fileExists(dir + ext) || tsSystem.fileExists(dirname(dir) + ext)
+            )
+    };
     const svelteModuleLoader = createSvelteModuleLoader(
         getSnapshot,
         compilerOptions,
-        tsSystem,
+        moduleSystem,
         ts,
         () => host?.getCompilerHost?.()
     );
@@ -557,6 +590,7 @@ async function createLanguageService(
     }
 
     function deleteSnapshot(filePath: string): void {
+        invalidateModuleCache(companionPaths(filePath));
         svelteModuleLoader.deleteFromModuleCache(filePath);
         snapshotManager.delete(filePath);
         configFileForOpenFiles.delete(filePath);
@@ -630,6 +664,8 @@ async function createLanguageService(
      * Otherwise, deleteUnresolvedResolutionsFromCache won't be called when the file is created again
      */
     function getSnapshotIfExists(fileName: string): DocumentSnapshot | undefined {
+        const generated = companion(fileName);
+        if (generated) return generated;
         const svelteFileName = ensureRealSvelteFilePath(fileName);
 
         let doc = snapshotManager.get(fileName) ??
@@ -650,6 +686,8 @@ async function createLanguageService(
     }
 
     function getSnapshot(fileName: string): DocumentSnapshot {
+        const generated = companion(fileName);
+        if (generated) return generated;
         const svelteFileName = ensureRealSvelteFilePath(fileName);
 
         let doc = snapshotManager.get(fileName) ??
@@ -776,6 +814,12 @@ async function createLanguageService(
         return snapshotManager.isProjectFile(filePath);
     }
 
+    function companionPaths(owner: string): string[] {
+        return snapshotManager.get(owner)?.generatedModules?.map((file) =>
+            normalizePath(resolve(dirname(owner), file.path))
+        ) ?? [];
+    }
+
     function updateTsOrJsFile(
         fileName: string,
         changes?: TextDocumentContentChangeEvent[]
@@ -783,7 +827,15 @@ async function createLanguageService(
         if (!snapshotManager.has(fileName)) {
             svelteModuleLoader.scheduleResolutionFailedLocationCheck(fileName);
         }
+        const previous = companionPaths(fileName);
         snapshotManager.updateTsOrJsFile(fileName, changes);
+        const current = companionPaths(fileName);
+        invalidateModuleCache(previous.filter((file) => !current.includes(file)));
+        for (const file of current) {
+            if (!previous.includes(file)) {
+                svelteModuleLoader.scheduleResolutionFailedLocationCheck(file);
+            }
+        }
     }
 
     function getParsedConfig() {

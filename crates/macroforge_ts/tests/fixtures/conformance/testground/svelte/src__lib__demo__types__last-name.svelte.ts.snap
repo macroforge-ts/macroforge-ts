@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface LastName {
+interface LastName {
     
     name: string;
 }
@@ -307,37 +307,32 @@ export function lastNameFromFormData(formData: FormData): Exit.Exit<LastName, Ar
     return toExit(lastNameDecode(obj));
 }
 
-export const LastName: {
-  readonly defaultValue: typeof lastNameDefaultValue;
-  readonly encode: typeof lastNameEncode;
-  readonly encodeWithContext: typeof lastNameEncodeWithContext;
-  readonly encodePartialWithContext: typeof lastNameEncodePartialWithContext;
-  readonly decode: typeof lastNameDecode;
-  readonly fromString: typeof lastNameFromString;
-  readonly decodeWithContext: typeof lastNameDecodeWithContext;
-  readonly decodePartialWithContext: typeof lastNameDecodePartialWithContext;
-  readonly validateField: typeof lastNameValidateField;
-  readonly validateFields: typeof lastNameValidateFields;
-  readonly hasShape: typeof lastNameHasShape;
-  readonly is: typeof lastNameIs;
-  readonly createForm: typeof lastNameCreateForm;
-  readonly fromFormData: typeof lastNameFromFormData;
-} = {
-  defaultValue: lastNameDefaultValue,
-  encode: lastNameEncode,
-  encodeWithContext: lastNameEncodeWithContext,
-  encodePartialWithContext: lastNameEncodePartialWithContext,
-  decode: lastNameDecode,
-  fromString: lastNameFromString,
-  decodeWithContext: lastNameDecodeWithContext,
-  decodePartialWithContext: lastNameDecodePartialWithContext,
-  validateField: lastNameValidateField,
-  validateFields: lastNameValidateFields,
-  hasShape: lastNameHasShape,
-  is: lastNameIs,
-  createForm: lastNameCreateForm,
-  fromFormData: lastNameFromFormData
-};
+import * as LastName from "./last-name.svelte/last-name/index.js";
+export { LastName };
+
+## Module last-name.svelte/last-name/index.ts
+
+export type { LastName as Type } from "../../last-name.svelte.js";
+export {
+  lastNameDefaultValue as defaultValue,
+  lastNameEncode as encode,
+  lastNameEncodeWithContext as encodeWithContext,
+  lastNameEncodePartialWithContext as encodePartialWithContext,
+  lastNameDecode as decode,
+  lastNameFromString as fromString,
+  lastNameDecodeWithContext as decodeWithContext,
+  lastNameDecodePartialWithContext as decodePartialWithContext,
+  lastNameValidateField as validateField,
+  lastNameValidateFields as validateFields,
+  lastNameHasShape as hasShape,
+  lastNameIs as is,
+  lastNameCreateForm as createForm,
+  lastNameFromFormData as fromFormData
+} from "../../last-name.svelte.js";
+
+## Module last-name.svelte/index.ts
+
+export { LastName } from "../last-name.svelte.js";
 
 ## DTS
 
@@ -346,7 +341,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface LastName {
+interface LastName {
 	name: string;
 }
 export declare function lastNameDefaultValue(): LastName;
@@ -426,22 +421,8 @@ export declare function lastNameFromFormData(formData: FormData): Exit.Exit<Last
 	field: string;
 	message: string;
 }>>;
-export declare const LastName: {
-	readonly defaultValue: typeof lastNameDefaultValue;
-	readonly encode: typeof lastNameEncode;
-	readonly encodeWithContext: typeof lastNameEncodeWithContext;
-	readonly encodePartialWithContext: typeof lastNameEncodePartialWithContext;
-	readonly decode: typeof lastNameDecode;
-	readonly fromString: typeof lastNameFromString;
-	readonly decodeWithContext: typeof lastNameDecodeWithContext;
-	readonly decodePartialWithContext: typeof lastNameDecodePartialWithContext;
-	readonly validateField: typeof lastNameValidateField;
-	readonly validateFields: typeof lastNameValidateFields;
-	readonly hasShape: typeof lastNameHasShape;
-	readonly is: typeof lastNameIs;
-	readonly createForm: typeof lastNameCreateForm;
-	readonly fromFormData: typeof lastNameFromFormData;
-};
+import * as LastName from "./last-name.svelte/last-name/index.js";
+export { LastName };
 
 ## Diagnostics
 
@@ -450,15 +431,16 @@ export declare const LastName: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..140 -> expanded 904..937
-original 181..201 -> expanded 937..957
-original 201..202 -> expanded 14476..14477
+original 107..108 -> expanded 904..905
+original 115..140 -> expanded 905..930
+original 181..201 -> expanded 930..950
+original 201..202 -> expanded 13208..13209
 generated 0..846 <- imports
-generated 957..1049 <- Default
-generated 1049..3178 <- Encode
-generated 3178..9873 <- Decode
-generated 9873..13126 <- Gigaform
-generated 13126..14476 <- __convenience_const
+generated 950..1042 <- Default
+generated 1042..3171 <- Encode
+generated 3171..9866 <- Decode
+generated 9866..13119 <- Gigaform
+generated 13119..13208 <- __module
 
 ## Metadata
 

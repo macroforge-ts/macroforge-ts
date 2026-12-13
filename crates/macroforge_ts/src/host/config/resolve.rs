@@ -37,6 +37,7 @@ use macroforge_ts_syn::source_path::sources_compiled_to;
 pub(super) struct ConfigLayer {
     pub(super) keep_decorators: Option<bool>,
     pub(super) generate_convenience_const: Option<bool>,
+    pub(super) modules: Option<macroforge_ts_syn::config::ModulesConfig>,
     pub(super) foreign_types: Option<Vec<ForeignTypeConfig>>,
     pub(super) cfg: Option<CfgFlags>,
     pub(super) deprecated: Option<DeprecatedConfig>,
@@ -54,6 +55,7 @@ impl ConfigLayer {
         self.imports.extend(top.imports);
         ConfigLayer {
             keep_decorators: top.keep_decorators.or(self.keep_decorators),
+            modules: top.modules.or(self.modules),
             generate_convenience_const: top
                 .generate_convenience_const
                 .or(self.generate_convenience_const),
@@ -91,6 +93,7 @@ impl ConfigLayer {
         let defaults = MacroforgeConfig::default();
         MacroforgeConfig {
             keep_decorators: self.keep_decorators.unwrap_or(defaults.keep_decorators),
+            modules: self.modules.unwrap_or_default(),
             generate_convenience_const: self
                 .generate_convenience_const
                 .unwrap_or(defaults.generate_convenience_const),

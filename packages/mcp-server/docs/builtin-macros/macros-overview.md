@@ -48,15 +48,15 @@ class User {
 ## Interface Support
 
 All built-in macros work with interfaces. Interfaces have no class to attach statics to, so they get
-standalone functions named `&lbrace;typeName&rbrace;&lbrace;Operation&rbrace;` taking the value as
-the first parameter. When `generateConvenienceConst` is enabled (the default), a grouping `const` is
-also emitted so you can call them by short name:
+standalone functions such as `pointClone` that take the value as the first parameter. A generated ES
+module also exposes the same functions by short name. The default `class-like` style lets one import
+name both the type and the module:
 
 TypeScript
 
 ```
 /** @derive(Debug, Clone, PartialEq) */
-interface Point {
+export interface Point {
   x: number;
   y: number;
 }
@@ -65,15 +65,6 @@ interface Point {
 // export function pointToString(value: Point): string { ... }
 // export function pointClone(value: Point): Point { ... }
 // export function pointEquals(a: Point, b: Point): boolean { ... }
-// export function pointHashCode(value: Point): number { ... }
-
-// Plus a grouping const (generateConvenienceConst, on by default):
-// export const Point = {
-//   toString: pointToString,
-//   clone: pointClone,
-//   equals: pointEquals,
-//   hashCode: pointHashCode,
-// } as const;
 
 const point: Point = { x: 10, y: 20 };
 
@@ -81,9 +72,13 @@ console.log(pointToString(point));      // "Point { x: 10, y: 20 }"
 const copy = pointClone(point);         // { x: 10, y: 20 }
 console.log(pointEquals(point, copy));  // true
 
-// …or via the grouping const
+// …or via the generated module
 console.log(Point.toString(point));
 ```
+
+In a Svelte component, the preprocessor keeps helpers local to the script because the script has no
+import path of its own. Put a shared type in a `.ts` or `.svelte.ts` module to import its generated
+helpers elsewhere.
 
 ## Enum Support
 
@@ -104,7 +99,6 @@ enum Status {
 // export function statusToString(value: Status): string { ... }
 // export function statusClone(value: Status): Status { ... }
 // export function statusEquals(a: Status, b: Status): boolean { ... }
-// export function statusHashCode(value: Status): number { ... }
 // export function statusEncode(value: Status): string { ... }
 // export function statusDecode(input: unknown): Status { ... }
 
@@ -124,14 +118,14 @@ const parsed = statusDecode("active");                // Sta
 
 ## Type Alias Support
 
-All built-in macros work with type aliases. Object type aliases get field-aware standalone
-functions, plus the optional grouping `const`:
+Object type aliases get field-aware standalone functions and the same ES module as interfaces. For
+example, `Point.clone` and `pointClone` refer to the same function:
 
 TypeScript
 
 ```
 /** @derive(Debug, Clone, PartialEq, Encode, Decode) */
-type Point = {
+export type Point = {
   x: number;
   y: number;
 };
@@ -140,18 +134,17 @@ type Point = {
 // export function pointToString(value: Point): string { ... }
 // export function pointClone(value: Point): Point { ... }
 // export function pointEquals(a: Point, b: Point): boolean { ... }
-// export function pointHashCode(value: Point): number { ... }
 // export function pointEncode(value: Point, keepMetadata?: boolean): string { ... }
 // export function pointDecode(input: unknown, opts?): { success: true; value: Point }
 //                                                        | { success: false; errors } { ... }
 
 const point: Point = { x: 10, y: 20 };
 console.log(pointToString(point));      // "Point { x: 10, y: 20 }"
-const copy = pointClone(point);         // { x: 10, y: 20 }
+const copy = Point.clone(point);        // { x: 10, y: 20 }
 console.log(pointEquals(point, copy));  // true
 ```
 
-Union type aliases also work, using JSON-based implementations:
+A union of string literals compares by value:
 
 TypeScript
 
@@ -160,7 +153,7 @@ TypeScript
 type ApiStatus = "loading" | "success" | "error";
 
 const status: ApiStatus = "success";
-console.log(ApiStatus.toString(status)); // "ApiStatus(\\"success\\")"
+console.log(ApiStatus.toString(status)); // "ApiStatus(success)"
 console.log(ApiStatus.equals("success", "success")); // true
 ```
 

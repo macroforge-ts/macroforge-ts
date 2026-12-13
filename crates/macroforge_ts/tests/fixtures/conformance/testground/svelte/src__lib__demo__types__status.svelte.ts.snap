@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type Status = /** @default */ 'Scheduled' | 'OnDeck' | 'Waiting';
+type Status = /** @default */ 'Scheduled' | 'OnDeck' | 'Waiting';
 
 export function statusDefaultValue(): Status {
     return "Scheduled";
@@ -236,36 +236,35 @@ export function statusFromFormData(formData: FormData): Exit.Exit<Status, Array<
     return toExit(statusDecode(obj));
 }
 
-export const Status: {
-  readonly defaultValue: typeof statusDefaultValue;
-  readonly encode: typeof statusEncode;
-  readonly encodeWithContext: typeof statusEncodeWithContext;
-  readonly decode: typeof statusDecode;
-  readonly decodeWithContext: typeof statusDecodeWithContext;
-  readonly hasShape: typeof statusHasShape;
-  readonly is: typeof statusIs;
-  readonly fromString: typeof statusFromString;
-  readonly createForm: typeof statusCreateForm;
-  readonly fromFormData: typeof statusFromFormData;
-} = {
-  defaultValue: statusDefaultValue,
-  encode: statusEncode,
-  encodeWithContext: statusEncodeWithContext,
-  decode: statusDecode,
-  decodeWithContext: statusDecodeWithContext,
-  hasShape: statusHasShape,
-  is: statusIs,
-  fromString: statusFromString,
-  createForm: statusCreateForm,
-  fromFormData: statusFromFormData
-};
+import * as Status from "./status.svelte/status/index.js";
+export { Status };
+
+## Module status.svelte/status/index.ts
+
+export type { Status as Type } from "../../status.svelte.js";
+export {
+  statusDefaultValue as defaultValue,
+  statusEncode as encode,
+  statusEncodeWithContext as encodeWithContext,
+  statusDecode as decode,
+  statusDecodeWithContext as decodeWithContext,
+  statusHasShape as hasShape,
+  statusIs as is,
+  statusFromString as fromString,
+  statusCreateForm as createForm,
+  statusFromFormData as fromFormData
+} from "../../status.svelte.js";
+
+## Module status.svelte/index.ts
+
+export { Status } from "../status.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type Status = "Scheduled" | "OnDeck" | "Waiting";
+type Status = "Scheduled" | "OnDeck" | "Waiting";
 export declare function statusDefaultValue(): Status;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function statusEncode(value: Status, keepMetadata?: boolean): string;
@@ -364,18 +363,8 @@ export declare function statusFromFormData(formData: FormData): Exit.Exit<Status
 	field: string;
 	message: string;
 }>>;
-export declare const Status: {
-	readonly defaultValue: typeof statusDefaultValue;
-	readonly encode: typeof statusEncode;
-	readonly encodeWithContext: typeof statusEncodeWithContext;
-	readonly decode: typeof statusDecode;
-	readonly decodeWithContext: typeof statusDecodeWithContext;
-	readonly hasShape: typeof statusHasShape;
-	readonly is: typeof statusIs;
-	readonly fromString: typeof statusFromString;
-	readonly createForm: typeof statusCreateForm;
-	readonly fromFormData: typeof statusFromFormData;
-};
+import * as Status from "./status.svelte/status/index.js";
+export { Status };
 
 ## Diagnostics
 
@@ -384,14 +373,15 @@ export declare const Status: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..180 -> expanded 769..842
-original 180..181 -> expanded 9996..9997
+original 107..108 -> expanded 769..770
+original 115..180 -> expanded 770..835
+original 180..181 -> expanded 9236..9237
 generated 0..711 <- imports
-generated 842..916 <- Default
-generated 916..2201 <- Encode
-generated 2201..4342 <- Decode
-generated 4342..9164 <- Gigaform
-generated 9164..9996 <- __convenience_const
+generated 835..909 <- Default
+generated 909..2194 <- Encode
+generated 2194..4335 <- Decode
+generated 4335..9157 <- Gigaform
+generated 9157..9236 <- __module
 
 ## Metadata
 

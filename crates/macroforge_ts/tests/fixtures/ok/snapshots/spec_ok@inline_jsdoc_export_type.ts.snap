@@ -14,7 +14,7 @@ true
 ## Output
 
 import { debuggedWithin as __mf_debuggedWithin } from "@macroforge/core/structural";
- export type Point = { x: number; y: number };
+ type Point = { x: number; y: number };
 
 export function pointToString(value: Point): string {
     return __mf_debuggedWithin(value, () => {
@@ -25,22 +25,29 @@ export function pointToString(value: Point): string {
     });
 }
 
-export const Point: {
-  readonly toString: typeof pointToString;
-} = {
-  toString: pointToString
-};
+import * as Point from "./inline_jsdoc_export_type/point/index.js";
+export { Point };
+
+## Module inline_jsdoc_export_type/point/index.ts
+
+export type { Point as Type } from "../../inline_jsdoc_export_type.js";
+export {
+  pointToString as toString
+} from "../../inline_jsdoc_export_type.js";
+
+## Module inline_jsdoc_export_type/index.ts
+
+export { Point } from "../inline_jsdoc_export_type.js";
 
 ## DTS
 
-export type Point = {
+type Point = {
 	x: number;
 	y: number;
 };
 export declare function pointToString(value: Point): string;
-export declare const Point: {
-	readonly toString: typeof pointToString;
-};
+import * as Point from "./inline_jsdoc_export_type/point/index.js";
+export { Point };
 
 ## Diagnostics
 
@@ -48,11 +55,12 @@ export declare const Point: {
 
 ## Mapping
 
-original 21..67 -> expanded 85..131
-original 67..68 -> expanded 514..515
+original 21..22 -> expanded 85..86
+original 29..67 -> expanded 86..124
+original 67..68 -> expanded 493..494
 generated 0..85 <- imports
-generated 131..413 <- Debug
-generated 413..514 <- __convenience_const
+generated 124..406 <- Debug
+generated 406..493 <- __module
 
 ## Metadata
 

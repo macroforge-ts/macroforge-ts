@@ -622,10 +622,20 @@ pub fn run_svelte_package_wrapper(
         );
     }
 
+    let mut generated_modules = previous
+        .as_ref()
+        .map(|state| state.generated_modules.clone())
+        .unwrap_or_default();
+    generated_modules.retain(|rel, _| outcome.entries.contains(rel) && !targets.contains(rel));
+    generated_modules.extend(outcome.generated_modules);
     let entries_path = state_dir(root).join("entries.json");
     write_atomic(
         &entries_path,
-        serde_json::to_string(&outcome.entries)?.as_bytes(),
+        serde_json::to_string(&serde_json::json!({
+            "entries": outcome.entries,
+            "generatedModules": generated_modules,
+        }))?
+        .as_bytes(),
     )?;
 
     run_packager(
@@ -673,6 +683,7 @@ pub fn run_svelte_package_wrapper(
         declarative_hash,
         module_reads,
         expanded_entries: outcome.entries,
+        generated_modules,
     };
     state.save(root)?;
 

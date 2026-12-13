@@ -73,6 +73,7 @@ interface DecoratorManifestEntry {
 
 interface ExpandResult {
     code: string;
+    generatedModules?: GeneratedModule[];
     types?: string;
     metadata?: string;
     diagnostics: Array<
@@ -95,6 +96,7 @@ interface ExpandResult {
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import {
+    type GeneratedModule,
     getExternalDecoratorInfo,
     getExternalMacroInfo,
     JAVASCRIPT_EXTENSIONS,
@@ -833,6 +835,24 @@ function init(
          * Value: ScriptSnapshot containing the generated type declarations
          */
         const virtualDtsFiles = new Map<string, ts.IScriptSnapshot>();
+        const moduleOwners = new Map<string, string>();
+        const moduleFiles = new Map<string, string[]>();
+
+        function updateModules(owner: string, modules: ExpandResult['generatedModules'] = []) {
+            for (const id of moduleFiles.get(owner) ?? []) {
+                virtualDtsFiles.delete(id);
+                moduleOwners.delete(id);
+            }
+            moduleFiles.delete(owner);
+            if (!modules.length) return;
+            const ids = modules.map((file) => {
+                const id = path.resolve(path.dirname(owner), file.path).replaceAll('\\', '/');
+                virtualDtsFiles.set(id, textSnapshot(file.code));
+                moduleOwners.set(id, owner);
+                return id;
+            });
+            moduleFiles.set(owner, ids);
+        }
 
         /**
          * Cache for processed file snapshots to ensure identity stability.
@@ -936,20 +956,7 @@ function init(
                 info.languageServiceHost.getCurrentDirectory?.() ??
                 process.cwd();
 
-        // Create a config loader using the native loadConfig function
-        const configLoader = (content: string, filepath: string) => {
-            try {
-                return nativeLoadConfig(content, filepath);
-            } catch {
-                return {
-                    keepDecorators: false,
-                    generateConvenienceConst: false,
-                    hasForeignTypes: false,
-                    foreignTypeCount: 0
-                };
-            }
-        };
-        const macroConfig = loadMacroConfig(getCurrentDirectory(), configLoader);
+        const macroConfig = loadMacroConfig(getCurrentDirectory(), nativeLoadConfig);
         const keepDecorators = macroConfig.keepDecorators;
 
         /**
@@ -1168,6 +1175,7 @@ function init(
                     configPath: macroConfig.configPath
                 });
 
+                updateModules(fileName, result.generatedModules);
                 // Update virtual .d.ts files
                 const virtualDtsFileName = fileName + '.macroforge.d.ts';
                 // The declarations of a file that is no module are global, and
@@ -1196,6 +1204,7 @@ function init(
             } catch (e) {
                 const errorMessage = e instanceof Error ? e.stack || e.message : String(e);
                 logError(`Plugin expansion failed for ${fileName}: ${errorMessage}`);
+                updateModules(fileName);
 
                 virtualDtsFiles.delete(fileName + '.macroforge.d.ts');
                 cleanupVirtualDts(fileName + '.macroforge.d.ts');
@@ -1238,6 +1247,8 @@ function init(
         info.languageServiceHost.getScriptVersion = (fileName) => {
             try {
                 if (virtualDtsFiles.has(fileName)) {
+                    const owner = moduleOwners.get(fileName);
+                    if (owner) return originalGetScriptVersion(owner);
                     // Virtual .d.ts files inherit version from their source file
                     const sourceFileName = fileName.replace('.macroforge.d.ts', '');
                     return originalGetScriptVersion(sourceFileName);
@@ -1289,12 +1300,57 @@ function init(
             ? info.languageServiceHost.fileExists.bind(info.languageServiceHost)
             : tsModule.sys.fileExists;
 
+        function refreshOwner(fileName: string) {
+            const owner = moduleOwners.get(fileName);
+            if (!owner || processingFiles.has(owner)) return;
+            if (!originalFileExists(owner)) {
+                updateModules(owner);
+                snapshotCache.delete(owner);
+                virtualDtsFiles.delete(owner + '.macroforge.d.ts');
+                cleanupVirtualDts(owner + '.macroforge.d.ts');
+            } else if (snapshotCache.get(owner)?.version !== originalGetScriptVersion(owner)) {
+                info.languageServiceHost.getScriptSnapshot(owner);
+            }
+        }
+
+        const directoryExists = info.languageServiceHost.directoryExists?.bind(
+            info.languageServiceHost
+        ) ?? tsModule.sys.directoryExists;
+        // Resolving a direct import can be the first request for the owner.
+        // Let its usual snapshot hook populate the virtual module cache.
+        function discoverModules(dir: string) {
+            if (dir.includes('/node_modules/')) return;
+            for (const stem of [path.dirname(dir), dir]) {
+                for (const ext of TYPESCRIPT_EXTENSIONS) {
+                    const owner = stem + ext;
+                    if (originalFileExists(owner) && shouldProcess(owner)) {
+                        info.languageServiceHost.getScriptSnapshot(owner);
+                    }
+                }
+            }
+        }
+        info.languageServiceHost.directoryExists = (dir) => {
+            if (directoryExists(dir)) return true;
+            const prefix = dir.replaceAll('\\', '/') + '/';
+            const hasModules = () =>
+                Array.from(moduleOwners.keys()).some((id) => id.startsWith(prefix));
+            if (hasModules()) return true;
+            discoverModules(dir);
+            return hasModules();
+        };
+
         info.languageServiceHost.fileExists = (fileName) => {
             try {
+                refreshOwner(fileName);
                 if (virtualDtsFiles.has(fileName)) {
                     return true; // Virtual file exists in our cache
                 }
-                return originalFileExists(fileName);
+                if (originalFileExists(fileName)) return true;
+                if (/[/\\]index\.[cm]?ts$/.test(fileName)) {
+                    discoverModules(path.dirname(fileName));
+                    return moduleOwners.has(fileName);
+                }
+                return false;
             } catch (e) {
                 logError(
                     `Error in fileExists: ${e instanceof Error ? e.message : String(e)}`
@@ -1330,6 +1386,7 @@ function init(
                 log(`getScriptSnapshot: ${fileName}`);
 
                 // Scenario 1: Virtual .d.ts file - return from our cache
+                refreshOwner(fileName);
                 if (virtualDtsFiles.has(fileName)) {
                     log(`  -> virtual .d.ts cache hit`);
                     return virtualDtsFiles.get(fileName);
@@ -1369,6 +1426,10 @@ function init(
 
                 // Scenario 5: No macro directives - return original
                 if (!hasMacroAnnotations(text, fileName)) {
+                    updateModules(fileName);
+                    if (virtualDtsFiles.delete(fileName + '.macroforge.d.ts')) {
+                        cleanupVirtualDts(fileName + '.macroforge.d.ts');
+                    }
                     log(`  -> no macro directives, returning original`);
                     snapshotCache.set(fileName, { version, snapshot });
                     return snapshot;

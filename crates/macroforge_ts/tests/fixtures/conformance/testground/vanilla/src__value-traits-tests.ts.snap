@@ -22,7 +22,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(PartialEq, Hash, Clone) */
-export interface Timeline {
+interface Timeline {
     events: Date[];
     labels: Map<string, Date>;
     started?: Date;
@@ -71,15 +71,8 @@ export function timelineClone(value: Timeline): Timeline {
 }));
 }
 
-export const Timeline: {
-  readonly equals: typeof timelineEquals;
-  readonly hashCode: typeof timelineHashCode;
-  readonly clone: typeof timelineClone;
-} = {
-  equals: timelineEquals,
-  hashCode: timelineHashCode,
-  clone: timelineClone
-};
+import * as Timeline from "./value-traits-tests/timeline/index.js";
+export { Timeline };
 
 /** @derive(PartialEq, Hash, Clone) */
 export class Badge {
@@ -118,7 +111,7 @@ export function badgeClone(value: Badge): Badge {
 }
 
 /** @derive(PartialEq, Hash, Clone) */
-export interface Wall {
+interface Wall {
     badges: Set<Badge>;
     pinned: unknown;
 }
@@ -149,18 +142,11 @@ export function wallClone(value: Wall): Wall {
 }));
 }
 
-export const Wall: {
-  readonly equals: typeof wallEquals;
-  readonly hashCode: typeof wallHashCode;
-  readonly clone: typeof wallClone;
-} = {
-  equals: wallEquals,
-  hashCode: wallHashCode,
-  clone: wallClone
-};
+import * as Wall from "./value-traits-tests/wall/index.js";
+export { Wall };
 
 /** @derive(PartialEq, Hash, Clone) */
-export type Shape =
+type Shape =
     | { kind: 'circle'; radius: number }
     | { kind: 'square'; side: number; at: Date };
 
@@ -177,18 +163,11 @@ export function shapeClone(value: Shape): Shape {
     return __mf_structuralClone(value);
 }
 
-export const Shape: {
-  readonly equals: typeof shapeEquals;
-  readonly hashCode: typeof shapeHashCode;
-  readonly clone: typeof shapeClone;
-} = {
-  equals: shapeEquals,
-  hashCode: shapeHashCode,
-  clone: shapeClone
-};
+import * as Shape from "./value-traits-tests/shape/index.js";
+export { Shape };
 
 /** @derive(PartialEq, Hash, Clone) */
-export type Moment = [label: string, at: Date];
+type Moment = [label: string, at: Date];
 
 export function momentEquals(a: Moment, b: Moment): boolean {
     if (a === b) return true;
@@ -208,18 +187,11 @@ export function momentClone(value: Moment): Moment {
     return [value[0], new Date(value[1].getTime())];
 }
 
-export const Moment: {
-  readonly equals: typeof momentEquals;
-  readonly hashCode: typeof momentHashCode;
-  readonly clone: typeof momentClone;
-} = {
-  equals: momentEquals,
-  hashCode: momentHashCode,
-  clone: momentClone
-};
+import * as Moment from "./value-traits-tests/moment/index.js";
+export { Moment };
 
 /** @derive(PartialEq, Hash, Clone) */
-export type Reading = string | number[];
+type Reading = string | number[];
 
 export function readingEquals(a: Reading, b: Reading): boolean {
     if (a === b) return true;
@@ -234,18 +206,11 @@ export function readingClone(value: Reading): Reading {
     return __mf_structuralClone(value);
 }
 
-export const Reading: {
-  readonly equals: typeof readingEquals;
-  readonly hashCode: typeof readingHashCode;
-  readonly clone: typeof readingClone;
-} = {
-  equals: readingEquals,
-  hashCode: readingHashCode,
-  clone: readingClone
-};
+import * as Reading from "./value-traits-tests/reading/index.js";
+export { Reading };
 
 /** @derive(Debug) */
-export interface Inventory {
+interface Inventory {
     counts: Map<string, number>;
     owner: { name: string };
     total: bigint;
@@ -261,24 +226,18 @@ export function inventoryToString(value: Inventory): string {
     });
 }
 
-export const Inventory: {
-  readonly toString: typeof inventoryToString;
-} = {
-  toString: inventoryToString
-};
+import * as Inventory from "./value-traits-tests/inventory/index.js";
+export { Inventory };
 
 /** @derive(Debug) */
-export type Amount = bigint | { value: bigint };
+type Amount = bigint | { value: bigint };
 
 export function amountToString(value: Amount): string {
     return "Amount(" + __mf_structuralDebug(value) + ")";
 }
 
-export const Amount: {
-  readonly toString: typeof amountToString;
-} = {
-  toString: amountToString
-};
+import * as Amount from "./value-traits-tests/amount/index.js";
+export { Amount };
 
 /** @derive(Encode, Decode) */
 export class Ledger {
@@ -525,7 +484,7 @@ export function ledgerIs(value: unknown): value is Ledger {
 }
 
 /** @derive(Encode, Decode) */
-export type LedgerPair = [Ledger, Ledger];
+type LedgerPair = [Ledger, Ledger];
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function ledgerPairEncode(value: LedgerPair, keepMetadata?: boolean): string {
@@ -711,26 +670,11 @@ export function ledgerPairFromString(text: string, opts?: __mf_DecodeOptions): {
     return __mf_decodedText(text, (value) => ledgerPairDecode(value, opts));
 }
 
-export const LedgerPair: {
-  readonly encode: typeof ledgerPairEncode;
-  readonly encodeWithContext: typeof ledgerPairEncodeWithContext;
-  readonly decode: typeof ledgerPairDecode;
-  readonly is: typeof ledgerPairIs;
-  readonly decodeWithContext: typeof ledgerPairDecodeWithContext;
-  readonly hasShape: typeof ledgerPairHasShape;
-  readonly fromString: typeof ledgerPairFromString;
-} = {
-  encode: ledgerPairEncode,
-  encodeWithContext: ledgerPairEncodeWithContext,
-  decode: ledgerPairDecode,
-  is: ledgerPairIs,
-  decodeWithContext: ledgerPairDecodeWithContext,
-  hasShape: ledgerPairHasShape,
-  fromString: ledgerPairFromString
-};
+import * as LedgerPair from "./value-traits-tests/ledger-pair/index.js";
+export { LedgerPair };
 
 /** @derive(Encode, Decode) */
-export type MainLedger = Ledger;
+type MainLedger = Ledger;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function mainLedgerEncode(value: MainLedger, keepMetadata?: boolean): string {
@@ -839,26 +783,11 @@ export function mainLedgerFromString(text: string, opts?: __mf_DecodeOptions): {
     return __mf_decodedText(text, (value) => mainLedgerDecode(value, opts));
 }
 
-export const MainLedger: {
-  readonly encode: typeof mainLedgerEncode;
-  readonly encodeWithContext: typeof mainLedgerEncodeWithContext;
-  readonly decode: typeof mainLedgerDecode;
-  readonly is: typeof mainLedgerIs;
-  readonly decodeWithContext: typeof mainLedgerDecodeWithContext;
-  readonly hasShape: typeof mainLedgerHasShape;
-  readonly fromString: typeof mainLedgerFromString;
-} = {
-  encode: mainLedgerEncode,
-  encodeWithContext: mainLedgerEncodeWithContext,
-  decode: mainLedgerDecode,
-  is: mainLedgerIs,
-  decodeWithContext: mainLedgerDecodeWithContext,
-  hasShape: mainLedgerHasShape,
-  fromString: mainLedgerFromString
-};
+import * as MainLedger from "./value-traits-tests/main-ledger/index.js";
+export { MainLedger };
 
 /** @derive(Encode, Decode) */
-export type Totals = Map<string, number>;
+type Totals = Map<string, number>;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function totalsEncode(value: Totals, keepMetadata?: boolean): string {
@@ -969,26 +898,11 @@ export function totalsFromString(text: string, opts?: __mf_DecodeOptions): { suc
     return __mf_decodedText(text, (value) => totalsDecode(value, opts));
 }
 
-export const Totals: {
-  readonly encode: typeof totalsEncode;
-  readonly encodeWithContext: typeof totalsEncodeWithContext;
-  readonly decode: typeof totalsDecode;
-  readonly is: typeof totalsIs;
-  readonly decodeWithContext: typeof totalsDecodeWithContext;
-  readonly hasShape: typeof totalsHasShape;
-  readonly fromString: typeof totalsFromString;
-} = {
-  encode: totalsEncode,
-  encodeWithContext: totalsEncodeWithContext,
-  decode: totalsDecode,
-  is: totalsIs,
-  decodeWithContext: totalsDecodeWithContext,
-  hasShape: totalsHasShape,
-  fromString: totalsFromString
-};
+import * as Totals from "./value-traits-tests/totals/index.js";
+export { Totals };
 
 /** @derive(Encode) */
-export type LedgerOrNote = Ledger | string;
+type LedgerOrNote = Ledger | string;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function ledgerOrNoteEncode(value: LedgerOrNote, keepMetadata?: boolean): string {
@@ -1016,16 +930,11 @@ export function ledgerOrNoteEncodeWithContext(value: LedgerOrNote, ctx: __mf_Enc
     return __variant;
 }
 
-export const LedgerOrNote: {
-  readonly encode: typeof ledgerOrNoteEncode;
-  readonly encodeWithContext: typeof ledgerOrNoteEncodeWithContext;
-} = {
-  encode: ledgerOrNoteEncode,
-  encodeWithContext: ledgerOrNoteEncodeWithContext
-};
+import * as LedgerOrNote from "./value-traits-tests/ledger-or-note/index.js";
+export { LedgerOrNote };
 
 /** @derive(Encode) */
-export type OptionalNote = string | undefined;
+type OptionalNote = string | undefined;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function optionalNoteEncode(value: OptionalNote, keepMetadata?: boolean): string {
@@ -1049,19 +958,14 @@ export function optionalNoteEncodeWithContext(value: OptionalNote, ctx: __mf_Enc
     return __variant;
 }
 
-export const OptionalNote: {
-  readonly encode: typeof optionalNoteEncode;
-  readonly encodeWithContext: typeof optionalNoteEncodeWithContext;
-} = {
-  encode: optionalNoteEncode,
-  encodeWithContext: optionalNoteEncodeWithContext
-};
+import * as OptionalNote from "./value-traits-tests/optional-note/index.js";
+export { OptionalNote };
 
 /**
  * @derive(Encode)
  * @endec({ tag: "kind" })
  */
-export type Tally =
+type Tally =
     | { kind: 'counts'; counts: Map<string, number> }
     | { kind: 'note'; text: string };
 
@@ -1123,13 +1027,8 @@ export function tallyEncodeWithContext(value: Tally, ctx: __mf_EncodeContext): u
     return __variant;
 }
 
-export const Tally: {
-  readonly encode: typeof tallyEncode;
-  readonly encodeWithContext: typeof tallyEncodeWithContext;
-} = {
-  encode: tallyEncode,
-  encodeWithContext: tallyEncodeWithContext
-};
+import * as Tally from "./value-traits-tests/tally/index.js";
+export { Tally };
 
 /** @derive(Default) */
 export class Shelf<T> {
@@ -1150,7 +1049,7 @@ export function shelfDefaultValue<T>(): Shelf<T> {
 }
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export interface Rank {
+interface Rank {
     label: string;
     at?: Date;
     meta: { tier: number };
@@ -1197,18 +1096,11 @@ export function rankCompare(a: Rank, b: Rank): number {
     });
 }
 
-export const Rank: {
-  readonly equals: typeof rankEquals;
-  readonly partialCompare: typeof rankPartialCompare;
-  readonly compare: typeof rankCompare;
-} = {
-  equals: rankEquals,
-  partialCompare: rankPartialCompare,
-  compare: rankCompare
-};
+import * as Rank from "./value-traits-tests/rank/index.js";
+export { Rank };
 
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Choice = { kind: 'a'; count: number } | { kind: 'b'; name: string } | null;
+type Choice = { kind: 'a'; count: number } | { kind: 'b'; name: string } | null;
 
 export function choiceEquals(a: Choice, b: Choice): boolean {
     if (a === b) return true;
@@ -1223,18 +1115,11 @@ export function choiceCompare(a: Choice, b: Choice): number {
     return __mf_structuralCompare(a, b);
 }
 
-export const Choice: {
-  readonly equals: typeof choiceEquals;
-  readonly partialCompare: typeof choicePartialCompare;
-  readonly compare: typeof choiceCompare;
-} = {
-  equals: choiceEquals,
-  partialCompare: choicePartialCompare,
-  compare: choiceCompare
-};
+import * as Choice from "./value-traits-tests/choice/index.js";
+export { Choice };
 
 /** @derive(PartialEq, Hash, Clone, Debug, Encode, Decode) */
-export interface Labeled<T extends string = string> {
+interface Labeled<T extends string = string> {
     label: T;
     weight: number;
 }
@@ -1482,39 +1367,8 @@ export function labeledIs<T extends string = string>(obj: unknown, __isT: (value
     return labeledHasShape(obj) && labeledDecode(obj, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const Labeled: {
-  readonly equals: typeof labeledEquals;
-  readonly hashCode: typeof labeledHashCode;
-  readonly clone: typeof labeledClone;
-  readonly toString: typeof labeledToString;
-  readonly encode: typeof labeledEncode;
-  readonly encodeWithContext: typeof labeledEncodeWithContext;
-  readonly encodePartialWithContext: typeof labeledEncodePartialWithContext;
-  readonly decode: typeof labeledDecode;
-  readonly fromString: typeof labeledFromString;
-  readonly decodeWithContext: typeof labeledDecodeWithContext;
-  readonly decodePartialWithContext: typeof labeledDecodePartialWithContext;
-  readonly validateField: typeof labeledValidateField;
-  readonly validateFields: typeof labeledValidateFields;
-  readonly hasShape: typeof labeledHasShape;
-  readonly is: typeof labeledIs;
-} = {
-  equals: labeledEquals,
-  hashCode: labeledHashCode,
-  clone: labeledClone,
-  toString: labeledToString,
-  encode: labeledEncode,
-  encodeWithContext: labeledEncodeWithContext,
-  encodePartialWithContext: labeledEncodePartialWithContext,
-  decode: labeledDecode,
-  fromString: labeledFromString,
-  decodeWithContext: labeledDecodeWithContext,
-  decodePartialWithContext: labeledDecodePartialWithContext,
-  validateField: labeledValidateField,
-  validateFields: labeledValidateFields,
-  hasShape: labeledHasShape,
-  is: labeledIs
-};
+import * as Labeled from "./value-traits-tests/labeled/index.js";
+export { Labeled };
 
 /** @derive(Default) */
 export class Crate<T extends object> {
@@ -1533,7 +1387,7 @@ export function crateDefaultValue<T extends object>(): Crate<T> {
 }
 
 /** @derive(PartialEq, Eq, Hash, Clone, Debug, PartialOrd, Ord, Encode, Decode) */
-export interface Keyed<K extends string> {
+interface Keyed<K extends string> {
     key: K;
     rank: number;
 }
@@ -1809,43 +1663,8 @@ export function keyedIs<K extends string>(obj: unknown, __isK: (value: unknown) 
     return keyedHasShape(obj) && keyedDecode(obj, undefined, __mf_guardedDecoder(__isK, "K")).success;
 }
 
-export const Keyed: {
-  readonly equals: typeof keyedEquals;
-  readonly hashCode: typeof keyedHashCode;
-  readonly clone: typeof keyedClone;
-  readonly toString: typeof keyedToString;
-  readonly partialCompare: typeof keyedPartialCompare;
-  readonly compare: typeof keyedCompare;
-  readonly encode: typeof keyedEncode;
-  readonly encodeWithContext: typeof keyedEncodeWithContext;
-  readonly encodePartialWithContext: typeof keyedEncodePartialWithContext;
-  readonly decode: typeof keyedDecode;
-  readonly fromString: typeof keyedFromString;
-  readonly decodeWithContext: typeof keyedDecodeWithContext;
-  readonly decodePartialWithContext: typeof keyedDecodePartialWithContext;
-  readonly validateField: typeof keyedValidateField;
-  readonly validateFields: typeof keyedValidateFields;
-  readonly hasShape: typeof keyedHasShape;
-  readonly is: typeof keyedIs;
-} = {
-  equals: keyedEquals,
-  hashCode: keyedHashCode,
-  clone: keyedClone,
-  toString: keyedToString,
-  partialCompare: keyedPartialCompare,
-  compare: keyedCompare,
-  encode: keyedEncode,
-  encodeWithContext: keyedEncodeWithContext,
-  encodePartialWithContext: keyedEncodePartialWithContext,
-  decode: keyedDecode,
-  fromString: keyedFromString,
-  decodeWithContext: keyedDecodeWithContext,
-  decodePartialWithContext: keyedDecodePartialWithContext,
-  validateField: keyedValidateField,
-  validateFields: keyedValidateFields,
-  hasShape: keyedHasShape,
-  is: keyedIs
-};
+import * as Keyed from "./value-traits-tests/keyed/index.js";
+export { Keyed };
 
 /** @derive(PartialEq, Eq, Hash, Clone, Debug, PartialOrd, Ord, Encode, Decode) */
 export class Slot<T extends object> {
@@ -2211,7 +2030,7 @@ export function slotIs<T extends object>(value: unknown, __isT: (value: unknown)
 }
 
 /** @derive(Encode, Decode) */
-export type Counted<T extends object> = [T, number];
+type Counted<T extends object> = [T, number];
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function countedEncode<T extends object>(value: Counted<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string {
@@ -2382,26 +2201,11 @@ export function countedFromString<T extends object>(text: string, opts?: __mf_De
     return __mf_decodedText(text, (value) => countedDecode<T>(value, opts, __decodeT));
 }
 
-export const Counted: {
-  readonly encode: typeof countedEncode;
-  readonly encodeWithContext: typeof countedEncodeWithContext;
-  readonly decode: typeof countedDecode;
-  readonly is: typeof countedIs;
-  readonly decodeWithContext: typeof countedDecodeWithContext;
-  readonly hasShape: typeof countedHasShape;
-  readonly fromString: typeof countedFromString;
-} = {
-  encode: countedEncode,
-  encodeWithContext: countedEncodeWithContext,
-  decode: countedDecode,
-  is: countedIs,
-  decodeWithContext: countedDecodeWithContext,
-  hasShape: countedHasShape,
-  fromString: countedFromString
-};
+import * as Counted from "./value-traits-tests/counted/index.js";
+export { Counted };
 
 /** @derive(Encode, Decode) */
-export type Code<T extends string> = T | number;
+type Code<T extends string> = T | number;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function codeEncode<T extends string>(value: Code<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string {
@@ -2504,26 +2308,11 @@ export function codeIs<T extends string>(value: unknown, __isT: (value: unknown)
     return codeHasShape(value) && codeDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const Code: {
-  readonly encode: typeof codeEncode;
-  readonly encodeWithContext: typeof codeEncodeWithContext;
-  readonly decode: typeof codeDecode;
-  readonly fromString: typeof codeFromString;
-  readonly decodeWithContext: typeof codeDecodeWithContext;
-  readonly hasShape: typeof codeHasShape;
-  readonly is: typeof codeIs;
-} = {
-  encode: codeEncode,
-  encodeWithContext: codeEncodeWithContext,
-  decode: codeDecode,
-  fromString: codeFromString,
-  decodeWithContext: codeDecodeWithContext,
-  hasShape: codeHasShape,
-  is: codeIs
-};
+import * as Code from "./value-traits-tests/code/index.js";
+export { Code };
 
 /** @derive(Encode, Decode) */
-export type Boxed<T extends object> = Array<T>;
+type Boxed<T extends object> = Array<T>;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function boxedEncode<T extends object>(value: Boxed<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string {
@@ -2633,23 +2422,235 @@ export function boxedFromString<T extends object>(text: string, opts?: __mf_Deco
     return __mf_decodedText(text, (value) => boxedDecode<T>(value, opts, __decodeT));
 }
 
-export const Boxed: {
-  readonly encode: typeof boxedEncode;
-  readonly encodeWithContext: typeof boxedEncodeWithContext;
-  readonly decode: typeof boxedDecode;
-  readonly is: typeof boxedIs;
-  readonly decodeWithContext: typeof boxedDecodeWithContext;
-  readonly hasShape: typeof boxedHasShape;
-  readonly fromString: typeof boxedFromString;
-} = {
-  encode: boxedEncode,
-  encodeWithContext: boxedEncodeWithContext,
-  decode: boxedDecode,
-  is: boxedIs,
-  decodeWithContext: boxedDecodeWithContext,
-  hasShape: boxedHasShape,
-  fromString: boxedFromString
-};
+import * as Boxed from "./value-traits-tests/boxed/index.js";
+export { Boxed };
+
+## Module value-traits-tests/timeline/index.ts
+
+export type { Timeline as Type } from "../../value-traits-tests.js";
+export {
+  timelineEquals as equals,
+  timelineHashCode as hashCode,
+  timelineClone as clone
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/wall/index.ts
+
+export type { Wall as Type } from "../../value-traits-tests.js";
+export {
+  wallEquals as equals,
+  wallHashCode as hashCode,
+  wallClone as clone
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/shape/index.ts
+
+export type { Shape as Type } from "../../value-traits-tests.js";
+export {
+  shapeEquals as equals,
+  shapeHashCode as hashCode,
+  shapeClone as clone
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/moment/index.ts
+
+export type { Moment as Type } from "../../value-traits-tests.js";
+export {
+  momentEquals as equals,
+  momentHashCode as hashCode,
+  momentClone as clone
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/reading/index.ts
+
+export type { Reading as Type } from "../../value-traits-tests.js";
+export {
+  readingEquals as equals,
+  readingHashCode as hashCode,
+  readingClone as clone
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/inventory/index.ts
+
+export type { Inventory as Type } from "../../value-traits-tests.js";
+export {
+  inventoryToString as toString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/amount/index.ts
+
+export type { Amount as Type } from "../../value-traits-tests.js";
+export {
+  amountToString as toString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/ledger-pair/index.ts
+
+export type { LedgerPair as Type } from "../../value-traits-tests.js";
+export {
+  ledgerPairEncode as encode,
+  ledgerPairEncodeWithContext as encodeWithContext,
+  ledgerPairDecode as decode,
+  ledgerPairIs as is,
+  ledgerPairDecodeWithContext as decodeWithContext,
+  ledgerPairHasShape as hasShape,
+  ledgerPairFromString as fromString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/main-ledger/index.ts
+
+export type { MainLedger as Type } from "../../value-traits-tests.js";
+export {
+  mainLedgerEncode as encode,
+  mainLedgerEncodeWithContext as encodeWithContext,
+  mainLedgerDecode as decode,
+  mainLedgerIs as is,
+  mainLedgerDecodeWithContext as decodeWithContext,
+  mainLedgerHasShape as hasShape,
+  mainLedgerFromString as fromString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/totals/index.ts
+
+export type { Totals as Type } from "../../value-traits-tests.js";
+export {
+  totalsEncode as encode,
+  totalsEncodeWithContext as encodeWithContext,
+  totalsDecode as decode,
+  totalsIs as is,
+  totalsDecodeWithContext as decodeWithContext,
+  totalsHasShape as hasShape,
+  totalsFromString as fromString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/ledger-or-note/index.ts
+
+export type { LedgerOrNote as Type } from "../../value-traits-tests.js";
+export {
+  ledgerOrNoteEncode as encode,
+  ledgerOrNoteEncodeWithContext as encodeWithContext
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/optional-note/index.ts
+
+export type { OptionalNote as Type } from "../../value-traits-tests.js";
+export {
+  optionalNoteEncode as encode,
+  optionalNoteEncodeWithContext as encodeWithContext
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/tally/index.ts
+
+export type { Tally as Type } from "../../value-traits-tests.js";
+export {
+  tallyEncode as encode,
+  tallyEncodeWithContext as encodeWithContext
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/rank/index.ts
+
+export type { Rank as Type } from "../../value-traits-tests.js";
+export {
+  rankEquals as equals,
+  rankPartialCompare as partialCompare,
+  rankCompare as compare
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/choice/index.ts
+
+export type { Choice as Type } from "../../value-traits-tests.js";
+export {
+  choiceEquals as equals,
+  choicePartialCompare as partialCompare,
+  choiceCompare as compare
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/labeled/index.ts
+
+export type { Labeled as Type } from "../../value-traits-tests.js";
+export {
+  labeledEquals as equals,
+  labeledHashCode as hashCode,
+  labeledClone as clone,
+  labeledToString as toString,
+  labeledEncode as encode,
+  labeledEncodeWithContext as encodeWithContext,
+  labeledEncodePartialWithContext as encodePartialWithContext,
+  labeledDecode as decode,
+  labeledFromString as fromString,
+  labeledDecodeWithContext as decodeWithContext,
+  labeledDecodePartialWithContext as decodePartialWithContext,
+  labeledValidateField as validateField,
+  labeledValidateFields as validateFields,
+  labeledHasShape as hasShape,
+  labeledIs as is
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/keyed/index.ts
+
+export type { Keyed as Type } from "../../value-traits-tests.js";
+export {
+  keyedEquals as equals,
+  keyedHashCode as hashCode,
+  keyedClone as clone,
+  keyedToString as toString,
+  keyedPartialCompare as partialCompare,
+  keyedCompare as compare,
+  keyedEncode as encode,
+  keyedEncodeWithContext as encodeWithContext,
+  keyedEncodePartialWithContext as encodePartialWithContext,
+  keyedDecode as decode,
+  keyedFromString as fromString,
+  keyedDecodeWithContext as decodeWithContext,
+  keyedDecodePartialWithContext as decodePartialWithContext,
+  keyedValidateField as validateField,
+  keyedValidateFields as validateFields,
+  keyedHasShape as hasShape,
+  keyedIs as is
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/counted/index.ts
+
+export type { Counted as Type } from "../../value-traits-tests.js";
+export {
+  countedEncode as encode,
+  countedEncodeWithContext as encodeWithContext,
+  countedDecode as decode,
+  countedIs as is,
+  countedDecodeWithContext as decodeWithContext,
+  countedHasShape as hasShape,
+  countedFromString as fromString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/code/index.ts
+
+export type { Code as Type } from "../../value-traits-tests.js";
+export {
+  codeEncode as encode,
+  codeEncodeWithContext as encodeWithContext,
+  codeDecode as decode,
+  codeFromString as fromString,
+  codeDecodeWithContext as decodeWithContext,
+  codeHasShape as hasShape,
+  codeIs as is
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/boxed/index.ts
+
+export type { Boxed as Type } from "../../value-traits-tests.js";
+export {
+  boxedEncode as encode,
+  boxedEncodeWithContext as encodeWithContext,
+  boxedDecode as decode,
+  boxedIs as is,
+  boxedDecodeWithContext as decodeWithContext,
+  boxedHasShape as hasShape,
+  boxedFromString as fromString
+} from "../../value-traits-tests.js";
+
+## Module value-traits-tests/index.ts
+
+export { Timeline, Wall, Shape, Moment, Reading, Inventory, Amount, LedgerPair, MainLedger, Totals, LedgerOrNote, OptionalNote, Tally, Rank, Choice, Labeled, Keyed, Counted, Code, Boxed } from "../value-traits-tests.js";
 
 ## DTS
 
@@ -2661,7 +2662,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 * values hash the same.
 */
 /** @derive(PartialEq, Hash, Clone) */
-export interface Timeline {
+interface Timeline {
 	events: Date[];
 	labels: Map<string, Date>;
 	started?: Date;
@@ -2670,11 +2671,8 @@ export interface Timeline {
 export declare function timelineEquals(a: Timeline, b: Timeline): boolean;
 export declare function timelineHashCode(value: Timeline): number;
 export declare function timelineClone(value: Timeline): Timeline;
-export declare const Timeline: {
-	readonly equals: typeof timelineEquals;
-	readonly hashCode: typeof timelineHashCode;
-	readonly clone: typeof timelineClone;
-};
+import * as Timeline from "./value-traits-tests/timeline/index.js";
+export { Timeline };
 /** @derive(PartialEq, Hash, Clone) */
 export declare class Badge {
 	label: string;
@@ -2686,20 +2684,17 @@ export declare function badgeEquals(a: Badge, b: Badge): boolean;
 export declare function badgeHashCode(value: Badge): number;
 export declare function badgeClone(value: Badge): Badge;
 /** @derive(PartialEq, Hash, Clone) */
-export interface Wall {
+interface Wall {
 	badges: Set<Badge>;
 	pinned: unknown;
 }
 export declare function wallEquals(a: Wall, b: Wall): boolean;
 export declare function wallHashCode(value: Wall): number;
 export declare function wallClone(value: Wall): Wall;
-export declare const Wall: {
-	readonly equals: typeof wallEquals;
-	readonly hashCode: typeof wallHashCode;
-	readonly clone: typeof wallClone;
-};
+import * as Wall from "./value-traits-tests/wall/index.js";
+export { Wall };
 /** @derive(PartialEq, Hash, Clone) */
-export type Shape = {
+type Shape = {
 	kind: "circle";
 	radius: number;
 } | {
@@ -2710,33 +2705,24 @@ export type Shape = {
 export declare function shapeEquals(a: Shape, b: Shape): boolean;
 export declare function shapeHashCode(value: Shape): number;
 export declare function shapeClone(value: Shape): Shape;
-export declare const Shape: {
-	readonly equals: typeof shapeEquals;
-	readonly hashCode: typeof shapeHashCode;
-	readonly clone: typeof shapeClone;
-};
+import * as Shape from "./value-traits-tests/shape/index.js";
+export { Shape };
 /** @derive(PartialEq, Hash, Clone) */
-export type Moment = [label: string, at: Date];
+type Moment = [label: string, at: Date];
 export declare function momentEquals(a: Moment, b: Moment): boolean;
 export declare function momentHashCode(value: Moment): number;
 export declare function momentClone(value: Moment): Moment;
-export declare const Moment: {
-	readonly equals: typeof momentEquals;
-	readonly hashCode: typeof momentHashCode;
-	readonly clone: typeof momentClone;
-};
+import * as Moment from "./value-traits-tests/moment/index.js";
+export { Moment };
 /** @derive(PartialEq, Hash, Clone) */
-export type Reading = string | number[];
+type Reading = string | number[];
 export declare function readingEquals(a: Reading, b: Reading): boolean;
 export declare function readingHashCode(value: Reading): number;
 export declare function readingClone(value: Reading): Reading;
-export declare const Reading: {
-	readonly equals: typeof readingEquals;
-	readonly hashCode: typeof readingHashCode;
-	readonly clone: typeof readingClone;
-};
+import * as Reading from "./value-traits-tests/reading/index.js";
+export { Reading };
 /** @derive(Debug) */
-export interface Inventory {
+interface Inventory {
 	counts: Map<string, number>;
 	owner: {
 		name: string;
@@ -2744,17 +2730,15 @@ export interface Inventory {
 	total: bigint;
 }
 export declare function inventoryToString(value: Inventory): string;
-export declare const Inventory: {
-	readonly toString: typeof inventoryToString;
-};
+import * as Inventory from "./value-traits-tests/inventory/index.js";
+export { Inventory };
 /** @derive(Debug) */
-export type Amount = bigint | {
+type Amount = bigint | {
 	value: bigint;
 };
 export declare function amountToString(value: Amount): string;
-export declare const Amount: {
-	readonly toString: typeof amountToString;
-};
+import * as Amount from "./value-traits-tests/amount/index.js";
+export { Amount };
 /** @derive(Encode, Decode) */
 export declare class Ledger {
 	#private;
@@ -2842,7 +2826,7 @@ export declare function ledgerDecodePartialWithContext(value: unknown, ctx: __mf
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function ledgerIs(value: unknown): value is Ledger;
 /** @derive(Encode, Decode) */
-export type LedgerPair = [Ledger, Ledger];
+type LedgerPair = [Ledger, Ledger];
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function ledgerPairEncode(value: LedgerPair, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -2873,17 +2857,10 @@ export declare function ledgerPairFromString(text: string, opts?: __mf_DecodeOpt
 		message: string;
 	}>;
 };
-export declare const LedgerPair: {
-	readonly encode: typeof ledgerPairEncode;
-	readonly encodeWithContext: typeof ledgerPairEncodeWithContext;
-	readonly decode: typeof ledgerPairDecode;
-	readonly is: typeof ledgerPairIs;
-	readonly decodeWithContext: typeof ledgerPairDecodeWithContext;
-	readonly hasShape: typeof ledgerPairHasShape;
-	readonly fromString: typeof ledgerPairFromString;
-};
+import * as LedgerPair from "./value-traits-tests/ledger-pair/index.js";
+export { LedgerPair };
 /** @derive(Encode, Decode) */
-export type MainLedger = Ledger;
+type MainLedger = Ledger;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function mainLedgerEncode(value: MainLedger, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -2914,17 +2891,10 @@ export declare function mainLedgerFromString(text: string, opts?: __mf_DecodeOpt
 		message: string;
 	}>;
 };
-export declare const MainLedger: {
-	readonly encode: typeof mainLedgerEncode;
-	readonly encodeWithContext: typeof mainLedgerEncodeWithContext;
-	readonly decode: typeof mainLedgerDecode;
-	readonly is: typeof mainLedgerIs;
-	readonly decodeWithContext: typeof mainLedgerDecodeWithContext;
-	readonly hasShape: typeof mainLedgerHasShape;
-	readonly fromString: typeof mainLedgerFromString;
-};
+import * as MainLedger from "./value-traits-tests/main-ledger/index.js";
+export { MainLedger };
 /** @derive(Encode, Decode) */
-export type Totals = Map<string, number>;
+type Totals = Map<string, number>;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function totalsEncode(value: Totals, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -2955,40 +2925,29 @@ export declare function totalsFromString(text: string, opts?: __mf_DecodeOptions
 		message: string;
 	}>;
 };
-export declare const Totals: {
-	readonly encode: typeof totalsEncode;
-	readonly encodeWithContext: typeof totalsEncodeWithContext;
-	readonly decode: typeof totalsDecode;
-	readonly is: typeof totalsIs;
-	readonly decodeWithContext: typeof totalsDecodeWithContext;
-	readonly hasShape: typeof totalsHasShape;
-	readonly fromString: typeof totalsFromString;
-};
+import * as Totals from "./value-traits-tests/totals/index.js";
+export { Totals };
 /** @derive(Encode) */
-export type LedgerOrNote = Ledger | string;
+type LedgerOrNote = Ledger | string;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function ledgerOrNoteEncode(value: LedgerOrNote, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
 export declare function ledgerOrNoteEncodeWithContext(value: LedgerOrNote, ctx: __mf_EncodeContext): unknown;
-export declare const LedgerOrNote: {
-	readonly encode: typeof ledgerOrNoteEncode;
-	readonly encodeWithContext: typeof ledgerOrNoteEncodeWithContext;
-};
+import * as LedgerOrNote from "./value-traits-tests/ledger-or-note/index.js";
+export { LedgerOrNote };
 /** @derive(Encode) */
-export type OptionalNote = string | undefined;
+type OptionalNote = string | undefined;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function optionalNoteEncode(value: OptionalNote, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
 export declare function optionalNoteEncodeWithContext(value: OptionalNote, ctx: __mf_EncodeContext): unknown;
-export declare const OptionalNote: {
-	readonly encode: typeof optionalNoteEncode;
-	readonly encodeWithContext: typeof optionalNoteEncodeWithContext;
-};
+import * as OptionalNote from "./value-traits-tests/optional-note/index.js";
+export { OptionalNote };
 /**
 * @derive(Encode)
 * @endec({ tag: "kind" })
 */
-export type Tally = {
+type Tally = {
 	kind: "counts";
 	counts: Map<string, number>;
 } | {
@@ -2999,10 +2958,8 @@ export type Tally = {
 export declare function tallyEncode(value: Tally, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
 export declare function tallyEncodeWithContext(value: Tally, ctx: __mf_EncodeContext): unknown;
-export declare const Tally: {
-	readonly encode: typeof tallyEncode;
-	readonly encodeWithContext: typeof tallyEncodeWithContext;
-};
+import * as Tally from "./value-traits-tests/tally/index.js";
+export { Tally };
 /** @derive(Default) */
 export declare class Shelf<T> {
 	items: T[];
@@ -3011,7 +2968,7 @@ export declare class Shelf<T> {
 }
 export declare function shelfDefaultValue<T>(): Shelf<T>;
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export interface Rank {
+interface Rank {
 	label: string;
 	at?: Date;
 	meta: {
@@ -3021,13 +2978,10 @@ export interface Rank {
 export declare function rankEquals(a: Rank, b: Rank): boolean;
 export declare function rankPartialCompare(a: Rank, b: Rank): number | null;
 export declare function rankCompare(a: Rank, b: Rank): number;
-export declare const Rank: {
-	readonly equals: typeof rankEquals;
-	readonly partialCompare: typeof rankPartialCompare;
-	readonly compare: typeof rankCompare;
-};
+import * as Rank from "./value-traits-tests/rank/index.js";
+export { Rank };
 /** @derive(PartialEq, Eq, PartialOrd, Ord) */
-export type Choice = {
+type Choice = {
 	kind: "a";
 	count: number;
 } | {
@@ -3037,13 +2991,10 @@ export type Choice = {
 export declare function choiceEquals(a: Choice, b: Choice): boolean;
 export declare function choicePartialCompare(a: Choice, b: Choice): number | null;
 export declare function choiceCompare(a: Choice, b: Choice): number;
-export declare const Choice: {
-	readonly equals: typeof choiceEquals;
-	readonly partialCompare: typeof choicePartialCompare;
-	readonly compare: typeof choiceCompare;
-};
+import * as Choice from "./value-traits-tests/choice/index.js";
+export { Choice };
 /** @derive(PartialEq, Hash, Clone, Debug, Encode, Decode) */
-export interface Labeled<T extends string = string> {
+interface Labeled<T extends string = string> {
 	label: T;
 	weight: number;
 }
@@ -3098,23 +3049,8 @@ export declare function labeledValidateFields<T extends string = string>(partial
 }>;
 export declare function labeledHasShape(obj: unknown): boolean;
 export declare function labeledIs<T extends string = string>(obj: unknown, __isT: (value: unknown) => value is T): obj is Labeled<T>;
-export declare const Labeled: {
-	readonly equals: typeof labeledEquals;
-	readonly hashCode: typeof labeledHashCode;
-	readonly clone: typeof labeledClone;
-	readonly toString: typeof labeledToString;
-	readonly encode: typeof labeledEncode;
-	readonly encodeWithContext: typeof labeledEncodeWithContext;
-	readonly encodePartialWithContext: typeof labeledEncodePartialWithContext;
-	readonly decode: typeof labeledDecode;
-	readonly fromString: typeof labeledFromString;
-	readonly decodeWithContext: typeof labeledDecodeWithContext;
-	readonly decodePartialWithContext: typeof labeledDecodePartialWithContext;
-	readonly validateField: typeof labeledValidateField;
-	readonly validateFields: typeof labeledValidateFields;
-	readonly hasShape: typeof labeledHasShape;
-	readonly is: typeof labeledIs;
-};
+import * as Labeled from "./value-traits-tests/labeled/index.js";
+export { Labeled };
 /** @derive(Default) */
 export declare class Crate<T extends object> {
 	items: T[];
@@ -3122,7 +3058,7 @@ export declare class Crate<T extends object> {
 }
 export declare function crateDefaultValue<T extends object>(): Crate<T>;
 /** @derive(PartialEq, Eq, Hash, Clone, Debug, PartialOrd, Ord, Encode, Decode) */
-export interface Keyed<K extends string> {
+interface Keyed<K extends string> {
 	key: K;
 	rank: number;
 }
@@ -3179,25 +3115,8 @@ export declare function keyedValidateFields<K extends string>(partial: { readonl
 }>;
 export declare function keyedHasShape(obj: unknown): boolean;
 export declare function keyedIs<K extends string>(obj: unknown, __isK: (value: unknown) => value is K): obj is Keyed<K>;
-export declare const Keyed: {
-	readonly equals: typeof keyedEquals;
-	readonly hashCode: typeof keyedHashCode;
-	readonly clone: typeof keyedClone;
-	readonly toString: typeof keyedToString;
-	readonly partialCompare: typeof keyedPartialCompare;
-	readonly compare: typeof keyedCompare;
-	readonly encode: typeof keyedEncode;
-	readonly encodeWithContext: typeof keyedEncodeWithContext;
-	readonly encodePartialWithContext: typeof keyedEncodePartialWithContext;
-	readonly decode: typeof keyedDecode;
-	readonly fromString: typeof keyedFromString;
-	readonly decodeWithContext: typeof keyedDecodeWithContext;
-	readonly decodePartialWithContext: typeof keyedDecodePartialWithContext;
-	readonly validateField: typeof keyedValidateField;
-	readonly validateFields: typeof keyedValidateFields;
-	readonly hasShape: typeof keyedHasShape;
-	readonly is: typeof keyedIs;
-};
+import * as Keyed from "./value-traits-tests/keyed/index.js";
+export { Keyed };
 /** @derive(PartialEq, Eq, Hash, Clone, Debug, PartialOrd, Ord, Encode, Decode) */
 export declare class Slot<T extends object> {
 	#private;
@@ -3302,7 +3221,7 @@ export declare function slotDecodePartialWithContext<T extends object>(value: un
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function slotIs<T extends object>(value: unknown, __isT: (value: unknown) => value is T): value is Slot<T>;
 /** @derive(Encode, Decode) */
-export type Counted<T extends object> = [T, number];
+type Counted<T extends object> = [T, number];
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function countedEncode<T extends object>(value: Counted<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -3333,17 +3252,10 @@ export declare function countedFromString<T extends object>(text: string, opts?:
 		message: string;
 	}>;
 };
-export declare const Counted: {
-	readonly encode: typeof countedEncode;
-	readonly encodeWithContext: typeof countedEncodeWithContext;
-	readonly decode: typeof countedDecode;
-	readonly is: typeof countedIs;
-	readonly decodeWithContext: typeof countedDecodeWithContext;
-	readonly hasShape: typeof countedHasShape;
-	readonly fromString: typeof countedFromString;
-};
+import * as Counted from "./value-traits-tests/counted/index.js";
+export { Counted };
 /** @derive(Encode, Decode) */
-export type Code<T extends string> = T | number;
+type Code<T extends string> = T | number;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function codeEncode<T extends string>(value: Code<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -3374,17 +3286,10 @@ export declare function codeFromString<T extends string>(text: string, opts?: __
 export declare function codeDecodeWithContext<T extends string>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): Code<T> | __mf_PendingRef;
 export declare function codeHasShape(_value: unknown): boolean;
 export declare function codeIs<T extends string>(value: unknown, __isT: (value: unknown) => value is T): value is Code<T>;
-export declare const Code: {
-	readonly encode: typeof codeEncode;
-	readonly encodeWithContext: typeof codeEncodeWithContext;
-	readonly decode: typeof codeDecode;
-	readonly fromString: typeof codeFromString;
-	readonly decodeWithContext: typeof codeDecodeWithContext;
-	readonly hasShape: typeof codeHasShape;
-	readonly is: typeof codeIs;
-};
+import * as Code from "./value-traits-tests/code/index.js";
+export { Code };
 /** @derive(Encode, Decode) */
-export type Boxed<T extends object> = Array<T>;
+type Boxed<T extends object> = Array<T>;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function boxedEncode<T extends object>(value: Boxed<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -3415,15 +3320,8 @@ export declare function boxedFromString<T extends object>(text: string, opts?: _
 		message: string;
 	}>;
 };
-export declare const Boxed: {
-	readonly encode: typeof boxedEncode;
-	readonly encodeWithContext: typeof boxedEncodeWithContext;
-	readonly decode: typeof boxedDecode;
-	readonly is: typeof boxedIs;
-	readonly decodeWithContext: typeof boxedDecodeWithContext;
-	readonly hasShape: typeof boxedHasShape;
-	readonly fromString: typeof boxedFromString;
-};
+import * as Boxed from "./value-traits-tests/boxed/index.js";
+export { Boxed };
 
 ## Diagnostics
 
@@ -3431,142 +3329,162 @@ export declare const Boxed: {
 
 ## Mapping
 
-original 0..349 -> expanded 1503..1852
-original 349..435 -> expanded 4587..4673
-original 435..436 -> expanded 5274..5275
-original 436..547 -> expanded 5543..5654
-original 547..698 -> expanded 6890..7041
-original 698..786 -> expanded 7583..7671
-original 786..867 -> expanded 8568..8649
-original 867..1002 -> expanded 9221..9356
-original 1002..1074 -> expanded 9858..9930
-original 1074..1175 -> expanded 10151..10252
-original 1175..1176 -> expanded 18426..18427
-original 1176..1251 -> expanded 21895..21970
-original 1251..1316 -> expanded 29733..29798
-original 1316..1390 -> expanded 34844..34918
-original 1390..1458 -> expanded 40172..40240
-original 1458..1529 -> expanded 42199..42270
-original 1529..1696 -> expanded 43819..43986
-original 1696..1791 -> expanded 46679..46774
-original 1791..1792 -> expanded 46992..46993
-original 1792..1928 -> expanded 47083..47219
-original 1928..2064 -> expanded 49304..49440
-original 2064..2217 -> expanded 50061..50214
-original 2217..2303 -> expanded 63555..63641
-original 2303..2304 -> expanded 63836..63837
-original 2304..2463 -> expanded 63942..64101
-original 2463..2636 -> expanded 78132..78305
-original 2636..2637 -> expanded 90799..90800
-original 2637..2722 -> expanded 95435..95520
-original 2722..2803 -> expanded 103038..103119
-original 2803..2883 -> expanded 108185..108265
-original 2883..2884 -> expanded 113783..113784
+original 0..224 -> expanded 1503..1727
+original 231..349 -> expanded 1727..1845
+original 349..435 -> expanded 4428..4514
+original 435..436 -> expanded 5115..5116
+original 436..477 -> expanded 5384..5425
+original 484..547 -> expanded 5425..5488
+original 547..588 -> expanded 6588..6629
+original 595..698 -> expanded 6629..6732
+original 698..739 -> expanded 7134..7175
+original 746..786 -> expanded 7175..7215
+original 786..827 -> expanded 7968..8009
+original 834..867 -> expanded 8009..8042
+original 867..891 -> expanded 8466..8490
+original 898..1002 -> expanded 8490..8594
+original 1002..1026 -> expanded 9076..9100
+original 1033..1074 -> expanded 9100..9141
+original 1074..1175 -> expanded 9342..9443
+original 1175..1176 -> expanded 17617..17618
+original 1176..1209 -> expanded 21086..21119
+original 1216..1251 -> expanded 21119..21154
+original 1251..1284 -> expanded 28378..28411
+original 1291..1316 -> expanded 28411..28436
+original 1316..1349 -> expanded 32943..32976
+original 1356..1390 -> expanded 32976..33010
+original 1390..1415 -> expanded 37772..37797
+original 1422..1458 -> expanded 37797..37833
+original 1458..1483 -> expanded 39662..39687
+original 1490..1529 -> expanded 39687..39726
+original 1529..1585 -> expanded 41144..41200
+original 1592..1696 -> expanded 41200..41304
+original 1696..1791 -> expanded 43879..43974
+original 1791..1792 -> expanded 44192..44193
+original 1792..1841 -> expanded 44283..44332
+original 1848..1928 -> expanded 44332..44412
+original 1928..1977 -> expanded 46329..46378
+original 1984..2064 -> expanded 46378..46458
+original 2064..2128 -> expanded 46903..46967
+original 2135..2217 -> expanded 46967..47049
+original 2217..2303 -> expanded 59142..59228
+original 2303..2304 -> expanded 59423..59424
+original 2304..2389 -> expanded 59529..59614
+original 2396..2463 -> expanded 59614..59681
+original 2463..2636 -> expanded 72360..72533
+original 2636..2637 -> expanded 85027..85028
+original 2637..2670 -> expanded 89663..89696
+original 2677..2722 -> expanded 89696..89741
+original 2722..2755 -> expanded 96755..96788
+original 2762..2803 -> expanded 96788..96829
+original 2803..2836 -> expanded 101427..101460
+original 2843..2883 -> expanded 101460..101500
+original 2883..2884 -> expanded 106538..106539
 generated 0..1503 <- imports
-generated 1852..3076 <- PartialEq
-generated 3076..3838 <- Hash
-generated 3838..4345 <- Clone
-generated 4345..4587 <- __convenience_const
-generated 4673..4869 <- PartialEq
-generated 4869..5156 <- Hash
-generated 5156..5274 <- Clone
-generated 5275..5368 <- PartialEq
-generated 5368..5459 <- Hash
-generated 5459..5543 <- Clone
-generated 5654..6098 <- PartialEq
-generated 6098..6450 <- Hash
-generated 6450..6676 <- Clone
-generated 6676..6890 <- __convenience_const
-generated 7041..7173 <- PartialEq
-generated 7173..7269 <- Hash
-generated 7269..7362 <- Clone
-generated 7362..7583 <- __convenience_const
-generated 7671..7961 <- PartialEq
-generated 7961..8231 <- Hash
-generated 8231..8340 <- Clone
-generated 8340..8568 <- __convenience_const
-generated 8649..8787 <- PartialEq
-generated 8787..8887 <- Hash
-generated 8887..8986 <- Clone
-generated 8986..9221 <- __convenience_const
-generated 9356..9745 <- Debug
-generated 9745..9858 <- __convenience_const
-generated 9930..10047 <- Debug
-generated 10047..10151 <- __convenience_const
-generated 10252..11817 <- Encode
-generated 11817..12136 <- Encode
-generated 12136..18426 <- Decode
-generated 18427..19747 <- Encode
-generated 19747..21895 <- Decode
-generated 21970..23372 <- Encode
-generated 23372..29097 <- Decode
-generated 29097..29733 <- __convenience_const
-generated 29798..30754 <- Encode
-generated 30754..34208 <- Decode
-generated 34208..34844 <- __convenience_const
-generated 34918..35932 <- Encode
-generated 35932..39596 <- Decode
-generated 39596..40172 <- __convenience_const
-generated 40240..41965 <- Encode
-generated 41965..42199 <- __convenience_const
-generated 42270..43585 <- Encode
-generated 43585..43819 <- __convenience_const
-generated 43986..46480 <- Encode
-generated 46480..46679 <- __convenience_const
-generated 46774..46992 <- Default
-generated 46993..47083 <- Default
-generated 47219..47680 <- PartialEq
-generated 47680..48378 <- PartialOrd
-generated 48378..49058 <- Ord
-generated 49058..49304 <- __convenience_const
-generated 49440..49575 <- PartialEq
-generated 49575..49695 <- PartialOrd
-generated 49695..49801 <- Ord
-generated 49801..50061 <- __convenience_const
-generated 50214..50597 <- PartialEq
-generated 50597..51025 <- Hash
-generated 51025..51242 <- Clone
-generated 51242..51592 <- Debug
-generated 51592..54410 <- Encode
-generated 54410..62220 <- Decode
-generated 62220..63555 <- __convenience_const
-generated 63641..63836 <- Default
-generated 63837..63942 <- Default
-generated 64101..64453 <- PartialEq
-generated 64453..64860 <- Hash
-generated 64860..65052 <- Clone
-generated 65052..65379 <- Debug
-generated 65379..65884 <- PartialOrd
-generated 65884..66375 <- Ord
-generated 66375..69109 <- Encode
-generated 69109..76699 <- Decode
-generated 76699..78132 <- __convenience_const
-generated 78305..78705 <- PartialEq
-generated 78705..79133 <- Hash
-generated 79133..79339 <- Clone
-generated 79339..79686 <- Debug
-generated 79686..80239 <- PartialOrd
-generated 80239..80778 <- Ord
-generated 80778..82907 <- Encode
-generated 82907..83283 <- Encode
-generated 83283..90799 <- Decode
-generated 90800..90916 <- PartialEq
-generated 90916..91028 <- Hash
-generated 91028..91135 <- Clone
-generated 91135..91247 <- Debug
-generated 91247..91385 <- PartialOrd
-generated 91385..91502 <- Ord
-generated 91502..92994 <- Encode
-generated 92994..95435 <- Decode
-generated 95520..97003 <- Encode
-generated 97003..102447 <- Decode
-generated 102447..103038 <- __convenience_const
-generated 103119..104505 <- Encode
-generated 104505..107639 <- Decode
-generated 107639..108185 <- __convenience_const
-generated 108265..109359 <- Encode
-generated 109359..113222 <- Decode
-generated 113222..113783 <- __convenience_const
+generated 1845..3069 <- PartialEq
+generated 3069..3831 <- Hash
+generated 3831..4338 <- Clone
+generated 4338..4428 <- __module
+generated 4514..4710 <- PartialEq
+generated 4710..4997 <- Hash
+generated 4997..5115 <- Clone
+generated 5116..5209 <- PartialEq
+generated 5209..5300 <- Hash
+generated 5300..5384 <- Clone
+generated 5488..5932 <- PartialEq
+generated 5932..6284 <- Hash
+generated 6284..6510 <- Clone
+generated 6510..6588 <- __module
+generated 6732..6864 <- PartialEq
+generated 6864..6960 <- Hash
+generated 6960..7053 <- Clone
+generated 7053..7134 <- __module
+generated 7215..7505 <- PartialEq
+generated 7505..7775 <- Hash
+generated 7775..7884 <- Clone
+generated 7884..7968 <- __module
+generated 8042..8180 <- PartialEq
+generated 8180..8280 <- Hash
+generated 8280..8379 <- Clone
+generated 8379..8466 <- __module
+generated 8594..8983 <- Debug
+generated 8983..9076 <- __module
+generated 9141..9258 <- Debug
+generated 9258..9342 <- __module
+generated 9443..11008 <- Encode
+generated 11008..11327 <- Encode
+generated 11327..17617 <- Decode
+generated 17618..18938 <- Encode
+generated 18938..21086 <- Decode
+generated 21154..22556 <- Encode
+generated 22556..28281 <- Decode
+generated 28281..28378 <- __module
+generated 28436..29392 <- Encode
+generated 29392..32846 <- Decode
+generated 32846..32943 <- __module
+generated 33010..34024 <- Encode
+generated 34024..37688 <- Decode
+generated 37688..37772 <- __module
+generated 37833..39558 <- Encode
+generated 39558..39662 <- __module
+generated 39726..41041 <- Encode
+generated 41041..41144 <- __module
+generated 41304..43798 <- Encode
+generated 43798..43879 <- __module
+generated 43974..44192 <- Default
+generated 44193..44283 <- Default
+generated 44412..44873 <- PartialEq
+generated 44873..45571 <- PartialOrd
+generated 45571..46251 <- Ord
+generated 46251..46329 <- __module
+generated 46458..46593 <- PartialEq
+generated 46593..46713 <- PartialOrd
+generated 46713..46819 <- Ord
+generated 46819..46903 <- __module
+generated 47049..47432 <- PartialEq
+generated 47432..47860 <- Hash
+generated 47860..48077 <- Clone
+generated 48077..48427 <- Debug
+generated 48427..51245 <- Encode
+generated 51245..59055 <- Decode
+generated 59055..59142 <- __module
+generated 59228..59423 <- Default
+generated 59424..59529 <- Default
+generated 59681..60033 <- PartialEq
+generated 60033..60440 <- Hash
+generated 60440..60632 <- Clone
+generated 60632..60959 <- Debug
+generated 60959..61464 <- PartialOrd
+generated 61464..61955 <- Ord
+generated 61955..64689 <- Encode
+generated 64689..72279 <- Decode
+generated 72279..72360 <- __module
+generated 72533..72933 <- PartialEq
+generated 72933..73361 <- Hash
+generated 73361..73567 <- Clone
+generated 73567..73914 <- Debug
+generated 73914..74467 <- PartialOrd
+generated 74467..75006 <- Ord
+generated 75006..77135 <- Encode
+generated 77135..77511 <- Encode
+generated 77511..85027 <- Decode
+generated 85028..85144 <- PartialEq
+generated 85144..85256 <- Hash
+generated 85256..85363 <- Clone
+generated 85363..85475 <- Debug
+generated 85475..85613 <- PartialOrd
+generated 85613..85730 <- Ord
+generated 85730..87222 <- Encode
+generated 87222..89663 <- Decode
+generated 89741..91224 <- Encode
+generated 91224..96668 <- Decode
+generated 96668..96755 <- __module
+generated 96829..98215 <- Encode
+generated 98215..101349 <- Decode
+generated 101349..101427 <- __module
+generated 101500..102594 <- Encode
+generated 102594..106457 <- Decode
+generated 106457..106538 <- __module
 
 ## Metadata
 

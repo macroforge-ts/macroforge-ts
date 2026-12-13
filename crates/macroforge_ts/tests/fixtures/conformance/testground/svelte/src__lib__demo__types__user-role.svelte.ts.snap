@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type UserRole =
+type UserRole =
     | /** @default */ 'Administrator'
     | 'SalesRepresentative'
     | 'Technician'
@@ -279,36 +279,35 @@ export function userRoleFromFormData(formData: FormData): Exit.Exit<UserRole, Ar
     return toExit(userRoleDecode(obj));
 }
 
-export const UserRole: {
-  readonly defaultValue: typeof userRoleDefaultValue;
-  readonly encode: typeof userRoleEncode;
-  readonly encodeWithContext: typeof userRoleEncodeWithContext;
-  readonly decode: typeof userRoleDecode;
-  readonly decodeWithContext: typeof userRoleDecodeWithContext;
-  readonly hasShape: typeof userRoleHasShape;
-  readonly is: typeof userRoleIs;
-  readonly fromString: typeof userRoleFromString;
-  readonly createForm: typeof userRoleCreateForm;
-  readonly fromFormData: typeof userRoleFromFormData;
-} = {
-  defaultValue: userRoleDefaultValue,
-  encode: userRoleEncode,
-  encodeWithContext: userRoleEncodeWithContext,
-  decode: userRoleDecode,
-  decodeWithContext: userRoleDecodeWithContext,
-  hasShape: userRoleHasShape,
-  is: userRoleIs,
-  fromString: userRoleFromString,
-  createForm: userRoleCreateForm,
-  fromFormData: userRoleFromFormData
-};
+import * as UserRole from "./user-role.svelte/user-role/index.js";
+export { UserRole };
+
+## Module user-role.svelte/user-role/index.ts
+
+export type { UserRole as Type } from "../../user-role.svelte.js";
+export {
+  userRoleDefaultValue as defaultValue,
+  userRoleEncode as encode,
+  userRoleEncodeWithContext as encodeWithContext,
+  userRoleDecode as decode,
+  userRoleDecodeWithContext as decodeWithContext,
+  userRoleHasShape as hasShape,
+  userRoleIs as is,
+  userRoleFromString as fromString,
+  userRoleCreateForm as createForm,
+  userRoleFromFormData as fromFormData
+} from "../../user-role.svelte.js";
+
+## Module user-role.svelte/index.ts
+
+export { UserRole } from "../user-role.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type UserRole = "Administrator" | "SalesRepresentative" | "Technician" | "HumanResources" | "InformationTechnology";
+type UserRole = "Administrator" | "SalesRepresentative" | "Technician" | "HumanResources" | "InformationTechnology";
 export declare function userRoleDefaultValue(): UserRole;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function userRoleEncode(value: UserRole, keepMetadata?: boolean): string;
@@ -431,18 +430,8 @@ export declare function userRoleFromFormData(formData: FormData): Exit.Exit<User
 	field: string;
 	message: string;
 }>>;
-export declare const UserRole: {
-	readonly defaultValue: typeof userRoleDefaultValue;
-	readonly encode: typeof userRoleEncode;
-	readonly encodeWithContext: typeof userRoleEncodeWithContext;
-	readonly decode: typeof userRoleDecode;
-	readonly decodeWithContext: typeof userRoleDecodeWithContext;
-	readonly hasShape: typeof userRoleHasShape;
-	readonly is: typeof userRoleIs;
-	readonly fromString: typeof userRoleFromString;
-	readonly createForm: typeof userRoleCreateForm;
-	readonly fromFormData: typeof userRoleFromFormData;
-};
+import * as UserRole from "./user-role.svelte/user-role/index.js";
+export { UserRole };
 
 ## Diagnostics
 
@@ -451,14 +440,15 @@ export declare const UserRole: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..269 -> expanded 769..931
-original 269..270 -> expanded 12863..12864
+original 107..108 -> expanded 769..770
+original 115..269 -> expanded 770..924
+original 269..270 -> expanded 12071..12072
 generated 0..711 <- imports
-generated 931..1013 <- Default
-generated 1013..2308 <- Encode
-generated 2308..4872 <- Decode
-generated 4872..11989 <- Gigaform
-generated 11989..12863 <- __convenience_const
+generated 924..1006 <- Default
+generated 1006..2301 <- Encode
+generated 2301..4865 <- Decode
+generated 4865..11982 <- Gigaform
+generated 11982..12071 <- __module
 
 ## Metadata
 

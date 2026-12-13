@@ -60,83 +60,6 @@ fn extract_short_name(full_name: &str, camel_type_name: &str) -> Option<String> 
     }
 }
 
-/// Generates a convenience export that groups all generated functions for a type.
-/// For enums, uses namespace merging (valid TS). For other types, uses const object.
-pub(super) fn generate_convenience_export(
-    target: &DeriveTargetIR,
-    type_name: &str,
-    functions: &[(String, String)],
-    is_exported: bool,
-) -> String {
-    if functions.is_empty() {
-        return String::new();
-    }
-
-    let export_keyword = if is_exported { "export " } else { "" };
-
-    match target {
-        DeriveTargetIR::Enum(_) => {
-            // Enums require namespace merging - const redeclaration is invalid TS
-            let entries: Vec<String> = functions
-                .iter()
-                .map(|(full_name, short_name)| {
-                    format!("  export const {short_name}: typeof {full_name} = {full_name};")
-                })
-                .collect();
-
-            format!(
-                "{}namespace {} {{\n{}\n}}",
-                export_keyword,
-                type_name,
-                entries.join("\n")
-            )
-        }
-        _ => {
-            // Interfaces and type aliases use a const object. Its type is written
-            // out so `--isolatedDeclarations` (and JSR) can emit it unaided.
-            let members: Vec<String> = functions
-                .iter()
-                .map(|(full_name, short_name)| {
-                    format!("  readonly {short_name}: typeof {full_name};")
-                })
-                .collect();
-            let entries: Vec<String> = functions
-                .iter()
-                .map(|(full_name, short_name)| format!("  {short_name}: {full_name}"))
-                .collect();
-
-            format!(
-                "{export_keyword}const {type_name}: {{\n{}\n}} = {{\n{}\n}};",
-                members.join("\n"),
-                entries.join(",\n")
-            )
-        }
-    }
-}
-
-/// Checks if the source already has a namespace or const declaration with the given name.
-/// This prevents generating a convenience const that would conflict with existing declarations.
-pub(super) fn has_existing_namespace_or_const(source: &str, type_name: &str) -> bool {
-    if type_name.is_empty() {
-        return false;
-    }
-    source.match_indices(type_name).any(|(at, _)| {
-        let before = source[..at].trim_end_matches([' ', '\t', '\n']);
-        if before.len() == at {
-            return false;
-        }
-        let next = source[at + type_name.len()..].chars().next();
-        let declares = |keyword: &str, followers: &[char]| {
-            before
-                .strip_suffix(keyword)
-                .is_some_and(|head| !head.chars().next_back().is_some_and(is_ident_char))
-                && next.is_none_or(|c| followers.contains(&c))
-        };
-        declares("namespace", &['{', ' ', '\t', '\n', '<'])
-            || declares("const", &['=', ' ', '\t', '\n', ':', '<'])
-    })
-}
-
 /// Gets the type name from a DeriveTargetIR.
 /// Returns None for classes (they use instance methods), and for a `const
 /// enum`, which TypeScript lets no namespace of values merge with.
@@ -168,41 +91,6 @@ pub(super) fn get_derive_target_start_span(target: &DeriveTargetIR) -> u32 {
         DeriveTargetIR::Enum(e) => e.span.start,
         DeriveTargetIR::TypeAlias(t) => t.span.start,
     }
-}
-
-/// Checks if a declaration at the given position is exported.
-/// Looks for the `export` keyword before the declaration start.
-pub(super) fn is_declaration_exported(source: &str, decl_start: u32) -> bool {
-    let start = decl_start as usize;
-    if start == 0 || start > source.len() {
-        return false;
-    }
-
-    // Look at the text before the declaration (up to 50 chars should be enough)
-    let look_back = start.min(50);
-    let prefix = &source[start - look_back..start];
-
-    // Find "export" keyword - must be followed by whitespace and not be part of another word
-    if let Some(pos) = prefix.rfind("export") {
-        let after_export = pos + 6;
-        // Check that "export" is followed by whitespace (or is at the end of prefix)
-        if after_export >= prefix.len() {
-            return true;
-        }
-        let next_char = prefix[after_export..].chars().next();
-        if matches!(next_char, Some(' ') | Some('\t') | Some('\n')) {
-            // Also check it's not part of a larger word (e.g., "reexport")
-            if pos == 0 {
-                return true;
-            }
-            let prev_char = prefix[..pos].chars().last();
-            if !prev_char.is_some_and(is_ident_char) {
-                return true;
-            }
-        }
-    }
-
-    false
 }
 
 /// Whether `letter` can stand in an identifier, in any script.

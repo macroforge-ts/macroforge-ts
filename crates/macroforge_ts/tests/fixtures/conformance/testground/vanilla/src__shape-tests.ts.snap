@@ -23,7 +23,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface ShapeItem {
+interface ShapeItem {
     id: string;
     score: number;
 }
@@ -293,45 +293,8 @@ export function shapeItemIs(obj: unknown): obj is ShapeItem {
     return shapeItemHasShape(obj) && shapeItemDecode(obj).success;
 }
 
-export const ShapeItem: {
-  readonly toString: typeof shapeItemToString;
-  readonly clone: typeof shapeItemClone;
-  readonly equals: typeof shapeItemEquals;
-  readonly hashCode: typeof shapeItemHashCode;
-  readonly partialCompare: typeof shapeItemPartialCompare;
-  readonly compare: typeof shapeItemCompare;
-  readonly defaultValue: typeof shapeItemDefaultValue;
-  readonly encode: typeof shapeItemEncode;
-  readonly encodeWithContext: typeof shapeItemEncodeWithContext;
-  readonly encodePartialWithContext: typeof shapeItemEncodePartialWithContext;
-  readonly decode: typeof shapeItemDecode;
-  readonly fromString: typeof shapeItemFromString;
-  readonly decodeWithContext: typeof shapeItemDecodeWithContext;
-  readonly decodePartialWithContext: typeof shapeItemDecodePartialWithContext;
-  readonly validateField: typeof shapeItemValidateField;
-  readonly validateFields: typeof shapeItemValidateFields;
-  readonly hasShape: typeof shapeItemHasShape;
-  readonly is: typeof shapeItemIs;
-} = {
-  toString: shapeItemToString,
-  clone: shapeItemClone,
-  equals: shapeItemEquals,
-  hashCode: shapeItemHashCode,
-  partialCompare: shapeItemPartialCompare,
-  compare: shapeItemCompare,
-  defaultValue: shapeItemDefaultValue,
-  encode: shapeItemEncode,
-  encodeWithContext: shapeItemEncodeWithContext,
-  encodePartialWithContext: shapeItemEncodePartialWithContext,
-  decode: shapeItemDecode,
-  fromString: shapeItemFromString,
-  decodeWithContext: shapeItemDecodeWithContext,
-  decodePartialWithContext: shapeItemDecodePartialWithContext,
-  validateField: shapeItemValidateField,
-  validateFields: shapeItemValidateFields,
-  hasShape: shapeItemHasShape,
-  is: shapeItemIs
-};
+import * as ShapeItem from "./shape-tests/shape-item/index.js";
+export { ShapeItem };
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
 export enum ShapeLevel {
@@ -550,7 +513,7 @@ export namespace ShapeRank {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ShapeFields {
+interface ShapeFields {
     note: string | undefined;
     maybe: string | null;
     pair: [string, number];
@@ -1198,41 +1161,8 @@ export function shapeFieldsIs(obj: unknown): obj is ShapeFields {
     return shapeFieldsHasShape(obj) && shapeFieldsDecode(obj).success;
 }
 
-export const ShapeFields: {
-  readonly toString: typeof shapeFieldsToString;
-  readonly clone: typeof shapeFieldsClone;
-  readonly equals: typeof shapeFieldsEquals;
-  readonly hashCode: typeof shapeFieldsHashCode;
-  readonly defaultValue: typeof shapeFieldsDefaultValue;
-  readonly encode: typeof shapeFieldsEncode;
-  readonly encodeWithContext: typeof shapeFieldsEncodeWithContext;
-  readonly encodePartialWithContext: typeof shapeFieldsEncodePartialWithContext;
-  readonly decode: typeof shapeFieldsDecode;
-  readonly fromString: typeof shapeFieldsFromString;
-  readonly decodeWithContext: typeof shapeFieldsDecodeWithContext;
-  readonly decodePartialWithContext: typeof shapeFieldsDecodePartialWithContext;
-  readonly validateField: typeof shapeFieldsValidateField;
-  readonly validateFields: typeof shapeFieldsValidateFields;
-  readonly hasShape: typeof shapeFieldsHasShape;
-  readonly is: typeof shapeFieldsIs;
-} = {
-  toString: shapeFieldsToString,
-  clone: shapeFieldsClone,
-  equals: shapeFieldsEquals,
-  hashCode: shapeFieldsHashCode,
-  defaultValue: shapeFieldsDefaultValue,
-  encode: shapeFieldsEncode,
-  encodeWithContext: shapeFieldsEncodeWithContext,
-  encodePartialWithContext: shapeFieldsEncodePartialWithContext,
-  decode: shapeFieldsDecode,
-  fromString: shapeFieldsFromString,
-  decodeWithContext: shapeFieldsDecodeWithContext,
-  decodePartialWithContext: shapeFieldsDecodePartialWithContext,
-  validateField: shapeFieldsValidateField,
-  validateFields: shapeFieldsValidateFields,
-  hasShape: shapeFieldsHasShape,
-  is: shapeFieldsIs
-};
+import * as ShapeFields from "./shape-tests/shape-fields/index.js";
+export { ShapeFields };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class ShapeCard {
@@ -1577,7 +1507,7 @@ export function shapeCardIs(value: unknown): value is ShapeCard {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ShapeMember = ShapeItem | ShapeCard;
+type ShapeMember = ShapeItem | ShapeCard;
 
 export function shapeMemberToString(value: ShapeMember): string {
     return "ShapeMember(" + __mf_structuralDebug(value) + ")";
@@ -1758,34 +1688,11 @@ export function shapeMemberIs(value: unknown): value is ShapeMember {
     return shapeMemberHasShape(value) && shapeMemberDecode(value).success;
 }
 
-export const ShapeMember: {
-  readonly toString: typeof shapeMemberToString;
-  readonly clone: typeof shapeMemberClone;
-  readonly equals: typeof shapeMemberEquals;
-  readonly hashCode: typeof shapeMemberHashCode;
-  readonly encode: typeof shapeMemberEncode;
-  readonly encodeWithContext: typeof shapeMemberEncodeWithContext;
-  readonly decode: typeof shapeMemberDecode;
-  readonly fromString: typeof shapeMemberFromString;
-  readonly decodeWithContext: typeof shapeMemberDecodeWithContext;
-  readonly hasShape: typeof shapeMemberHasShape;
-  readonly is: typeof shapeMemberIs;
-} = {
-  toString: shapeMemberToString,
-  clone: shapeMemberClone,
-  equals: shapeMemberEquals,
-  hashCode: shapeMemberHashCode,
-  encode: shapeMemberEncode,
-  encodeWithContext: shapeMemberEncodeWithContext,
-  decode: shapeMemberDecode,
-  fromString: shapeMemberFromString,
-  decodeWithContext: shapeMemberDecodeWithContext,
-  hasShape: shapeMemberHasShape,
-  is: shapeMemberIs
-};
+import * as ShapeMember from "./shape-tests/shape-member/index.js";
+export { ShapeMember };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ShapeMixed = string | number | ShapeItem | null;
+type ShapeMixed = string | number | ShapeItem | null;
 
 export function shapeMixedToString(value: ShapeMixed): string {
     return "ShapeMixed(" + __mf_structuralDebug(value) + ")";
@@ -1962,34 +1869,11 @@ export function shapeMixedIs(value: unknown): value is ShapeMixed {
     return shapeMixedHasShape(value) && shapeMixedDecode(value).success;
 }
 
-export const ShapeMixed: {
-  readonly toString: typeof shapeMixedToString;
-  readonly clone: typeof shapeMixedClone;
-  readonly equals: typeof shapeMixedEquals;
-  readonly hashCode: typeof shapeMixedHashCode;
-  readonly encode: typeof shapeMixedEncode;
-  readonly encodeWithContext: typeof shapeMixedEncodeWithContext;
-  readonly decode: typeof shapeMixedDecode;
-  readonly fromString: typeof shapeMixedFromString;
-  readonly decodeWithContext: typeof shapeMixedDecodeWithContext;
-  readonly hasShape: typeof shapeMixedHasShape;
-  readonly is: typeof shapeMixedIs;
-} = {
-  toString: shapeMixedToString,
-  clone: shapeMixedClone,
-  equals: shapeMixedEquals,
-  hashCode: shapeMixedHashCode,
-  encode: shapeMixedEncode,
-  encodeWithContext: shapeMixedEncodeWithContext,
-  decode: shapeMixedDecode,
-  fromString: shapeMixedFromString,
-  decodeWithContext: shapeMixedDecodeWithContext,
-  hasShape: shapeMixedHasShape,
-  is: shapeMixedIs
-};
+import * as ShapeMixed from "./shape-tests/shape-mixed/index.js";
+export { ShapeMixed };
 
 /** @derive(Encode, Decode) */
-export interface ShapeEvent {
+interface ShapeEvent {
     id: string;
     at: Date;
     tags: string[];
@@ -2261,34 +2145,11 @@ export function shapeEventIs(obj: unknown): obj is ShapeEvent {
     return shapeEventHasShape(obj) && shapeEventDecode(obj).success;
 }
 
-export const ShapeEvent: {
-  readonly encode: typeof shapeEventEncode;
-  readonly encodeWithContext: typeof shapeEventEncodeWithContext;
-  readonly encodePartialWithContext: typeof shapeEventEncodePartialWithContext;
-  readonly decode: typeof shapeEventDecode;
-  readonly fromString: typeof shapeEventFromString;
-  readonly decodeWithContext: typeof shapeEventDecodeWithContext;
-  readonly decodePartialWithContext: typeof shapeEventDecodePartialWithContext;
-  readonly validateField: typeof shapeEventValidateField;
-  readonly validateFields: typeof shapeEventValidateFields;
-  readonly hasShape: typeof shapeEventHasShape;
-  readonly is: typeof shapeEventIs;
-} = {
-  encode: shapeEventEncode,
-  encodeWithContext: shapeEventEncodeWithContext,
-  encodePartialWithContext: shapeEventEncodePartialWithContext,
-  decode: shapeEventDecode,
-  fromString: shapeEventFromString,
-  decodeWithContext: shapeEventDecodeWithContext,
-  decodePartialWithContext: shapeEventDecodePartialWithContext,
-  validateField: shapeEventValidateField,
-  validateFields: shapeEventValidateFields,
-  hasShape: shapeEventHasShape,
-  is: shapeEventIs
-};
+import * as ShapeEvent from "./shape-tests/shape-event/index.js";
+export { ShapeEvent };
 
 /** @derive(Encode, Decode) */
-export interface ShapeDraft {
+interface ShapeDraft {
     patch: Partial<ShapeEvent>;
     header: Pick<ShapeEvent, 'id' | 'at'>;
     rest: Omit<ShapeEvent, 'at'>;
@@ -2615,31 +2476,126 @@ export function shapeDraftIs(obj: unknown): obj is ShapeDraft {
     return shapeDraftHasShape(obj) && shapeDraftDecode(obj).success;
 }
 
-export const ShapeDraft: {
-  readonly encode: typeof shapeDraftEncode;
-  readonly encodeWithContext: typeof shapeDraftEncodeWithContext;
-  readonly encodePartialWithContext: typeof shapeDraftEncodePartialWithContext;
-  readonly decode: typeof shapeDraftDecode;
-  readonly fromString: typeof shapeDraftFromString;
-  readonly decodeWithContext: typeof shapeDraftDecodeWithContext;
-  readonly decodePartialWithContext: typeof shapeDraftDecodePartialWithContext;
-  readonly validateField: typeof shapeDraftValidateField;
-  readonly validateFields: typeof shapeDraftValidateFields;
-  readonly hasShape: typeof shapeDraftHasShape;
-  readonly is: typeof shapeDraftIs;
-} = {
-  encode: shapeDraftEncode,
-  encodeWithContext: shapeDraftEncodeWithContext,
-  encodePartialWithContext: shapeDraftEncodePartialWithContext,
-  decode: shapeDraftDecode,
-  fromString: shapeDraftFromString,
-  decodeWithContext: shapeDraftDecodeWithContext,
-  decodePartialWithContext: shapeDraftDecodePartialWithContext,
-  validateField: shapeDraftValidateField,
-  validateFields: shapeDraftValidateFields,
-  hasShape: shapeDraftHasShape,
-  is: shapeDraftIs
-};
+import * as ShapeDraft from "./shape-tests/shape-draft/index.js";
+export { ShapeDraft };
+
+## Module shape-tests/shape-item/index.ts
+
+export type { ShapeItem as Type } from "../../shape-tests.js";
+export {
+  shapeItemToString as toString,
+  shapeItemClone as clone,
+  shapeItemEquals as equals,
+  shapeItemHashCode as hashCode,
+  shapeItemPartialCompare as partialCompare,
+  shapeItemCompare as compare,
+  shapeItemDefaultValue as defaultValue,
+  shapeItemEncode as encode,
+  shapeItemEncodeWithContext as encodeWithContext,
+  shapeItemEncodePartialWithContext as encodePartialWithContext,
+  shapeItemDecode as decode,
+  shapeItemFromString as fromString,
+  shapeItemDecodeWithContext as decodeWithContext,
+  shapeItemDecodePartialWithContext as decodePartialWithContext,
+  shapeItemValidateField as validateField,
+  shapeItemValidateFields as validateFields,
+  shapeItemHasShape as hasShape,
+  shapeItemIs as is
+} from "../../shape-tests.js";
+
+## Module shape-tests/shape-fields/index.ts
+
+export type { ShapeFields as Type } from "../../shape-tests.js";
+export {
+  shapeFieldsToString as toString,
+  shapeFieldsClone as clone,
+  shapeFieldsEquals as equals,
+  shapeFieldsHashCode as hashCode,
+  shapeFieldsDefaultValue as defaultValue,
+  shapeFieldsEncode as encode,
+  shapeFieldsEncodeWithContext as encodeWithContext,
+  shapeFieldsEncodePartialWithContext as encodePartialWithContext,
+  shapeFieldsDecode as decode,
+  shapeFieldsFromString as fromString,
+  shapeFieldsDecodeWithContext as decodeWithContext,
+  shapeFieldsDecodePartialWithContext as decodePartialWithContext,
+  shapeFieldsValidateField as validateField,
+  shapeFieldsValidateFields as validateFields,
+  shapeFieldsHasShape as hasShape,
+  shapeFieldsIs as is
+} from "../../shape-tests.js";
+
+## Module shape-tests/shape-member/index.ts
+
+export type { ShapeMember as Type } from "../../shape-tests.js";
+export {
+  shapeMemberToString as toString,
+  shapeMemberClone as clone,
+  shapeMemberEquals as equals,
+  shapeMemberHashCode as hashCode,
+  shapeMemberEncode as encode,
+  shapeMemberEncodeWithContext as encodeWithContext,
+  shapeMemberDecode as decode,
+  shapeMemberFromString as fromString,
+  shapeMemberDecodeWithContext as decodeWithContext,
+  shapeMemberHasShape as hasShape,
+  shapeMemberIs as is
+} from "../../shape-tests.js";
+
+## Module shape-tests/shape-mixed/index.ts
+
+export type { ShapeMixed as Type } from "../../shape-tests.js";
+export {
+  shapeMixedToString as toString,
+  shapeMixedClone as clone,
+  shapeMixedEquals as equals,
+  shapeMixedHashCode as hashCode,
+  shapeMixedEncode as encode,
+  shapeMixedEncodeWithContext as encodeWithContext,
+  shapeMixedDecode as decode,
+  shapeMixedFromString as fromString,
+  shapeMixedDecodeWithContext as decodeWithContext,
+  shapeMixedHasShape as hasShape,
+  shapeMixedIs as is
+} from "../../shape-tests.js";
+
+## Module shape-tests/shape-event/index.ts
+
+export type { ShapeEvent as Type } from "../../shape-tests.js";
+export {
+  shapeEventEncode as encode,
+  shapeEventEncodeWithContext as encodeWithContext,
+  shapeEventEncodePartialWithContext as encodePartialWithContext,
+  shapeEventDecode as decode,
+  shapeEventFromString as fromString,
+  shapeEventDecodeWithContext as decodeWithContext,
+  shapeEventDecodePartialWithContext as decodePartialWithContext,
+  shapeEventValidateField as validateField,
+  shapeEventValidateFields as validateFields,
+  shapeEventHasShape as hasShape,
+  shapeEventIs as is
+} from "../../shape-tests.js";
+
+## Module shape-tests/shape-draft/index.ts
+
+export type { ShapeDraft as Type } from "../../shape-tests.js";
+export {
+  shapeDraftEncode as encode,
+  shapeDraftEncodeWithContext as encodeWithContext,
+  shapeDraftEncodePartialWithContext as encodePartialWithContext,
+  shapeDraftDecode as decode,
+  shapeDraftFromString as fromString,
+  shapeDraftDecodeWithContext as decodeWithContext,
+  shapeDraftDecodePartialWithContext as decodePartialWithContext,
+  shapeDraftValidateField as validateField,
+  shapeDraftValidateFields as validateFields,
+  shapeDraftHasShape as hasShape,
+  shapeDraftIs as is
+} from "../../shape-tests.js";
+
+## Module shape-tests/index.ts
+
+export { ShapeItem, ShapeFields, ShapeMember, ShapeMixed, ShapeEvent, ShapeDraft } from "../shape-tests.js";
 
 ## DTS
 
@@ -2652,7 +2608,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 * values that hold only some of a type's fields.
 */
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface ShapeItem {
+interface ShapeItem {
 	id: string;
 	score: number;
 }
@@ -2707,26 +2663,8 @@ export declare function shapeItemValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function shapeItemHasShape(obj: unknown): boolean;
 export declare function shapeItemIs(obj: unknown): obj is ShapeItem;
-export declare const ShapeItem: {
-	readonly toString: typeof shapeItemToString;
-	readonly clone: typeof shapeItemClone;
-	readonly equals: typeof shapeItemEquals;
-	readonly hashCode: typeof shapeItemHashCode;
-	readonly partialCompare: typeof shapeItemPartialCompare;
-	readonly compare: typeof shapeItemCompare;
-	readonly defaultValue: typeof shapeItemDefaultValue;
-	readonly encode: typeof shapeItemEncode;
-	readonly encodeWithContext: typeof shapeItemEncodeWithContext;
-	readonly encodePartialWithContext: typeof shapeItemEncodePartialWithContext;
-	readonly decode: typeof shapeItemDecode;
-	readonly fromString: typeof shapeItemFromString;
-	readonly decodeWithContext: typeof shapeItemDecodeWithContext;
-	readonly decodePartialWithContext: typeof shapeItemDecodePartialWithContext;
-	readonly validateField: typeof shapeItemValidateField;
-	readonly validateFields: typeof shapeItemValidateFields;
-	readonly hasShape: typeof shapeItemHasShape;
-	readonly is: typeof shapeItemIs;
-};
+import * as ShapeItem from "./shape-tests/shape-item/index.js";
+export { ShapeItem };
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
 export declare enum ShapeLevel {
 	/** @default */
@@ -2806,7 +2744,7 @@ export declare namespace ShapeRank {
 	const is: typeof shapeRankIs;
 }
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ShapeFields {
+interface ShapeFields {
 	note: string | undefined;
 	maybe: string | null;
 	pair: [string, number];
@@ -2869,24 +2807,8 @@ export declare function shapeFieldsValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function shapeFieldsHasShape(obj: unknown): boolean;
 export declare function shapeFieldsIs(obj: unknown): obj is ShapeFields;
-export declare const ShapeFields: {
-	readonly toString: typeof shapeFieldsToString;
-	readonly clone: typeof shapeFieldsClone;
-	readonly equals: typeof shapeFieldsEquals;
-	readonly hashCode: typeof shapeFieldsHashCode;
-	readonly defaultValue: typeof shapeFieldsDefaultValue;
-	readonly encode: typeof shapeFieldsEncode;
-	readonly encodeWithContext: typeof shapeFieldsEncodeWithContext;
-	readonly encodePartialWithContext: typeof shapeFieldsEncodePartialWithContext;
-	readonly decode: typeof shapeFieldsDecode;
-	readonly fromString: typeof shapeFieldsFromString;
-	readonly decodeWithContext: typeof shapeFieldsDecodeWithContext;
-	readonly decodePartialWithContext: typeof shapeFieldsDecodePartialWithContext;
-	readonly validateField: typeof shapeFieldsValidateField;
-	readonly validateFields: typeof shapeFieldsValidateFields;
-	readonly hasShape: typeof shapeFieldsHasShape;
-	readonly is: typeof shapeFieldsIs;
-};
+import * as ShapeFields from "./shape-tests/shape-fields/index.js";
+export { ShapeFields };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class ShapeCard {
 	#private;
@@ -2986,7 +2908,7 @@ export declare function shapeCardDecodePartialWithContext(value: unknown, ctx: _
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function shapeCardIs(value: unknown): value is ShapeCard;
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ShapeMember = ShapeItem | ShapeCard;
+type ShapeMember = ShapeItem | ShapeCard;
 export declare function shapeMemberToString(value: ShapeMember): string;
 export declare function shapeMemberClone(value: ShapeMember): ShapeMember;
 export declare function shapeMemberEquals(a: ShapeMember, b: ShapeMember): boolean;
@@ -3021,21 +2943,10 @@ export declare function shapeMemberFromString(text: string, opts?: __mf_DecodeOp
 export declare function shapeMemberDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): ShapeMember | __mf_PendingRef;
 export declare function shapeMemberHasShape(value: unknown): boolean;
 export declare function shapeMemberIs(value: unknown): value is ShapeMember;
-export declare const ShapeMember: {
-	readonly toString: typeof shapeMemberToString;
-	readonly clone: typeof shapeMemberClone;
-	readonly equals: typeof shapeMemberEquals;
-	readonly hashCode: typeof shapeMemberHashCode;
-	readonly encode: typeof shapeMemberEncode;
-	readonly encodeWithContext: typeof shapeMemberEncodeWithContext;
-	readonly decode: typeof shapeMemberDecode;
-	readonly fromString: typeof shapeMemberFromString;
-	readonly decodeWithContext: typeof shapeMemberDecodeWithContext;
-	readonly hasShape: typeof shapeMemberHasShape;
-	readonly is: typeof shapeMemberIs;
-};
+import * as ShapeMember from "./shape-tests/shape-member/index.js";
+export { ShapeMember };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type ShapeMixed = string | number | ShapeItem | null;
+type ShapeMixed = string | number | ShapeItem | null;
 export declare function shapeMixedToString(value: ShapeMixed): string;
 export declare function shapeMixedClone(value: ShapeMixed): ShapeMixed;
 export declare function shapeMixedEquals(a: ShapeMixed, b: ShapeMixed): boolean;
@@ -3070,21 +2981,10 @@ export declare function shapeMixedFromString(text: string, opts?: __mf_DecodeOpt
 export declare function shapeMixedDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): ShapeMixed | __mf_PendingRef;
 export declare function shapeMixedHasShape(value: unknown): boolean;
 export declare function shapeMixedIs(value: unknown): value is ShapeMixed;
-export declare const ShapeMixed: {
-	readonly toString: typeof shapeMixedToString;
-	readonly clone: typeof shapeMixedClone;
-	readonly equals: typeof shapeMixedEquals;
-	readonly hashCode: typeof shapeMixedHashCode;
-	readonly encode: typeof shapeMixedEncode;
-	readonly encodeWithContext: typeof shapeMixedEncodeWithContext;
-	readonly decode: typeof shapeMixedDecode;
-	readonly fromString: typeof shapeMixedFromString;
-	readonly decodeWithContext: typeof shapeMixedDecodeWithContext;
-	readonly hasShape: typeof shapeMixedHasShape;
-	readonly is: typeof shapeMixedIs;
-};
+import * as ShapeMixed from "./shape-tests/shape-mixed/index.js";
+export { ShapeMixed };
 /** @derive(Encode, Decode) */
-export interface ShapeEvent {
+interface ShapeEvent {
 	id: string;
 	at: Date;
 	tags: string[];
@@ -3134,21 +3034,10 @@ export declare function shapeEventValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function shapeEventHasShape(obj: unknown): boolean;
 export declare function shapeEventIs(obj: unknown): obj is ShapeEvent;
-export declare const ShapeEvent: {
-	readonly encode: typeof shapeEventEncode;
-	readonly encodeWithContext: typeof shapeEventEncodeWithContext;
-	readonly encodePartialWithContext: typeof shapeEventEncodePartialWithContext;
-	readonly decode: typeof shapeEventDecode;
-	readonly fromString: typeof shapeEventFromString;
-	readonly decodeWithContext: typeof shapeEventDecodeWithContext;
-	readonly decodePartialWithContext: typeof shapeEventDecodePartialWithContext;
-	readonly validateField: typeof shapeEventValidateField;
-	readonly validateFields: typeof shapeEventValidateFields;
-	readonly hasShape: typeof shapeEventHasShape;
-	readonly is: typeof shapeEventIs;
-};
+import * as ShapeEvent from "./shape-tests/shape-event/index.js";
+export { ShapeEvent };
 /** @derive(Encode, Decode) */
-export interface ShapeDraft {
+interface ShapeDraft {
 	patch: Partial<ShapeEvent>;
 	header: Pick<ShapeEvent, "id" | "at">;
 	rest: Omit<ShapeEvent, "at">;
@@ -3199,19 +3088,8 @@ export declare function shapeDraftValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function shapeDraftHasShape(obj: unknown): boolean;
 export declare function shapeDraftIs(obj: unknown): obj is ShapeDraft;
-export declare const ShapeDraft: {
-	readonly encode: typeof shapeDraftEncode;
-	readonly encodeWithContext: typeof shapeDraftEncodeWithContext;
-	readonly encodePartialWithContext: typeof shapeDraftEncodePartialWithContext;
-	readonly decode: typeof shapeDraftDecode;
-	readonly fromString: typeof shapeDraftFromString;
-	readonly decodeWithContext: typeof shapeDraftDecodeWithContext;
-	readonly decodePartialWithContext: typeof shapeDraftDecodePartialWithContext;
-	readonly validateField: typeof shapeDraftValidateField;
-	readonly validateFields: typeof shapeDraftValidateFields;
-	readonly hasShape: typeof shapeDraftHasShape;
-	readonly is: typeof shapeDraftIs;
-};
+import * as ShapeDraft from "./shape-tests/shape-draft/index.js";
+export { ShapeDraft };
 
 ## Diagnostics
 
@@ -3219,91 +3097,97 @@ export declare const ShapeDraft: {
 
 ## Mapping
 
-original 0..445 -> expanded 1499..1944
-original 445..620 -> expanded 15058..15233
-original 620..784 -> expanded 19203..19367
-original 784..1318 -> expanded 23299..23833
-original 1318..1478 -> expanded 59386..59546
-original 1478..1479 -> expanded 70830..70831
-original 1479..1591 -> expanded 74891..75003
-original 1591..1715 -> expanded 83843..83967
-original 1715..1852 -> expanded 92126..92263
-original 1852..2088 -> expanded 105737..105973
-original 2088..2089 -> expanded 122109..122110
+original 0..380 -> expanded 1499..1879
+original 387..445 -> expanded 1879..1937
+original 445..620 -> expanded 13471..13646
+original 620..784 -> expanded 17616..17780
+original 784..857 -> expanded 21712..21785
+original 864..1318 -> expanded 21785..22239
+original 1318..1478 -> expanded 56328..56488
+original 1478..1479 -> expanded 67772..67773
+original 1479..1543 -> expanded 71833..71897
+original 1550..1591 -> expanded 71897..71938
+original 1591..1655 -> expanded 79912..79976
+original 1662..1715 -> expanded 79976..80029
+original 1715..1748 -> expanded 87342..87375
+original 1755..1852 -> expanded 87375..87472
+original 1852..1885 -> expanded 99908..99941
+original 1892..2088 -> expanded 99941..100137
+original 2088..2089 -> expanded 115235..115236
 generated 0..1499 <- imports
-generated 1944..2248 <- Debug
-generated 2248..2407 <- Clone
-generated 2407..2731 <- PartialEq
-generated 2731..3182 <- Hash
-generated 3182..3689 <- PartialOrd
-generated 3689..4180 <- Ord
-generated 4180..4290 <- Default
-generated 4290..6781 <- Encode
-generated 6781..13391 <- Decode
-generated 13391..15058 <- __convenience_const
-generated 15233..15538 <- Debug
-generated 15538..15624 <- Clone
-generated 15624..15721 <- PartialEq
-generated 15721..15884 <- Hash
-generated 15884..16096 <- PartialOrd
-generated 16096..16294 <- Ord
-generated 16294..16379 <- Default
-generated 16379..16813 <- Encode
-generated 16813..18179 <- Decode
-generated 18179..19203 <- __convenience_const
-generated 19367..19663 <- Debug
-generated 19663..19746 <- Clone
-generated 19746..19840 <- PartialEq
-generated 19840..20044 <- Hash
-generated 20044..20253 <- PartialOrd
-generated 20253..20448 <- Ord
-generated 20448..20530 <- Default
-generated 20530..20958 <- Encode
-generated 20958..22302 <- Decode
-generated 22302..23299 <- __convenience_const
-generated 23833..24988 <- Debug
-generated 24988..25734 <- Clone
-generated 25734..28369 <- PartialEq
-generated 28369..30486 <- Hash
-generated 30486..30925 <- Default
-generated 30925..36319 <- Encode
-generated 36319..57829 <- Decode
-generated 57829..59386 <- __convenience_const
-generated 59546..59908 <- Debug
-generated 59908..60122 <- Clone
-generated 60122..60693 <- PartialEq
-generated 60693..61119 <- Hash
-generated 61119..61347 <- Default
-generated 61347..63314 <- Encode
-generated 63314..63639 <- Encode
-generated 63639..70830 <- Decode
-generated 70831..70934 <- Debug
-generated 70934..71034 <- Clone
-generated 71034..71143 <- PartialEq
-generated 71143..71246 <- Hash
-generated 71246..71339 <- Default
-generated 71339..72689 <- Encode
-generated 72689..74891 <- Decode
-generated 75003..75135 <- Debug
-generated 75135..75246 <- Clone
-generated 75246..75396 <- PartialEq
-generated 75396..75504 <- Hash
-generated 75504..77665 <- Encode
-generated 77665..82884 <- Decode
-generated 82884..83843 <- __convenience_const
-generated 83967..84096 <- Debug
-generated 84096..84204 <- Clone
-generated 84204..84351 <- PartialEq
-generated 84351..84457 <- Hash
-generated 84457..86199 <- Encode
-generated 86199..91190 <- Decode
-generated 91190..92126 <- __convenience_const
-generated 92263..95255 <- Encode
-generated 95255..104609 <- Decode
-generated 104609..105737 <- __convenience_const
-generated 105973..109414 <- Encode
-generated 109414..120981 <- Decode
-generated 120981..122109 <- __convenience_const
+generated 1937..2241 <- Debug
+generated 2241..2400 <- Clone
+generated 2400..2724 <- PartialEq
+generated 2724..3175 <- Hash
+generated 3175..3682 <- PartialOrd
+generated 3682..4173 <- Ord
+generated 4173..4283 <- Default
+generated 4283..6774 <- Encode
+generated 6774..13384 <- Decode
+generated 13384..13471 <- __module
+generated 13646..13951 <- Debug
+generated 13951..14037 <- Clone
+generated 14037..14134 <- PartialEq
+generated 14134..14297 <- Hash
+generated 14297..14509 <- PartialOrd
+generated 14509..14707 <- Ord
+generated 14707..14792 <- Default
+generated 14792..15226 <- Encode
+generated 15226..16592 <- Decode
+generated 16592..17616 <- __convenience_const
+generated 17780..18076 <- Debug
+generated 18076..18159 <- Clone
+generated 18159..18253 <- PartialEq
+generated 18253..18457 <- Hash
+generated 18457..18666 <- PartialOrd
+generated 18666..18861 <- Ord
+generated 18861..18943 <- Default
+generated 18943..19371 <- Encode
+generated 19371..20715 <- Decode
+generated 20715..21712 <- __convenience_const
+generated 22239..23394 <- Debug
+generated 23394..24140 <- Clone
+generated 24140..26775 <- PartialEq
+generated 26775..28892 <- Hash
+generated 28892..29331 <- Default
+generated 29331..34725 <- Encode
+generated 34725..56235 <- Decode
+generated 56235..56328 <- __module
+generated 56488..56850 <- Debug
+generated 56850..57064 <- Clone
+generated 57064..57635 <- PartialEq
+generated 57635..58061 <- Hash
+generated 58061..58289 <- Default
+generated 58289..60256 <- Encode
+generated 60256..60581 <- Encode
+generated 60581..67772 <- Decode
+generated 67773..67876 <- Debug
+generated 67876..67976 <- Clone
+generated 67976..68085 <- PartialEq
+generated 68085..68188 <- Hash
+generated 68188..68281 <- Default
+generated 68281..69631 <- Encode
+generated 69631..71833 <- Decode
+generated 71938..72070 <- Debug
+generated 72070..72181 <- Clone
+generated 72181..72331 <- PartialEq
+generated 72331..72439 <- Hash
+generated 72439..74600 <- Encode
+generated 74600..79819 <- Decode
+generated 79819..79912 <- __module
+generated 80029..80158 <- Debug
+generated 80158..80266 <- Clone
+generated 80266..80413 <- PartialEq
+generated 80413..80519 <- Hash
+generated 80519..82261 <- Encode
+generated 82261..87252 <- Decode
+generated 87252..87342 <- __module
+generated 87472..90464 <- Encode
+generated 90464..99818 <- Decode
+generated 99818..99908 <- __module
+generated 100137..103578 <- Encode
+generated 103578..115145 <- Decode
+generated 115145..115235 <- __module
 
 ## Metadata
 

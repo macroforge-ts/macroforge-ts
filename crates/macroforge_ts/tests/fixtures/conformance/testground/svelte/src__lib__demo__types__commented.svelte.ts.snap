@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Commented {
+interface Commented {
     
     comment: string;
     replyTo: string | null;
@@ -368,37 +368,32 @@ export function commentedFromFormData(formData: FormData): Exit.Exit<Commented, 
     return toExit(commentedDecode(obj));
 }
 
-export const Commented: {
-  readonly defaultValue: typeof commentedDefaultValue;
-  readonly encode: typeof commentedEncode;
-  readonly encodeWithContext: typeof commentedEncodeWithContext;
-  readonly encodePartialWithContext: typeof commentedEncodePartialWithContext;
-  readonly decode: typeof commentedDecode;
-  readonly fromString: typeof commentedFromString;
-  readonly decodeWithContext: typeof commentedDecodeWithContext;
-  readonly decodePartialWithContext: typeof commentedDecodePartialWithContext;
-  readonly validateField: typeof commentedValidateField;
-  readonly validateFields: typeof commentedValidateFields;
-  readonly hasShape: typeof commentedHasShape;
-  readonly is: typeof commentedIs;
-  readonly createForm: typeof commentedCreateForm;
-  readonly fromFormData: typeof commentedFromFormData;
-} = {
-  defaultValue: commentedDefaultValue,
-  encode: commentedEncode,
-  encodeWithContext: commentedEncodeWithContext,
-  encodePartialWithContext: commentedEncodePartialWithContext,
-  decode: commentedDecode,
-  fromString: commentedFromString,
-  decodeWithContext: commentedDecodeWithContext,
-  decodePartialWithContext: commentedDecodePartialWithContext,
-  validateField: commentedValidateField,
-  validateFields: commentedValidateFields,
-  hasShape: commentedHasShape,
-  is: commentedIs,
-  createForm: commentedCreateForm,
-  fromFormData: commentedFromFormData
-};
+import * as Commented from "./commented.svelte/commented/index.js";
+export { Commented };
+
+## Module commented.svelte/commented/index.ts
+
+export type { Commented as Type } from "../../commented.svelte.js";
+export {
+  commentedDefaultValue as defaultValue,
+  commentedEncode as encode,
+  commentedEncodeWithContext as encodeWithContext,
+  commentedEncodePartialWithContext as encodePartialWithContext,
+  commentedDecode as decode,
+  commentedFromString as fromString,
+  commentedDecodeWithContext as decodeWithContext,
+  commentedDecodePartialWithContext as decodePartialWithContext,
+  commentedValidateField as validateField,
+  commentedValidateFields as validateFields,
+  commentedHasShape as hasShape,
+  commentedIs as is,
+  commentedCreateForm as createForm,
+  commentedFromFormData as fromFormData
+} from "../../commented.svelte.js";
+
+## Module commented.svelte/index.ts
+
+export { Commented } from "../commented.svelte.js";
 
 ## DTS
 
@@ -407,7 +402,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Commented {
+interface Commented {
 	comment: string;
 	replyTo: string | null;
 }
@@ -491,22 +486,8 @@ export declare function commentedFromFormData(formData: FormData): Exit.Exit<Com
 	field: string;
 	message: string;
 }>>;
-export declare const Commented: {
-	readonly defaultValue: typeof commentedDefaultValue;
-	readonly encode: typeof commentedEncode;
-	readonly encodeWithContext: typeof commentedEncodeWithContext;
-	readonly encodePartialWithContext: typeof commentedEncodePartialWithContext;
-	readonly decode: typeof commentedDecode;
-	readonly fromString: typeof commentedFromString;
-	readonly decodeWithContext: typeof commentedDecodeWithContext;
-	readonly decodePartialWithContext: typeof commentedDecodePartialWithContext;
-	readonly validateField: typeof commentedValidateField;
-	readonly validateFields: typeof commentedValidateFields;
-	readonly hasShape: typeof commentedHasShape;
-	readonly is: typeof commentedIs;
-	readonly createForm: typeof commentedCreateForm;
-	readonly fromFormData: typeof commentedFromFormData;
-};
+import * as Commented from "./commented.svelte/commented/index.js";
+export { Commented };
 
 ## Diagnostics
 
@@ -515,15 +496,16 @@ export declare const Commented: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..141 -> expanded 904..938
-original 182..233 -> expanded 938..989
-original 233..234 -> expanded 17101..17102
+original 107..108 -> expanded 904..905
+original 115..141 -> expanded 905..931
+original 182..233 -> expanded 931..982
+original 233..234 -> expanded 15806..15807
 generated 0..846 <- imports
-generated 989..1109 <- Default
-generated 1109..3628 <- Encode
-generated 3628..11257 <- Decode
-generated 11257..15722 <- Gigaform
-generated 15722..17101 <- __convenience_const
+generated 982..1102 <- Default
+generated 1102..3621 <- Encode
+generated 3621..11250 <- Decode
+generated 11250..15715 <- Gigaform
+generated 15715..15806 <- __module
 
 ## Metadata
 

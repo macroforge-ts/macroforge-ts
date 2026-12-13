@@ -55,7 +55,7 @@ import type { TaxRate } from './tax-rate.svelte';
 import type { User } from './user.svelte';
 
 
-export type Target =
+type Target =
     | /** @default */ Account
     | User
     | Employee
@@ -831,29 +831,28 @@ export function targetFromFormData(formData: FormData): Exit.Exit<Target, Array<
     return toExit(targetDecode(obj));
 }
 
-export const Target: {
-  readonly defaultValue: typeof targetDefaultValue;
-  readonly encode: typeof targetEncode;
-  readonly encodeWithContext: typeof targetEncodeWithContext;
-  readonly decode: typeof targetDecode;
-  readonly fromString: typeof targetFromString;
-  readonly decodeWithContext: typeof targetDecodeWithContext;
-  readonly hasShape: typeof targetHasShape;
-  readonly is: typeof targetIs;
-  readonly createForm: typeof targetCreateForm;
-  readonly fromFormData: typeof targetFromFormData;
-} = {
-  defaultValue: targetDefaultValue,
-  encode: targetEncode,
-  encodeWithContext: targetEncodeWithContext,
-  decode: targetDecode,
-  fromString: targetFromString,
-  decodeWithContext: targetDecodeWithContext,
-  hasShape: targetHasShape,
-  is: targetIs,
-  createForm: targetCreateForm,
-  fromFormData: targetFromFormData
-};
+import * as Target from "./target.svelte/target/index.js";
+export { Target };
+
+## Module target.svelte/target/index.ts
+
+export type { Target as Type } from "../../target.svelte.js";
+export {
+  targetDefaultValue as defaultValue,
+  targetEncode as encode,
+  targetEncodeWithContext as encodeWithContext,
+  targetDecode as decode,
+  targetFromString as fromString,
+  targetDecodeWithContext as decodeWithContext,
+  targetHasShape as hasShape,
+  targetIs as is,
+  targetCreateForm as createForm,
+  targetFromFormData as fromFormData
+} from "../../target.svelte.js";
+
+## Module target.svelte/index.ts
+
+export { Target } from "../target.svelte.js";
 
 ## DTS
 
@@ -878,7 +877,7 @@ import type { Service } from "./service.svelte";
 import type { Site } from "./site.svelte";
 import type { TaxRate } from "./tax-rate.svelte";
 import type { User } from "./user.svelte";
-export type Target = Account | User | Employee | Appointment | Lead | TaxRate | Site | Route | Company | Product | Service | Order | Payment | Package | Promotion | Represents | Ordered;
+type Target = Account | User | Employee | Appointment | Lead | TaxRate | Site | Route | Company | Product | Service | Order | Payment | Package | Promotion | Represents | Ordered;
 export declare function targetDefaultValue(): Target;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function targetEncode(value: Target, keepMetadata?: boolean): string;
@@ -1145,18 +1144,8 @@ export declare function targetFromFormData(formData: FormData): Exit.Exit<Target
 	field: string;
 	message: string;
 }>>;
-export declare const Target: {
-	readonly defaultValue: typeof targetDefaultValue;
-	readonly encode: typeof targetEncode;
-	readonly encodeWithContext: typeof targetEncodeWithContext;
-	readonly decode: typeof targetDecode;
-	readonly fromString: typeof targetFromString;
-	readonly decodeWithContext: typeof targetDecodeWithContext;
-	readonly hasShape: typeof targetHasShape;
-	readonly is: typeof targetIs;
-	readonly createForm: typeof targetCreateForm;
-	readonly fromFormData: typeof targetFromFormData;
-};
+import * as Target from "./target.svelte/target/index.js";
+export { Target };
 
 ## Diagnostics
 
@@ -1165,14 +1154,15 @@ export declare const Target: {
 ## Mapping
 
 original 0..887 -> expanded 2822..3709
-original 936..1209 -> expanded 3709..3982
-original 1209..1210 -> expanded 45629..45630
+original 936..937 -> expanded 3709..3710
+original 944..1209 -> expanded 3710..3975
+original 1209..1210 -> expanded 44869..44870
 generated 0..2822 <- imports
-generated 3982..4066 <- Default
-generated 4066..16917 <- Encode
-generated 16917..31167 <- Decode
-generated 31167..44797 <- Gigaform
-generated 44797..45629 <- __convenience_const
+generated 3975..4059 <- Default
+generated 4059..16910 <- Encode
+generated 16910..31160 <- Decode
+generated 31160..44790 <- Gigaform
+generated 44790..44869 <- __module
 
 ## Metadata
 

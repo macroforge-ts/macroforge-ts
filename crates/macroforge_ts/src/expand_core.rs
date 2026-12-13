@@ -361,6 +361,7 @@ fn expansion_result(
     Ok(ExpandResult {
         metadata,
         code: expansion.code,
+        generated_modules: expansion.generated_modules,
         types: expansion.type_output,
         diagnostics,
         source_mapping,

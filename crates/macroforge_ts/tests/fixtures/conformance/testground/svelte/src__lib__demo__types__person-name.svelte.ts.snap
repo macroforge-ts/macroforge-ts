@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface PersonName {
+interface PersonName {
     
     
     firstName: string;
@@ -386,37 +386,32 @@ export function personNameFromFormData(formData: FormData): Exit.Exit<PersonName
     return toExit(personNameDecode(obj));
 }
 
-export const PersonName: {
-  readonly defaultValue: typeof personNameDefaultValue;
-  readonly encode: typeof personNameEncode;
-  readonly encodeWithContext: typeof personNameEncodeWithContext;
-  readonly encodePartialWithContext: typeof personNameEncodePartialWithContext;
-  readonly decode: typeof personNameDecode;
-  readonly fromString: typeof personNameFromString;
-  readonly decodeWithContext: typeof personNameDecodeWithContext;
-  readonly decodePartialWithContext: typeof personNameDecodePartialWithContext;
-  readonly validateField: typeof personNameValidateField;
-  readonly validateFields: typeof personNameValidateFields;
-  readonly hasShape: typeof personNameHasShape;
-  readonly is: typeof personNameIs;
-  readonly createForm: typeof personNameCreateForm;
-  readonly fromFormData: typeof personNameFromFormData;
-} = {
-  defaultValue: personNameDefaultValue,
-  encode: personNameEncode,
-  encodeWithContext: personNameEncodeWithContext,
-  encodePartialWithContext: personNameEncodePartialWithContext,
-  decode: personNameDecode,
-  fromString: personNameFromString,
-  decodeWithContext: personNameDecodeWithContext,
-  decodePartialWithContext: personNameDecodePartialWithContext,
-  validateField: personNameValidateField,
-  validateFields: personNameValidateFields,
-  hasShape: personNameHasShape,
-  is: personNameIs,
-  createForm: personNameCreateForm,
-  fromFormData: personNameFromFormData
-};
+import * as PersonName from "./person-name.svelte/person-name/index.js";
+export { PersonName };
+
+## Module person-name.svelte/person-name/index.ts
+
+export type { PersonName as Type } from "../../person-name.svelte.js";
+export {
+  personNameDefaultValue as defaultValue,
+  personNameEncode as encode,
+  personNameEncodeWithContext as encodeWithContext,
+  personNameEncodePartialWithContext as encodePartialWithContext,
+  personNameDecode as decode,
+  personNameFromString as fromString,
+  personNameDecodeWithContext as decodeWithContext,
+  personNameDecodePartialWithContext as decodePartialWithContext,
+  personNameValidateField as validateField,
+  personNameValidateFields as validateFields,
+  personNameHasShape as hasShape,
+  personNameIs as is,
+  personNameCreateForm as createForm,
+  personNameFromFormData as fromFormData
+} from "../../person-name.svelte.js";
+
+## Module person-name.svelte/index.ts
+
+export { PersonName } from "../person-name.svelte.js";
 
 ## DTS
 
@@ -425,7 +420,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface PersonName {
+interface PersonName {
 	firstName: string;
 	lastName: string;
 }
@@ -509,22 +504,8 @@ export declare function personNameFromFormData(formData: FormData): Exit.Exit<Pe
 	field: string;
 	message: string;
 }>>;
-export declare const PersonName: {
-	readonly defaultValue: typeof personNameDefaultValue;
-	readonly encode: typeof personNameEncode;
-	readonly encodeWithContext: typeof personNameEncodeWithContext;
-	readonly encodePartialWithContext: typeof personNameEncodePartialWithContext;
-	readonly decode: typeof personNameDecode;
-	readonly fromString: typeof personNameFromString;
-	readonly decodeWithContext: typeof personNameDecodeWithContext;
-	readonly decodePartialWithContext: typeof personNameDecodePartialWithContext;
-	readonly validateField: typeof personNameValidateField;
-	readonly validateFields: typeof personNameValidateFields;
-	readonly hasShape: typeof personNameHasShape;
-	readonly is: typeof personNameIs;
-	readonly createForm: typeof personNameCreateForm;
-	readonly fromFormData: typeof personNameFromFormData;
-};
+import * as PersonName from "./person-name.svelte/person-name/index.js";
+export { PersonName };
 
 ## Diagnostics
 
@@ -533,18 +514,19 @@ export declare const PersonName: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..142 -> expanded 904..939
-original 189..194 -> expanded 939..944
-original 235..263 -> expanded 944..972
-original 309..314 -> expanded 972..977
-original 355..379 -> expanded 977..1001
-original 379..380 -> expanded 18401..18402
+original 107..108 -> expanded 904..905
+original 115..142 -> expanded 905..932
+original 189..194 -> expanded 932..937
+original 235..263 -> expanded 937..965
+original 309..314 -> expanded 965..970
+original 355..379 -> expanded 970..994
+original 379..380 -> expanded 17083..17084
 generated 0..846 <- imports
-generated 1001..1124 <- Default
-generated 1124..3670 <- Encode
-generated 3670..12451 <- Decode
-generated 12451..16993 <- Gigaform
-generated 16993..18401 <- __convenience_const
+generated 994..1117 <- Default
+generated 1117..3663 <- Encode
+generated 3663..12444 <- Decode
+generated 12444..16986 <- Gigaform
+generated 16986..17083 <- __module
 
 ## Metadata
 

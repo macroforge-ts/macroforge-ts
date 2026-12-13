@@ -44,17 +44,15 @@ import {
     sumTriple
 } from './declarative-complex.ts';
 
-// The `status*`, `priority*`, `color*`, `point*` and `userProfile*` helpers
-// are emitted by the derives, so they exist only in the expanded module.
+// Exercise a direct import before the parent and use both in the browser.
+import { equals } from './enum-type-examples/point/index.js';
 import {
     Color,
     colorEquals,
     colorToString,
-    type Point,
-    pointClone,
+    Point,
     pointDecode,
     pointEncode,
-    pointEquals,
     pointHashCode,
     pointToString,
     Priority,
@@ -171,9 +169,9 @@ function collectTypeAliasDerives(): TypeAliasDeriveResults {
 
     return {
         pointDebug: probe('pointToString', () => pointToString(origin)),
-        pointClone: probe('pointClone', () => pointClone(origin)),
-        pointEquals: probe('pointEquals', () => pointEquals(origin, sameAsOrigin)),
-        pointEqualsNe: probe('pointEquals', () => pointEquals(origin, elsewhere)),
+        pointClone: probe('Point.clone', () => Point.clone(origin)),
+        pointEquals: probe('equals', () => equals(origin, sameAsOrigin)),
+        pointEqualsNe: probe('equals', () => equals(origin, elsewhere)),
         pointHash: probe('pointHashCode', () => pointHashCode(origin)),
         pointEncode: probe('pointEncode', () => pointEncode(origin)),
         pointDecode: probe('pointDecode', () => pointDecode({ x: 5, y: 10 })),

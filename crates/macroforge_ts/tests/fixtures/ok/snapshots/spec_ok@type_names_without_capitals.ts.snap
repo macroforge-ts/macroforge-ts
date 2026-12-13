@@ -45,7 +45,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A type is coded through its functions whatever letter its name starts with. */
 
-export interface lower {
+interface lower {
     id: string;
 }
 
@@ -247,44 +247,11 @@ export function lowerIs(obj: unknown): obj is lower {
     return lowerHasShape(obj) && lowerDecode(obj).success;
 }
 
-export const lower: {
-  readonly toString: typeof lowerToString;
-  readonly clone: typeof lowerClone;
-  readonly equals: typeof lowerEquals;
-  readonly hashCode: typeof lowerHashCode;
-  readonly defaultValue: typeof lowerDefaultValue;
-  readonly encode: typeof lowerEncode;
-  readonly encodeWithContext: typeof lowerEncodeWithContext;
-  readonly encodePartialWithContext: typeof lowerEncodePartialWithContext;
-  readonly decode: typeof lowerDecode;
-  readonly fromString: typeof lowerFromString;
-  readonly decodeWithContext: typeof lowerDecodeWithContext;
-  readonly decodePartialWithContext: typeof lowerDecodePartialWithContext;
-  readonly validateField: typeof lowerValidateField;
-  readonly validateFields: typeof lowerValidateFields;
-  readonly hasShape: typeof lowerHasShape;
-  readonly is: typeof lowerIs;
-} = {
-  toString: lowerToString,
-  clone: lowerClone,
-  equals: lowerEquals,
-  hashCode: lowerHashCode,
-  defaultValue: lowerDefaultValue,
-  encode: lowerEncode,
-  encodeWithContext: lowerEncodeWithContext,
-  encodePartialWithContext: lowerEncodePartialWithContext,
-  decode: lowerDecode,
-  fromString: lowerFromString,
-  decodeWithContext: lowerDecodeWithContext,
-  decodePartialWithContext: lowerDecodePartialWithContext,
-  validateField: lowerValidateField,
-  validateFields: lowerValidateFields,
-  hasShape: lowerHasShape,
-  is: lowerIs
-};
+import * as lower from "./type_names_without_capitals/lower/index.js";
+export { lower };
 
 
-export interface point2D {
+interface point2D {
     x: number;
     y: number;
 }
@@ -526,44 +493,11 @@ export function point2DIs(obj: unknown): obj is point2D {
     return point2DHasShape(obj) && point2DDecode(obj).success;
 }
 
-export const point2D: {
-  readonly toString: typeof point2DToString;
-  readonly clone: typeof point2DClone;
-  readonly equals: typeof point2DEquals;
-  readonly hashCode: typeof point2DHashCode;
-  readonly defaultValue: typeof point2DDefaultValue;
-  readonly encode: typeof point2DEncode;
-  readonly encodeWithContext: typeof point2DEncodeWithContext;
-  readonly encodePartialWithContext: typeof point2DEncodePartialWithContext;
-  readonly decode: typeof point2DDecode;
-  readonly fromString: typeof point2DFromString;
-  readonly decodeWithContext: typeof point2DDecodeWithContext;
-  readonly decodePartialWithContext: typeof point2DDecodePartialWithContext;
-  readonly validateField: typeof point2DValidateField;
-  readonly validateFields: typeof point2DValidateFields;
-  readonly hasShape: typeof point2DHasShape;
-  readonly is: typeof point2DIs;
-} = {
-  toString: point2DToString,
-  clone: point2DClone,
-  equals: point2DEquals,
-  hashCode: point2DHashCode,
-  defaultValue: point2DDefaultValue,
-  encode: point2DEncode,
-  encodeWithContext: point2DEncodeWithContext,
-  encodePartialWithContext: point2DEncodePartialWithContext,
-  decode: point2DDecode,
-  fromString: point2DFromString,
-  decodeWithContext: point2DDecodeWithContext,
-  decodePartialWithContext: point2DDecodePartialWithContext,
-  validateField: point2DValidateField,
-  validateFields: point2DValidateFields,
-  hasShape: point2DHasShape,
-  is: point2DIs
-};
+import * as point2D from "./type_names_without_capitals/point-2-d/index.js";
+export { point2D };
 
 
-export interface my_type {
+interface my_type {
     at: Date;
 }
 
@@ -768,44 +702,11 @@ export function myTypeIs(obj: unknown): obj is my_type {
     return myTypeHasShape(obj) && myTypeDecode(obj).success;
 }
 
-export const my_type: {
-  readonly toString: typeof myTypeToString;
-  readonly clone: typeof myTypeClone;
-  readonly equals: typeof myTypeEquals;
-  readonly hashCode: typeof myTypeHashCode;
-  readonly defaultValue: typeof myTypeDefaultValue;
-  readonly encode: typeof myTypeEncode;
-  readonly encodeWithContext: typeof myTypeEncodeWithContext;
-  readonly encodePartialWithContext: typeof myTypeEncodePartialWithContext;
-  readonly decode: typeof myTypeDecode;
-  readonly fromString: typeof myTypeFromString;
-  readonly decodeWithContext: typeof myTypeDecodeWithContext;
-  readonly decodePartialWithContext: typeof myTypeDecodePartialWithContext;
-  readonly validateField: typeof myTypeValidateField;
-  readonly validateFields: typeof myTypeValidateFields;
-  readonly hasShape: typeof myTypeHasShape;
-  readonly is: typeof myTypeIs;
-} = {
-  toString: myTypeToString,
-  clone: myTypeClone,
-  equals: myTypeEquals,
-  hashCode: myTypeHashCode,
-  defaultValue: myTypeDefaultValue,
-  encode: myTypeEncode,
-  encodeWithContext: myTypeEncodeWithContext,
-  encodePartialWithContext: myTypeEncodePartialWithContext,
-  decode: myTypeDecode,
-  fromString: myTypeFromString,
-  decodeWithContext: myTypeDecodeWithContext,
-  decodePartialWithContext: myTypeDecodePartialWithContext,
-  validateField: myTypeValidateField,
-  validateFields: myTypeValidateFields,
-  hasShape: myTypeHasShape,
-  is: myTypeIs
-};
+import * as my_type from "./type_names_without_capitals/my-type/index.js";
+export { my_type };
 
 
-export interface Holder {
+interface Holder {
     held: lower;
     all: lower[];
     maybe: my_type | null;
@@ -1322,48 +1223,107 @@ export function holderIs(obj: unknown): obj is Holder {
     return holderHasShape(obj) && holderDecode(obj).success;
 }
 
-export const Holder: {
-  readonly toString: typeof holderToString;
-  readonly clone: typeof holderClone;
-  readonly equals: typeof holderEquals;
-  readonly hashCode: typeof holderHashCode;
-  readonly defaultValue: typeof holderDefaultValue;
-  readonly encode: typeof holderEncode;
-  readonly encodeWithContext: typeof holderEncodeWithContext;
-  readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-  readonly decode: typeof holderDecode;
-  readonly fromString: typeof holderFromString;
-  readonly decodeWithContext: typeof holderDecodeWithContext;
-  readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-  readonly validateField: typeof holderValidateField;
-  readonly validateFields: typeof holderValidateFields;
-  readonly hasShape: typeof holderHasShape;
-  readonly is: typeof holderIs;
-} = {
-  toString: holderToString,
-  clone: holderClone,
-  equals: holderEquals,
-  hashCode: holderHashCode,
-  defaultValue: holderDefaultValue,
-  encode: holderEncode,
-  encodeWithContext: holderEncodeWithContext,
-  encodePartialWithContext: holderEncodePartialWithContext,
-  decode: holderDecode,
-  fromString: holderFromString,
-  decodeWithContext: holderDecodeWithContext,
-  decodePartialWithContext: holderDecodePartialWithContext,
-  validateField: holderValidateField,
-  validateFields: holderValidateFields,
-  hasShape: holderHasShape,
-  is: holderIs
-};
+import * as Holder from "./type_names_without_capitals/holder/index.js";
+export { Holder };
+
+## Module type_names_without_capitals/lower/index.ts
+
+export type { lower as Type } from "../../type_names_without_capitals.js";
+export {
+  lowerToString as toString,
+  lowerClone as clone,
+  lowerEquals as equals,
+  lowerHashCode as hashCode,
+  lowerDefaultValue as defaultValue,
+  lowerEncode as encode,
+  lowerEncodeWithContext as encodeWithContext,
+  lowerEncodePartialWithContext as encodePartialWithContext,
+  lowerDecode as decode,
+  lowerFromString as fromString,
+  lowerDecodeWithContext as decodeWithContext,
+  lowerDecodePartialWithContext as decodePartialWithContext,
+  lowerValidateField as validateField,
+  lowerValidateFields as validateFields,
+  lowerHasShape as hasShape,
+  lowerIs as is
+} from "../../type_names_without_capitals.js";
+
+## Module type_names_without_capitals/point-2-d/index.ts
+
+export type { point2D as Type } from "../../type_names_without_capitals.js";
+export {
+  point2DToString as toString,
+  point2DClone as clone,
+  point2DEquals as equals,
+  point2DHashCode as hashCode,
+  point2DDefaultValue as defaultValue,
+  point2DEncode as encode,
+  point2DEncodeWithContext as encodeWithContext,
+  point2DEncodePartialWithContext as encodePartialWithContext,
+  point2DDecode as decode,
+  point2DFromString as fromString,
+  point2DDecodeWithContext as decodeWithContext,
+  point2DDecodePartialWithContext as decodePartialWithContext,
+  point2DValidateField as validateField,
+  point2DValidateFields as validateFields,
+  point2DHasShape as hasShape,
+  point2DIs as is
+} from "../../type_names_without_capitals.js";
+
+## Module type_names_without_capitals/my-type/index.ts
+
+export type { my_type as Type } from "../../type_names_without_capitals.js";
+export {
+  myTypeToString as toString,
+  myTypeClone as clone,
+  myTypeEquals as equals,
+  myTypeHashCode as hashCode,
+  myTypeDefaultValue as defaultValue,
+  myTypeEncode as encode,
+  myTypeEncodeWithContext as encodeWithContext,
+  myTypeEncodePartialWithContext as encodePartialWithContext,
+  myTypeDecode as decode,
+  myTypeFromString as fromString,
+  myTypeDecodeWithContext as decodeWithContext,
+  myTypeDecodePartialWithContext as decodePartialWithContext,
+  myTypeValidateField as validateField,
+  myTypeValidateFields as validateFields,
+  myTypeHasShape as hasShape,
+  myTypeIs as is
+} from "../../type_names_without_capitals.js";
+
+## Module type_names_without_capitals/holder/index.ts
+
+export type { Holder as Type } from "../../type_names_without_capitals.js";
+export {
+  holderToString as toString,
+  holderClone as clone,
+  holderEquals as equals,
+  holderHashCode as hashCode,
+  holderDefaultValue as defaultValue,
+  holderEncode as encode,
+  holderEncodeWithContext as encodeWithContext,
+  holderEncodePartialWithContext as encodePartialWithContext,
+  holderDecode as decode,
+  holderFromString as fromString,
+  holderDecodeWithContext as decodeWithContext,
+  holderDecodePartialWithContext as decodePartialWithContext,
+  holderValidateField as validateField,
+  holderValidateFields as validateFields,
+  holderHasShape as hasShape,
+  holderIs as is
+} from "../../type_names_without_capitals.js";
+
+## Module type_names_without_capitals/index.ts
+
+export { lower, point2D, my_type, Holder } from "../type_names_without_capitals.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A type is coded through its functions whatever letter its name starts with. */
-export interface lower {
+interface lower {
 	id: string;
 }
 export declare function lowerToString(value: lower): string;
@@ -1415,25 +1375,9 @@ export declare function lowerValidateFields(partial: { readonly [K in keyof lowe
 }>;
 export declare function lowerHasShape(obj: unknown): boolean;
 export declare function lowerIs(obj: unknown): obj is lower;
-export declare const lower: {
-	readonly toString: typeof lowerToString;
-	readonly clone: typeof lowerClone;
-	readonly equals: typeof lowerEquals;
-	readonly hashCode: typeof lowerHashCode;
-	readonly defaultValue: typeof lowerDefaultValue;
-	readonly encode: typeof lowerEncode;
-	readonly encodeWithContext: typeof lowerEncodeWithContext;
-	readonly encodePartialWithContext: typeof lowerEncodePartialWithContext;
-	readonly decode: typeof lowerDecode;
-	readonly fromString: typeof lowerFromString;
-	readonly decodeWithContext: typeof lowerDecodeWithContext;
-	readonly decodePartialWithContext: typeof lowerDecodePartialWithContext;
-	readonly validateField: typeof lowerValidateField;
-	readonly validateFields: typeof lowerValidateFields;
-	readonly hasShape: typeof lowerHasShape;
-	readonly is: typeof lowerIs;
-};
-export interface point2D {
+import * as lower from "./type_names_without_capitals/lower/index.js";
+export { lower };
+interface point2D {
 	x: number;
 	y: number;
 }
@@ -1486,25 +1430,9 @@ export declare function point2DValidateFields(partial: { readonly [K in keyof po
 }>;
 export declare function point2DHasShape(obj: unknown): boolean;
 export declare function point2DIs(obj: unknown): obj is point2D;
-export declare const point2D: {
-	readonly toString: typeof point2DToString;
-	readonly clone: typeof point2DClone;
-	readonly equals: typeof point2DEquals;
-	readonly hashCode: typeof point2DHashCode;
-	readonly defaultValue: typeof point2DDefaultValue;
-	readonly encode: typeof point2DEncode;
-	readonly encodeWithContext: typeof point2DEncodeWithContext;
-	readonly encodePartialWithContext: typeof point2DEncodePartialWithContext;
-	readonly decode: typeof point2DDecode;
-	readonly fromString: typeof point2DFromString;
-	readonly decodeWithContext: typeof point2DDecodeWithContext;
-	readonly decodePartialWithContext: typeof point2DDecodePartialWithContext;
-	readonly validateField: typeof point2DValidateField;
-	readonly validateFields: typeof point2DValidateFields;
-	readonly hasShape: typeof point2DHasShape;
-	readonly is: typeof point2DIs;
-};
-export interface my_type {
+import * as point2D from "./type_names_without_capitals/point-2-d/index.js";
+export { point2D };
+interface my_type {
 	at: Date;
 }
 export declare function myTypeToString(value: my_type): string;
@@ -1556,25 +1484,9 @@ export declare function myTypeValidateFields(partial: { readonly [K in keyof my_
 }>;
 export declare function myTypeHasShape(obj: unknown): boolean;
 export declare function myTypeIs(obj: unknown): obj is my_type;
-export declare const my_type: {
-	readonly toString: typeof myTypeToString;
-	readonly clone: typeof myTypeClone;
-	readonly equals: typeof myTypeEquals;
-	readonly hashCode: typeof myTypeHashCode;
-	readonly defaultValue: typeof myTypeDefaultValue;
-	readonly encode: typeof myTypeEncode;
-	readonly encodeWithContext: typeof myTypeEncodeWithContext;
-	readonly encodePartialWithContext: typeof myTypeEncodePartialWithContext;
-	readonly decode: typeof myTypeDecode;
-	readonly fromString: typeof myTypeFromString;
-	readonly decodeWithContext: typeof myTypeDecodeWithContext;
-	readonly decodePartialWithContext: typeof myTypeDecodePartialWithContext;
-	readonly validateField: typeof myTypeValidateField;
-	readonly validateFields: typeof myTypeValidateFields;
-	readonly hasShape: typeof myTypeHasShape;
-	readonly is: typeof myTypeIs;
-};
-export interface Holder {
+import * as my_type from "./type_names_without_capitals/my-type/index.js";
+export { my_type };
+interface Holder {
 	held: lower;
 	all: lower[];
 	maybe: my_type | null;
@@ -1633,24 +1545,8 @@ export declare function holderValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function holderHasShape(obj: unknown): boolean;
 export declare function holderIs(obj: unknown): obj is Holder;
-export declare const Holder: {
-	readonly toString: typeof holderToString;
-	readonly clone: typeof holderClone;
-	readonly equals: typeof holderEquals;
-	readonly hashCode: typeof holderHashCode;
-	readonly defaultValue: typeof holderDefaultValue;
-	readonly encode: typeof holderEncode;
-	readonly encodeWithContext: typeof holderEncodeWithContext;
-	readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-	readonly decode: typeof holderDecode;
-	readonly fromString: typeof holderFromString;
-	readonly decodeWithContext: typeof holderDecodeWithContext;
-	readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-	readonly validateField: typeof holderValidateField;
-	readonly validateFields: typeof holderValidateFields;
-	readonly hasShape: typeof holderHasShape;
-	readonly is: typeof holderIs;
-};
+import * as Holder from "./type_names_without_capitals/holder/index.js";
+export { Holder };
 
 ## Diagnostics
 
@@ -1659,47 +1555,51 @@ export declare const Holder: {
 ## Mapping
 
 original 0..83 -> expanded 1165..1248
-original 153..196 -> expanded 1248..1291
-original 196..198 -> expanded 11292..11294
-original 268..327 -> expanded 11294..11353
-original 327..329 -> expanded 23040..23042
-original 399..442 -> expanded 23042..23085
-original 442..444 -> expanded 33512..33514
-original 514..748 -> expanded 33514..33748
-original 748..749 -> expanded 59086..59087
+original 153..154 -> expanded 1248..1249
+original 161..196 -> expanded 1249..1284
+original 196..198 -> expanded 10016..10018
+original 268..269 -> expanded 10018..10019
+original 276..327 -> expanded 10019..10070
+original 327..329 -> expanded 20430..20432
+original 399..400 -> expanded 20432..20433
+original 407..442 -> expanded 20433..20468
+original 442..444 -> expanded 29598..29600
+original 514..515 -> expanded 29600..29601
+original 522..748 -> expanded 29601..29827
+original 748..749 -> expanded 53866..53867
 generated 0..1165 <- imports
-generated 1291..1534 <- Debug
-generated 1534..1655 <- Clone
-generated 1655..1827 <- PartialEq
-generated 1827..2097 <- Hash
-generated 2097..2181 <- Default
-generated 2181..4257 <- Encode
-generated 4257..9933 <- Decode
-generated 9933..11292 <- __convenience_const
-generated 11353..11641 <- Debug
-generated 11641..11782 <- Clone
-generated 11782..12104 <- PartialEq
-generated 12104..12583 <- Hash
-generated 12583..12683 <- Default
-generated 12683..15124 <- Encode
-generated 15124..21615 <- Decode
-generated 21615..23040 <- __convenience_const
-generated 23085..23333 <- Debug
-generated 23333..23481 <- Clone
-generated 23481..23752 <- PartialEq
-generated 23752..23963 <- Hash
-generated 23963..24058 <- Default
-generated 24058..26171 <- Encode
-generated 26171..32119 <- Decode
-generated 32119..33512 <- __convenience_const
-generated 33748..34445 <- Debug
-generated 34445..35084 <- Clone
-generated 35084..36196 <- PartialEq
-generated 36196..37115 <- Hash
-generated 37115..37386 <- Default
-generated 37386..41724 <- Encode
-generated 41724..57694 <- Decode
-generated 57694..59086 <- __convenience_const
+generated 1284..1527 <- Debug
+generated 1527..1648 <- Clone
+generated 1648..1820 <- PartialEq
+generated 1820..2090 <- Hash
+generated 2090..2174 <- Default
+generated 2174..4250 <- Encode
+generated 4250..9926 <- Decode
+generated 9926..10016 <- __module
+generated 10070..10358 <- Debug
+generated 10358..10499 <- Clone
+generated 10499..10821 <- PartialEq
+generated 10821..11300 <- Hash
+generated 11300..11400 <- Default
+generated 11400..13841 <- Encode
+generated 13841..20332 <- Decode
+generated 20332..20430 <- __module
+generated 20468..20716 <- Debug
+generated 20716..20864 <- Clone
+generated 20864..21135 <- PartialEq
+generated 21135..21346 <- Hash
+generated 21346..21441 <- Default
+generated 21441..23554 <- Encode
+generated 23554..29502 <- Decode
+generated 29502..29598 <- __module
+generated 29827..30524 <- Debug
+generated 30524..31163 <- Clone
+generated 31163..32275 <- PartialEq
+generated 32275..33194 <- Hash
+generated 33194..33465 <- Default
+generated 33465..37803 <- Encode
+generated 37803..53773 <- Decode
+generated 53773..53866 <- __module
 
 ## Metadata
 

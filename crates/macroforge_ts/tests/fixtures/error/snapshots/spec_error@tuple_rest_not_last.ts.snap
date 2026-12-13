@@ -43,7 +43,7 @@ export type Leading = [...first: string[], last: number];
 
 /** A rest that ends its tuple is read. */
 
-export interface Fine {
+interface Fine {
     tail: [string, ...number[]];
     nested: [[string, ...number[]], boolean];
 }
@@ -306,39 +306,33 @@ export function fineIs(obj: unknown): obj is Fine {
     return fineHasShape(obj) && fineDecode(obj).success;
 }
 
-export const Fine: {
-  readonly toString: typeof fineToString;
-  readonly clone: typeof fineClone;
-  readonly equals: typeof fineEquals;
-  readonly defaultValue: typeof fineDefaultValue;
-  readonly encode: typeof fineEncode;
-  readonly encodeWithContext: typeof fineEncodeWithContext;
-  readonly encodePartialWithContext: typeof fineEncodePartialWithContext;
-  readonly decode: typeof fineDecode;
-  readonly fromString: typeof fineFromString;
-  readonly decodeWithContext: typeof fineDecodeWithContext;
-  readonly decodePartialWithContext: typeof fineDecodePartialWithContext;
-  readonly validateField: typeof fineValidateField;
-  readonly validateFields: typeof fineValidateFields;
-  readonly hasShape: typeof fineHasShape;
-  readonly is: typeof fineIs;
-} = {
-  toString: fineToString,
-  clone: fineClone,
-  equals: fineEquals,
-  defaultValue: fineDefaultValue,
-  encode: fineEncode,
-  encodeWithContext: fineEncodeWithContext,
-  encodePartialWithContext: fineEncodePartialWithContext,
-  decode: fineDecode,
-  fromString: fineFromString,
-  decodeWithContext: fineDecodeWithContext,
-  decodePartialWithContext: fineDecodePartialWithContext,
-  validateField: fineValidateField,
-  validateFields: fineValidateFields,
-  hasShape: fineHasShape,
-  is: fineIs
-};
+import * as Fine from "./tuple_rest_not_last/fine/index.js";
+export { Fine };
+
+## Module tuple_rest_not_last/fine/index.ts
+
+export type { Fine as Type } from "../../tuple_rest_not_last.js";
+export {
+  fineToString as toString,
+  fineClone as clone,
+  fineEquals as equals,
+  fineDefaultValue as defaultValue,
+  fineEncode as encode,
+  fineEncodeWithContext as encodeWithContext,
+  fineEncodePartialWithContext as encodePartialWithContext,
+  fineDecode as decode,
+  fineFromString as fromString,
+  fineDecodeWithContext as decodeWithContext,
+  fineDecodePartialWithContext as decodePartialWithContext,
+  fineValidateField as validateField,
+  fineValidateFields as validateFields,
+  fineHasShape as hasShape,
+  fineIs as is
+} from "../../tuple_rest_not_last.js";
+
+## Module tuple_rest_not_last/index.ts
+
+export { Fine } from "../tuple_rest_not_last.js";
 
 ## DTS
 
@@ -353,7 +347,7 @@ export interface Row {
 /** @derive(Default, Decode) */
 export type Leading = [...first: string[], last: number];
 /** A rest that ends its tuple is read. */
-export interface Fine {
+interface Fine {
 	tail: [string, ...number[]];
 	nested: [[string, ...number[]], boolean];
 }
@@ -405,23 +399,8 @@ export declare function fineValidateFields(partial: { readonly [K in keyof Fine]
 }>;
 export declare function fineHasShape(obj: unknown): boolean;
 export declare function fineIs(obj: unknown): obj is Fine;
-export declare const Fine: {
-	readonly toString: typeof fineToString;
-	readonly clone: typeof fineClone;
-	readonly equals: typeof fineEquals;
-	readonly defaultValue: typeof fineDefaultValue;
-	readonly encode: typeof fineEncode;
-	readonly encodeWithContext: typeof fineEncodeWithContext;
-	readonly encodePartialWithContext: typeof fineEncodePartialWithContext;
-	readonly decode: typeof fineDecode;
-	readonly fromString: typeof fineFromString;
-	readonly decodeWithContext: typeof fineDecodeWithContext;
-	readonly decodePartialWithContext: typeof fineDecodePartialWithContext;
-	readonly validateField: typeof fineValidateField;
-	readonly validateFields: typeof fineValidateFields;
-	readonly hasShape: typeof fineHasShape;
-	readonly is: typeof fineIs;
-};
+import * as Fine from "./tuple_rest_not_last/fine/index.js";
+export { Fine };
 
 ## Diagnostics
 
@@ -435,16 +414,17 @@ Error [279..303]: type 'Leading' holds the tuple `[...first: string[], last: num
 ## Mapping
 
 original 0..408 -> expanded 1101..1509
-original 472..577 -> expanded 1509..1614
-original 577..578 -> expanded 14467..14468
+original 472..473 -> expanded 1509..1510
+original 480..577 -> expanded 1510..1607
+original 577..578 -> expanded 13281..13282
 generated 0..1101 <- imports
-generated 1614..1937 <- Debug
-generated 1937..2126 <- Clone
-generated 2126..2435 <- PartialEq
-generated 2435..2552 <- Default
-generated 2552..4980 <- Encode
-generated 4980..13209 <- Decode
-generated 13209..14467 <- __convenience_const
+generated 1607..1930 <- Debug
+generated 1930..2119 <- Clone
+generated 2119..2428 <- PartialEq
+generated 2428..2545 <- Default
+generated 2545..4973 <- Encode
+generated 4973..13202 <- Decode
+generated 13202..13281 <- __module
 
 ## Metadata
 

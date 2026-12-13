@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface DirectionHue {
+interface DirectionHue {
     bearing: number;
     hue: number;
 }
@@ -360,37 +360,32 @@ export function directionHueFromFormData(formData: FormData): Exit.Exit<Directio
     return toExit(directionHueDecode(obj));
 }
 
-export const DirectionHue: {
-  readonly defaultValue: typeof directionHueDefaultValue;
-  readonly encode: typeof directionHueEncode;
-  readonly encodeWithContext: typeof directionHueEncodeWithContext;
-  readonly encodePartialWithContext: typeof directionHueEncodePartialWithContext;
-  readonly decode: typeof directionHueDecode;
-  readonly fromString: typeof directionHueFromString;
-  readonly decodeWithContext: typeof directionHueDecodeWithContext;
-  readonly decodePartialWithContext: typeof directionHueDecodePartialWithContext;
-  readonly validateField: typeof directionHueValidateField;
-  readonly validateFields: typeof directionHueValidateFields;
-  readonly hasShape: typeof directionHueHasShape;
-  readonly is: typeof directionHueIs;
-  readonly createForm: typeof directionHueCreateForm;
-  readonly fromFormData: typeof directionHueFromFormData;
-} = {
-  defaultValue: directionHueDefaultValue,
-  encode: directionHueEncode,
-  encodeWithContext: directionHueEncodeWithContext,
-  encodePartialWithContext: directionHueEncodePartialWithContext,
-  decode: directionHueDecode,
-  fromString: directionHueFromString,
-  decodeWithContext: directionHueDecodeWithContext,
-  decodePartialWithContext: directionHueDecodePartialWithContext,
-  validateField: directionHueValidateField,
-  validateFields: directionHueValidateFields,
-  hasShape: directionHueHasShape,
-  is: directionHueIs,
-  createForm: directionHueCreateForm,
-  fromFormData: directionHueFromFormData
-};
+import * as DirectionHue from "./direction-hue.svelte/direction-hue/index.js";
+export { DirectionHue };
+
+## Module direction-hue.svelte/direction-hue/index.ts
+
+export type { DirectionHue as Type } from "../../direction-hue.svelte.js";
+export {
+  directionHueDefaultValue as defaultValue,
+  directionHueEncode as encode,
+  directionHueEncodeWithContext as encodeWithContext,
+  directionHueEncodePartialWithContext as encodePartialWithContext,
+  directionHueDecode as decode,
+  directionHueFromString as fromString,
+  directionHueDecodeWithContext as decodeWithContext,
+  directionHueDecodePartialWithContext as decodePartialWithContext,
+  directionHueValidateField as validateField,
+  directionHueValidateFields as validateFields,
+  directionHueHasShape as hasShape,
+  directionHueIs as is,
+  directionHueCreateForm as createForm,
+  directionHueFromFormData as fromFormData
+} from "../../direction-hue.svelte.js";
+
+## Module direction-hue.svelte/index.ts
+
+export { DirectionHue } from "../direction-hue.svelte.js";
 
 ## DTS
 
@@ -399,7 +394,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface DirectionHue {
+interface DirectionHue {
 	bearing: number;
 	hue: number;
 }
@@ -483,22 +478,8 @@ export declare function directionHueFromFormData(formData: FormData): Exit.Exit<
 	field: string;
 	message: string;
 }>>;
-export declare const DirectionHue: {
-	readonly defaultValue: typeof directionHueDefaultValue;
-	readonly encode: typeof directionHueEncode;
-	readonly encodeWithContext: typeof directionHueEncodeWithContext;
-	readonly encodePartialWithContext: typeof directionHueEncodePartialWithContext;
-	readonly decode: typeof directionHueDecode;
-	readonly fromString: typeof directionHueFromString;
-	readonly decodeWithContext: typeof directionHueDecodeWithContext;
-	readonly decodePartialWithContext: typeof directionHueDecodePartialWithContext;
-	readonly validateField: typeof directionHueValidateField;
-	readonly validateFields: typeof directionHueValidateFields;
-	readonly hasShape: typeof directionHueHasShape;
-	readonly is: typeof directionHueIs;
-	readonly createForm: typeof directionHueCreateForm;
-	readonly fromFormData: typeof directionHueFromFormData;
-};
+import * as DirectionHue from "./direction-hue.svelte/direction-hue/index.js";
+export { DirectionHue };
 
 ## Diagnostics
 
@@ -507,14 +488,15 @@ export declare const DirectionHue: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..179 -> expanded 904..976
-original 179..180 -> expanded 16697..16698
+original 107..108 -> expanded 904..905
+original 115..179 -> expanded 905..969
+original 179..180 -> expanded 15329..15330
 generated 0..846 <- imports
-generated 976..1094 <- Default
-generated 1094..3642 <- Encode
-generated 3642..10454 <- Decode
-generated 10454..15231 <- Gigaform
-generated 15231..16697 <- __convenience_const
+generated 969..1087 <- Default
+generated 1087..3635 <- Encode
+generated 3635..10447 <- Decode
+generated 10447..15224 <- Gigaform
+generated 15224..15329 <- __module
 
 ## Metadata
 

@@ -222,31 +222,25 @@ export function profileIs(obj: unknown): obj is Profile {
     return profileHasShape(obj) && profileDecode(obj).success;
 }
 
-const Profile: {
-  readonly encode: typeof profileEncode;
-  readonly encodeWithContext: typeof profileEncodeWithContext;
-  readonly encodePartialWithContext: typeof profileEncodePartialWithContext;
-  readonly decode: typeof profileDecode;
-  readonly fromString: typeof profileFromString;
-  readonly decodeWithContext: typeof profileDecodeWithContext;
-  readonly decodePartialWithContext: typeof profileDecodePartialWithContext;
-  readonly validateField: typeof profileValidateField;
-  readonly validateFields: typeof profileValidateFields;
-  readonly hasShape: typeof profileHasShape;
-  readonly is: typeof profileIs;
-} = {
-  encode: profileEncode,
-  encodeWithContext: profileEncodeWithContext,
-  encodePartialWithContext: profileEncodePartialWithContext,
-  decode: profileDecode,
-  fromString: profileFromString,
-  decodeWithContext: profileDecodeWithContext,
-  decodePartialWithContext: profileDecodePartialWithContext,
-  validateField: profileValidateField,
-  validateFields: profileValidateFields,
-  hasShape: profileHasShape,
-  is: profileIs
-};
+import * as Profile from "./endec_kebab_rename/profile/index.js";
+export type { Profile as __mf_ProfileType };
+
+## Module endec_kebab_rename/profile/index.ts
+
+export type { __mf_ProfileType as Type } from "../../endec_kebab_rename.js";
+export {
+  profileEncode as encode,
+  profileEncodeWithContext as encodeWithContext,
+  profileEncodePartialWithContext as encodePartialWithContext,
+  profileDecode as decode,
+  profileFromString as fromString,
+  profileDecodeWithContext as decodeWithContext,
+  profileDecodePartialWithContext as decodePartialWithContext,
+  profileValidateField as validateField,
+  profileValidateFields as validateFields,
+  profileHasShape as hasShape,
+  profileIs as is
+} from "../../endec_kebab_rename.js";
 
 ## DTS
 
@@ -301,7 +295,8 @@ export declare function profileValidateFields(partial: { readonly [K in keyof Pr
 }>;
 export declare function profileHasShape(obj: unknown): boolean;
 export declare function profileIs(obj: unknown): obj is Profile;
-export {};
+import * as Profile from "./endec_kebab_rename/profile/index.js";
+export type { Profile as __mf_ProfileType };
 
 ## Diagnostics
 
@@ -310,11 +305,11 @@ export {};
 ## Mapping
 
 original 30..141 -> expanded 687..798
-original 141..142 -> expanded 11024..11025
+original 141..142 -> expanded 10084..10085
 generated 0..687 <- imports
 generated 798..3301 <- Encode
 generated 3301..9972 <- Decode
-generated 9972..11024 <- __convenience_const
+generated 9972..10084 <- __module
 
 ## Metadata
 

@@ -17,7 +17,6 @@ enum Status {
 // export function statusToString(value: Status): string { ... }
 // export function statusClone(value: Status): Status { ... }
 // export function statusEquals(a: Status, b: Status): boolean { ... }
-// export function statusHashCode(value: Status): number { ... }
 // export function statusEncode(value: Status): string { ... }
 // export function statusDecode(input: unknown): Status { ... }
 

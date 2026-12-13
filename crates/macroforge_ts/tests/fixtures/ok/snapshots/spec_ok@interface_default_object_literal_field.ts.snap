@@ -18,7 +18,7 @@ true
 
 ## Output
 
-export interface Assignment {
+interface Assignment {
     name: string;
     scores: { [key: string]: number };
     active: boolean;
@@ -32,15 +32,23 @@ export function assignmentDefaultValue(): Assignment {
     };
 }
 
-export const Assignment: {
-  readonly defaultValue: typeof assignmentDefaultValue;
-} = {
-  defaultValue: assignmentDefaultValue
-};
+import * as Assignment from "./interface_default_object_literal_field/assignment/index.js";
+export { Assignment };
+
+## Module interface_default_object_literal_field/assignment/index.ts
+
+export type { Assignment as Type } from "../../interface_default_object_literal_field.js";
+export {
+  assignmentDefaultValue as defaultValue
+} from "../../interface_default_object_literal_field.js";
+
+## Module interface_default_object_literal_field/index.ts
+
+export { Assignment } from "../interface_default_object_literal_field.js";
 
 ## DTS
 
-export interface Assignment {
+interface Assignment {
 	name: string;
 	scores: {
 		[key: string]: number;
@@ -48,9 +56,8 @@ export interface Assignment {
 	active: boolean;
 }
 export declare function assignmentDefaultValue(): Assignment;
-export declare const Assignment: {
-	readonly defaultValue: typeof assignmentDefaultValue;
-};
+import * as Assignment from "./interface_default_object_literal_field/assignment/index.js";
+export { Assignment };
 
 ## Diagnostics
 
@@ -58,10 +65,11 @@ export declare const Assignment: {
 
 ## Mapping
 
-original 23..133 -> expanded 0..110
-original 133..134 -> expanded 383..384
-generated 110..251 <- Default
-generated 251..383 <- __convenience_const
+original 23..24 -> expanded 0..1
+original 31..133 -> expanded 1..103
+original 133..134 -> expanded 360..361
+generated 103..244 <- Default
+generated 244..360 <- __module
 
 ## Metadata
 

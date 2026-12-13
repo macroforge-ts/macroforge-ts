@@ -21,7 +21,7 @@ import { debuggedWithin as __mf_debuggedWithin, clonedWith as __mf_clonedWith, e
 import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, encodeSelection as __mf_encodeSelection, encodedAs as __mf_encodedAs, encodedReference as __mf_encodedReference, EncodeContext as __mf_EncodeContext, fieldRequirement as __mf_fieldRequirement, decodedText as __mf_decodedText, ownMembers as __mf_ownMembers, holdsAll as __mf_holdsAll, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 
-export interface Point {
+interface Point {
     x: number;
     y: number;
 }
@@ -291,51 +291,42 @@ export function pointIs(obj: unknown): obj is Point {
     return pointHasShape(obj) && pointDecode(obj).success;
 }
 
-export const Point: {
-  readonly toString: typeof pointToString;
-  readonly clone: typeof pointClone;
-  readonly equals: typeof pointEquals;
-  readonly hashCode: typeof pointHashCode;
-  readonly partialCompare: typeof pointPartialCompare;
-  readonly compare: typeof pointCompare;
-  readonly defaultValue: typeof pointDefaultValue;
-  readonly encode: typeof pointEncode;
-  readonly encodeWithContext: typeof pointEncodeWithContext;
-  readonly encodePartialWithContext: typeof pointEncodePartialWithContext;
-  readonly decode: typeof pointDecode;
-  readonly fromString: typeof pointFromString;
-  readonly decodeWithContext: typeof pointDecodeWithContext;
-  readonly decodePartialWithContext: typeof pointDecodePartialWithContext;
-  readonly validateField: typeof pointValidateField;
-  readonly validateFields: typeof pointValidateFields;
-  readonly hasShape: typeof pointHasShape;
-  readonly is: typeof pointIs;
-} = {
-  toString: pointToString,
-  clone: pointClone,
-  equals: pointEquals,
-  hashCode: pointHashCode,
-  partialCompare: pointPartialCompare,
-  compare: pointCompare,
-  defaultValue: pointDefaultValue,
-  encode: pointEncode,
-  encodeWithContext: pointEncodeWithContext,
-  encodePartialWithContext: pointEncodePartialWithContext,
-  decode: pointDecode,
-  fromString: pointFromString,
-  decodeWithContext: pointDecodeWithContext,
-  decodePartialWithContext: pointDecodePartialWithContext,
-  validateField: pointValidateField,
-  validateFields: pointValidateFields,
-  hasShape: pointHasShape,
-  is: pointIs
-};
+import * as Point from "./interface_all_macros_prefix/point/index.js";
+export { Point };
+
+## Module interface_all_macros_prefix/point/index.ts
+
+export type { Point as Type } from "../../interface_all_macros_prefix.js";
+export {
+  pointToString as toString,
+  pointClone as clone,
+  pointEquals as equals,
+  pointHashCode as hashCode,
+  pointPartialCompare as partialCompare,
+  pointCompare as compare,
+  pointDefaultValue as defaultValue,
+  pointEncode as encode,
+  pointEncodeWithContext as encodeWithContext,
+  pointEncodePartialWithContext as encodePartialWithContext,
+  pointDecode as decode,
+  pointFromString as fromString,
+  pointDecodeWithContext as decodeWithContext,
+  pointDecodePartialWithContext as decodePartialWithContext,
+  pointValidateField as validateField,
+  pointValidateFields as validateFields,
+  pointHasShape as hasShape,
+  pointIs as is
+} from "../../interface_all_macros_prefix.js";
+
+## Module interface_all_macros_prefix/index.ts
+
+export { Point } from "../interface_all_macros_prefix.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
-export interface Point {
+interface Point {
 	x: number;
 	y: number;
 }
@@ -390,26 +381,8 @@ export declare function pointValidateFields(partial: { readonly [K in keyof Poin
 }>;
 export declare function pointHasShape(obj: unknown): boolean;
 export declare function pointIs(obj: unknown): obj is Point;
-export declare const Point: {
-	readonly toString: typeof pointToString;
-	readonly clone: typeof pointClone;
-	readonly equals: typeof pointEquals;
-	readonly hashCode: typeof pointHashCode;
-	readonly partialCompare: typeof pointPartialCompare;
-	readonly compare: typeof pointCompare;
-	readonly defaultValue: typeof pointDefaultValue;
-	readonly encode: typeof pointEncode;
-	readonly encodeWithContext: typeof pointEncodeWithContext;
-	readonly encodePartialWithContext: typeof pointEncodePartialWithContext;
-	readonly decode: typeof pointDecode;
-	readonly fromString: typeof pointFromString;
-	readonly decodeWithContext: typeof pointDecodeWithContext;
-	readonly decodePartialWithContext: typeof pointDecodePartialWithContext;
-	readonly validateField: typeof pointValidateField;
-	readonly validateFields: typeof pointValidateFields;
-	readonly hasShape: typeof pointHasShape;
-	readonly is: typeof pointIs;
-};
+import * as Point from "./interface_all_macros_prefix/point/index.js";
+export { Point };
 
 ## Diagnostics
 
@@ -417,19 +390,20 @@ export declare const Point: {
 
 ## Mapping
 
-original 91..148 -> expanded 910..967
-original 148..149 -> expanded 13610..13611
+original 91..92 -> expanded 910..911
+original 99..148 -> expanded 911..960
+original 148..149 -> expanded 12174..12175
 generated 0..910 <- imports
-generated 967..1249 <- Debug
-generated 1249..1382 <- Clone
-generated 1382..1698 <- PartialEq
-generated 1698..2173 <- Hash
-generated 2173..2677 <- PartialOrd
-generated 2677..3167 <- Ord
-generated 3167..3263 <- Default
-generated 3263..5674 <- Encode
-generated 5674..12091 <- Decode
-generated 12091..13610 <- __convenience_const
+generated 960..1242 <- Debug
+generated 1242..1375 <- Clone
+generated 1375..1691 <- PartialEq
+generated 1691..2166 <- Hash
+generated 2166..2670 <- PartialOrd
+generated 2670..3160 <- Ord
+generated 3160..3256 <- Default
+generated 3256..5667 <- Encode
+generated 5667..12084 <- Decode
+generated 12084..12174 <- __module
 
 ## Metadata
 

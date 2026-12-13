@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type RowHeight =
+type RowHeight =
     | 'ExtraSmall'
     | 'Small'
     | /** @default */ 'Medium'
@@ -259,36 +259,35 @@ export function rowHeightFromFormData(formData: FormData): Exit.Exit<RowHeight, 
     return toExit(rowHeightDecode(obj));
 }
 
-export const RowHeight: {
-  readonly defaultValue: typeof rowHeightDefaultValue;
-  readonly encode: typeof rowHeightEncode;
-  readonly encodeWithContext: typeof rowHeightEncodeWithContext;
-  readonly decode: typeof rowHeightDecode;
-  readonly decodeWithContext: typeof rowHeightDecodeWithContext;
-  readonly hasShape: typeof rowHeightHasShape;
-  readonly is: typeof rowHeightIs;
-  readonly fromString: typeof rowHeightFromString;
-  readonly createForm: typeof rowHeightCreateForm;
-  readonly fromFormData: typeof rowHeightFromFormData;
-} = {
-  defaultValue: rowHeightDefaultValue,
-  encode: rowHeightEncode,
-  encodeWithContext: rowHeightEncodeWithContext,
-  decode: rowHeightDecode,
-  decodeWithContext: rowHeightDecodeWithContext,
-  hasShape: rowHeightHasShape,
-  is: rowHeightIs,
-  fromString: rowHeightFromString,
-  createForm: rowHeightCreateForm,
-  fromFormData: rowHeightFromFormData
-};
+import * as RowHeight from "./row-height.svelte/row-height/index.js";
+export { RowHeight };
+
+## Module row-height.svelte/row-height/index.ts
+
+export type { RowHeight as Type } from "../../row-height.svelte.js";
+export {
+  rowHeightDefaultValue as defaultValue,
+  rowHeightEncode as encode,
+  rowHeightEncodeWithContext as encodeWithContext,
+  rowHeightDecode as decode,
+  rowHeightDecodeWithContext as decodeWithContext,
+  rowHeightHasShape as hasShape,
+  rowHeightIs as is,
+  rowHeightFromString as fromString,
+  rowHeightCreateForm as createForm,
+  rowHeightFromFormData as fromFormData
+} from "../../row-height.svelte.js";
+
+## Module row-height.svelte/index.ts
+
+export { RowHeight } from "../row-height.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type RowHeight = "ExtraSmall" | "Small" | "Medium" | "Large";
+type RowHeight = "ExtraSmall" | "Small" | "Medium" | "Large";
 export declare function rowHeightDefaultValue(): RowHeight;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function rowHeightEncode(value: RowHeight, keepMetadata?: boolean): string;
@@ -399,18 +398,8 @@ export declare function rowHeightFromFormData(formData: FormData): Exit.Exit<Row
 	field: string;
 	message: string;
 }>>;
-export declare const RowHeight: {
-	readonly defaultValue: typeof rowHeightDefaultValue;
-	readonly encode: typeof rowHeightEncode;
-	readonly encodeWithContext: typeof rowHeightEncodeWithContext;
-	readonly decode: typeof rowHeightDecode;
-	readonly decodeWithContext: typeof rowHeightDecodeWithContext;
-	readonly hasShape: typeof rowHeightHasShape;
-	readonly is: typeof rowHeightIs;
-	readonly fromString: typeof rowHeightFromString;
-	readonly createForm: typeof rowHeightCreateForm;
-	readonly fromFormData: typeof rowHeightFromFormData;
-};
+import * as RowHeight from "./row-height.svelte/row-height/index.js";
+export { RowHeight };
 
 ## Diagnostics
 
@@ -419,14 +408,15 @@ export declare const RowHeight: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..210 -> expanded 769..872
-original 210..211 -> expanded 11009..11010
+original 107..108 -> expanded 769..770
+original 115..210 -> expanded 770..865
+original 210..211 -> expanded 10200..10201
 generated 0..711 <- imports
-generated 872..949 <- Default
-generated 949..2249 <- Encode
-generated 2249..4514 <- Decode
-generated 4514..10114 <- Gigaform
-generated 10114..11009 <- __convenience_const
+generated 865..942 <- Default
+generated 942..2242 <- Encode
+generated 2242..4507 <- Decode
+generated 4507..10107 <- Gigaform
+generated 10107..10200 <- __module
 
 ## Metadata
 

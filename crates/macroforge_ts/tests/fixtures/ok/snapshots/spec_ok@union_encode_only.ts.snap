@@ -41,7 +41,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /** The members of a union that derives only `Encode` are told by their tag, or by their own fields. */
 
-export interface Cat {
+interface Cat {
     kind: 'cat';
     born: Date;
 }
@@ -94,18 +94,11 @@ function catEncodeFields(value: Cat, _ctx: __mf_EncodeContext, result: Record<st
     }
 }
 
-export const Cat: {
-  readonly encode: typeof catEncode;
-  readonly encodeWithContext: typeof catEncodeWithContext;
-  readonly encodePartialWithContext: typeof catEncodePartialWithContext;
-} = {
-  encode: catEncode,
-  encodeWithContext: catEncodeWithContext,
-  encodePartialWithContext: catEncodePartialWithContext
-};
+import * as Cat from "./union_encode_only/cat/index.js";
+export { Cat };
 
 
-export interface Fish {
+interface Fish {
     fins: number;
     seen: Date;
 }
@@ -158,15 +151,8 @@ function fishEncodeFields(value: Fish, _ctx: __mf_EncodeContext, result: Record<
     }
 }
 
-export const Fish: {
-  readonly encode: typeof fishEncode;
-  readonly encodeWithContext: typeof fishEncodeWithContext;
-  readonly encodePartialWithContext: typeof fishEncodePartialWithContext;
-} = {
-  encode: fishEncode,
-  encodeWithContext: fishEncodeWithContext,
-  encodePartialWithContext: fishEncodePartialWithContext
-};
+import * as Fish from "./union_encode_only/fish/index.js";
+export { Fish };
 
 
 export enum Mood {
@@ -191,7 +177,7 @@ export namespace Mood {
 }
 
 
-export type Pet = Cat | Fish | Mood | { kind: 'bird'; at: Date } | ({ __type: 'Mouse' } & Fish);
+type Pet = Cat | Fish | Mood | { kind: 'bird'; at: Date } | ({ __type: 'Mouse' } & Fish);
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function petEncode(value: Pet, keepMetadata?: boolean): string {
@@ -239,16 +225,11 @@ export function petEncodeWithContext(value: Pet, ctx: __mf_EncodeContext): unkno
     return __variant;
 }
 
-export const Pet: {
-  readonly encode: typeof petEncode;
-  readonly encodeWithContext: typeof petEncodeWithContext;
-} = {
-  encode: petEncode,
-  encodeWithContext: petEncodeWithContext
-};
+import * as Pet from "./union_encode_only/pet/index.js";
+export { Pet };
 
 
-export type Sighting = 'None' | { Spotted: Cat } | { Heard: Date };
+type Sighting = 'None' | { Spotted: Cat } | { Heard: Date };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function sightingEncode(value: Sighting, keepMetadata?: boolean): string {
@@ -279,20 +260,53 @@ export function sightingEncodeWithContext(value: Sighting, ctx: __mf_EncodeConte
     return __outer;
 }
 
-export const Sighting: {
-  readonly encode: typeof sightingEncode;
-  readonly encodeWithContext: typeof sightingEncodeWithContext;
-} = {
-  encode: sightingEncode,
-  encodeWithContext: sightingEncodeWithContext
-};
+import * as Sighting from "./union_encode_only/sighting/index.js";
+export { Sighting };
+
+## Module union_encode_only/cat/index.ts
+
+export type { Cat as Type } from "../../union_encode_only.js";
+export {
+  catEncode as encode,
+  catEncodeWithContext as encodeWithContext,
+  catEncodePartialWithContext as encodePartialWithContext
+} from "../../union_encode_only.js";
+
+## Module union_encode_only/fish/index.ts
+
+export type { Fish as Type } from "../../union_encode_only.js";
+export {
+  fishEncode as encode,
+  fishEncodeWithContext as encodeWithContext,
+  fishEncodePartialWithContext as encodePartialWithContext
+} from "../../union_encode_only.js";
+
+## Module union_encode_only/pet/index.ts
+
+export type { Pet as Type } from "../../union_encode_only.js";
+export {
+  petEncode as encode,
+  petEncodeWithContext as encodeWithContext
+} from "../../union_encode_only.js";
+
+## Module union_encode_only/sighting/index.ts
+
+export type { Sighting as Type } from "../../union_encode_only.js";
+export {
+  sightingEncode as encode,
+  sightingEncodeWithContext as encodeWithContext
+} from "../../union_encode_only.js";
+
+## Module union_encode_only/index.ts
+
+export { Cat, Fish, Pet, Sighting } from "../union_encode_only.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 /** The members of a union that derives only `Encode` are told by their tag, or by their own fields. */
-export interface Cat {
+interface Cat {
 	kind: "cat";
 	born: Date;
 }
@@ -302,12 +316,9 @@ export declare function catEncode(value: Cat, keepMetadata?: boolean): string;
 export declare function catEncodeWithContext(value: Cat, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function catEncodePartialWithContext(value: Partial<Cat>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof Cat>): Record<string, unknown>;
-export declare const Cat: {
-	readonly encode: typeof catEncode;
-	readonly encodeWithContext: typeof catEncodeWithContext;
-	readonly encodePartialWithContext: typeof catEncodePartialWithContext;
-};
-export interface Fish {
+import * as Cat from "./union_encode_only/cat/index.js";
+export { Cat };
+interface Fish {
 	fins: number;
 	seen: Date;
 }
@@ -317,11 +328,8 @@ export declare function fishEncode(value: Fish, keepMetadata?: boolean): string;
 export declare function fishEncodeWithContext(value: Fish, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function fishEncodePartialWithContext(value: Partial<Fish>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof Fish>): Record<string, unknown>;
-export declare const Fish: {
-	readonly encode: typeof fishEncode;
-	readonly encodeWithContext: typeof fishEncodeWithContext;
-	readonly encodePartialWithContext: typeof fishEncodePartialWithContext;
-};
+import * as Fish from "./union_encode_only/fish/index.js";
+export { Fish };
 export declare enum Mood {
 	Calm = "calm",
 	Wild = "wild"
@@ -334,7 +342,7 @@ export declare namespace Mood {
 	const encode: typeof moodEncode;
 	const encodeWithContext: typeof moodEncodeWithContext;
 }
-export type Pet = Cat | Fish | Mood | {
+type Pet = Cat | Fish | Mood | {
 	kind: "bird";
 	at: Date;
 } | ({
@@ -344,11 +352,9 @@ export type Pet = Cat | Fish | Mood | {
 export declare function petEncode(value: Pet, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
 export declare function petEncodeWithContext(value: Pet, ctx: __mf_EncodeContext): unknown;
-export declare const Pet: {
-	readonly encode: typeof petEncode;
-	readonly encodeWithContext: typeof petEncodeWithContext;
-};
-export type Sighting = "None" | {
+import * as Pet from "./union_encode_only/pet/index.js";
+export { Pet };
+type Sighting = "None" | {
 	Spotted: Cat;
 } | {
 	Heard: Date;
@@ -357,10 +363,8 @@ export type Sighting = "None" | {
 export declare function sightingEncode(value: Sighting, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
 export declare function sightingEncodeWithContext(value: Sighting, ctx: __mf_EncodeContext): unknown;
-export declare const Sighting: {
-	readonly encode: typeof sightingEncode;
-	readonly encodeWithContext: typeof sightingEncodeWithContext;
-};
+import * as Sighting from "./union_encode_only/sighting/index.js";
+export { Sighting };
 
 ## Diagnostics
 
@@ -369,27 +373,31 @@ export declare const Sighting: {
 ## Mapping
 
 original 0..104 -> expanded 650..754
-original 126..184 -> expanded 754..812
-original 184..186 -> expanded 3550..3552
-original 208..268 -> expanded 3552..3612
-original 268..270 -> expanded 6372..6374
-original 292..351 -> expanded 6374..6433
-original 351..353 -> expanded 7001..7003
-original 375..472 -> expanded 7003..7100
-original 472..474 -> expanded 10245..10247
-original 538..606 -> expanded 10247..10315
-original 606..607 -> expanded 12136..12137
+original 126..127 -> expanded 754..755
+original 134..184 -> expanded 755..805
+original 184..186 -> expanded 3298..3300
+original 208..209 -> expanded 3300..3301
+original 216..268 -> expanded 3301..3353
+original 268..270 -> expanded 5864..5866
+original 292..351 -> expanded 5866..5925
+original 351..353 -> expanded 6493..6495
+original 375..376 -> expanded 6495..6496
+original 383..472 -> expanded 6496..6585
+original 472..474 -> expanded 9615..9617
+original 538..539 -> expanded 9617..9618
+original 546..606 -> expanded 9618..9678
+original 606..607 -> expanded 11374..11375
 generated 0..650 <- imports
-generated 812..3231 <- Encode
-generated 3231..3550 <- __convenience_const
-generated 3612..6046 <- Encode
-generated 6046..6372 <- __convenience_const
-generated 6433..6831 <- Encode
-generated 6831..7001 <- __convenience_const
-generated 7100..10056 <- Encode
-generated 10056..10245 <- __convenience_const
-generated 10315..11922 <- Encode
-generated 11922..12136 <- __convenience_const
+generated 805..3224 <- Encode
+generated 3224..3298 <- __module
+generated 3353..5787 <- Encode
+generated 5787..5864 <- __module
+generated 5925..6323 <- Encode
+generated 6323..6493 <- __convenience_const
+generated 6585..9541 <- Encode
+generated 9541..9615 <- __module
+generated 9678..11285 <- Encode
+generated 11285..11374 <- __module
 
 ## Metadata
 

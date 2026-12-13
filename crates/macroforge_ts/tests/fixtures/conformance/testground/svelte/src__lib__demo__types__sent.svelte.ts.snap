@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Sent {
+interface Sent {
     recipient: string | null;
     method: string | null;
 }
@@ -352,37 +352,32 @@ export function sentFromFormData(formData: FormData): Exit.Exit<Sent, Array<{ fi
     return toExit(sentDecode(obj));
 }
 
-export const Sent: {
-  readonly defaultValue: typeof sentDefaultValue;
-  readonly encode: typeof sentEncode;
-  readonly encodeWithContext: typeof sentEncodeWithContext;
-  readonly encodePartialWithContext: typeof sentEncodePartialWithContext;
-  readonly decode: typeof sentDecode;
-  readonly fromString: typeof sentFromString;
-  readonly decodeWithContext: typeof sentDecodeWithContext;
-  readonly decodePartialWithContext: typeof sentDecodePartialWithContext;
-  readonly validateField: typeof sentValidateField;
-  readonly validateFields: typeof sentValidateFields;
-  readonly hasShape: typeof sentHasShape;
-  readonly is: typeof sentIs;
-  readonly createForm: typeof sentCreateForm;
-  readonly fromFormData: typeof sentFromFormData;
-} = {
-  defaultValue: sentDefaultValue,
-  encode: sentEncode,
-  encodeWithContext: sentEncodeWithContext,
-  encodePartialWithContext: sentEncodePartialWithContext,
-  decode: sentDecode,
-  fromString: sentFromString,
-  decodeWithContext: sentDecodeWithContext,
-  decodePartialWithContext: sentDecodePartialWithContext,
-  validateField: sentValidateField,
-  validateFields: sentValidateFields,
-  hasShape: sentHasShape,
-  is: sentIs,
-  createForm: sentCreateForm,
-  fromFormData: sentFromFormData
-};
+import * as Sent from "./sent.svelte/sent/index.js";
+export { Sent };
+
+## Module sent.svelte/sent/index.ts
+
+export type { Sent as Type } from "../../sent.svelte.js";
+export {
+  sentDefaultValue as defaultValue,
+  sentEncode as encode,
+  sentEncodeWithContext as encodeWithContext,
+  sentEncodePartialWithContext as encodePartialWithContext,
+  sentDecode as decode,
+  sentFromString as fromString,
+  sentDecodeWithContext as decodeWithContext,
+  sentDecodePartialWithContext as decodePartialWithContext,
+  sentValidateField as validateField,
+  sentValidateFields as validateFields,
+  sentHasShape as hasShape,
+  sentIs as is,
+  sentCreateForm as createForm,
+  sentFromFormData as fromFormData
+} from "../../sent.svelte.js";
+
+## Module sent.svelte/index.ts
+
+export { Sent } from "../sent.svelte.js";
 
 ## DTS
 
@@ -391,7 +386,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Sent {
+interface Sent {
 	recipient: string | null;
 	method: string | null;
 }
@@ -475,22 +470,8 @@ export declare function sentFromFormData(formData: FormData): Exit.Exit<Sent, Ar
 	field: string;
 	message: string;
 }>>;
-export declare const Sent: {
-	readonly defaultValue: typeof sentDefaultValue;
-	readonly encode: typeof sentEncode;
-	readonly encodeWithContext: typeof sentEncodeWithContext;
-	readonly encodePartialWithContext: typeof sentEncodePartialWithContext;
-	readonly decode: typeof sentDecode;
-	readonly fromString: typeof sentFromString;
-	readonly decodeWithContext: typeof sentDecodeWithContext;
-	readonly decodePartialWithContext: typeof sentDecodePartialWithContext;
-	readonly validateField: typeof sentValidateField;
-	readonly validateFields: typeof sentValidateFields;
-	readonly hasShape: typeof sentHasShape;
-	readonly is: typeof sentIs;
-	readonly createForm: typeof sentCreateForm;
-	readonly fromFormData: typeof sentFromFormData;
-};
+import * as Sent from "./sent.svelte/sent/index.js";
+export { Sent };
 
 ## Diagnostics
 
@@ -499,14 +480,15 @@ export declare const Sent: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..190 -> expanded 904..987
-original 190..191 -> expanded 15649..15650
+original 107..108 -> expanded 904..905
+original 115..190 -> expanded 905..980
+original 190..191 -> expanded 14479..14480
 generated 0..846 <- imports
-generated 987..1100 <- Default
-generated 1100..3548 <- Encode
-generated 3548..10045 <- Decode
-generated 10045..14415 <- Gigaform
-generated 14415..15649 <- __convenience_const
+generated 980..1093 <- Default
+generated 1093..3541 <- Encode
+generated 3541..10038 <- Decode
+generated 10038..14408 <- Gigaform
+generated 14408..14479 <- __module
 
 ## Metadata
 

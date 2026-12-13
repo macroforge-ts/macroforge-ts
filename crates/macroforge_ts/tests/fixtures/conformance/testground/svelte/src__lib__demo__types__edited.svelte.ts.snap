@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Edited {
+interface Edited {
     
     fieldName: string;
     oldValue: string | null;
@@ -417,37 +417,32 @@ export function editedFromFormData(formData: FormData): Exit.Exit<Edited, Array<
     return toExit(editedDecode(obj));
 }
 
-export const Edited: {
-  readonly defaultValue: typeof editedDefaultValue;
-  readonly encode: typeof editedEncode;
-  readonly encodeWithContext: typeof editedEncodeWithContext;
-  readonly encodePartialWithContext: typeof editedEncodePartialWithContext;
-  readonly decode: typeof editedDecode;
-  readonly fromString: typeof editedFromString;
-  readonly decodeWithContext: typeof editedDecodeWithContext;
-  readonly decodePartialWithContext: typeof editedDecodePartialWithContext;
-  readonly validateField: typeof editedValidateField;
-  readonly validateFields: typeof editedValidateFields;
-  readonly hasShape: typeof editedHasShape;
-  readonly is: typeof editedIs;
-  readonly createForm: typeof editedCreateForm;
-  readonly fromFormData: typeof editedFromFormData;
-} = {
-  defaultValue: editedDefaultValue,
-  encode: editedEncode,
-  encodeWithContext: editedEncodeWithContext,
-  encodePartialWithContext: editedEncodePartialWithContext,
-  decode: editedDecode,
-  fromString: editedFromString,
-  decodeWithContext: editedDecodeWithContext,
-  decodePartialWithContext: editedDecodePartialWithContext,
-  validateField: editedValidateField,
-  validateFields: editedValidateFields,
-  hasShape: editedHasShape,
-  is: editedIs,
-  createForm: editedCreateForm,
-  fromFormData: editedFromFormData
-};
+import * as Edited from "./edited.svelte/edited/index.js";
+export { Edited };
+
+## Module edited.svelte/edited/index.ts
+
+export type { Edited as Type } from "../../edited.svelte.js";
+export {
+  editedDefaultValue as defaultValue,
+  editedEncode as encode,
+  editedEncodeWithContext as encodeWithContext,
+  editedEncodePartialWithContext as encodePartialWithContext,
+  editedDecode as decode,
+  editedFromString as fromString,
+  editedDecodeWithContext as decodeWithContext,
+  editedDecodePartialWithContext as decodePartialWithContext,
+  editedValidateField as validateField,
+  editedValidateFields as validateFields,
+  editedHasShape as hasShape,
+  editedIs as is,
+  editedCreateForm as createForm,
+  editedFromFormData as fromFormData
+} from "../../edited.svelte.js";
+
+## Module edited.svelte/index.ts
+
+export { Edited } from "../edited.svelte.js";
 
 ## DTS
 
@@ -456,7 +451,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Edited {
+interface Edited {
 	fieldName: string;
 	oldValue: string | null;
 	newValue: string | null;
@@ -544,22 +539,8 @@ export declare function editedFromFormData(formData: FormData): Exit.Exit<Edited
 	field: string;
 	message: string;
 }>>;
-export declare const Edited: {
-	readonly defaultValue: typeof editedDefaultValue;
-	readonly encode: typeof editedEncode;
-	readonly encodeWithContext: typeof editedEncodeWithContext;
-	readonly encodePartialWithContext: typeof editedEncodePartialWithContext;
-	readonly decode: typeof editedDecode;
-	readonly fromString: typeof editedFromString;
-	readonly decodeWithContext: typeof editedDecodeWithContext;
-	readonly decodePartialWithContext: typeof editedDecodePartialWithContext;
-	readonly validateField: typeof editedValidateField;
-	readonly validateFields: typeof editedValidateFields;
-	readonly hasShape: typeof editedHasShape;
-	readonly is: typeof editedIs;
-	readonly createForm: typeof editedCreateForm;
-	readonly fromFormData: typeof editedFromFormData;
-};
+import * as Edited from "./edited.svelte/edited/index.js";
+export { Edited };
 
 ## Diagnostics
 
@@ -568,15 +549,16 @@ export declare const Edited: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..138 -> expanded 904..935
-original 179..262 -> expanded 935..1018
-original 262..263 -> expanded 18993..18994
+original 107..108 -> expanded 904..905
+original 115..138 -> expanded 905..928
+original 179..262 -> expanded 928..1011
+original 262..263 -> expanded 17773..17774
 generated 0..846 <- imports
-generated 1018..1159 <- Default
-generated 1159..3885 <- Encode
-generated 3885..12109 <- Decode
-generated 12109..17701 <- Gigaform
-generated 17701..18993 <- __convenience_const
+generated 1011..1152 <- Default
+generated 1152..3878 <- Encode
+generated 3878..12102 <- Decode
+generated 12102..17694 <- Gigaform
+generated 17694..17773 <- __module
 
 ## Metadata
 

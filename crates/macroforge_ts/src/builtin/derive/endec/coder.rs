@@ -64,6 +64,7 @@ impl TypeScope<'_> {
         // declares nowhere, is a type with no functions to code it. The
         // `$Newtype` brand is the expander's own.
         let base = extract_base_type(&nested.name);
+        let base = base.strip_suffix(".Type").unwrap_or(&base);
         if base != crate::ts_syn::abi::ir::type_alias::NEWTYPE_MACRO
             && self.registry.knows_declarations_of(self.file_path)
             && !self
@@ -72,7 +73,7 @@ impl TypeScope<'_> {
                 .any(|import| import.local_name == base)
             && self
                 .registry
-                .resolve_in_file(&base, self.file_path, self.file_imports)
+                .resolve_in_file(base, self.file_path, self.file_imports)
                 .is_none()
         {
             return Err(format!(
@@ -107,7 +108,7 @@ impl TypeScope<'_> {
             Some((base, arguments)) => (base, split_top_level_commas(arguments)),
             None => (ts_type, Vec::new()),
         };
-        if !is_identifier_name(base) {
+        if !is_identifier_name(base.strip_suffix(".Type").unwrap_or(base)) {
             return None;
         }
         let entry = self
@@ -331,6 +332,14 @@ impl TypeScope<'_> {
         let import = self.file_imports.iter().find(|import| {
             import.local_name == namespace && import.original_name.as_deref() == Some("*")
         })?;
+        if member == "Type"
+            && self
+                .registry
+                .resolve_in_file(name, self.file_path, self.file_imports)
+                .is_some()
+        {
+            return None;
+        }
         if TypeCategory::match_foreign_type(name, &get_foreign_types())
             .config
             .is_some()

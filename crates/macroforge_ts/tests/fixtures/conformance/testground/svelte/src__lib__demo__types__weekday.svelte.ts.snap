@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type Weekday =
+type Weekday =
     | /** @default */ 'Monday'
     | 'Tuesday'
     | 'Wednesday'
@@ -319,36 +319,35 @@ export function weekdayFromFormData(formData: FormData): Exit.Exit<Weekday, Arra
     return toExit(weekdayDecode(obj));
 }
 
-export const Weekday: {
-  readonly defaultValue: typeof weekdayDefaultValue;
-  readonly encode: typeof weekdayEncode;
-  readonly encodeWithContext: typeof weekdayEncodeWithContext;
-  readonly decode: typeof weekdayDecode;
-  readonly decodeWithContext: typeof weekdayDecodeWithContext;
-  readonly hasShape: typeof weekdayHasShape;
-  readonly is: typeof weekdayIs;
-  readonly fromString: typeof weekdayFromString;
-  readonly createForm: typeof weekdayCreateForm;
-  readonly fromFormData: typeof weekdayFromFormData;
-} = {
-  defaultValue: weekdayDefaultValue,
-  encode: weekdayEncode,
-  encodeWithContext: weekdayEncodeWithContext,
-  decode: weekdayDecode,
-  decodeWithContext: weekdayDecodeWithContext,
-  hasShape: weekdayHasShape,
-  is: weekdayIs,
-  fromString: weekdayFromString,
-  createForm: weekdayCreateForm,
-  fromFormData: weekdayFromFormData
-};
+import * as Weekday from "./weekday.svelte/weekday/index.js";
+export { Weekday };
+
+## Module weekday.svelte/weekday/index.ts
+
+export type { Weekday as Type } from "../../weekday.svelte.js";
+export {
+  weekdayDefaultValue as defaultValue,
+  weekdayEncode as encode,
+  weekdayEncodeWithContext as encodeWithContext,
+  weekdayDecode as decode,
+  weekdayDecodeWithContext as decodeWithContext,
+  weekdayHasShape as hasShape,
+  weekdayIs as is,
+  weekdayFromString as fromString,
+  weekdayCreateForm as createForm,
+  weekdayFromFormData as fromFormData
+} from "../../weekday.svelte.js";
+
+## Module weekday.svelte/index.ts
+
+export { Weekday } from "../weekday.svelte.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
+type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
 export declare function weekdayDefaultValue(): Weekday;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function weekdayEncode(value: Weekday, keepMetadata?: boolean): string;
@@ -495,18 +494,8 @@ export declare function weekdayFromFormData(formData: FormData): Exit.Exit<Weekd
 	field: string;
 	message: string;
 }>>;
-export declare const Weekday: {
-	readonly defaultValue: typeof weekdayDefaultValue;
-	readonly encode: typeof weekdayEncode;
-	readonly encodeWithContext: typeof weekdayEncodeWithContext;
-	readonly decode: typeof weekdayDecode;
-	readonly decodeWithContext: typeof weekdayDecodeWithContext;
-	readonly hasShape: typeof weekdayHasShape;
-	readonly is: typeof weekdayIs;
-	readonly fromString: typeof weekdayFromString;
-	readonly createForm: typeof weekdayCreateForm;
-	readonly fromFormData: typeof weekdayFromFormData;
-};
+import * as Weekday from "./weekday.svelte/weekday/index.js";
+export { Weekday };
 
 ## Diagnostics
 
@@ -515,14 +504,15 @@ export declare const Weekday: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..259 -> expanded 769..921
-original 259..260 -> expanded 13128..13129
+original 107..108 -> expanded 769..770
+original 115..259 -> expanded 770..914
+original 259..260 -> expanded 12351..12352
 generated 0..711 <- imports
-generated 921..994 <- Default
-generated 994..2284 <- Encode
-generated 2284..4816 <- Decode
-generated 4816..12275 <- Gigaform
-generated 12275..13128 <- __convenience_const
+generated 914..987 <- Default
+generated 987..2277 <- Encode
+generated 2277..4809 <- Decode
+generated 4809..12268 <- Gigaform
+generated 12268..12351 <- __module
 
 ## Metadata
 

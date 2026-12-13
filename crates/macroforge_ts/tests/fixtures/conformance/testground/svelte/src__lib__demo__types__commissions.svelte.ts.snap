@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Commissions {
+interface Commissions {
     
     technician: string;
     
@@ -384,37 +384,32 @@ export function commissionsFromFormData(formData: FormData): Exit.Exit<Commissio
     return toExit(commissionsDecode(obj));
 }
 
-export const Commissions: {
-  readonly defaultValue: typeof commissionsDefaultValue;
-  readonly encode: typeof commissionsEncode;
-  readonly encodeWithContext: typeof commissionsEncodeWithContext;
-  readonly encodePartialWithContext: typeof commissionsEncodePartialWithContext;
-  readonly decode: typeof commissionsDecode;
-  readonly fromString: typeof commissionsFromString;
-  readonly decodeWithContext: typeof commissionsDecodeWithContext;
-  readonly decodePartialWithContext: typeof commissionsDecodePartialWithContext;
-  readonly validateField: typeof commissionsValidateField;
-  readonly validateFields: typeof commissionsValidateFields;
-  readonly hasShape: typeof commissionsHasShape;
-  readonly is: typeof commissionsIs;
-  readonly createForm: typeof commissionsCreateForm;
-  readonly fromFormData: typeof commissionsFromFormData;
-} = {
-  defaultValue: commissionsDefaultValue,
-  encode: commissionsEncode,
-  encodeWithContext: commissionsEncodeWithContext,
-  encodePartialWithContext: commissionsEncodePartialWithContext,
-  decode: commissionsDecode,
-  fromString: commissionsFromString,
-  decodeWithContext: commissionsDecodeWithContext,
-  decodePartialWithContext: commissionsDecodePartialWithContext,
-  validateField: commissionsValidateField,
-  validateFields: commissionsValidateFields,
-  hasShape: commissionsHasShape,
-  is: commissionsIs,
-  createForm: commissionsCreateForm,
-  fromFormData: commissionsFromFormData
-};
+import * as Commissions from "./commissions.svelte/commissions/index.js";
+export { Commissions };
+
+## Module commissions.svelte/commissions/index.ts
+
+export type { Commissions as Type } from "../../commissions.svelte.js";
+export {
+  commissionsDefaultValue as defaultValue,
+  commissionsEncode as encode,
+  commissionsEncodeWithContext as encodeWithContext,
+  commissionsEncodePartialWithContext as encodePartialWithContext,
+  commissionsDecode as decode,
+  commissionsFromString as fromString,
+  commissionsDecodeWithContext as decodeWithContext,
+  commissionsDecodePartialWithContext as decodePartialWithContext,
+  commissionsValidateField as validateField,
+  commissionsValidateFields as validateFields,
+  commissionsHasShape as hasShape,
+  commissionsIs as is,
+  commissionsCreateForm as createForm,
+  commissionsFromFormData as fromFormData
+} from "../../commissions.svelte.js";
+
+## Module commissions.svelte/index.ts
+
+export { Commissions } from "../commissions.svelte.js";
 
 ## DTS
 
@@ -423,7 +418,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Commissions {
+interface Commissions {
 	technician: string;
 	salesRep: string;
 }
@@ -507,22 +502,8 @@ export declare function commissionsFromFormData(formData: FormData): Exit.Exit<C
 	field: string;
 	message: string;
 }>>;
-export declare const Commissions: {
-	readonly defaultValue: typeof commissionsDefaultValue;
-	readonly encode: typeof commissionsEncode;
-	readonly encodeWithContext: typeof commissionsEncodeWithContext;
-	readonly encodePartialWithContext: typeof commissionsEncodePartialWithContext;
-	readonly decode: typeof commissionsDecode;
-	readonly fromString: typeof commissionsFromString;
-	readonly decodeWithContext: typeof commissionsDecodeWithContext;
-	readonly decodePartialWithContext: typeof commissionsDecodePartialWithContext;
-	readonly validateField: typeof commissionsValidateField;
-	readonly validateFields: typeof commissionsValidateFields;
-	readonly hasShape: typeof commissionsHasShape;
-	readonly is: typeof commissionsIs;
-	readonly createForm: typeof commissionsCreateForm;
-	readonly fromFormData: typeof commissionsFromFormData;
-};
+import * as Commissions from "./commissions.svelte/commissions/index.js";
+export { Commissions };
 
 ## Diagnostics
 
@@ -531,16 +512,17 @@ export declare const Commissions: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..143 -> expanded 904..940
-original 184..213 -> expanded 940..969
-original 254..278 -> expanded 969..993
-original 278..279 -> expanded 18570..18571
+original 107..108 -> expanded 904..905
+original 115..143 -> expanded 905..933
+original 184..213 -> expanded 933..962
+original 254..278 -> expanded 962..986
+original 278..279 -> expanded 17225..17226
 generated 0..846 <- imports
-generated 993..1119 <- Default
-generated 1119..3684 <- Encode
-generated 3684..12546 <- Decode
-generated 12546..17133 <- Gigaform
-generated 17133..18570 <- __convenience_const
+generated 986..1112 <- Default
+generated 1112..3677 <- Encode
+generated 3677..12539 <- Decode
+generated 12539..17126 <- Gigaform
+generated 17126..17225 <- __module
 
 ## Metadata
 

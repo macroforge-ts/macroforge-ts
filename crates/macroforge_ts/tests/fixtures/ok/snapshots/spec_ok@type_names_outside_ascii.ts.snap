@@ -33,7 +33,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A type named outside ASCII gets its functions and the object that groups them. */
 
-export interface Ünïcode {
+interface Ünïcode {
     id: string;
 }
 
@@ -227,42 +227,11 @@ export function ünïcodeIs(obj: unknown): obj is Ünïcode {
     return ünïcodeHasShape(obj) && ünïcodeDecode(obj).success;
 }
 
-export const Ünïcode: {
-  readonly toString: typeof ünïcodeToString;
-  readonly clone: typeof ünïcodeClone;
-  readonly equals: typeof ünïcodeEquals;
-  readonly defaultValue: typeof ünïcodeDefaultValue;
-  readonly encode: typeof ünïcodeEncode;
-  readonly encodeWithContext: typeof ünïcodeEncodeWithContext;
-  readonly encodePartialWithContext: typeof ünïcodeEncodePartialWithContext;
-  readonly decode: typeof ünïcodeDecode;
-  readonly fromString: typeof ünïcodeFromString;
-  readonly decodeWithContext: typeof ünïcodeDecodeWithContext;
-  readonly decodePartialWithContext: typeof ünïcodeDecodePartialWithContext;
-  readonly validateField: typeof ünïcodeValidateField;
-  readonly validateFields: typeof ünïcodeValidateFields;
-  readonly hasShape: typeof ünïcodeHasShape;
-  readonly is: typeof ünïcodeIs;
-} = {
-  toString: ünïcodeToString,
-  clone: ünïcodeClone,
-  equals: ünïcodeEquals,
-  defaultValue: ünïcodeDefaultValue,
-  encode: ünïcodeEncode,
-  encodeWithContext: ünïcodeEncodeWithContext,
-  encodePartialWithContext: ünïcodeEncodePartialWithContext,
-  decode: ünïcodeDecode,
-  fromString: ünïcodeFromString,
-  decodeWithContext: ünïcodeDecodeWithContext,
-  decodePartialWithContext: ünïcodeDecodePartialWithContext,
-  validateField: ünïcodeValidateField,
-  validateFields: ünïcodeValidateFields,
-  hasShape: ünïcodeHasShape,
-  is: ünïcodeIs
-};
+import * as Ünïcode from "./type_names_outside_ascii/ünïcode/index.js";
+export { Ünïcode };
 
 
-export interface ΑΒΓ {
+interface ΑΒΓ {
     id: string;
 }
 
@@ -456,42 +425,11 @@ export function αβγIs(obj: unknown): obj is ΑΒΓ {
     return αβγHasShape(obj) && αβγDecode(obj).success;
 }
 
-export const ΑΒΓ: {
-  readonly toString: typeof αβγToString;
-  readonly clone: typeof αβγClone;
-  readonly equals: typeof αβγEquals;
-  readonly defaultValue: typeof αβγDefaultValue;
-  readonly encode: typeof αβγEncode;
-  readonly encodeWithContext: typeof αβγEncodeWithContext;
-  readonly encodePartialWithContext: typeof αβγEncodePartialWithContext;
-  readonly decode: typeof αβγDecode;
-  readonly fromString: typeof αβγFromString;
-  readonly decodeWithContext: typeof αβγDecodeWithContext;
-  readonly decodePartialWithContext: typeof αβγDecodePartialWithContext;
-  readonly validateField: typeof αβγValidateField;
-  readonly validateFields: typeof αβγValidateFields;
-  readonly hasShape: typeof αβγHasShape;
-  readonly is: typeof αβγIs;
-} = {
-  toString: αβγToString,
-  clone: αβγClone,
-  equals: αβγEquals,
-  defaultValue: αβγDefaultValue,
-  encode: αβγEncode,
-  encodeWithContext: αβγEncodeWithContext,
-  encodePartialWithContext: αβγEncodePartialWithContext,
-  decode: αβγDecode,
-  fromString: αβγFromString,
-  decodeWithContext: αβγDecodeWithContext,
-  decodePartialWithContext: αβγDecodePartialWithContext,
-  validateField: αβγValidateField,
-  validateFields: αβγValidateFields,
-  hasShape: αβγHasShape,
-  is: αβγIs
-};
+import * as ΑΒΓ from "./type_names_outside_ascii/αβγ/index.js";
+export { ΑΒΓ };
 
 
-export interface Holder {
+interface Holder {
     named: Ünïcode[];
     greek: ΑΒΓ | null;
 }
@@ -760,46 +698,82 @@ export function holderIs(obj: unknown): obj is Holder {
     return holderHasShape(obj) && holderDecode(obj).success;
 }
 
-export const Holder: {
-  readonly toString: typeof holderToString;
-  readonly clone: typeof holderClone;
-  readonly equals: typeof holderEquals;
-  readonly defaultValue: typeof holderDefaultValue;
-  readonly encode: typeof holderEncode;
-  readonly encodeWithContext: typeof holderEncodeWithContext;
-  readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-  readonly decode: typeof holderDecode;
-  readonly fromString: typeof holderFromString;
-  readonly decodeWithContext: typeof holderDecodeWithContext;
-  readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-  readonly validateField: typeof holderValidateField;
-  readonly validateFields: typeof holderValidateFields;
-  readonly hasShape: typeof holderHasShape;
-  readonly is: typeof holderIs;
-} = {
-  toString: holderToString,
-  clone: holderClone,
-  equals: holderEquals,
-  defaultValue: holderDefaultValue,
-  encode: holderEncode,
-  encodeWithContext: holderEncodeWithContext,
-  encodePartialWithContext: holderEncodePartialWithContext,
-  decode: holderDecode,
-  fromString: holderFromString,
-  decodeWithContext: holderDecodeWithContext,
-  decodePartialWithContext: holderDecodePartialWithContext,
-  validateField: holderValidateField,
-  validateFields: holderValidateFields,
-  hasShape: holderHasShape,
-  is: holderIs
-};
+import * as Holder from "./type_names_outside_ascii/holder/index.js";
+export { Holder };
+
+## Module type_names_outside_ascii/ünïcode/index.ts
+
+export type { Ünïcode as Type } from "../../type_names_outside_ascii.js";
+export {
+  ünïcodeToString as toString,
+  ünïcodeClone as clone,
+  ünïcodeEquals as equals,
+  ünïcodeDefaultValue as defaultValue,
+  ünïcodeEncode as encode,
+  ünïcodeEncodeWithContext as encodeWithContext,
+  ünïcodeEncodePartialWithContext as encodePartialWithContext,
+  ünïcodeDecode as decode,
+  ünïcodeFromString as fromString,
+  ünïcodeDecodeWithContext as decodeWithContext,
+  ünïcodeDecodePartialWithContext as decodePartialWithContext,
+  ünïcodeValidateField as validateField,
+  ünïcodeValidateFields as validateFields,
+  ünïcodeHasShape as hasShape,
+  ünïcodeIs as is
+} from "../../type_names_outside_ascii.js";
+
+## Module type_names_outside_ascii/αβγ/index.ts
+
+export type { ΑΒΓ as Type } from "../../type_names_outside_ascii.js";
+export {
+  αβγToString as toString,
+  αβγClone as clone,
+  αβγEquals as equals,
+  αβγDefaultValue as defaultValue,
+  αβγEncode as encode,
+  αβγEncodeWithContext as encodeWithContext,
+  αβγEncodePartialWithContext as encodePartialWithContext,
+  αβγDecode as decode,
+  αβγFromString as fromString,
+  αβγDecodeWithContext as decodeWithContext,
+  αβγDecodePartialWithContext as decodePartialWithContext,
+  αβγValidateField as validateField,
+  αβγValidateFields as validateFields,
+  αβγHasShape as hasShape,
+  αβγIs as is
+} from "../../type_names_outside_ascii.js";
+
+## Module type_names_outside_ascii/holder/index.ts
+
+export type { Holder as Type } from "../../type_names_outside_ascii.js";
+export {
+  holderToString as toString,
+  holderClone as clone,
+  holderEquals as equals,
+  holderDefaultValue as defaultValue,
+  holderEncode as encode,
+  holderEncodeWithContext as encodeWithContext,
+  holderEncodePartialWithContext as encodePartialWithContext,
+  holderDecode as decode,
+  holderFromString as fromString,
+  holderDecodeWithContext as decodeWithContext,
+  holderDecodePartialWithContext as decodePartialWithContext,
+  holderValidateField as validateField,
+  holderValidateFields as validateFields,
+  holderHasShape as hasShape,
+  holderIs as is
+} from "../../type_names_outside_ascii.js";
+
+## Module type_names_outside_ascii/index.ts
+
+export { Ünïcode, ΑΒΓ, Holder } from "../type_names_outside_ascii.js";
 
 ## DTS
 
 import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A type named outside ASCII gets its functions and the object that groups them. */
-export interface Ünïcode {
+interface Ünïcode {
 	id: string;
 }
 export declare function ünïcodeToString(value: Ünïcode): string;
@@ -850,24 +824,9 @@ export declare function ünïcodeValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function ünïcodeHasShape(obj: unknown): boolean;
 export declare function ünïcodeIs(obj: unknown): obj is Ünïcode;
-export declare const Ünïcode: {
-	readonly toString: typeof ünïcodeToString;
-	readonly clone: typeof ünïcodeClone;
-	readonly equals: typeof ünïcodeEquals;
-	readonly defaultValue: typeof ünïcodeDefaultValue;
-	readonly encode: typeof ünïcodeEncode;
-	readonly encodeWithContext: typeof ünïcodeEncodeWithContext;
-	readonly encodePartialWithContext: typeof ünïcodeEncodePartialWithContext;
-	readonly decode: typeof ünïcodeDecode;
-	readonly fromString: typeof ünïcodeFromString;
-	readonly decodeWithContext: typeof ünïcodeDecodeWithContext;
-	readonly decodePartialWithContext: typeof ünïcodeDecodePartialWithContext;
-	readonly validateField: typeof ünïcodeValidateField;
-	readonly validateFields: typeof ünïcodeValidateFields;
-	readonly hasShape: typeof ünïcodeHasShape;
-	readonly is: typeof ünïcodeIs;
-};
-export interface ΑΒΓ {
+import * as Ünïcode from "./type_names_outside_ascii/ünïcode/index.js";
+export { Ünïcode };
+interface ΑΒΓ {
 	id: string;
 }
 export declare function αβγToString(value: ΑΒΓ): string;
@@ -918,24 +877,9 @@ export declare function αβγValidateFields(partial: { readonly [K in keyof Α�
 }>;
 export declare function αβγHasShape(obj: unknown): boolean;
 export declare function αβγIs(obj: unknown): obj is ΑΒΓ;
-export declare const ΑΒΓ: {
-	readonly toString: typeof αβγToString;
-	readonly clone: typeof αβγClone;
-	readonly equals: typeof αβγEquals;
-	readonly defaultValue: typeof αβγDefaultValue;
-	readonly encode: typeof αβγEncode;
-	readonly encodeWithContext: typeof αβγEncodeWithContext;
-	readonly encodePartialWithContext: typeof αβγEncodePartialWithContext;
-	readonly decode: typeof αβγDecode;
-	readonly fromString: typeof αβγFromString;
-	readonly decodeWithContext: typeof αβγDecodeWithContext;
-	readonly decodePartialWithContext: typeof αβγDecodePartialWithContext;
-	readonly validateField: typeof αβγValidateField;
-	readonly validateFields: typeof αβγValidateFields;
-	readonly hasShape: typeof αβγHasShape;
-	readonly is: typeof αβγIs;
-};
-export interface Holder {
+import * as ΑΒΓ from "./type_names_outside_ascii/αβγ/index.js";
+export { ΑΒΓ };
+interface Holder {
 	named: Ünïcode[];
 	greek: ΑΒΓ | null;
 }
@@ -987,23 +931,8 @@ export declare function holderValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function holderHasShape(obj: unknown): boolean;
 export declare function holderIs(obj: unknown): obj is Holder;
-export declare const Holder: {
-	readonly toString: typeof holderToString;
-	readonly clone: typeof holderClone;
-	readonly equals: typeof holderEquals;
-	readonly defaultValue: typeof holderDefaultValue;
-	readonly encode: typeof holderEncode;
-	readonly encodeWithContext: typeof holderEncodeWithContext;
-	readonly encodePartialWithContext: typeof holderEncodePartialWithContext;
-	readonly decode: typeof holderDecode;
-	readonly fromString: typeof holderFromString;
-	readonly decodeWithContext: typeof holderDecodeWithContext;
-	readonly decodePartialWithContext: typeof holderDecodePartialWithContext;
-	readonly validateField: typeof holderValidateField;
-	readonly validateFields: typeof holderValidateFields;
-	readonly hasShape: typeof holderHasShape;
-	readonly is: typeof holderIs;
-};
+import * as Holder from "./type_names_outside_ascii/holder/index.js";
+export { Holder };
 
 ## Diagnostics
 
@@ -1012,34 +941,37 @@ export declare const Holder: {
 ## Mapping
 
 original 0..86 -> expanded 994..1080
-original 150..197 -> expanded 1080..1127
-original 197..199 -> expanded 11164..11166
-original 263..307 -> expanded 11166..11210
-original 307..309 -> expanded 20965..20967
-original 373..451 -> expanded 20967..21045
-original 451..452 -> expanded 34212..34213
+original 150..151 -> expanded 1080..1081
+original 158..197 -> expanded 1081..1120
+original 197..199 -> expanded 9843..9845
+original 263..264 -> expanded 9845..9846
+original 271..307 -> expanded 9846..9882
+original 307..309 -> expanded 18407..18409
+original 373..374 -> expanded 18409..18410
+original 381..451 -> expanded 18410..18480
+original 451..452 -> expanded 30417..30418
 generated 0..994 <- imports
-generated 1127..1382 <- Debug
-generated 1382..1519 <- Clone
-generated 1519..1703 <- PartialEq
-generated 1703..1795 <- Default
-generated 1795..3931 <- Encode
-generated 3931..9751 <- Decode
-generated 9751..11164 <- __convenience_const
-generated 11210..11456 <- Debug
-generated 11456..11581 <- Clone
-generated 11581..11756 <- PartialEq
-generated 11756..11842 <- Default
-generated 11842..13933 <- Encode
-generated 13933..19645 <- Decode
-generated 19645..20965 <- __convenience_const
-generated 21045..21374 <- Debug
-generated 21374..21597 <- Clone
-generated 21597..22123 <- PartialEq
-generated 22123..22233 <- Default
-generated 22233..24809 <- Encode
-generated 24809..32892 <- Decode
-generated 32892..34212 <- __convenience_const
+generated 1120..1375 <- Debug
+generated 1375..1512 <- Clone
+generated 1512..1696 <- PartialEq
+generated 1696..1788 <- Default
+generated 1788..3924 <- Encode
+generated 3924..9744 <- Decode
+generated 9744..9843 <- __module
+generated 9882..10128 <- Debug
+generated 10128..10253 <- Clone
+generated 10253..10428 <- PartialEq
+generated 10428..10514 <- Default
+generated 10514..12605 <- Encode
+generated 12605..18317 <- Decode
+generated 18317..18407 <- __module
+generated 18480..18809 <- Debug
+generated 18809..19032 <- Clone
+generated 19032..19558 <- PartialEq
+generated 19558..19668 <- Default
+generated 19668..22244 <- Encode
+generated 22244..30327 <- Decode
+generated 30327..30417 <- __module
 
 ## Metadata
 

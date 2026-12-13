@@ -1,6 +1,6 @@
 # API Reference
 
-macroforge v0.6.0 43 exported items
+macroforge v0.6.0 44 exported items
 
 Macroforge provides a programmatic API for expanding macros in TypeScript code.
 

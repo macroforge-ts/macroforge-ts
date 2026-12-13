@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface PhoneNumber {
+interface PhoneNumber {
     
     main: boolean;
     
@@ -545,37 +545,32 @@ export function phoneNumberFromFormData(formData: FormData): Exit.Exit<PhoneNumb
     return toExit(phoneNumberDecode(obj));
 }
 
-export const PhoneNumber: {
-  readonly defaultValue: typeof phoneNumberDefaultValue;
-  readonly encode: typeof phoneNumberEncode;
-  readonly encodeWithContext: typeof phoneNumberEncodeWithContext;
-  readonly encodePartialWithContext: typeof phoneNumberEncodePartialWithContext;
-  readonly decode: typeof phoneNumberDecode;
-  readonly fromString: typeof phoneNumberFromString;
-  readonly decodeWithContext: typeof phoneNumberDecodeWithContext;
-  readonly decodePartialWithContext: typeof phoneNumberDecodePartialWithContext;
-  readonly validateField: typeof phoneNumberValidateField;
-  readonly validateFields: typeof phoneNumberValidateFields;
-  readonly hasShape: typeof phoneNumberHasShape;
-  readonly is: typeof phoneNumberIs;
-  readonly createForm: typeof phoneNumberCreateForm;
-  readonly fromFormData: typeof phoneNumberFromFormData;
-} = {
-  defaultValue: phoneNumberDefaultValue,
-  encode: phoneNumberEncode,
-  encodeWithContext: phoneNumberEncodeWithContext,
-  encodePartialWithContext: phoneNumberEncodePartialWithContext,
-  decode: phoneNumberDecode,
-  fromString: phoneNumberFromString,
-  decodeWithContext: phoneNumberDecodeWithContext,
-  decodePartialWithContext: phoneNumberDecodePartialWithContext,
-  validateField: phoneNumberValidateField,
-  validateFields: phoneNumberValidateFields,
-  hasShape: phoneNumberHasShape,
-  is: phoneNumberIs,
-  createForm: phoneNumberCreateForm,
-  fromFormData: phoneNumberFromFormData
-};
+import * as PhoneNumber from "./phone-number.svelte/phone-number/index.js";
+export { PhoneNumber };
+
+## Module phone-number.svelte/phone-number/index.ts
+
+export type { PhoneNumber as Type } from "../../phone-number.svelte.js";
+export {
+  phoneNumberDefaultValue as defaultValue,
+  phoneNumberEncode as encode,
+  phoneNumberEncodeWithContext as encodeWithContext,
+  phoneNumberEncodePartialWithContext as encodePartialWithContext,
+  phoneNumberDecode as decode,
+  phoneNumberFromString as fromString,
+  phoneNumberDecodeWithContext as decodeWithContext,
+  phoneNumberDecodePartialWithContext as decodePartialWithContext,
+  phoneNumberValidateField as validateField,
+  phoneNumberValidateFields as validateFields,
+  phoneNumberHasShape as hasShape,
+  phoneNumberIs as is,
+  phoneNumberCreateForm as createForm,
+  phoneNumberFromFormData as fromFormData
+} from "../../phone-number.svelte.js";
+
+## Module phone-number.svelte/index.ts
+
+export { PhoneNumber } from "../phone-number.svelte.js";
 
 ## DTS
 
@@ -584,7 +579,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface PhoneNumber {
+interface PhoneNumber {
 	main: boolean;
 	phoneType: string;
 	number: string;
@@ -680,22 +675,8 @@ export declare function phoneNumberFromFormData(formData: FormData): Exit.Exit<P
 	field: string;
 	message: string;
 }>>;
-export declare const PhoneNumber: {
-	readonly defaultValue: typeof phoneNumberDefaultValue;
-	readonly encode: typeof phoneNumberEncode;
-	readonly encodeWithContext: typeof phoneNumberEncodeWithContext;
-	readonly encodePartialWithContext: typeof phoneNumberEncodePartialWithContext;
-	readonly decode: typeof phoneNumberDecode;
-	readonly fromString: typeof phoneNumberFromString;
-	readonly decodeWithContext: typeof phoneNumberDecodeWithContext;
-	readonly decodePartialWithContext: typeof phoneNumberDecodePartialWithContext;
-	readonly validateField: typeof phoneNumberValidateField;
-	readonly validateFields: typeof phoneNumberValidateFields;
-	readonly hasShape: typeof phoneNumberHasShape;
-	readonly is: typeof phoneNumberIs;
-	readonly createForm: typeof phoneNumberCreateForm;
-	readonly fromFormData: typeof phoneNumberFromFormData;
-};
+import * as PhoneNumber from "./phone-number.svelte/phone-number/index.js";
+export { PhoneNumber };
 
 ## Diagnostics
 
@@ -704,21 +685,22 @@ export declare const PhoneNumber: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..143 -> expanded 904..940
-original 186..210 -> expanded 940..964
-original 280..285 -> expanded 964..969
-original 326..354 -> expanded 969..997
-original 397..402 -> expanded 997..1002
-original 443..468 -> expanded 1002..1027
-original 515..542 -> expanded 1027..1054
-original 589..613 -> expanded 1054..1078
-original 613..614 -> expanded 24691..24692
+original 107..108 -> expanded 904..905
+original 115..143 -> expanded 905..933
+original 186..210 -> expanded 933..957
+original 280..285 -> expanded 957..962
+original 326..354 -> expanded 962..990
+original 397..402 -> expanded 990..995
+original 443..468 -> expanded 995..1020
+original 515..542 -> expanded 1020..1047
+original 589..613 -> expanded 1047..1071
+original 613..614 -> expanded 23348..23349
 generated 0..846 <- imports
-generated 1078..1270 <- Default
-generated 1270..4519 <- Encode
-generated 4519..15133 <- Decode
-generated 15133..23254 <- Gigaform
-generated 23254..24691 <- __convenience_const
+generated 1071..1263 <- Default
+generated 1263..4512 <- Encode
+generated 4512..15126 <- Decode
+generated 15126..23247 <- Gigaform
+generated 23247..23348 <- __module
 
 ## Metadata
 

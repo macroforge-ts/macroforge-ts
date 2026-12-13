@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface ProductDefaults {
+interface ProductDefaults {
     
     price: number;
     
@@ -374,37 +374,32 @@ export function productDefaultsFromFormData(formData: FormData): Exit.Exit<Produ
     return toExit(productDefaultsDecode(obj));
 }
 
-export const ProductDefaults: {
-  readonly defaultValue: typeof productDefaultsDefaultValue;
-  readonly encode: typeof productDefaultsEncode;
-  readonly encodeWithContext: typeof productDefaultsEncodeWithContext;
-  readonly encodePartialWithContext: typeof productDefaultsEncodePartialWithContext;
-  readonly decode: typeof productDefaultsDecode;
-  readonly fromString: typeof productDefaultsFromString;
-  readonly decodeWithContext: typeof productDefaultsDecodeWithContext;
-  readonly decodePartialWithContext: typeof productDefaultsDecodePartialWithContext;
-  readonly validateField: typeof productDefaultsValidateField;
-  readonly validateFields: typeof productDefaultsValidateFields;
-  readonly hasShape: typeof productDefaultsHasShape;
-  readonly is: typeof productDefaultsIs;
-  readonly createForm: typeof productDefaultsCreateForm;
-  readonly fromFormData: typeof productDefaultsFromFormData;
-} = {
-  defaultValue: productDefaultsDefaultValue,
-  encode: productDefaultsEncode,
-  encodeWithContext: productDefaultsEncodeWithContext,
-  encodePartialWithContext: productDefaultsEncodePartialWithContext,
-  decode: productDefaultsDecode,
-  fromString: productDefaultsFromString,
-  decodeWithContext: productDefaultsDecodeWithContext,
-  decodePartialWithContext: productDefaultsDecodePartialWithContext,
-  validateField: productDefaultsValidateField,
-  validateFields: productDefaultsValidateFields,
-  hasShape: productDefaultsHasShape,
-  is: productDefaultsIs,
-  createForm: productDefaultsCreateForm,
-  fromFormData: productDefaultsFromFormData
-};
+import * as ProductDefaults from "./product-defaults.svelte/product-defaults/index.js";
+export { ProductDefaults };
+
+## Module product-defaults.svelte/product-defaults/index.ts
+
+export type { ProductDefaults as Type } from "../../product-defaults.svelte.js";
+export {
+  productDefaultsDefaultValue as defaultValue,
+  productDefaultsEncode as encode,
+  productDefaultsEncodeWithContext as encodeWithContext,
+  productDefaultsEncodePartialWithContext as encodePartialWithContext,
+  productDefaultsDecode as decode,
+  productDefaultsFromString as fromString,
+  productDefaultsDecodeWithContext as decodeWithContext,
+  productDefaultsDecodePartialWithContext as decodePartialWithContext,
+  productDefaultsValidateField as validateField,
+  productDefaultsValidateFields as validateFields,
+  productDefaultsHasShape as hasShape,
+  productDefaultsIs as is,
+  productDefaultsCreateForm as createForm,
+  productDefaultsFromFormData as fromFormData
+} from "../../product-defaults.svelte.js";
+
+## Module product-defaults.svelte/index.ts
+
+export { ProductDefaults } from "../product-defaults.svelte.js";
 
 ## DTS
 
@@ -413,7 +408,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface ProductDefaults {
+interface ProductDefaults {
 	price: number;
 	description: string;
 }
@@ -497,22 +492,8 @@ export declare function productDefaultsFromFormData(formData: FormData): Exit.Ex
 	field: string;
 	message: string;
 }>>;
-export declare const ProductDefaults: {
-	readonly defaultValue: typeof productDefaultsDefaultValue;
-	readonly encode: typeof productDefaultsEncode;
-	readonly encodeWithContext: typeof productDefaultsEncodeWithContext;
-	readonly encodePartialWithContext: typeof productDefaultsEncodePartialWithContext;
-	readonly decode: typeof productDefaultsDecode;
-	readonly fromString: typeof productDefaultsFromString;
-	readonly decodeWithContext: typeof productDefaultsDecodeWithContext;
-	readonly decodePartialWithContext: typeof productDefaultsDecodePartialWithContext;
-	readonly validateField: typeof productDefaultsValidateField;
-	readonly validateFields: typeof productDefaultsValidateFields;
-	readonly hasShape: typeof productDefaultsHasShape;
-	readonly is: typeof productDefaultsIs;
-	readonly createForm: typeof productDefaultsCreateForm;
-	readonly fromFormData: typeof productDefaultsFromFormData;
-};
+import * as ProductDefaults from "./product-defaults.svelte/product-defaults/index.js";
+export { ProductDefaults };
 
 ## Diagnostics
 
@@ -521,17 +502,18 @@ export declare const ProductDefaults: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..147 -> expanded 904..944
-original 211..235 -> expanded 944..968
-original 287..292 -> expanded 968..973
-original 333..360 -> expanded 973..1000
-original 360..361 -> expanded 18149..18150
+original 107..108 -> expanded 904..905
+original 115..147 -> expanded 905..937
+original 211..235 -> expanded 937..961
+original 287..292 -> expanded 961..966
+original 333..360 -> expanded 966..993
+original 360..361 -> expanded 16706..16707
 generated 0..846 <- imports
-generated 1000..1131 <- Default
-generated 1131..3748 <- Encode
-generated 3748..11781 <- Decode
-generated 11781..16596 <- Gigaform
-generated 16596..18149 <- __convenience_const
+generated 993..1124 <- Default
+generated 1124..3741 <- Encode
+generated 3741..11774 <- Decode
+generated 11774..16589 <- Gigaform
+generated 16589..16706 <- __module
 
 ## Metadata
 

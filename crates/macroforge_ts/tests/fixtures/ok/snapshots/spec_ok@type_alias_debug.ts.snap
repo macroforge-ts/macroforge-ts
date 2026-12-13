@@ -33,11 +33,15 @@ export function pointToString(value: Point): string {
     });
 }
 
-const Point: {
-  readonly toString: typeof pointToString;
-} = {
-  toString: pointToString
-};
+import * as Point from "./type_alias_debug/point/index.js";
+export type { Point as __mf_PointType };
+
+## Module type_alias_debug/point/index.ts
+
+export type { __mf_PointType as Type } from "../../type_alias_debug.js";
+export {
+  pointToString as toString
+} from "../../type_alias_debug.js";
 
 ## DTS
 
@@ -46,7 +50,8 @@ type Point = {
 	y: number;
 };
 export declare function pointToString(value: Point): string;
-export {};
+import * as Point from "./type_alias_debug/point/index.js";
+export type { Point as __mf_PointType };
 
 ## Diagnostics
 
@@ -55,10 +60,10 @@ export {};
 ## Mapping
 
 original 21..69 -> expanded 85..133
-original 69..70 -> expanded 509..510
+original 69..70 -> expanded 517..518
 generated 0..85 <- imports
 generated 133..415 <- Debug
-generated 415..509 <- __convenience_const
+generated 415..517 <- __module
 
 ## Metadata
 

@@ -1601,6 +1601,7 @@ dependencies = [
 name = "macroforge_ts_syn"
 version = "0.6.0"
 dependencies = [
+ "convert_case",
  "indexmap",
  "oxc",
  "pathdiff",

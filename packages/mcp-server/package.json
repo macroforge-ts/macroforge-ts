@@ -4,6 +4,7 @@
     },
     "dependencies": {
         "@macroforge/core": "0.6.0",
+        "@macroforge/shared": "0.6.0",
         "@modelcontextprotocol/sdk": "^1.30.0"
     },
     "description": "MCP server for Macroforge documentation and code analysis",

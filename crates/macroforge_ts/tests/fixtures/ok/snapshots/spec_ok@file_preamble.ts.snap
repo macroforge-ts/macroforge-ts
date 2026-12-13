@@ -35,7 +35,7 @@ import { clonedWith as __mf_clonedWith, equalWithin as __mf_equalWithin } from "
 export const first = 1;
 
 
-export interface Point {
+interface Point {
     x: number;
     y: number;
 }
@@ -57,28 +57,33 @@ export function pointEquals(a: Point, b: Point): boolean {
     });
 }
 
-export const Point: {
-  readonly clone: typeof pointClone;
-  readonly equals: typeof pointEquals;
-} = {
-  clone: pointClone,
-  equals: pointEquals
-};
+import * as Point from "./file_preamble/point/index.js";
+export { Point };
+
+## Module file_preamble/point/index.ts
+
+export type { Point as Type } from "../../file_preamble.js";
+export {
+  pointClone as clone,
+  pointEquals as equals
+} from "../../file_preamble.js";
+
+## Module file_preamble/index.ts
+
+export { Point } from "../file_preamble.js";
 
 ## DTS
 
 /** The first declaration's own comment. */
 export declare const first = 1;
-export interface Point {
+interface Point {
 	x: number;
 	y: number;
 }
 export declare function pointClone(value: Point): Point;
 export declare function pointEquals(a: Point, b: Point): boolean;
-export declare const Point: {
-	readonly clone: typeof pointClone;
-	readonly equals: typeof pointEquals;
-};
+import * as Point from "./file_preamble/point/index.js";
+export { Point };
 
 ## Diagnostics
 
@@ -88,12 +93,13 @@ export declare const Point: {
 
 original 0..78 -> expanded 0..78
 original 78..148 -> expanded 188..258
-original 180..237 -> expanded 258..315
-original 237..238 -> expanded 915..916
+original 180..181 -> expanded 258..259
+original 188..237 -> expanded 259..308
+original 237..238 -> expanded 833..834
 generated 78..188 <- imports
-generated 315..448 <- Clone
-generated 448..764 <- PartialEq
-generated 764..915 <- __convenience_const
+generated 308..441 <- Clone
+generated 441..757 <- PartialEq
+generated 757..833 <- __module
 
 ## Metadata
 

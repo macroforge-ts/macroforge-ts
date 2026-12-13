@@ -345,45 +345,32 @@ export function headersIs(obj: unknown): obj is Headers {
     return headersHasShape(obj) && headersDecode(obj).success;
 }
 
-const Headers: {
-  readonly toString: typeof headersToString;
-  readonly clone: typeof headersClone;
-  readonly equals: typeof headersEquals;
-  readonly hashCode: typeof headersHashCode;
-  readonly partialCompare: typeof headersPartialCompare;
-  readonly compare: typeof headersCompare;
-  readonly defaultValue: typeof headersDefaultValue;
-  readonly encode: typeof headersEncode;
-  readonly encodeWithContext: typeof headersEncodeWithContext;
-  readonly encodePartialWithContext: typeof headersEncodePartialWithContext;
-  readonly decode: typeof headersDecode;
-  readonly fromString: typeof headersFromString;
-  readonly decodeWithContext: typeof headersDecodeWithContext;
-  readonly decodePartialWithContext: typeof headersDecodePartialWithContext;
-  readonly validateField: typeof headersValidateField;
-  readonly validateFields: typeof headersValidateFields;
-  readonly hasShape: typeof headersHasShape;
-  readonly is: typeof headersIs;
-} = {
-  toString: headersToString,
-  clone: headersClone,
-  equals: headersEquals,
-  hashCode: headersHashCode,
-  partialCompare: headersPartialCompare,
-  compare: headersCompare,
-  defaultValue: headersDefaultValue,
-  encode: headersEncode,
-  encodeWithContext: headersEncodeWithContext,
-  encodePartialWithContext: headersEncodePartialWithContext,
-  decode: headersDecode,
-  fromString: headersFromString,
-  decodeWithContext: headersDecodeWithContext,
-  decodePartialWithContext: headersDecodePartialWithContext,
-  validateField: headersValidateField,
-  validateFields: headersValidateFields,
-  hasShape: headersHasShape,
-  is: headersIs
-};
+import * as Headers from "./quoted_property_keys/headers/index.js";
+export type { Headers as __mf_HeadersType };
+
+## Module quoted_property_keys/headers/index.ts
+
+export type { __mf_HeadersType as Type } from "../../quoted_property_keys.js";
+export {
+  headersToString as toString,
+  headersClone as clone,
+  headersEquals as equals,
+  headersHashCode as hashCode,
+  headersPartialCompare as partialCompare,
+  headersCompare as compare,
+  headersDefaultValue as defaultValue,
+  headersEncode as encode,
+  headersEncodeWithContext as encodeWithContext,
+  headersEncodePartialWithContext as encodePartialWithContext,
+  headersDecode as decode,
+  headersFromString as fromString,
+  headersDecodeWithContext as decodeWithContext,
+  headersDecodePartialWithContext as decodePartialWithContext,
+  headersValidateField as validateField,
+  headersValidateFields as validateFields,
+  headersHasShape as hasShape,
+  headersIs as is
+} from "../../quoted_property_keys.js";
 
 ## DTS
 
@@ -446,7 +433,8 @@ export declare function headersValidateFields(partial: { readonly [K in keyof He
 }>;
 export declare function headersHasShape(obj: unknown): boolean;
 export declare function headersIs(obj: unknown): obj is Headers;
-export {};
+import * as Headers from "./quoted_property_keys/headers/index.js";
+export type { Headers as __mf_HeadersType };
 
 ## Diagnostics
 
@@ -455,7 +443,7 @@ export {};
 ## Mapping
 
 original 91..204 -> expanded 910..1023
-original 204..205 -> expanded 17090..17091
+original 204..205 -> expanded 15618..15619
 generated 0..910 <- imports
 generated 1023..1454 <- Debug
 generated 1454..1688 <- Clone
@@ -466,7 +454,7 @@ generated 3613..4371 <- Ord
 generated 4371..4537 <- Default
 generated 4537..7524 <- Encode
 generated 7524..15504 <- Decode
-generated 15504..17090 <- __convenience_const
+generated 15504..15618 <- __module
 
 ## Metadata
 

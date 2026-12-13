@@ -172,25 +172,22 @@ export function settingsIs(obj: unknown): obj is Settings {
     return settingsHasShape(obj) && settingsDecode(obj).success;
 }
 
-const Settings: {
-  readonly decode: typeof settingsDecode;
-  readonly fromString: typeof settingsFromString;
-  readonly decodeWithContext: typeof settingsDecodeWithContext;
-  readonly decodePartialWithContext: typeof settingsDecodePartialWithContext;
-  readonly validateField: typeof settingsValidateField;
-  readonly validateFields: typeof settingsValidateFields;
-  readonly hasShape: typeof settingsHasShape;
-  readonly is: typeof settingsIs;
-} = {
-  decode: settingsDecode,
-  fromString: settingsFromString,
-  decodeWithContext: settingsDecodeWithContext,
-  decodePartialWithContext: settingsDecodePartialWithContext,
-  validateField: settingsValidateField,
-  validateFields: settingsValidateFields,
-  hasShape: settingsHasShape,
-  is: settingsIs
-};
+import * as Settings from "./type_alias_decode/settings/index.js";
+export type { Settings as __mf_SettingsType };
+
+## Module type_alias_decode/settings/index.ts
+
+export type { __mf_SettingsType as Type } from "../../type_alias_decode.js";
+export {
+  settingsDecode as decode,
+  settingsFromString as fromString,
+  settingsDecodeWithContext as decodeWithContext,
+  settingsDecodePartialWithContext as decodePartialWithContext,
+  settingsValidateField as validateField,
+  settingsValidateFields as validateFields,
+  settingsHasShape as hasShape,
+  settingsIs as is
+} from "../../type_alias_decode.js";
 
 ## DTS
 
@@ -238,7 +235,8 @@ export declare function settingsValidateFields(partial: { readonly [K in keyof S
 }>;
 export declare function settingsHasShape(obj: unknown): boolean;
 export declare function settingsIs(obj: unknown): obj is Settings;
-export {};
+import * as Settings from "./type_alias_decode/settings/index.js";
+export type { Settings as __mf_SettingsType };
 
 ## Diagnostics
 
@@ -247,10 +245,10 @@ export {};
 ## Mapping
 
 original 22..84 -> expanded 441..503
-original 84..85 -> expanded 7884..7885
+original 84..85 -> expanded 7244..7245
 generated 0..441 <- imports
 generated 503..7129 <- Decode
-generated 7129..7884 <- __convenience_const
+generated 7129..7244 <- __module
 
 ## Metadata
 

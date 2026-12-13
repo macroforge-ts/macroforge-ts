@@ -174,23 +174,8 @@ export function outcomeIs(value: unknown): value is Outcome {
     return outcomeHasShape(value) && outcomeDecode(value).success;
 }
 
-const Outcome: {
-  readonly encode: typeof outcomeEncode;
-  readonly encodeWithContext: typeof outcomeEncodeWithContext;
-  readonly decode: typeof outcomeDecode;
-  readonly fromString: typeof outcomeFromString;
-  readonly decodeWithContext: typeof outcomeDecodeWithContext;
-  readonly hasShape: typeof outcomeHasShape;
-  readonly is: typeof outcomeIs;
-} = {
-  encode: outcomeEncode,
-  encodeWithContext: outcomeEncodeWithContext,
-  decode: outcomeDecode,
-  fromString: outcomeFromString,
-  decodeWithContext: outcomeDecodeWithContext,
-  hasShape: outcomeHasShape,
-  is: outcomeIs
-};
+import * as Outcome from "./type_alias_untagged_object_variants/outcome/index.js";
+export type { Outcome as __mf_OutcomeType };
 
 
 type Loose = { kind: 'a'; when: Date } | { kind: 'b'; count: number; note?: string };
@@ -347,23 +332,34 @@ export function looseIs(value: unknown): value is Loose {
     return looseHasShape(value) && looseDecode(value).success;
 }
 
-const Loose: {
-  readonly encode: typeof looseEncode;
-  readonly encodeWithContext: typeof looseEncodeWithContext;
-  readonly decode: typeof looseDecode;
-  readonly fromString: typeof looseFromString;
-  readonly decodeWithContext: typeof looseDecodeWithContext;
-  readonly hasShape: typeof looseHasShape;
-  readonly is: typeof looseIs;
-} = {
-  encode: looseEncode,
-  encodeWithContext: looseEncodeWithContext,
-  decode: looseDecode,
-  fromString: looseFromString,
-  decodeWithContext: looseDecodeWithContext,
-  hasShape: looseHasShape,
-  is: looseIs
-};
+import * as Loose from "./type_alias_untagged_object_variants/loose/index.js";
+export type { Loose as __mf_LooseType };
+
+## Module type_alias_untagged_object_variants/outcome/index.ts
+
+export type { __mf_OutcomeType as Type } from "../../type_alias_untagged_object_variants.js";
+export {
+  outcomeEncode as encode,
+  outcomeEncodeWithContext as encodeWithContext,
+  outcomeDecode as decode,
+  outcomeFromString as fromString,
+  outcomeDecodeWithContext as decodeWithContext,
+  outcomeHasShape as hasShape,
+  outcomeIs as is
+} from "../../type_alias_untagged_object_variants.js";
+
+## Module type_alias_untagged_object_variants/loose/index.ts
+
+export type { __mf_LooseType as Type } from "../../type_alias_untagged_object_variants.js";
+export {
+  looseEncode as encode,
+  looseEncodeWithContext as encodeWithContext,
+  looseDecode as decode,
+  looseFromString as fromString,
+  looseDecodeWithContext as decodeWithContext,
+  looseHasShape as hasShape,
+  looseIs as is
+} from "../../type_alias_untagged_object_variants.js";
 
 ## DTS
 
@@ -407,6 +403,8 @@ export declare function outcomeFromString(text: string, opts?: __mf_DecodeOption
 export declare function outcomeDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Outcome | __mf_PendingRef;
 export declare function outcomeHasShape(value: unknown): boolean;
 export declare function outcomeIs(value: unknown): value is Outcome;
+import * as Outcome from "./type_alias_untagged_object_variants/outcome/index.js";
+export type { Outcome as __mf_OutcomeType };
 type Loose = {
 	kind: "a";
 	when: Date;
@@ -445,7 +443,8 @@ export declare function looseFromString(text: string, opts?: __mf_DecodeOptions)
 export declare function looseDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Loose | __mf_PendingRef;
 export declare function looseHasShape(value: unknown): boolean;
 export declare function looseIs(value: unknown): value is Loose;
-export {};
+import * as Loose from "./type_alias_untagged_object_variants/loose/index.js";
+export type { Loose as __mf_LooseType };
 
 ## Diagnostics
 
@@ -454,16 +453,16 @@ export {};
 ## Mapping
 
 original 30..120 -> expanded 847..937
-original 120..122 -> expanded 8495..8497
-original 186..272 -> expanded 8497..8583
-original 272..273 -> expanded 16001..16002
+original 120..122 -> expanded 8040..8042
+original 186..272 -> expanded 8042..8128
+original 272..273 -> expanded 15113..15114
 generated 0..847 <- imports
 generated 937..3619 <- Encode
 generated 3619..7911 <- Decode
-generated 7911..8495 <- __convenience_const
-generated 8583..11272 <- Encode
-generated 11272..15447 <- Decode
-generated 15447..16001 <- __convenience_const
+generated 7911..8040 <- __module
+generated 8128..10817 <- Encode
+generated 10817..14992 <- Decode
+generated 14992..15113 <- __module
 
 ## Metadata
 

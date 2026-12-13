@@ -11,11 +11,11 @@
 //! Expands macros in TypeScript/TSX files:
 //!
 //! ```bash
-//! # Expand a single file (writes src/User.expanded.ts by default)
+//! # Print an expanded file and its generated modules
 //! macroforge expand src/User.ts
 //!
 //! # Expand to specific output file
-//! macroforge expand src/User.ts --out dist/User.js
+//! macroforge expand src/User.ts --out dist/User.ts
 //!
 //! # Check pass: scan a directory, expand in memory, write nothing
 //! macroforge expand --scan src/
@@ -29,8 +29,8 @@
 //! # Legacy: write <name>.expanded.<ext> siblings next to each source
 //! macroforge expand --scan src/ --emit-expanded
 //!
-//! # Print expanded output to stdout
-//! macroforge expand src/User.ts --print
+//! # Also print the output when writing to a file
+//! macroforge expand src/User.ts --out dist/User.ts --print
 //! ```
 //!
 //! ### Scan output routing
@@ -45,7 +45,7 @@
 //! - `--types-out <dir>` writes the generated `.d.ts` type surfaces mirrored
 //!   under `<dir>` (`foo.ts` → `foo.d.ts`, `foo.svelte.ts` → `foo.svelte.d.ts`).
 //!
-//! Files whose name contains `.expanded.` are never scanned or mirrored. An
+//! Debug siblings and their module directories are never scanned or mirrored. An
 //! output directory nested inside the scanned root (e.g. `--scan . --types-out
 //! dist/types`) is pruned from the walk, so a re-run never re-ingests its own
 //! output; only an output directory that *is* the scan root or an ancestor of
@@ -178,8 +178,8 @@
 //!
 //! ## Output File Naming
 //!
-//! In single-file mode (and with `--scan --emit-expanded`), expanded files are
-//! written with `.expanded` inserted before the extension:
+//! Single-file mode prints to stdout unless `--out` names a file. With
+//! `--scan --emit-expanded`, debug siblings insert `.expanded` before the extension:
 //!
 //! - `foo.ts` → `foo.expanded.ts`
 //! - `foo.svelte.ts` → `foo.expanded.svelte.ts`
@@ -540,7 +540,7 @@ fn main() -> Result<()> {
                 } else {
                     if emit_expanded {
                         return Err(anyhow!(
-                            "--emit-expanded is only valid with --scan; single-file mode already writes a sibling .expanded file (use --out to redirect)"
+                            "--emit-expanded is only valid with --scan; use --out to write a single file and its generated modules"
                         ));
                     }
                     expand_file(root.as_deref(), input, out, types_out, print, quiet)

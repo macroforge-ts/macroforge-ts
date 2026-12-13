@@ -86,19 +86,8 @@ export function metersFromString(text: string, opts?: __mf_DecodeOptions): { suc
     return __mf_decodedText(text, (value) => metersDecode(value, opts));
 }
 
-const Meters: {
-  readonly decode: typeof metersDecode;
-  readonly decodeWithContext: typeof metersDecodeWithContext;
-  readonly hasShape: typeof metersHasShape;
-  readonly is: typeof metersIs;
-  readonly fromString: typeof metersFromString;
-} = {
-  decode: metersDecode,
-  decodeWithContext: metersDecodeWithContext,
-  hasShape: metersHasShape,
-  is: metersIs,
-  fromString: metersFromString
-};
+import * as Meters from "./alias_decoders_have_no_field_validators/meters/index.js";
+export type { Meters as __mf_MetersType };
 
 
 type Span = [number, number];
@@ -227,19 +216,30 @@ export function spanFromString(text: string, opts?: __mf_DecodeOptions): { succe
     return __mf_decodedText(text, (value) => spanDecode(value, opts));
 }
 
-const Span: {
-  readonly decode: typeof spanDecode;
-  readonly is: typeof spanIs;
-  readonly decodeWithContext: typeof spanDecodeWithContext;
-  readonly hasShape: typeof spanHasShape;
-  readonly fromString: typeof spanFromString;
-} = {
-  decode: spanDecode,
-  is: spanIs,
-  decodeWithContext: spanDecodeWithContext,
-  hasShape: spanHasShape,
-  fromString: spanFromString
-};
+import * as Span from "./alias_decoders_have_no_field_validators/span/index.js";
+export type { Span as __mf_SpanType };
+
+## Module alias_decoders_have_no_field_validators/meters/index.ts
+
+export type { __mf_MetersType as Type } from "../../alias_decoders_have_no_field_validators.js";
+export {
+  metersDecode as decode,
+  metersDecodeWithContext as decodeWithContext,
+  metersHasShape as hasShape,
+  metersIs as is,
+  metersFromString as fromString
+} from "../../alias_decoders_have_no_field_validators.js";
+
+## Module alias_decoders_have_no_field_validators/span/index.ts
+
+export type { __mf_SpanType as Type } from "../../alias_decoders_have_no_field_validators.js";
+export {
+  spanDecode as decode,
+  spanIs as is,
+  spanDecodeWithContext as decodeWithContext,
+  spanHasShape as hasShape,
+  spanFromString as fromString
+} from "../../alias_decoders_have_no_field_validators.js";
 
 ## DTS
 
@@ -272,6 +272,8 @@ export declare function metersFromString(text: string, opts?: __mf_DecodeOptions
 		message: string;
 	}>;
 };
+import * as Meters from "./alias_decoders_have_no_field_validators/meters/index.js";
+export type { Meters as __mf_MetersType };
 type Span = [number, number];
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function spanDecode(input: unknown, opts?: __mf_DecodeOptions): {
@@ -299,7 +301,8 @@ export declare function spanFromString(text: string, opts?: __mf_DecodeOptions):
 		message: string;
 	}>;
 };
-export {};
+import * as Span from "./alias_decoders_have_no_field_validators/span/index.js";
+export type { Span as __mf_SpanType };
 
 ## Diagnostics
 
@@ -308,14 +311,14 @@ export {};
 ## Mapping
 
 original 49..71 -> expanded 227..249
-original 71..73 -> expanded 3202..3204
-original 95..125 -> expanded 3204..3234
-original 125..126 -> expanded 8152..8153
+original 71..73 -> expanded 2934..2936
+original 95..125 -> expanded 2936..2966
+original 125..126 -> expanded 7630..7631
 generated 0..227 <- imports
 generated 249..2805 <- Decode
-generated 2805..3202 <- __convenience_const
-generated 3234..7777 <- Decode
-generated 7777..8152 <- __convenience_const
+generated 2805..2934 <- __module
+generated 2966..7509 <- Decode
+generated 7509..7630 <- __module
 
 ## Metadata
 

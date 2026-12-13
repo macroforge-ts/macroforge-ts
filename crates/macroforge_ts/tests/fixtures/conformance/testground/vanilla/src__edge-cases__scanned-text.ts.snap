@@ -25,7 +25,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 export type ScannedKey<T extends string> = `key-${T}`;
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface ScannedText {
+interface ScannedText {
     separator: '\\' | '/';
     key: ScannedKey<'a' | 'b'>;
     /** @endec({ validate: ['pattern("")'] }) */
@@ -299,42 +299,11 @@ export function scannedTextIs(obj: unknown): obj is ScannedText {
     return scannedTextHasShape(obj) && scannedTextDecode(obj).success;
 }
 
-export const ScannedText: {
-  readonly toString: typeof scannedTextToString;
-  readonly clone: typeof scannedTextClone;
-  readonly equals: typeof scannedTextEquals;
-  readonly hashCode: typeof scannedTextHashCode;
-  readonly encode: typeof scannedTextEncode;
-  readonly encodeWithContext: typeof scannedTextEncodeWithContext;
-  readonly encodePartialWithContext: typeof scannedTextEncodePartialWithContext;
-  readonly decode: typeof scannedTextDecode;
-  readonly fromString: typeof scannedTextFromString;
-  readonly decodeWithContext: typeof scannedTextDecodeWithContext;
-  readonly decodePartialWithContext: typeof scannedTextDecodePartialWithContext;
-  readonly validateField: typeof scannedTextValidateField;
-  readonly validateFields: typeof scannedTextValidateFields;
-  readonly hasShape: typeof scannedTextHasShape;
-  readonly is: typeof scannedTextIs;
-} = {
-  toString: scannedTextToString,
-  clone: scannedTextClone,
-  equals: scannedTextEquals,
-  hashCode: scannedTextHashCode,
-  encode: scannedTextEncode,
-  encodeWithContext: scannedTextEncodeWithContext,
-  encodePartialWithContext: scannedTextEncodePartialWithContext,
-  decode: scannedTextDecode,
-  fromString: scannedTextFromString,
-  decodeWithContext: scannedTextDecodeWithContext,
-  decodePartialWithContext: scannedTextDecodePartialWithContext,
-  validateField: scannedTextValidateField,
-  validateFields: scannedTextValidateFields,
-  hasShape: scannedTextHasShape,
-  is: scannedTextIs
-};
+import * as ScannedText from "./scanned-text/scanned-text/index.js";
+export { ScannedText };
 
 /** @derive(Debug, Clone, PartialEq) */
-export interface ScannedHandlers {
+interface ScannedHandlers {
     pick: () => string | number;
     when: (value: string) => value is 'yes' | 'no';
 }
@@ -365,15 +334,8 @@ export function scannedHandlersEquals(a: ScannedHandlers, b: ScannedHandlers): b
     });
 }
 
-export const ScannedHandlers: {
-  readonly toString: typeof scannedHandlersToString;
-  readonly clone: typeof scannedHandlersClone;
-  readonly equals: typeof scannedHandlersEquals;
-} = {
-  toString: scannedHandlersToString,
-  clone: scannedHandlersClone,
-  equals: scannedHandlersEquals
-};
+import * as ScannedHandlers from "./scanned-text/scanned-handlers/index.js";
+export { ScannedHandlers };
 
 /** @derive(Debug, Clone, PartialEq, Default, Encode, Decode) */
 export enum ScannedShade {
@@ -463,7 +425,7 @@ export namespace ScannedShade {
 }
 
 /** @derive(Debug, PartialEq, Default, Encode, Decode) */
-export interface ScannedGroups {
+interface ScannedGroups {
     shade: ScannedShade;
     either: (string) | Record<string, ''>;
     pair: [']?)', 4?];
@@ -756,40 +718,11 @@ export function scannedGroupsIs(obj: unknown): obj is ScannedGroups {
     return scannedGroupsHasShape(obj) && scannedGroupsDecode(obj).success;
 }
 
-export const ScannedGroups: {
-  readonly toString: typeof scannedGroupsToString;
-  readonly equals: typeof scannedGroupsEquals;
-  readonly defaultValue: typeof scannedGroupsDefaultValue;
-  readonly encode: typeof scannedGroupsEncode;
-  readonly encodeWithContext: typeof scannedGroupsEncodeWithContext;
-  readonly encodePartialWithContext: typeof scannedGroupsEncodePartialWithContext;
-  readonly decode: typeof scannedGroupsDecode;
-  readonly fromString: typeof scannedGroupsFromString;
-  readonly decodeWithContext: typeof scannedGroupsDecodeWithContext;
-  readonly decodePartialWithContext: typeof scannedGroupsDecodePartialWithContext;
-  readonly validateField: typeof scannedGroupsValidateField;
-  readonly validateFields: typeof scannedGroupsValidateFields;
-  readonly hasShape: typeof scannedGroupsHasShape;
-  readonly is: typeof scannedGroupsIs;
-} = {
-  toString: scannedGroupsToString,
-  equals: scannedGroupsEquals,
-  defaultValue: scannedGroupsDefaultValue,
-  encode: scannedGroupsEncode,
-  encodeWithContext: scannedGroupsEncodeWithContext,
-  encodePartialWithContext: scannedGroupsEncodePartialWithContext,
-  decode: scannedGroupsDecode,
-  fromString: scannedGroupsFromString,
-  decodeWithContext: scannedGroupsDecodeWithContext,
-  decodePartialWithContext: scannedGroupsDecodePartialWithContext,
-  validateField: scannedGroupsValidateField,
-  validateFields: scannedGroupsValidateFields,
-  hasShape: scannedGroupsHasShape,
-  is: scannedGroupsIs
-};
+import * as ScannedGroups from "./scanned-text/scanned-groups/index.js";
+export { ScannedGroups };
 
 /** @derive(Debug, PartialEq, Encode, Decode) */
-export interface ScannedUnions {
+interface ScannedUnions {
     pair: string | [number, string?];
     rest: string | ['a', ...number[]];
 }
@@ -1034,38 +967,11 @@ export function scannedUnionsIs(obj: unknown): obj is ScannedUnions {
     return scannedUnionsHasShape(obj) && scannedUnionsDecode(obj).success;
 }
 
-export const ScannedUnions: {
-  readonly toString: typeof scannedUnionsToString;
-  readonly equals: typeof scannedUnionsEquals;
-  readonly encode: typeof scannedUnionsEncode;
-  readonly encodeWithContext: typeof scannedUnionsEncodeWithContext;
-  readonly encodePartialWithContext: typeof scannedUnionsEncodePartialWithContext;
-  readonly decode: typeof scannedUnionsDecode;
-  readonly fromString: typeof scannedUnionsFromString;
-  readonly decodeWithContext: typeof scannedUnionsDecodeWithContext;
-  readonly decodePartialWithContext: typeof scannedUnionsDecodePartialWithContext;
-  readonly validateField: typeof scannedUnionsValidateField;
-  readonly validateFields: typeof scannedUnionsValidateFields;
-  readonly hasShape: typeof scannedUnionsHasShape;
-  readonly is: typeof scannedUnionsIs;
-} = {
-  toString: scannedUnionsToString,
-  equals: scannedUnionsEquals,
-  encode: scannedUnionsEncode,
-  encodeWithContext: scannedUnionsEncodeWithContext,
-  encodePartialWithContext: scannedUnionsEncodePartialWithContext,
-  decode: scannedUnionsDecode,
-  fromString: scannedUnionsFromString,
-  decodeWithContext: scannedUnionsDecodeWithContext,
-  decodePartialWithContext: scannedUnionsDecodePartialWithContext,
-  validateField: scannedUnionsValidateField,
-  validateFields: scannedUnionsValidateFields,
-  hasShape: scannedUnionsHasShape,
-  is: scannedUnionsIs
-};
+import * as ScannedUnions from "./scanned-text/scanned-unions/index.js";
+export { ScannedUnions };
 
 /** @derive(Debug, PartialEq, Encode, Decode) */
-export interface ScannedBigints {
+interface ScannedBigints {
     one: 1n;
     some: -1n | 1_000n;
     maybe: 2n | null;
@@ -1349,38 +1255,11 @@ export function scannedBigintsIs(obj: unknown): obj is ScannedBigints {
     return scannedBigintsHasShape(obj) && scannedBigintsDecode(obj).success;
 }
 
-export const ScannedBigints: {
-  readonly toString: typeof scannedBigintsToString;
-  readonly equals: typeof scannedBigintsEquals;
-  readonly encode: typeof scannedBigintsEncode;
-  readonly encodeWithContext: typeof scannedBigintsEncodeWithContext;
-  readonly encodePartialWithContext: typeof scannedBigintsEncodePartialWithContext;
-  readonly decode: typeof scannedBigintsDecode;
-  readonly fromString: typeof scannedBigintsFromString;
-  readonly decodeWithContext: typeof scannedBigintsDecodeWithContext;
-  readonly decodePartialWithContext: typeof scannedBigintsDecodePartialWithContext;
-  readonly validateField: typeof scannedBigintsValidateField;
-  readonly validateFields: typeof scannedBigintsValidateFields;
-  readonly hasShape: typeof scannedBigintsHasShape;
-  readonly is: typeof scannedBigintsIs;
-} = {
-  toString: scannedBigintsToString,
-  equals: scannedBigintsEquals,
-  encode: scannedBigintsEncode,
-  encodeWithContext: scannedBigintsEncodeWithContext,
-  encodePartialWithContext: scannedBigintsEncodePartialWithContext,
-  decode: scannedBigintsDecode,
-  fromString: scannedBigintsFromString,
-  decodeWithContext: scannedBigintsDecodeWithContext,
-  decodePartialWithContext: scannedBigintsDecodePartialWithContext,
-  validateField: scannedBigintsValidateField,
-  validateFields: scannedBigintsValidateFields,
-  hasShape: scannedBigintsHasShape,
-  is: scannedBigintsIs
-};
+import * as ScannedBigints from "./scanned-text/scanned-bigints/index.js";
+export { ScannedBigints };
 
 /** @derive(Debug, PartialEq, Encode, Decode) */
-export interface ScannedNothing {
+interface ScannedNothing {
     none?: undefined;
     nothing: null | null;
     other: string;
@@ -1622,38 +1501,11 @@ export function scannedNothingIs(obj: unknown): obj is ScannedNothing {
     return scannedNothingHasShape(obj) && scannedNothingDecode(obj).success;
 }
 
-export const ScannedNothing: {
-  readonly toString: typeof scannedNothingToString;
-  readonly equals: typeof scannedNothingEquals;
-  readonly encode: typeof scannedNothingEncode;
-  readonly encodeWithContext: typeof scannedNothingEncodeWithContext;
-  readonly encodePartialWithContext: typeof scannedNothingEncodePartialWithContext;
-  readonly decode: typeof scannedNothingDecode;
-  readonly fromString: typeof scannedNothingFromString;
-  readonly decodeWithContext: typeof scannedNothingDecodeWithContext;
-  readonly decodePartialWithContext: typeof scannedNothingDecodePartialWithContext;
-  readonly validateField: typeof scannedNothingValidateField;
-  readonly validateFields: typeof scannedNothingValidateFields;
-  readonly hasShape: typeof scannedNothingHasShape;
-  readonly is: typeof scannedNothingIs;
-} = {
-  toString: scannedNothingToString,
-  equals: scannedNothingEquals,
-  encode: scannedNothingEncode,
-  encodeWithContext: scannedNothingEncodeWithContext,
-  encodePartialWithContext: scannedNothingEncodePartialWithContext,
-  decode: scannedNothingDecode,
-  fromString: scannedNothingFromString,
-  decodeWithContext: scannedNothingDecodeWithContext,
-  decodePartialWithContext: scannedNothingDecodePartialWithContext,
-  validateField: scannedNothingValidateField,
-  validateFields: scannedNothingValidateFields,
-  hasShape: scannedNothingHasShape,
-  is: scannedNothingIs
-};
+import * as ScannedNothing from "./scanned-text/scanned-nothing/index.js";
+export { ScannedNothing };
 
 /** @derive(Debug, Clone, PartialEq, Default) */
-export interface ScannedPicks {
+interface ScannedPicks {
     pick: ((value: string) => string)[] | null;
     picked: { 'key with space': undefined; b?: string } | ReadonlyArray<string>;
     listed: { 'key with space'?: string }[];
@@ -1702,20 +1554,11 @@ export function scannedPicksDefaultValue(): ScannedPicks {
     };
 }
 
-export const ScannedPicks: {
-  readonly toString: typeof scannedPicksToString;
-  readonly clone: typeof scannedPicksClone;
-  readonly equals: typeof scannedPicksEquals;
-  readonly defaultValue: typeof scannedPicksDefaultValue;
-} = {
-  toString: scannedPicksToString,
-  clone: scannedPicksClone,
-  equals: scannedPicksEquals,
-  defaultValue: scannedPicksDefaultValue
-};
+import * as ScannedPicks from "./scanned-text/scanned-picks/index.js";
+export { ScannedPicks };
 
 /** @derive(Debug, Clone, PartialEq) */
-export interface ScannedTagged {
+interface ScannedTagged {
     tagged: { a: string } & bigint[];
 }
 
@@ -1738,15 +1581,138 @@ export function scannedTaggedEquals(a: ScannedTagged, b: ScannedTagged): boolean
     });
 }
 
-export const ScannedTagged: {
-  readonly toString: typeof scannedTaggedToString;
-  readonly clone: typeof scannedTaggedClone;
-  readonly equals: typeof scannedTaggedEquals;
-} = {
-  toString: scannedTaggedToString,
-  clone: scannedTaggedClone,
-  equals: scannedTaggedEquals
-};
+import * as ScannedTagged from "./scanned-text/scanned-tagged/index.js";
+export { ScannedTagged };
+
+## Module scanned-text/scanned-text/index.ts
+
+export type { ScannedText as Type } from "../../scanned-text.js";
+export {
+  scannedTextToString as toString,
+  scannedTextClone as clone,
+  scannedTextEquals as equals,
+  scannedTextHashCode as hashCode,
+  scannedTextEncode as encode,
+  scannedTextEncodeWithContext as encodeWithContext,
+  scannedTextEncodePartialWithContext as encodePartialWithContext,
+  scannedTextDecode as decode,
+  scannedTextFromString as fromString,
+  scannedTextDecodeWithContext as decodeWithContext,
+  scannedTextDecodePartialWithContext as decodePartialWithContext,
+  scannedTextValidateField as validateField,
+  scannedTextValidateFields as validateFields,
+  scannedTextHasShape as hasShape,
+  scannedTextIs as is
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-handlers/index.ts
+
+export type { ScannedHandlers as Type } from "../../scanned-text.js";
+export {
+  scannedHandlersToString as toString,
+  scannedHandlersClone as clone,
+  scannedHandlersEquals as equals
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-groups/index.ts
+
+export type { ScannedGroups as Type } from "../../scanned-text.js";
+export {
+  scannedGroupsToString as toString,
+  scannedGroupsEquals as equals,
+  scannedGroupsDefaultValue as defaultValue,
+  scannedGroupsEncode as encode,
+  scannedGroupsEncodeWithContext as encodeWithContext,
+  scannedGroupsEncodePartialWithContext as encodePartialWithContext,
+  scannedGroupsDecode as decode,
+  scannedGroupsFromString as fromString,
+  scannedGroupsDecodeWithContext as decodeWithContext,
+  scannedGroupsDecodePartialWithContext as decodePartialWithContext,
+  scannedGroupsValidateField as validateField,
+  scannedGroupsValidateFields as validateFields,
+  scannedGroupsHasShape as hasShape,
+  scannedGroupsIs as is
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-unions/index.ts
+
+export type { ScannedUnions as Type } from "../../scanned-text.js";
+export {
+  scannedUnionsToString as toString,
+  scannedUnionsEquals as equals,
+  scannedUnionsEncode as encode,
+  scannedUnionsEncodeWithContext as encodeWithContext,
+  scannedUnionsEncodePartialWithContext as encodePartialWithContext,
+  scannedUnionsDecode as decode,
+  scannedUnionsFromString as fromString,
+  scannedUnionsDecodeWithContext as decodeWithContext,
+  scannedUnionsDecodePartialWithContext as decodePartialWithContext,
+  scannedUnionsValidateField as validateField,
+  scannedUnionsValidateFields as validateFields,
+  scannedUnionsHasShape as hasShape,
+  scannedUnionsIs as is
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-bigints/index.ts
+
+export type { ScannedBigints as Type } from "../../scanned-text.js";
+export {
+  scannedBigintsToString as toString,
+  scannedBigintsEquals as equals,
+  scannedBigintsEncode as encode,
+  scannedBigintsEncodeWithContext as encodeWithContext,
+  scannedBigintsEncodePartialWithContext as encodePartialWithContext,
+  scannedBigintsDecode as decode,
+  scannedBigintsFromString as fromString,
+  scannedBigintsDecodeWithContext as decodeWithContext,
+  scannedBigintsDecodePartialWithContext as decodePartialWithContext,
+  scannedBigintsValidateField as validateField,
+  scannedBigintsValidateFields as validateFields,
+  scannedBigintsHasShape as hasShape,
+  scannedBigintsIs as is
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-nothing/index.ts
+
+export type { ScannedNothing as Type } from "../../scanned-text.js";
+export {
+  scannedNothingToString as toString,
+  scannedNothingEquals as equals,
+  scannedNothingEncode as encode,
+  scannedNothingEncodeWithContext as encodeWithContext,
+  scannedNothingEncodePartialWithContext as encodePartialWithContext,
+  scannedNothingDecode as decode,
+  scannedNothingFromString as fromString,
+  scannedNothingDecodeWithContext as decodeWithContext,
+  scannedNothingDecodePartialWithContext as decodePartialWithContext,
+  scannedNothingValidateField as validateField,
+  scannedNothingValidateFields as validateFields,
+  scannedNothingHasShape as hasShape,
+  scannedNothingIs as is
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-picks/index.ts
+
+export type { ScannedPicks as Type } from "../../scanned-text.js";
+export {
+  scannedPicksToString as toString,
+  scannedPicksClone as clone,
+  scannedPicksEquals as equals,
+  scannedPicksDefaultValue as defaultValue
+} from "../../scanned-text.js";
+
+## Module scanned-text/scanned-tagged/index.ts
+
+export type { ScannedTagged as Type } from "../../scanned-text.js";
+export {
+  scannedTaggedToString as toString,
+  scannedTaggedClone as clone,
+  scannedTaggedEquals as equals
+} from "../../scanned-text.js";
+
+## Module scanned-text/index.ts
+
+export { ScannedText, ScannedHandlers, ScannedGroups, ScannedUnions, ScannedBigints, ScannedNothing, ScannedPicks, ScannedTagged } from "../scanned-text.js";
 
 ## DTS
 
@@ -1760,7 +1726,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 */
 export type ScannedKey<T extends string> = `key-${T}`;
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface ScannedText {
+interface ScannedText {
 	separator: "\\" | "/";
 	key: ScannedKey<"a" | "b">;
 	/** @endec({ validate: ['pattern("")'] }) */
@@ -1814,36 +1780,18 @@ export declare function scannedTextValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function scannedTextHasShape(obj: unknown): boolean;
 export declare function scannedTextIs(obj: unknown): obj is ScannedText;
-export declare const ScannedText: {
-	readonly toString: typeof scannedTextToString;
-	readonly clone: typeof scannedTextClone;
-	readonly equals: typeof scannedTextEquals;
-	readonly hashCode: typeof scannedTextHashCode;
-	readonly encode: typeof scannedTextEncode;
-	readonly encodeWithContext: typeof scannedTextEncodeWithContext;
-	readonly encodePartialWithContext: typeof scannedTextEncodePartialWithContext;
-	readonly decode: typeof scannedTextDecode;
-	readonly fromString: typeof scannedTextFromString;
-	readonly decodeWithContext: typeof scannedTextDecodeWithContext;
-	readonly decodePartialWithContext: typeof scannedTextDecodePartialWithContext;
-	readonly validateField: typeof scannedTextValidateField;
-	readonly validateFields: typeof scannedTextValidateFields;
-	readonly hasShape: typeof scannedTextHasShape;
-	readonly is: typeof scannedTextIs;
-};
+import * as ScannedText from "./scanned-text/scanned-text/index.js";
+export { ScannedText };
 /** @derive(Debug, Clone, PartialEq) */
-export interface ScannedHandlers {
+interface ScannedHandlers {
 	pick: () => string | number;
 	when: (value: string) => value is "yes" | "no";
 }
 export declare function scannedHandlersToString(value: ScannedHandlers): string;
 export declare function scannedHandlersClone(value: ScannedHandlers): ScannedHandlers;
 export declare function scannedHandlersEquals(a: ScannedHandlers, b: ScannedHandlers): boolean;
-export declare const ScannedHandlers: {
-	readonly toString: typeof scannedHandlersToString;
-	readonly clone: typeof scannedHandlersClone;
-	readonly equals: typeof scannedHandlersEquals;
-};
+import * as ScannedHandlers from "./scanned-text/scanned-handlers/index.js";
+export { ScannedHandlers };
 /** @derive(Debug, Clone, PartialEq, Default, Encode, Decode) */
 export declare enum ScannedShade {
 	/** @default */
@@ -1878,7 +1826,7 @@ export declare namespace ScannedShade {
 	const is: typeof scannedShadeIs;
 }
 /** @derive(Debug, PartialEq, Default, Encode, Decode) */
-export interface ScannedGroups {
+interface ScannedGroups {
 	shade: ScannedShade;
 	either: (string) | Record<string, "">;
 	pair: ["]?)", 4?];
@@ -1930,24 +1878,10 @@ export declare function scannedGroupsValidateFields(partial: { readonly [K in ke
 }>;
 export declare function scannedGroupsHasShape(obj: unknown): boolean;
 export declare function scannedGroupsIs(obj: unknown): obj is ScannedGroups;
-export declare const ScannedGroups: {
-	readonly toString: typeof scannedGroupsToString;
-	readonly equals: typeof scannedGroupsEquals;
-	readonly defaultValue: typeof scannedGroupsDefaultValue;
-	readonly encode: typeof scannedGroupsEncode;
-	readonly encodeWithContext: typeof scannedGroupsEncodeWithContext;
-	readonly encodePartialWithContext: typeof scannedGroupsEncodePartialWithContext;
-	readonly decode: typeof scannedGroupsDecode;
-	readonly fromString: typeof scannedGroupsFromString;
-	readonly decodeWithContext: typeof scannedGroupsDecodeWithContext;
-	readonly decodePartialWithContext: typeof scannedGroupsDecodePartialWithContext;
-	readonly validateField: typeof scannedGroupsValidateField;
-	readonly validateFields: typeof scannedGroupsValidateFields;
-	readonly hasShape: typeof scannedGroupsHasShape;
-	readonly is: typeof scannedGroupsIs;
-};
+import * as ScannedGroups from "./scanned-text/scanned-groups/index.js";
+export { ScannedGroups };
 /** @derive(Debug, PartialEq, Encode, Decode) */
-export interface ScannedUnions {
+interface ScannedUnions {
 	pair: string | [number, string?];
 	rest: string | ["a", ...number[]];
 }
@@ -1997,23 +1931,10 @@ export declare function scannedUnionsValidateFields(partial: { readonly [K in ke
 }>;
 export declare function scannedUnionsHasShape(obj: unknown): boolean;
 export declare function scannedUnionsIs(obj: unknown): obj is ScannedUnions;
-export declare const ScannedUnions: {
-	readonly toString: typeof scannedUnionsToString;
-	readonly equals: typeof scannedUnionsEquals;
-	readonly encode: typeof scannedUnionsEncode;
-	readonly encodeWithContext: typeof scannedUnionsEncodeWithContext;
-	readonly encodePartialWithContext: typeof scannedUnionsEncodePartialWithContext;
-	readonly decode: typeof scannedUnionsDecode;
-	readonly fromString: typeof scannedUnionsFromString;
-	readonly decodeWithContext: typeof scannedUnionsDecodeWithContext;
-	readonly decodePartialWithContext: typeof scannedUnionsDecodePartialWithContext;
-	readonly validateField: typeof scannedUnionsValidateField;
-	readonly validateFields: typeof scannedUnionsValidateFields;
-	readonly hasShape: typeof scannedUnionsHasShape;
-	readonly is: typeof scannedUnionsIs;
-};
+import * as ScannedUnions from "./scanned-text/scanned-unions/index.js";
+export { ScannedUnions };
 /** @derive(Debug, PartialEq, Encode, Decode) */
-export interface ScannedBigints {
+interface ScannedBigints {
 	one: 1n;
 	some: -1n | 1000n;
 	maybe: 2n | null;
@@ -2064,23 +1985,10 @@ export declare function scannedBigintsValidateFields(partial: { readonly [K in k
 }>;
 export declare function scannedBigintsHasShape(obj: unknown): boolean;
 export declare function scannedBigintsIs(obj: unknown): obj is ScannedBigints;
-export declare const ScannedBigints: {
-	readonly toString: typeof scannedBigintsToString;
-	readonly equals: typeof scannedBigintsEquals;
-	readonly encode: typeof scannedBigintsEncode;
-	readonly encodeWithContext: typeof scannedBigintsEncodeWithContext;
-	readonly encodePartialWithContext: typeof scannedBigintsEncodePartialWithContext;
-	readonly decode: typeof scannedBigintsDecode;
-	readonly fromString: typeof scannedBigintsFromString;
-	readonly decodeWithContext: typeof scannedBigintsDecodeWithContext;
-	readonly decodePartialWithContext: typeof scannedBigintsDecodePartialWithContext;
-	readonly validateField: typeof scannedBigintsValidateField;
-	readonly validateFields: typeof scannedBigintsValidateFields;
-	readonly hasShape: typeof scannedBigintsHasShape;
-	readonly is: typeof scannedBigintsIs;
-};
+import * as ScannedBigints from "./scanned-text/scanned-bigints/index.js";
+export { ScannedBigints };
 /** @derive(Debug, PartialEq, Encode, Decode) */
-export interface ScannedNothing {
+interface ScannedNothing {
 	none?: undefined;
 	nothing: null | null;
 	other: string;
@@ -2131,23 +2039,10 @@ export declare function scannedNothingValidateFields(partial: { readonly [K in k
 }>;
 export declare function scannedNothingHasShape(obj: unknown): boolean;
 export declare function scannedNothingIs(obj: unknown): obj is ScannedNothing;
-export declare const ScannedNothing: {
-	readonly toString: typeof scannedNothingToString;
-	readonly equals: typeof scannedNothingEquals;
-	readonly encode: typeof scannedNothingEncode;
-	readonly encodeWithContext: typeof scannedNothingEncodeWithContext;
-	readonly encodePartialWithContext: typeof scannedNothingEncodePartialWithContext;
-	readonly decode: typeof scannedNothingDecode;
-	readonly fromString: typeof scannedNothingFromString;
-	readonly decodeWithContext: typeof scannedNothingDecodeWithContext;
-	readonly decodePartialWithContext: typeof scannedNothingDecodePartialWithContext;
-	readonly validateField: typeof scannedNothingValidateField;
-	readonly validateFields: typeof scannedNothingValidateFields;
-	readonly hasShape: typeof scannedNothingHasShape;
-	readonly is: typeof scannedNothingIs;
-};
+import * as ScannedNothing from "./scanned-text/scanned-nothing/index.js";
+export { ScannedNothing };
 /** @derive(Debug, Clone, PartialEq, Default) */
-export interface ScannedPicks {
+interface ScannedPicks {
 	pick: ((value: string) => string)[] | null;
 	picked: {
 		"key with space": undefined;
@@ -2161,14 +2056,10 @@ export declare function scannedPicksToString(value: ScannedPicks): string;
 export declare function scannedPicksClone(value: ScannedPicks): ScannedPicks;
 export declare function scannedPicksEquals(a: ScannedPicks, b: ScannedPicks): boolean;
 export declare function scannedPicksDefaultValue(): ScannedPicks;
-export declare const ScannedPicks: {
-	readonly toString: typeof scannedPicksToString;
-	readonly clone: typeof scannedPicksClone;
-	readonly equals: typeof scannedPicksEquals;
-	readonly defaultValue: typeof scannedPicksDefaultValue;
-};
+import * as ScannedPicks from "./scanned-text/scanned-picks/index.js";
+export { ScannedPicks };
 /** @derive(Debug, Clone, PartialEq) */
-export interface ScannedTagged {
+interface ScannedTagged {
 	tagged: {
 		a: string;
 	} & bigint[];
@@ -2176,11 +2067,8 @@ export interface ScannedTagged {
 export declare function scannedTaggedToString(value: ScannedTagged): string;
 export declare function scannedTaggedClone(value: ScannedTagged): ScannedTagged;
 export declare function scannedTaggedEquals(a: ScannedTagged, b: ScannedTagged): boolean;
-export declare const ScannedTagged: {
-	readonly toString: typeof scannedTaggedToString;
-	readonly clone: typeof scannedTaggedClone;
-	readonly equals: typeof scannedTaggedEquals;
-};
+import * as ScannedTagged from "./scanned-text/scanned-tagged/index.js";
+export { ScannedTagged };
 
 ## Diagnostics
 
@@ -2188,65 +2076,73 @@ export declare const ScannedTagged: {
 
 ## Mapping
 
-original 0..576 -> expanded 1175..1751
-original 576..739 -> expanded 15716..15879
-original 739..893 -> expanded 16977..17131
-original 893..1078 -> expanded 20430..20615
-original 1078..1240 -> expanded 35768..35930
-original 1240..1385 -> expanded 49107..49252
-original 1385..1538 -> expanded 64474..64627
-original 1538..1796 -> expanded 77009..77267
-original 1796..1910 -> expanded 79429..79543
-original 1910..1911 -> expanded 80516..80517
+original 0..418 -> expanded 1175..1593
+original 425..576 -> expanded 1593..1744
+original 576..618 -> expanded 14344..14386
+original 625..739 -> expanded 14386..14500
+original 739..893 -> expanded 15413..15567
+original 893..953 -> expanded 18866..18926
+original 960..1078 -> expanded 18926..19044
+original 1078..1129 -> expanded 32834..32885
+original 1136..1240 -> expanded 32885..32989
+original 1240..1291 -> expanded 44905..44956
+original 1298..1385 -> expanded 44956..45043
+original 1385..1436 -> expanded 58980..59031
+original 1443..1538 -> expanded 59031..59126
+original 1538..1589 -> expanded 70223..70274
+original 1596..1796 -> expanded 70274..70474
+original 1796..1838 -> expanded 72363..72405
+original 1845..1910 -> expanded 72405..72470
+original 1910..1911 -> expanded 73266..73267
 generated 0..1175 <- imports
-generated 1751..2132 <- Debug
-generated 2132..2350 <- Clone
-generated 2350..2701 <- PartialEq
-generated 2701..3172 <- Hash
-generated 3172..5937 <- Encode
-generated 5937..14257 <- Decode
-generated 14257..15716 <- __convenience_const
-generated 15879..16203 <- Debug
-generated 16203..16388 <- Clone
-generated 16388..16686 <- PartialEq
-generated 16686..16977 <- __convenience_const
-generated 17131..17454 <- Debug
-generated 17454..17546 <- Clone
-generated 17546..17649 <- PartialEq
-generated 17649..17742 <- Default
-generated 17742..18188 <- Encode
-generated 18188..19598 <- Decode
-generated 19598..20430 <- __convenience_const
-generated 20615..21028 <- Debug
-generated 21028..21420 <- PartialEq
-generated 21420..21590 <- Default
-generated 21590..24416 <- Encode
-generated 24416..34305 <- Decode
-generated 34305..35768 <- __convenience_const
-generated 35930..36276 <- Debug
-generated 36276..36608 <- PartialEq
-generated 36608..39163 <- Encode
-generated 39163..47746 <- Decode
-generated 47746..49107 <- __convenience_const
-generated 49252..49620 <- Debug
-generated 49620..49952 <- PartialEq
-generated 49952..52836 <- Encode
-generated 52836..63086 <- Decode
-generated 63086..64474 <- __convenience_const
-generated 64627..65031 <- Debug
-generated 65031..65411 <- PartialEq
-generated 65411..68221 <- Encode
-generated 68221..75621 <- Decode
-generated 75621..77009 <- __convenience_const
-generated 77267..77679 <- Debug
-generated 77679..77988 <- Clone
-generated 77988..78886 <- PartialEq
-generated 78886..79059 <- Default
-generated 79059..79429 <- __convenience_const
-generated 79543..79832 <- Debug
-generated 79832..80015 <- Clone
-generated 80015..80239 <- PartialEq
-generated 80239..80516 <- __convenience_const
+generated 1744..2125 <- Debug
+generated 2125..2343 <- Clone
+generated 2343..2694 <- PartialEq
+generated 2694..3165 <- Hash
+generated 3165..5930 <- Encode
+generated 5930..14250 <- Decode
+generated 14250..14344 <- __module
+generated 14500..14824 <- Debug
+generated 14824..15009 <- Clone
+generated 15009..15307 <- PartialEq
+generated 15307..15413 <- __module
+generated 15567..15890 <- Debug
+generated 15890..15982 <- Clone
+generated 15982..16085 <- PartialEq
+generated 16085..16178 <- Default
+generated 16178..16624 <- Encode
+generated 16624..18034 <- Decode
+generated 18034..18866 <- __convenience_const
+generated 19044..19457 <- Debug
+generated 19457..19849 <- PartialEq
+generated 19849..20019 <- Default
+generated 20019..22845 <- Encode
+generated 22845..32734 <- Decode
+generated 32734..32834 <- __module
+generated 32989..33335 <- Debug
+generated 33335..33667 <- PartialEq
+generated 33667..36222 <- Encode
+generated 36222..44805 <- Decode
+generated 44805..44905 <- __module
+generated 45043..45411 <- Debug
+generated 45411..45743 <- PartialEq
+generated 45743..48627 <- Encode
+generated 48627..58877 <- Decode
+generated 58877..58980 <- __module
+generated 59126..59530 <- Debug
+generated 59530..59910 <- PartialEq
+generated 59910..62720 <- Encode
+generated 62720..70120 <- Decode
+generated 70120..70223 <- __module
+generated 70474..70886 <- Debug
+generated 70886..71195 <- Clone
+generated 71195..72093 <- PartialEq
+generated 72093..72266 <- Default
+generated 72266..72363 <- __module
+generated 72470..72759 <- Debug
+generated 72759..72942 <- Clone
+generated 72942..73166 <- PartialEq
+generated 73166..73266 <- __module
 
 ## Metadata
 

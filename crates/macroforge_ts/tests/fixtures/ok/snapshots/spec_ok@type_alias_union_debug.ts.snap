@@ -30,15 +30,17 @@ export function statusHashCode(value: Status): number {
     return __mf_structuralHash(value);
 }
 
-const Status: {
-  readonly toString: typeof statusToString;
-  readonly equals: typeof statusEquals;
-  readonly hashCode: typeof statusHashCode;
-} = {
-  toString: statusToString,
-  equals: statusEquals,
-  hashCode: statusHashCode
-};
+import * as Status from "./type_alias_union_debug/status/index.js";
+export type { Status as __mf_StatusType };
+
+## Module type_alias_union_debug/status/index.ts
+
+export type { __mf_StatusType as Type } from "../../type_alias_union_debug.js";
+export {
+  statusToString as toString,
+  statusEquals as equals,
+  statusHashCode as hashCode
+} from "../../type_alias_union_debug.js";
 
 ## DTS
 
@@ -46,7 +48,8 @@ type Status = "active" | "inactive" | "pending";
 export declare function statusToString(value: Status): string;
 export declare function statusEquals(a: Status, b: Status): boolean;
 export declare function statusHashCode(value: Status): number;
-export {};
+import * as Status from "./type_alias_union_debug/status/index.js";
+export type { Status as __mf_StatusType };
 
 ## Diagnostics
 
@@ -55,12 +58,12 @@ export {};
 ## Mapping
 
 original 38..87 -> expanded 85..134
-original 87..88 -> expanded 653..654
+original 87..88 -> expanded 532..533
 generated 0..85 <- imports
 generated 134..237 <- Debug
 generated 237..322 <- PartialEq
 generated 322..420 <- Hash
-generated 420..653 <- __convenience_const
+generated 420..532 <- __module
 
 ## Metadata
 

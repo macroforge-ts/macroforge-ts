@@ -41,7 +41,7 @@ import type { Promotion } from './promotion.svelte';
 import type { Site } from './site.svelte';
 
 
-export interface Order {
+interface Order {
     
     id: string;
     
@@ -2186,37 +2186,32 @@ export function orderFromFormData(formData: FormData): Exit.Exit<Order, Array<{ 
     return toExit(orderDecode(obj));
 }
 
-export const Order: {
-  readonly defaultValue: typeof orderDefaultValue;
-  readonly encode: typeof orderEncode;
-  readonly encodeWithContext: typeof orderEncodeWithContext;
-  readonly encodePartialWithContext: typeof orderEncodePartialWithContext;
-  readonly decode: typeof orderDecode;
-  readonly fromString: typeof orderFromString;
-  readonly decodeWithContext: typeof orderDecodeWithContext;
-  readonly decodePartialWithContext: typeof orderDecodePartialWithContext;
-  readonly validateField: typeof orderValidateField;
-  readonly validateFields: typeof orderValidateFields;
-  readonly hasShape: typeof orderHasShape;
-  readonly is: typeof orderIs;
-  readonly createForm: typeof orderCreateForm;
-  readonly fromFormData: typeof orderFromFormData;
-} = {
-  defaultValue: orderDefaultValue,
-  encode: orderEncode,
-  encodeWithContext: orderEncodeWithContext,
-  encodePartialWithContext: orderEncodePartialWithContext,
-  decode: orderDecode,
-  fromString: orderFromString,
-  decodeWithContext: orderDecodeWithContext,
-  decodePartialWithContext: orderDecodePartialWithContext,
-  validateField: orderValidateField,
-  validateFields: orderValidateFields,
-  hasShape: orderHasShape,
-  is: orderIs,
-  createForm: orderCreateForm,
-  fromFormData: orderFromFormData
-};
+import * as Order from "./order.svelte/order/index.js";
+export { Order };
+
+## Module order.svelte/order/index.ts
+
+export type { Order as Type } from "../../order.svelte.js";
+export {
+  orderDefaultValue as defaultValue,
+  orderEncode as encode,
+  orderEncodeWithContext as encodeWithContext,
+  orderEncodePartialWithContext as encodePartialWithContext,
+  orderDecode as decode,
+  orderFromString as fromString,
+  orderDecodeWithContext as decodeWithContext,
+  orderDecodePartialWithContext as decodePartialWithContext,
+  orderValidateField as validateField,
+  orderValidateFields as validateFields,
+  orderHasShape as hasShape,
+  orderIs as is,
+  orderCreateForm as createForm,
+  orderFromFormData as fromFormData
+} from "../../order.svelte.js";
+
+## Module order.svelte/index.ts
+
+export { Order } from "../order.svelte.js";
 
 ## DTS
 
@@ -2235,7 +2230,7 @@ import type { Package } from "./package.svelte";
 import type { Payment } from "./payment.svelte";
 import type { Promotion } from "./promotion.svelte";
 import type { Site } from "./site.svelte";
-export interface Order {
+interface Order {
 	id: string;
 	account: string | Account;
 	stage: OrderStage;
@@ -2427,22 +2422,8 @@ export declare function orderFromFormData(formData: FormData): Exit.Exit<Order, 
 	field: string;
 	message: string;
 }>>;
-export declare const Order: {
-	readonly defaultValue: typeof orderDefaultValue;
-	readonly encode: typeof orderEncode;
-	readonly encodeWithContext: typeof orderEncodeWithContext;
-	readonly encodePartialWithContext: typeof orderEncodePartialWithContext;
-	readonly decode: typeof orderDecode;
-	readonly fromString: typeof orderFromString;
-	readonly decodeWithContext: typeof orderDecodeWithContext;
-	readonly decodePartialWithContext: typeof orderDecodePartialWithContext;
-	readonly validateField: typeof orderValidateField;
-	readonly validateFields: typeof orderValidateFields;
-	readonly hasShape: typeof orderHasShape;
-	readonly is: typeof orderIs;
-	readonly createForm: typeof orderCreateForm;
-	readonly fromFormData: typeof orderFromFormData;
-};
+import * as Order from "./order.svelte/order/index.js";
+export { Order };
 
 ## Diagnostics
 
@@ -2451,54 +2432,55 @@ export declare const Order: {
 ## Mapping
 
 original 0..570 -> expanded 1980..2550
-original 619..649 -> expanded 2550..2580
-original 677..698 -> expanded 2580..2601
-original 796..801 -> expanded 2601..2606
-original 820..856 -> expanded 2606..2642
-original 1031..1036 -> expanded 2642..2647
-original 1063..1091 -> expanded 2647..2675
-original 1119..1144 -> expanded 2675..2700
-original 1172..1216 -> expanded 2700..2744
-original 1264..1269 -> expanded 2744..2749
-original 1310..1340 -> expanded 2749..2779
-original 1386..1391 -> expanded 2779..2784
-original 1432..1460 -> expanded 2784..2812
-original 1531..1536 -> expanded 2812..2817
-original 1577..1606 -> expanded 2817..2846
-original 1707..1712 -> expanded 2846..2851
-original 1731..1769 -> expanded 2851..2889
-original 1834..1839 -> expanded 2889..2894
-original 1880..1904 -> expanded 2894..2918
-original 1972..1977 -> expanded 2918..2923
-original 2018..2045 -> expanded 2923..2950
-original 2090..2118 -> expanded 2950..2978
-original 2169..2200 -> expanded 2978..3009
-original 2248..2253 -> expanded 3009..3014
-original 2294..2323 -> expanded 3014..3043
-original 2351..2376 -> expanded 3043..3068
-original 2404..2445 -> expanded 3068..3109
-original 2551..2556 -> expanded 3109..3114
-original 2575..2619 -> expanded 3114..3158
-original 2710..2756 -> expanded 3158..3204
-original 2784..2834 -> expanded 3204..3254
-original 2862..2916 -> expanded 3254..3308
-original 2944..2970 -> expanded 3308..3334
-original 3014..3047 -> expanded 3334..3367
-original 3075..3099 -> expanded 3367..3391
-original 3148..3153 -> expanded 3391..3396
-original 3172..3202 -> expanded 3396..3426
-original 3261..3302 -> expanded 3426..3467
-original 3347..3385 -> expanded 3467..3505
-original 3413..3440 -> expanded 3505..3532
-original 3468..3490 -> expanded 3532..3554
-original 3518..3552 -> expanded 3554..3588
-original 3552..3553 -> expanded 97584..97585
+original 619..620 -> expanded 2550..2551
+original 627..649 -> expanded 2551..2573
+original 677..698 -> expanded 2573..2594
+original 796..801 -> expanded 2594..2599
+original 820..856 -> expanded 2599..2635
+original 1031..1036 -> expanded 2635..2640
+original 1063..1091 -> expanded 2640..2668
+original 1119..1144 -> expanded 2668..2693
+original 1172..1216 -> expanded 2693..2737
+original 1264..1269 -> expanded 2737..2742
+original 1310..1340 -> expanded 2742..2772
+original 1386..1391 -> expanded 2772..2777
+original 1432..1460 -> expanded 2777..2805
+original 1531..1536 -> expanded 2805..2810
+original 1577..1606 -> expanded 2810..2839
+original 1707..1712 -> expanded 2839..2844
+original 1731..1769 -> expanded 2844..2882
+original 1834..1839 -> expanded 2882..2887
+original 1880..1904 -> expanded 2887..2911
+original 1972..1977 -> expanded 2911..2916
+original 2018..2045 -> expanded 2916..2943
+original 2090..2118 -> expanded 2943..2971
+original 2169..2200 -> expanded 2971..3002
+original 2248..2253 -> expanded 3002..3007
+original 2294..2323 -> expanded 3007..3036
+original 2351..2376 -> expanded 3036..3061
+original 2404..2445 -> expanded 3061..3102
+original 2551..2556 -> expanded 3102..3107
+original 2575..2619 -> expanded 3107..3151
+original 2710..2756 -> expanded 3151..3197
+original 2784..2834 -> expanded 3197..3247
+original 2862..2916 -> expanded 3247..3301
+original 2944..2970 -> expanded 3301..3327
+original 3014..3047 -> expanded 3327..3360
+original 3075..3099 -> expanded 3360..3384
+original 3148..3153 -> expanded 3384..3389
+original 3172..3202 -> expanded 3389..3419
+original 3261..3302 -> expanded 3419..3460
+original 3347..3385 -> expanded 3460..3498
+original 3413..3440 -> expanded 3498..3525
+original 3468..3490 -> expanded 3525..3547
+original 3518..3552 -> expanded 3547..3581
+original 3552..3553 -> expanded 96389..96390
 generated 0..1980 <- imports
-generated 3588..4389 <- Default
-generated 4389..14281 <- Encode
-generated 14281..53598 <- Decode
-generated 53598..96321 <- Gigaform
-generated 96321..97584 <- __convenience_const
+generated 3581..4382 <- Default
+generated 4382..14274 <- Encode
+generated 14274..53591 <- Decode
+generated 53591..96314 <- Gigaform
+generated 96314..96389 <- __module
 
 ## Metadata
 

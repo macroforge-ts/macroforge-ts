@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Number {
+interface Number {
     
     countryCode: string;
     
@@ -449,37 +449,32 @@ export function numberFromFormData(formData: FormData): Exit.Exit<Number, Array<
     return toExit(numberDecode(obj));
 }
 
-export const Number: {
-  readonly defaultValue: typeof numberDefaultValue;
-  readonly encode: typeof numberEncode;
-  readonly encodeWithContext: typeof numberEncodeWithContext;
-  readonly encodePartialWithContext: typeof numberEncodePartialWithContext;
-  readonly decode: typeof numberDecode;
-  readonly fromString: typeof numberFromString;
-  readonly decodeWithContext: typeof numberDecodeWithContext;
-  readonly decodePartialWithContext: typeof numberDecodePartialWithContext;
-  readonly validateField: typeof numberValidateField;
-  readonly validateFields: typeof numberValidateFields;
-  readonly hasShape: typeof numberHasShape;
-  readonly is: typeof numberIs;
-  readonly createForm: typeof numberCreateForm;
-  readonly fromFormData: typeof numberFromFormData;
-} = {
-  defaultValue: numberDefaultValue,
-  encode: numberEncode,
-  encodeWithContext: numberEncodeWithContext,
-  encodePartialWithContext: numberEncodePartialWithContext,
-  decode: numberDecode,
-  fromString: numberFromString,
-  decodeWithContext: numberDecodeWithContext,
-  decodePartialWithContext: numberDecodePartialWithContext,
-  validateField: numberValidateField,
-  validateFields: numberValidateFields,
-  hasShape: numberHasShape,
-  is: numberIs,
-  createForm: numberCreateForm,
-  fromFormData: numberFromFormData
-};
+import * as Number from "./number.svelte/number/index.js";
+export { Number };
+
+## Module number.svelte/number/index.ts
+
+export type { Number as Type } from "../../number.svelte.js";
+export {
+  numberDefaultValue as defaultValue,
+  numberEncode as encode,
+  numberEncodeWithContext as encodeWithContext,
+  numberEncodePartialWithContext as encodePartialWithContext,
+  numberDecode as decode,
+  numberFromString as fromString,
+  numberDecodeWithContext as decodeWithContext,
+  numberDecodePartialWithContext as decodePartialWithContext,
+  numberValidateField as validateField,
+  numberValidateFields as validateFields,
+  numberHasShape as hasShape,
+  numberIs as is,
+  numberCreateForm as createForm,
+  numberFromFormData as fromFormData
+} from "../../number.svelte.js";
+
+## Module number.svelte/index.ts
+
+export { Number } from "../number.svelte.js";
 
 ## DTS
 
@@ -488,7 +483,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { Option, Exit } from "effect";
 import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Number {
+interface Number {
 	countryCode: string;
 	areaCode: string;
 	localNumber: string;
@@ -576,22 +571,8 @@ export declare function numberFromFormData(formData: FormData): Exit.Exit<Number
 	field: string;
 	message: string;
 }>>;
-export declare const Number: {
-	readonly defaultValue: typeof numberDefaultValue;
-	readonly encode: typeof numberEncode;
-	readonly encodeWithContext: typeof numberEncodeWithContext;
-	readonly encodePartialWithContext: typeof numberEncodePartialWithContext;
-	readonly decode: typeof numberDecode;
-	readonly fromString: typeof numberFromString;
-	readonly decodeWithContext: typeof numberDecodeWithContext;
-	readonly decodePartialWithContext: typeof numberDecodePartialWithContext;
-	readonly validateField: typeof numberValidateField;
-	readonly validateFields: typeof numberValidateFields;
-	readonly hasShape: typeof numberHasShape;
-	readonly is: typeof numberIs;
-	readonly createForm: typeof numberCreateForm;
-	readonly fromFormData: typeof numberFromFormData;
-};
+import * as Number from "./number.svelte/number/index.js";
+export { Number };
 
 ## Diagnostics
 
@@ -600,17 +581,18 @@ export declare const Number: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..138 -> expanded 904..935
-original 179..209 -> expanded 935..965
-original 250..277 -> expanded 965..992
-original 318..345 -> expanded 992..1019
-original 345..346 -> expanded 21264..21265
+original 107..108 -> expanded 904..905
+original 115..138 -> expanded 905..928
+original 179..209 -> expanded 928..958
+original 250..277 -> expanded 958..985
+original 318..345 -> expanded 985..1012
+original 345..346 -> expanded 20044..20045
 generated 0..846 <- imports
-generated 1019..1161 <- Default
-generated 1161..3907 <- Encode
-generated 3907..14303 <- Decode
-generated 14303..19972 <- Gigaform
-generated 19972..21264 <- __convenience_const
+generated 1012..1154 <- Default
+generated 1154..3900 <- Encode
+generated 3900..14296 <- Decode
+generated 14296..19965 <- Gigaform
+generated 19965..20044 <- __module
 
 ## Metadata
 

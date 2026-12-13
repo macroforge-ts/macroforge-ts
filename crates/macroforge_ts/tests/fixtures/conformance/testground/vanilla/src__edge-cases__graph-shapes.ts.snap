@@ -25,7 +25,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { EdgeItem } from './edge-types';
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Encode, Decode) */
-export interface GraphTree {
+interface GraphTree {
     name: string;
     parent: GraphTree | null;
     children: GraphTree[];
@@ -374,43 +374,8 @@ export function graphTreeIs(obj: unknown): obj is GraphTree {
     return graphTreeHasShape(obj) && graphTreeDecode(obj).success;
 }
 
-export const GraphTree: {
-  readonly toString: typeof graphTreeToString;
-  readonly clone: typeof graphTreeClone;
-  readonly equals: typeof graphTreeEquals;
-  readonly hashCode: typeof graphTreeHashCode;
-  readonly partialCompare: typeof graphTreePartialCompare;
-  readonly compare: typeof graphTreeCompare;
-  readonly encode: typeof graphTreeEncode;
-  readonly encodeWithContext: typeof graphTreeEncodeWithContext;
-  readonly encodePartialWithContext: typeof graphTreeEncodePartialWithContext;
-  readonly decode: typeof graphTreeDecode;
-  readonly fromString: typeof graphTreeFromString;
-  readonly decodeWithContext: typeof graphTreeDecodeWithContext;
-  readonly decodePartialWithContext: typeof graphTreeDecodePartialWithContext;
-  readonly validateField: typeof graphTreeValidateField;
-  readonly validateFields: typeof graphTreeValidateFields;
-  readonly hasShape: typeof graphTreeHasShape;
-  readonly is: typeof graphTreeIs;
-} = {
-  toString: graphTreeToString,
-  clone: graphTreeClone,
-  equals: graphTreeEquals,
-  hashCode: graphTreeHashCode,
-  partialCompare: graphTreePartialCompare,
-  compare: graphTreeCompare,
-  encode: graphTreeEncode,
-  encodeWithContext: graphTreeEncodeWithContext,
-  encodePartialWithContext: graphTreeEncodePartialWithContext,
-  decode: graphTreeDecode,
-  fromString: graphTreeFromString,
-  decodeWithContext: graphTreeDecodeWithContext,
-  decodePartialWithContext: graphTreeDecodePartialWithContext,
-  validateField: graphTreeValidateField,
-  validateFields: graphTreeValidateFields,
-  hasShape: graphTreeHasShape,
-  is: graphTreeIs
-};
+import * as GraphTree from "./graph-shapes/graph-tree/index.js";
+export { GraphTree };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 export class GraphPerson {
@@ -870,7 +835,7 @@ export function graphPersonIs(value: unknown): value is GraphPerson {
 }
 
 /** @derive(Encode, Decode) */
-export interface GraphShared {
+interface GraphShared {
     first: EdgeItem;
     again: EdgeItem;
     maybe: EdgeItem | null;
@@ -1305,34 +1270,11 @@ export function graphSharedIs(obj: unknown): obj is GraphShared {
     return graphSharedHasShape(obj) && graphSharedDecode(obj).success;
 }
 
-export const GraphShared: {
-  readonly encode: typeof graphSharedEncode;
-  readonly encodeWithContext: typeof graphSharedEncodeWithContext;
-  readonly encodePartialWithContext: typeof graphSharedEncodePartialWithContext;
-  readonly decode: typeof graphSharedDecode;
-  readonly fromString: typeof graphSharedFromString;
-  readonly decodeWithContext: typeof graphSharedDecodeWithContext;
-  readonly decodePartialWithContext: typeof graphSharedDecodePartialWithContext;
-  readonly validateField: typeof graphSharedValidateField;
-  readonly validateFields: typeof graphSharedValidateFields;
-  readonly hasShape: typeof graphSharedHasShape;
-  readonly is: typeof graphSharedIs;
-} = {
-  encode: graphSharedEncode,
-  encodeWithContext: graphSharedEncodeWithContext,
-  encodePartialWithContext: graphSharedEncodePartialWithContext,
-  decode: graphSharedDecode,
-  fromString: graphSharedFromString,
-  decodeWithContext: graphSharedDecodeWithContext,
-  decodePartialWithContext: graphSharedDecodePartialWithContext,
-  validateField: graphSharedValidateField,
-  validateFields: graphSharedValidateFields,
-  hasShape: graphSharedHasShape,
-  is: graphSharedIs
-};
+import * as GraphShared from "./graph-shapes/graph-shared/index.js";
+export { GraphShared };
 
 /** @derive(Encode, Decode) */
-export interface GraphLoop {
+interface GraphLoop {
     name: string;
     self: GraphLoop | null;
     view: Pick<GraphLoop, 'name' | 'view'> | null;
@@ -1664,34 +1606,11 @@ export function graphLoopIs(obj: unknown): obj is GraphLoop {
     return graphLoopHasShape(obj) && graphLoopDecode(obj).success;
 }
 
-export const GraphLoop: {
-  readonly encode: typeof graphLoopEncode;
-  readonly encodeWithContext: typeof graphLoopEncodeWithContext;
-  readonly encodePartialWithContext: typeof graphLoopEncodePartialWithContext;
-  readonly decode: typeof graphLoopDecode;
-  readonly fromString: typeof graphLoopFromString;
-  readonly decodeWithContext: typeof graphLoopDecodeWithContext;
-  readonly decodePartialWithContext: typeof graphLoopDecodePartialWithContext;
-  readonly validateField: typeof graphLoopValidateField;
-  readonly validateFields: typeof graphLoopValidateFields;
-  readonly hasShape: typeof graphLoopHasShape;
-  readonly is: typeof graphLoopIs;
-} = {
-  encode: graphLoopEncode,
-  encodeWithContext: graphLoopEncodeWithContext,
-  encodePartialWithContext: graphLoopEncodePartialWithContext,
-  decode: graphLoopDecode,
-  fromString: graphLoopFromString,
-  decodeWithContext: graphLoopDecodeWithContext,
-  decodePartialWithContext: graphLoopDecodePartialWithContext,
-  validateField: graphLoopValidateField,
-  validateFields: graphLoopValidateFields,
-  hasShape: graphLoopHasShape,
-  is: graphLoopIs
-};
+import * as GraphLoop from "./graph-shapes/graph-loop/index.js";
+export { GraphLoop };
 
 /** @derive(Encode, Decode) */
-export interface GraphPatched {
+interface GraphPatched {
     whole: EdgeItem;
     patch: Partial<EdgeItem>;
     patches: Partial<EdgeItem>[];
@@ -1953,34 +1872,11 @@ export function graphPatchedIs(obj: unknown): obj is GraphPatched {
     return graphPatchedHasShape(obj) && graphPatchedDecode(obj).success;
 }
 
-export const GraphPatched: {
-  readonly encode: typeof graphPatchedEncode;
-  readonly encodeWithContext: typeof graphPatchedEncodeWithContext;
-  readonly encodePartialWithContext: typeof graphPatchedEncodePartialWithContext;
-  readonly decode: typeof graphPatchedDecode;
-  readonly fromString: typeof graphPatchedFromString;
-  readonly decodeWithContext: typeof graphPatchedDecodeWithContext;
-  readonly decodePartialWithContext: typeof graphPatchedDecodePartialWithContext;
-  readonly validateField: typeof graphPatchedValidateField;
-  readonly validateFields: typeof graphPatchedValidateFields;
-  readonly hasShape: typeof graphPatchedHasShape;
-  readonly is: typeof graphPatchedIs;
-} = {
-  encode: graphPatchedEncode,
-  encodeWithContext: graphPatchedEncodeWithContext,
-  encodePartialWithContext: graphPatchedEncodePartialWithContext,
-  decode: graphPatchedDecode,
-  fromString: graphPatchedFromString,
-  decodeWithContext: graphPatchedDecodeWithContext,
-  decodePartialWithContext: graphPatchedDecodePartialWithContext,
-  validateField: graphPatchedValidateField,
-  validateFields: graphPatchedValidateFields,
-  hasShape: graphPatchedHasShape,
-  is: graphPatchedIs
-};
+import * as GraphPatched from "./graph-shapes/graph-patched/index.js";
+export { GraphPatched };
 
 /** @derive(Encode, Decode) */
-export interface GraphPatchedFirst {
+interface GraphPatchedFirst {
     patch: Partial<EdgeItem>;
     whole: EdgeItem;
 }
@@ -2208,31 +2104,103 @@ export function graphPatchedFirstIs(obj: unknown): obj is GraphPatchedFirst {
     return graphPatchedFirstHasShape(obj) && graphPatchedFirstDecode(obj).success;
 }
 
-export const GraphPatchedFirst: {
-  readonly encode: typeof graphPatchedFirstEncode;
-  readonly encodeWithContext: typeof graphPatchedFirstEncodeWithContext;
-  readonly encodePartialWithContext: typeof graphPatchedFirstEncodePartialWithContext;
-  readonly decode: typeof graphPatchedFirstDecode;
-  readonly fromString: typeof graphPatchedFirstFromString;
-  readonly decodeWithContext: typeof graphPatchedFirstDecodeWithContext;
-  readonly decodePartialWithContext: typeof graphPatchedFirstDecodePartialWithContext;
-  readonly validateField: typeof graphPatchedFirstValidateField;
-  readonly validateFields: typeof graphPatchedFirstValidateFields;
-  readonly hasShape: typeof graphPatchedFirstHasShape;
-  readonly is: typeof graphPatchedFirstIs;
-} = {
-  encode: graphPatchedFirstEncode,
-  encodeWithContext: graphPatchedFirstEncodeWithContext,
-  encodePartialWithContext: graphPatchedFirstEncodePartialWithContext,
-  decode: graphPatchedFirstDecode,
-  fromString: graphPatchedFirstFromString,
-  decodeWithContext: graphPatchedFirstDecodeWithContext,
-  decodePartialWithContext: graphPatchedFirstDecodePartialWithContext,
-  validateField: graphPatchedFirstValidateField,
-  validateFields: graphPatchedFirstValidateFields,
-  hasShape: graphPatchedFirstHasShape,
-  is: graphPatchedFirstIs
-};
+import * as GraphPatchedFirst from "./graph-shapes/graph-patched-first/index.js";
+export { GraphPatchedFirst };
+
+## Module graph-shapes/graph-tree/index.ts
+
+export type { GraphTree as Type } from "../../graph-shapes.js";
+export {
+  graphTreeToString as toString,
+  graphTreeClone as clone,
+  graphTreeEquals as equals,
+  graphTreeHashCode as hashCode,
+  graphTreePartialCompare as partialCompare,
+  graphTreeCompare as compare,
+  graphTreeEncode as encode,
+  graphTreeEncodeWithContext as encodeWithContext,
+  graphTreeEncodePartialWithContext as encodePartialWithContext,
+  graphTreeDecode as decode,
+  graphTreeFromString as fromString,
+  graphTreeDecodeWithContext as decodeWithContext,
+  graphTreeDecodePartialWithContext as decodePartialWithContext,
+  graphTreeValidateField as validateField,
+  graphTreeValidateFields as validateFields,
+  graphTreeHasShape as hasShape,
+  graphTreeIs as is
+} from "../../graph-shapes.js";
+
+## Module graph-shapes/graph-shared/index.ts
+
+export type { GraphShared as Type } from "../../graph-shapes.js";
+export {
+  graphSharedEncode as encode,
+  graphSharedEncodeWithContext as encodeWithContext,
+  graphSharedEncodePartialWithContext as encodePartialWithContext,
+  graphSharedDecode as decode,
+  graphSharedFromString as fromString,
+  graphSharedDecodeWithContext as decodeWithContext,
+  graphSharedDecodePartialWithContext as decodePartialWithContext,
+  graphSharedValidateField as validateField,
+  graphSharedValidateFields as validateFields,
+  graphSharedHasShape as hasShape,
+  graphSharedIs as is
+} from "../../graph-shapes.js";
+
+## Module graph-shapes/graph-loop/index.ts
+
+export type { GraphLoop as Type } from "../../graph-shapes.js";
+export {
+  graphLoopEncode as encode,
+  graphLoopEncodeWithContext as encodeWithContext,
+  graphLoopEncodePartialWithContext as encodePartialWithContext,
+  graphLoopDecode as decode,
+  graphLoopFromString as fromString,
+  graphLoopDecodeWithContext as decodeWithContext,
+  graphLoopDecodePartialWithContext as decodePartialWithContext,
+  graphLoopValidateField as validateField,
+  graphLoopValidateFields as validateFields,
+  graphLoopHasShape as hasShape,
+  graphLoopIs as is
+} from "../../graph-shapes.js";
+
+## Module graph-shapes/graph-patched/index.ts
+
+export type { GraphPatched as Type } from "../../graph-shapes.js";
+export {
+  graphPatchedEncode as encode,
+  graphPatchedEncodeWithContext as encodeWithContext,
+  graphPatchedEncodePartialWithContext as encodePartialWithContext,
+  graphPatchedDecode as decode,
+  graphPatchedFromString as fromString,
+  graphPatchedDecodeWithContext as decodeWithContext,
+  graphPatchedDecodePartialWithContext as decodePartialWithContext,
+  graphPatchedValidateField as validateField,
+  graphPatchedValidateFields as validateFields,
+  graphPatchedHasShape as hasShape,
+  graphPatchedIs as is
+} from "../../graph-shapes.js";
+
+## Module graph-shapes/graph-patched-first/index.ts
+
+export type { GraphPatchedFirst as Type } from "../../graph-shapes.js";
+export {
+  graphPatchedFirstEncode as encode,
+  graphPatchedFirstEncodeWithContext as encodeWithContext,
+  graphPatchedFirstEncodePartialWithContext as encodePartialWithContext,
+  graphPatchedFirstDecode as decode,
+  graphPatchedFirstFromString as fromString,
+  graphPatchedFirstDecodeWithContext as decodeWithContext,
+  graphPatchedFirstDecodePartialWithContext as decodePartialWithContext,
+  graphPatchedFirstValidateField as validateField,
+  graphPatchedFirstValidateFields as validateFields,
+  graphPatchedFirstHasShape as hasShape,
+  graphPatchedFirstIs as is
+} from "../../graph-shapes.js";
+
+## Module graph-shapes/index.ts
+
+export { GraphTree, GraphShared, GraphLoop, GraphPatched, GraphPatchedFirst } from "../graph-shapes.js";
 
 ## DTS
 
@@ -2245,7 +2213,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 */
 import type { EdgeItem } from "./edge-types";
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Encode, Decode) */
-export interface GraphTree {
+interface GraphTree {
 	name: string;
 	parent: GraphTree | null;
 	children: GraphTree[];
@@ -2300,25 +2268,8 @@ export declare function graphTreeValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function graphTreeHasShape(obj: unknown): boolean;
 export declare function graphTreeIs(obj: unknown): obj is GraphTree;
-export declare const GraphTree: {
-	readonly toString: typeof graphTreeToString;
-	readonly clone: typeof graphTreeClone;
-	readonly equals: typeof graphTreeEquals;
-	readonly hashCode: typeof graphTreeHashCode;
-	readonly partialCompare: typeof graphTreePartialCompare;
-	readonly compare: typeof graphTreeCompare;
-	readonly encode: typeof graphTreeEncode;
-	readonly encodeWithContext: typeof graphTreeEncodeWithContext;
-	readonly encodePartialWithContext: typeof graphTreeEncodePartialWithContext;
-	readonly decode: typeof graphTreeDecode;
-	readonly fromString: typeof graphTreeFromString;
-	readonly decodeWithContext: typeof graphTreeDecodeWithContext;
-	readonly decodePartialWithContext: typeof graphTreeDecodePartialWithContext;
-	readonly validateField: typeof graphTreeValidateField;
-	readonly validateFields: typeof graphTreeValidateFields;
-	readonly hasShape: typeof graphTreeHasShape;
-	readonly is: typeof graphTreeIs;
-};
+import * as GraphTree from "./graph-shapes/graph-tree/index.js";
+export { GraphTree };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 export declare class GraphPerson {
 	#private;
@@ -2422,7 +2373,7 @@ export declare function graphPersonDecodePartialWithContext(value: unknown, ctx:
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function graphPersonIs(value: unknown): value is GraphPerson;
 /** @derive(Encode, Decode) */
-export interface GraphShared {
+interface GraphShared {
 	first: EdgeItem;
 	again: EdgeItem;
 	maybe: EdgeItem | null;
@@ -2476,21 +2427,10 @@ export declare function graphSharedValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function graphSharedHasShape(obj: unknown): boolean;
 export declare function graphSharedIs(obj: unknown): obj is GraphShared;
-export declare const GraphShared: {
-	readonly encode: typeof graphSharedEncode;
-	readonly encodeWithContext: typeof graphSharedEncodeWithContext;
-	readonly encodePartialWithContext: typeof graphSharedEncodePartialWithContext;
-	readonly decode: typeof graphSharedDecode;
-	readonly fromString: typeof graphSharedFromString;
-	readonly decodeWithContext: typeof graphSharedDecodeWithContext;
-	readonly decodePartialWithContext: typeof graphSharedDecodePartialWithContext;
-	readonly validateField: typeof graphSharedValidateField;
-	readonly validateFields: typeof graphSharedValidateFields;
-	readonly hasShape: typeof graphSharedHasShape;
-	readonly is: typeof graphSharedIs;
-};
+import * as GraphShared from "./graph-shapes/graph-shared/index.js";
+export { GraphShared };
 /** @derive(Encode, Decode) */
-export interface GraphLoop {
+interface GraphLoop {
 	name: string;
 	self: GraphLoop | null;
 	view: Pick<GraphLoop, "name" | "view"> | null;
@@ -2541,21 +2481,10 @@ export declare function graphLoopValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function graphLoopHasShape(obj: unknown): boolean;
 export declare function graphLoopIs(obj: unknown): obj is GraphLoop;
-export declare const GraphLoop: {
-	readonly encode: typeof graphLoopEncode;
-	readonly encodeWithContext: typeof graphLoopEncodeWithContext;
-	readonly encodePartialWithContext: typeof graphLoopEncodePartialWithContext;
-	readonly decode: typeof graphLoopDecode;
-	readonly fromString: typeof graphLoopFromString;
-	readonly decodeWithContext: typeof graphLoopDecodeWithContext;
-	readonly decodePartialWithContext: typeof graphLoopDecodePartialWithContext;
-	readonly validateField: typeof graphLoopValidateField;
-	readonly validateFields: typeof graphLoopValidateFields;
-	readonly hasShape: typeof graphLoopHasShape;
-	readonly is: typeof graphLoopIs;
-};
+import * as GraphLoop from "./graph-shapes/graph-loop/index.js";
+export { GraphLoop };
 /** @derive(Encode, Decode) */
-export interface GraphPatched {
+interface GraphPatched {
 	whole: EdgeItem;
 	patch: Partial<EdgeItem>;
 	patches: Partial<EdgeItem>[];
@@ -2604,21 +2533,10 @@ export declare function graphPatchedValidateFields(partial: { readonly [K in key
 }>;
 export declare function graphPatchedHasShape(obj: unknown): boolean;
 export declare function graphPatchedIs(obj: unknown): obj is GraphPatched;
-export declare const GraphPatched: {
-	readonly encode: typeof graphPatchedEncode;
-	readonly encodeWithContext: typeof graphPatchedEncodeWithContext;
-	readonly encodePartialWithContext: typeof graphPatchedEncodePartialWithContext;
-	readonly decode: typeof graphPatchedDecode;
-	readonly fromString: typeof graphPatchedFromString;
-	readonly decodeWithContext: typeof graphPatchedDecodeWithContext;
-	readonly decodePartialWithContext: typeof graphPatchedDecodePartialWithContext;
-	readonly validateField: typeof graphPatchedValidateField;
-	readonly validateFields: typeof graphPatchedValidateFields;
-	readonly hasShape: typeof graphPatchedHasShape;
-	readonly is: typeof graphPatchedIs;
-};
+import * as GraphPatched from "./graph-shapes/graph-patched/index.js";
+export { GraphPatched };
 /** @derive(Encode, Decode) */
-export interface GraphPatchedFirst {
+interface GraphPatchedFirst {
 	patch: Partial<EdgeItem>;
 	whole: EdgeItem;
 }
@@ -2666,19 +2584,8 @@ export declare function graphPatchedFirstValidateFields(partial: { readonly [K i
 }>;
 export declare function graphPatchedFirstHasShape(obj: unknown): boolean;
 export declare function graphPatchedFirstIs(obj: unknown): obj is GraphPatchedFirst;
-export declare const GraphPatchedFirst: {
-	readonly encode: typeof graphPatchedFirstEncode;
-	readonly encodeWithContext: typeof graphPatchedFirstEncodeWithContext;
-	readonly encodePartialWithContext: typeof graphPatchedFirstEncodePartialWithContext;
-	readonly decode: typeof graphPatchedFirstDecode;
-	readonly fromString: typeof graphPatchedFirstFromString;
-	readonly decodeWithContext: typeof graphPatchedFirstDecodeWithContext;
-	readonly decodePartialWithContext: typeof graphPatchedFirstDecodePartialWithContext;
-	readonly validateField: typeof graphPatchedFirstValidateField;
-	readonly validateFields: typeof graphPatchedFirstValidateFields;
-	readonly hasShape: typeof graphPatchedFirstHasShape;
-	readonly is: typeof graphPatchedFirstIs;
-};
+import * as GraphPatchedFirst from "./graph-shapes/graph-patched-first/index.js";
+export { GraphPatchedFirst };
 
 ## Diagnostics
 
@@ -2686,49 +2593,54 @@ export declare const GraphPatchedFirst: {
 
 ## Mapping
 
-original 0..435 -> expanded 1308..1743
-original 435..711 -> expanded 19350..19626
-original 711..712 -> expanded 38019..38020
-original 712..998 -> expanded 42071..42357
-original 998..1238 -> expanded 64382..64622
-original 1238..1389 -> expanded 80924..81075
-original 1389..1511 -> expanded 94570..94692
-original 1511..1512 -> expanded 106760..106761
+original 0..330 -> expanded 1308..1638
+original 337..435 -> expanded 1638..1736
+original 435..711 -> expanded 17858..18134
+original 711..712 -> expanded 36527..36528
+original 712..745 -> expanded 40579..40612
+original 752..998 -> expanded 40612..40858
+original 998..1031 -> expanded 61826..61859
+original 1038..1238 -> expanded 61859..62059
+original 1238..1271 -> expanded 77344..77377
+original 1278..1389 -> expanded 77377..77488
+original 1389..1422 -> expanded 89906..89939
+original 1429..1511 -> expanded 89939..90021
+original 1511..1512 -> expanded 100913..100914
 generated 0..1308 <- imports
-generated 1743..2205 <- Debug
-generated 2205..2493 <- Clone
-generated 2493..3130 <- PartialEq
-generated 3130..3635 <- Hash
-generated 3635..4911 <- PartialOrd
-generated 4911..6057 <- Ord
-generated 6057..8922 <- Encode
-generated 8922..17777 <- Decode
-generated 17777..19350 <- __convenience_const
-generated 19626..20242 <- Debug
-generated 20242..20855 <- Clone
-generated 20855..22098 <- PartialEq
-generated 22098..23018 <- Hash
-generated 23018..25939 <- Encode
-generated 25939..26268 <- Encode
-generated 26268..38019 <- Decode
-generated 38020..38129 <- Debug
-generated 38129..38237 <- Clone
-generated 38237..38354 <- PartialEq
-generated 38354..38463 <- Hash
-generated 38463..39833 <- Encode
-generated 39833..42071 <- Decode
-generated 42357..46829 <- Encode
-generated 46829..63231 <- Decode
-generated 63231..64382 <- __convenience_const
-generated 64622..68112 <- Encode
-generated 68112..79819 <- Decode
-generated 79819..80924 <- __convenience_const
-generated 81075..83994 <- Encode
-generated 83994..93396 <- Decode
-generated 93396..94570 <- __convenience_const
-generated 94692..97385 <- Encode
-generated 97385..105471 <- Decode
-generated 105471..106760 <- __convenience_const
+generated 1736..2198 <- Debug
+generated 2198..2486 <- Clone
+generated 2486..3123 <- PartialEq
+generated 3123..3628 <- Hash
+generated 3628..4904 <- PartialOrd
+generated 4904..6050 <- Ord
+generated 6050..8915 <- Encode
+generated 8915..17770 <- Decode
+generated 17770..17858 <- __module
+generated 18134..18750 <- Debug
+generated 18750..19363 <- Clone
+generated 19363..20606 <- PartialEq
+generated 20606..21526 <- Hash
+generated 21526..24447 <- Encode
+generated 24447..24776 <- Encode
+generated 24776..36527 <- Decode
+generated 36528..36637 <- Debug
+generated 36637..36745 <- Clone
+generated 36745..36862 <- PartialEq
+generated 36862..36971 <- Hash
+generated 36971..38341 <- Encode
+generated 38341..40579 <- Decode
+generated 40858..45330 <- Encode
+generated 45330..61732 <- Decode
+generated 61732..61826 <- __module
+generated 62059..65549 <- Encode
+generated 65549..77256 <- Decode
+generated 77256..77344 <- __module
+generated 77488..80407 <- Encode
+generated 80407..89809 <- Decode
+generated 89809..89906 <- __module
+generated 90021..92714 <- Encode
+generated 92714..100800 <- Decode
+generated 100800..100913 <- __module
 
 ## Metadata
 

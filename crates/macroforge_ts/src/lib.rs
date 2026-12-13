@@ -147,9 +147,9 @@ mod position_mapper;
 // Public re-exports (preserving the original public API)
 // ============================================================================
 pub use api_types::{
-    ExpandOptions, ExpandResult, GeneratedRegionResult, ImportSourceResult, JsDiagnostic,
-    LoadConfigResult, MacroDiagnostic, MappingSegmentResult, ProcessFileOptions, ScanOptions,
-    ScanResult, SourceMappingResult, SpanResult, SyntaxCheckResult,
+    ExpandOptions, ExpandResult, GeneratedModule, GeneratedRegionResult, ImportSourceResult,
+    JsDiagnostic, LoadConfigResult, MacroDiagnostic, MappingSegmentResult, ProcessFileOptions,
+    ScanOptions, ScanResult, SourceMappingResult, SpanResult, SyntaxCheckResult,
 };
 
 pub use position_mapper::NativePositionMapper;

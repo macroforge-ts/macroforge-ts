@@ -22,7 +22,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface WideRecord {
+interface WideRecord {
     f0: number;
     f1: string;
     f2: boolean;
@@ -8379,45 +8379,12 @@ export function wideRecordIs(obj: unknown): obj is WideRecord {
     return wideRecordHasShape(obj) && wideRecordDecode(obj).success;
 }
 
-export const WideRecord: {
-  readonly toString: typeof wideRecordToString;
-  readonly clone: typeof wideRecordClone;
-  readonly equals: typeof wideRecordEquals;
-  readonly hashCode: typeof wideRecordHashCode;
-  readonly defaultValue: typeof wideRecordDefaultValue;
-  readonly encode: typeof wideRecordEncode;
-  readonly encodeWithContext: typeof wideRecordEncodeWithContext;
-  readonly encodePartialWithContext: typeof wideRecordEncodePartialWithContext;
-  readonly decode: typeof wideRecordDecode;
-  readonly fromString: typeof wideRecordFromString;
-  readonly decodeWithContext: typeof wideRecordDecodeWithContext;
-  readonly decodePartialWithContext: typeof wideRecordDecodePartialWithContext;
-  readonly validateField: typeof wideRecordValidateField;
-  readonly validateFields: typeof wideRecordValidateFields;
-  readonly hasShape: typeof wideRecordHasShape;
-  readonly is: typeof wideRecordIs;
-} = {
-  toString: wideRecordToString,
-  clone: wideRecordClone,
-  equals: wideRecordEquals,
-  hashCode: wideRecordHashCode,
-  defaultValue: wideRecordDefaultValue,
-  encode: wideRecordEncode,
-  encodeWithContext: wideRecordEncodeWithContext,
-  encodePartialWithContext: wideRecordEncodePartialWithContext,
-  decode: wideRecordDecode,
-  fromString: wideRecordFromString,
-  decodeWithContext: wideRecordDecodeWithContext,
-  decodePartialWithContext: wideRecordDecodePartialWithContext,
-  validateField: wideRecordValidateField,
-  validateFields: wideRecordValidateFields,
-  hasShape: wideRecordHasShape,
-  is: wideRecordIs
-};
+import * as WideRecord from "./wide-shapes/wide-record/index.js";
+export { WideRecord };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ tag: "kind" }) */
-export type WideEvent =
+type WideEvent =
     | { kind: 'k0'; at: Date; count: number }
     | { kind: 'k1'; at: Date; count: number }
     | { kind: 'k2'; at: Date; count: number }
@@ -11553,274 +11520,11 @@ export function wideEventK119Is(__v: unknown): __v is Extract<WideEvent, { kind:
     return __mf_member(__v, "kind") === "k119";
 }
 
-export const WideEvent: {
-  readonly toString: typeof wideEventToString;
-  readonly clone: typeof wideEventClone;
-  readonly equals: typeof wideEventEquals;
-  readonly hashCode: typeof wideEventHashCode;
-  readonly encode: typeof wideEventEncode;
-  readonly encodeWithContext: typeof wideEventEncodeWithContext;
-  readonly decode: typeof wideEventDecode;
-  readonly fromString: typeof wideEventFromString;
-  readonly decodeWithContext: typeof wideEventDecodeWithContext;
-  readonly hasShape: typeof wideEventHasShape;
-  readonly is: typeof wideEventIs;
-  readonly k0Is: typeof wideEventK0Is;
-  readonly k1Is: typeof wideEventK1Is;
-  readonly k2Is: typeof wideEventK2Is;
-  readonly k3Is: typeof wideEventK3Is;
-  readonly k4Is: typeof wideEventK4Is;
-  readonly k5Is: typeof wideEventK5Is;
-  readonly k6Is: typeof wideEventK6Is;
-  readonly k7Is: typeof wideEventK7Is;
-  readonly k8Is: typeof wideEventK8Is;
-  readonly k9Is: typeof wideEventK9Is;
-  readonly k10Is: typeof wideEventK10Is;
-  readonly k11Is: typeof wideEventK11Is;
-  readonly k12Is: typeof wideEventK12Is;
-  readonly k13Is: typeof wideEventK13Is;
-  readonly k14Is: typeof wideEventK14Is;
-  readonly k15Is: typeof wideEventK15Is;
-  readonly k16Is: typeof wideEventK16Is;
-  readonly k17Is: typeof wideEventK17Is;
-  readonly k18Is: typeof wideEventK18Is;
-  readonly k19Is: typeof wideEventK19Is;
-  readonly k20Is: typeof wideEventK20Is;
-  readonly k21Is: typeof wideEventK21Is;
-  readonly k22Is: typeof wideEventK22Is;
-  readonly k23Is: typeof wideEventK23Is;
-  readonly k24Is: typeof wideEventK24Is;
-  readonly k25Is: typeof wideEventK25Is;
-  readonly k26Is: typeof wideEventK26Is;
-  readonly k27Is: typeof wideEventK27Is;
-  readonly k28Is: typeof wideEventK28Is;
-  readonly k29Is: typeof wideEventK29Is;
-  readonly k30Is: typeof wideEventK30Is;
-  readonly k31Is: typeof wideEventK31Is;
-  readonly k32Is: typeof wideEventK32Is;
-  readonly k33Is: typeof wideEventK33Is;
-  readonly k34Is: typeof wideEventK34Is;
-  readonly k35Is: typeof wideEventK35Is;
-  readonly k36Is: typeof wideEventK36Is;
-  readonly k37Is: typeof wideEventK37Is;
-  readonly k38Is: typeof wideEventK38Is;
-  readonly k39Is: typeof wideEventK39Is;
-  readonly k40Is: typeof wideEventK40Is;
-  readonly k41Is: typeof wideEventK41Is;
-  readonly k42Is: typeof wideEventK42Is;
-  readonly k43Is: typeof wideEventK43Is;
-  readonly k44Is: typeof wideEventK44Is;
-  readonly k45Is: typeof wideEventK45Is;
-  readonly k46Is: typeof wideEventK46Is;
-  readonly k47Is: typeof wideEventK47Is;
-  readonly k48Is: typeof wideEventK48Is;
-  readonly k49Is: typeof wideEventK49Is;
-  readonly k50Is: typeof wideEventK50Is;
-  readonly k51Is: typeof wideEventK51Is;
-  readonly k52Is: typeof wideEventK52Is;
-  readonly k53Is: typeof wideEventK53Is;
-  readonly k54Is: typeof wideEventK54Is;
-  readonly k55Is: typeof wideEventK55Is;
-  readonly k56Is: typeof wideEventK56Is;
-  readonly k57Is: typeof wideEventK57Is;
-  readonly k58Is: typeof wideEventK58Is;
-  readonly k59Is: typeof wideEventK59Is;
-  readonly k60Is: typeof wideEventK60Is;
-  readonly k61Is: typeof wideEventK61Is;
-  readonly k62Is: typeof wideEventK62Is;
-  readonly k63Is: typeof wideEventK63Is;
-  readonly k64Is: typeof wideEventK64Is;
-  readonly k65Is: typeof wideEventK65Is;
-  readonly k66Is: typeof wideEventK66Is;
-  readonly k67Is: typeof wideEventK67Is;
-  readonly k68Is: typeof wideEventK68Is;
-  readonly k69Is: typeof wideEventK69Is;
-  readonly k70Is: typeof wideEventK70Is;
-  readonly k71Is: typeof wideEventK71Is;
-  readonly k72Is: typeof wideEventK72Is;
-  readonly k73Is: typeof wideEventK73Is;
-  readonly k74Is: typeof wideEventK74Is;
-  readonly k75Is: typeof wideEventK75Is;
-  readonly k76Is: typeof wideEventK76Is;
-  readonly k77Is: typeof wideEventK77Is;
-  readonly k78Is: typeof wideEventK78Is;
-  readonly k79Is: typeof wideEventK79Is;
-  readonly k80Is: typeof wideEventK80Is;
-  readonly k81Is: typeof wideEventK81Is;
-  readonly k82Is: typeof wideEventK82Is;
-  readonly k83Is: typeof wideEventK83Is;
-  readonly k84Is: typeof wideEventK84Is;
-  readonly k85Is: typeof wideEventK85Is;
-  readonly k86Is: typeof wideEventK86Is;
-  readonly k87Is: typeof wideEventK87Is;
-  readonly k88Is: typeof wideEventK88Is;
-  readonly k89Is: typeof wideEventK89Is;
-  readonly k90Is: typeof wideEventK90Is;
-  readonly k91Is: typeof wideEventK91Is;
-  readonly k92Is: typeof wideEventK92Is;
-  readonly k93Is: typeof wideEventK93Is;
-  readonly k94Is: typeof wideEventK94Is;
-  readonly k95Is: typeof wideEventK95Is;
-  readonly k96Is: typeof wideEventK96Is;
-  readonly k97Is: typeof wideEventK97Is;
-  readonly k98Is: typeof wideEventK98Is;
-  readonly k99Is: typeof wideEventK99Is;
-  readonly k100Is: typeof wideEventK100Is;
-  readonly k101Is: typeof wideEventK101Is;
-  readonly k102Is: typeof wideEventK102Is;
-  readonly k103Is: typeof wideEventK103Is;
-  readonly k104Is: typeof wideEventK104Is;
-  readonly k105Is: typeof wideEventK105Is;
-  readonly k106Is: typeof wideEventK106Is;
-  readonly k107Is: typeof wideEventK107Is;
-  readonly k108Is: typeof wideEventK108Is;
-  readonly k109Is: typeof wideEventK109Is;
-  readonly k110Is: typeof wideEventK110Is;
-  readonly k111Is: typeof wideEventK111Is;
-  readonly k112Is: typeof wideEventK112Is;
-  readonly k113Is: typeof wideEventK113Is;
-  readonly k114Is: typeof wideEventK114Is;
-  readonly k115Is: typeof wideEventK115Is;
-  readonly k116Is: typeof wideEventK116Is;
-  readonly k117Is: typeof wideEventK117Is;
-  readonly k118Is: typeof wideEventK118Is;
-  readonly k119Is: typeof wideEventK119Is;
-} = {
-  toString: wideEventToString,
-  clone: wideEventClone,
-  equals: wideEventEquals,
-  hashCode: wideEventHashCode,
-  encode: wideEventEncode,
-  encodeWithContext: wideEventEncodeWithContext,
-  decode: wideEventDecode,
-  fromString: wideEventFromString,
-  decodeWithContext: wideEventDecodeWithContext,
-  hasShape: wideEventHasShape,
-  is: wideEventIs,
-  k0Is: wideEventK0Is,
-  k1Is: wideEventK1Is,
-  k2Is: wideEventK2Is,
-  k3Is: wideEventK3Is,
-  k4Is: wideEventK4Is,
-  k5Is: wideEventK5Is,
-  k6Is: wideEventK6Is,
-  k7Is: wideEventK7Is,
-  k8Is: wideEventK8Is,
-  k9Is: wideEventK9Is,
-  k10Is: wideEventK10Is,
-  k11Is: wideEventK11Is,
-  k12Is: wideEventK12Is,
-  k13Is: wideEventK13Is,
-  k14Is: wideEventK14Is,
-  k15Is: wideEventK15Is,
-  k16Is: wideEventK16Is,
-  k17Is: wideEventK17Is,
-  k18Is: wideEventK18Is,
-  k19Is: wideEventK19Is,
-  k20Is: wideEventK20Is,
-  k21Is: wideEventK21Is,
-  k22Is: wideEventK22Is,
-  k23Is: wideEventK23Is,
-  k24Is: wideEventK24Is,
-  k25Is: wideEventK25Is,
-  k26Is: wideEventK26Is,
-  k27Is: wideEventK27Is,
-  k28Is: wideEventK28Is,
-  k29Is: wideEventK29Is,
-  k30Is: wideEventK30Is,
-  k31Is: wideEventK31Is,
-  k32Is: wideEventK32Is,
-  k33Is: wideEventK33Is,
-  k34Is: wideEventK34Is,
-  k35Is: wideEventK35Is,
-  k36Is: wideEventK36Is,
-  k37Is: wideEventK37Is,
-  k38Is: wideEventK38Is,
-  k39Is: wideEventK39Is,
-  k40Is: wideEventK40Is,
-  k41Is: wideEventK41Is,
-  k42Is: wideEventK42Is,
-  k43Is: wideEventK43Is,
-  k44Is: wideEventK44Is,
-  k45Is: wideEventK45Is,
-  k46Is: wideEventK46Is,
-  k47Is: wideEventK47Is,
-  k48Is: wideEventK48Is,
-  k49Is: wideEventK49Is,
-  k50Is: wideEventK50Is,
-  k51Is: wideEventK51Is,
-  k52Is: wideEventK52Is,
-  k53Is: wideEventK53Is,
-  k54Is: wideEventK54Is,
-  k55Is: wideEventK55Is,
-  k56Is: wideEventK56Is,
-  k57Is: wideEventK57Is,
-  k58Is: wideEventK58Is,
-  k59Is: wideEventK59Is,
-  k60Is: wideEventK60Is,
-  k61Is: wideEventK61Is,
-  k62Is: wideEventK62Is,
-  k63Is: wideEventK63Is,
-  k64Is: wideEventK64Is,
-  k65Is: wideEventK65Is,
-  k66Is: wideEventK66Is,
-  k67Is: wideEventK67Is,
-  k68Is: wideEventK68Is,
-  k69Is: wideEventK69Is,
-  k70Is: wideEventK70Is,
-  k71Is: wideEventK71Is,
-  k72Is: wideEventK72Is,
-  k73Is: wideEventK73Is,
-  k74Is: wideEventK74Is,
-  k75Is: wideEventK75Is,
-  k76Is: wideEventK76Is,
-  k77Is: wideEventK77Is,
-  k78Is: wideEventK78Is,
-  k79Is: wideEventK79Is,
-  k80Is: wideEventK80Is,
-  k81Is: wideEventK81Is,
-  k82Is: wideEventK82Is,
-  k83Is: wideEventK83Is,
-  k84Is: wideEventK84Is,
-  k85Is: wideEventK85Is,
-  k86Is: wideEventK86Is,
-  k87Is: wideEventK87Is,
-  k88Is: wideEventK88Is,
-  k89Is: wideEventK89Is,
-  k90Is: wideEventK90Is,
-  k91Is: wideEventK91Is,
-  k92Is: wideEventK92Is,
-  k93Is: wideEventK93Is,
-  k94Is: wideEventK94Is,
-  k95Is: wideEventK95Is,
-  k96Is: wideEventK96Is,
-  k97Is: wideEventK97Is,
-  k98Is: wideEventK98Is,
-  k99Is: wideEventK99Is,
-  k100Is: wideEventK100Is,
-  k101Is: wideEventK101Is,
-  k102Is: wideEventK102Is,
-  k103Is: wideEventK103Is,
-  k104Is: wideEventK104Is,
-  k105Is: wideEventK105Is,
-  k106Is: wideEventK106Is,
-  k107Is: wideEventK107Is,
-  k108Is: wideEventK108Is,
-  k109Is: wideEventK109Is,
-  k110Is: wideEventK110Is,
-  k111Is: wideEventK111Is,
-  k112Is: wideEventK112Is,
-  k113Is: wideEventK113Is,
-  k114Is: wideEventK114Is,
-  k115Is: wideEventK115Is,
-  k116Is: wideEventK116Is,
-  k117Is: wideEventK117Is,
-  k118Is: wideEventK118Is,
-  k119Is: wideEventK119Is
-};
+import * as WideEvent from "./wide-shapes/wide-event/index.js";
+export { WideEvent };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type WideShape =
+type WideShape =
     | { shape: 's0'; at: Date; size: number }
     | { shape: 's1'; at: Date; size: number }
     | { shape: 's2'; at: Date; size: number }
@@ -14709,31 +14413,188 @@ export function wideShapeIs(value: unknown): value is WideShape {
     return wideShapeHasShape(value) && wideShapeDecode(value).success;
 }
 
-export const WideShape: {
-  readonly toString: typeof wideShapeToString;
-  readonly clone: typeof wideShapeClone;
-  readonly equals: typeof wideShapeEquals;
-  readonly hashCode: typeof wideShapeHashCode;
-  readonly encode: typeof wideShapeEncode;
-  readonly encodeWithContext: typeof wideShapeEncodeWithContext;
-  readonly decode: typeof wideShapeDecode;
-  readonly fromString: typeof wideShapeFromString;
-  readonly decodeWithContext: typeof wideShapeDecodeWithContext;
-  readonly hasShape: typeof wideShapeHasShape;
-  readonly is: typeof wideShapeIs;
-} = {
-  toString: wideShapeToString,
-  clone: wideShapeClone,
-  equals: wideShapeEquals,
-  hashCode: wideShapeHashCode,
-  encode: wideShapeEncode,
-  encodeWithContext: wideShapeEncodeWithContext,
-  decode: wideShapeDecode,
-  fromString: wideShapeFromString,
-  decodeWithContext: wideShapeDecodeWithContext,
-  hasShape: wideShapeHasShape,
-  is: wideShapeIs
-};
+import * as WideShape from "./wide-shapes/wide-shape/index.js";
+export { WideShape };
+
+## Module wide-shapes/wide-record/index.ts
+
+export type { WideRecord as Type } from "../../wide-shapes.js";
+export {
+  wideRecordToString as toString,
+  wideRecordClone as clone,
+  wideRecordEquals as equals,
+  wideRecordHashCode as hashCode,
+  wideRecordDefaultValue as defaultValue,
+  wideRecordEncode as encode,
+  wideRecordEncodeWithContext as encodeWithContext,
+  wideRecordEncodePartialWithContext as encodePartialWithContext,
+  wideRecordDecode as decode,
+  wideRecordFromString as fromString,
+  wideRecordDecodeWithContext as decodeWithContext,
+  wideRecordDecodePartialWithContext as decodePartialWithContext,
+  wideRecordValidateField as validateField,
+  wideRecordValidateFields as validateFields,
+  wideRecordHasShape as hasShape,
+  wideRecordIs as is
+} from "../../wide-shapes.js";
+
+## Module wide-shapes/wide-event/index.ts
+
+export type { WideEvent as Type } from "../../wide-shapes.js";
+export {
+  wideEventToString as toString,
+  wideEventClone as clone,
+  wideEventEquals as equals,
+  wideEventHashCode as hashCode,
+  wideEventEncode as encode,
+  wideEventEncodeWithContext as encodeWithContext,
+  wideEventDecode as decode,
+  wideEventFromString as fromString,
+  wideEventDecodeWithContext as decodeWithContext,
+  wideEventHasShape as hasShape,
+  wideEventIs as is,
+  wideEventK0Is as k0Is,
+  wideEventK1Is as k1Is,
+  wideEventK2Is as k2Is,
+  wideEventK3Is as k3Is,
+  wideEventK4Is as k4Is,
+  wideEventK5Is as k5Is,
+  wideEventK6Is as k6Is,
+  wideEventK7Is as k7Is,
+  wideEventK8Is as k8Is,
+  wideEventK9Is as k9Is,
+  wideEventK10Is as k10Is,
+  wideEventK11Is as k11Is,
+  wideEventK12Is as k12Is,
+  wideEventK13Is as k13Is,
+  wideEventK14Is as k14Is,
+  wideEventK15Is as k15Is,
+  wideEventK16Is as k16Is,
+  wideEventK17Is as k17Is,
+  wideEventK18Is as k18Is,
+  wideEventK19Is as k19Is,
+  wideEventK20Is as k20Is,
+  wideEventK21Is as k21Is,
+  wideEventK22Is as k22Is,
+  wideEventK23Is as k23Is,
+  wideEventK24Is as k24Is,
+  wideEventK25Is as k25Is,
+  wideEventK26Is as k26Is,
+  wideEventK27Is as k27Is,
+  wideEventK28Is as k28Is,
+  wideEventK29Is as k29Is,
+  wideEventK30Is as k30Is,
+  wideEventK31Is as k31Is,
+  wideEventK32Is as k32Is,
+  wideEventK33Is as k33Is,
+  wideEventK34Is as k34Is,
+  wideEventK35Is as k35Is,
+  wideEventK36Is as k36Is,
+  wideEventK37Is as k37Is,
+  wideEventK38Is as k38Is,
+  wideEventK39Is as k39Is,
+  wideEventK40Is as k40Is,
+  wideEventK41Is as k41Is,
+  wideEventK42Is as k42Is,
+  wideEventK43Is as k43Is,
+  wideEventK44Is as k44Is,
+  wideEventK45Is as k45Is,
+  wideEventK46Is as k46Is,
+  wideEventK47Is as k47Is,
+  wideEventK48Is as k48Is,
+  wideEventK49Is as k49Is,
+  wideEventK50Is as k50Is,
+  wideEventK51Is as k51Is,
+  wideEventK52Is as k52Is,
+  wideEventK53Is as k53Is,
+  wideEventK54Is as k54Is,
+  wideEventK55Is as k55Is,
+  wideEventK56Is as k56Is,
+  wideEventK57Is as k57Is,
+  wideEventK58Is as k58Is,
+  wideEventK59Is as k59Is,
+  wideEventK60Is as k60Is,
+  wideEventK61Is as k61Is,
+  wideEventK62Is as k62Is,
+  wideEventK63Is as k63Is,
+  wideEventK64Is as k64Is,
+  wideEventK65Is as k65Is,
+  wideEventK66Is as k66Is,
+  wideEventK67Is as k67Is,
+  wideEventK68Is as k68Is,
+  wideEventK69Is as k69Is,
+  wideEventK70Is as k70Is,
+  wideEventK71Is as k71Is,
+  wideEventK72Is as k72Is,
+  wideEventK73Is as k73Is,
+  wideEventK74Is as k74Is,
+  wideEventK75Is as k75Is,
+  wideEventK76Is as k76Is,
+  wideEventK77Is as k77Is,
+  wideEventK78Is as k78Is,
+  wideEventK79Is as k79Is,
+  wideEventK80Is as k80Is,
+  wideEventK81Is as k81Is,
+  wideEventK82Is as k82Is,
+  wideEventK83Is as k83Is,
+  wideEventK84Is as k84Is,
+  wideEventK85Is as k85Is,
+  wideEventK86Is as k86Is,
+  wideEventK87Is as k87Is,
+  wideEventK88Is as k88Is,
+  wideEventK89Is as k89Is,
+  wideEventK90Is as k90Is,
+  wideEventK91Is as k91Is,
+  wideEventK92Is as k92Is,
+  wideEventK93Is as k93Is,
+  wideEventK94Is as k94Is,
+  wideEventK95Is as k95Is,
+  wideEventK96Is as k96Is,
+  wideEventK97Is as k97Is,
+  wideEventK98Is as k98Is,
+  wideEventK99Is as k99Is,
+  wideEventK100Is as k100Is,
+  wideEventK101Is as k101Is,
+  wideEventK102Is as k102Is,
+  wideEventK103Is as k103Is,
+  wideEventK104Is as k104Is,
+  wideEventK105Is as k105Is,
+  wideEventK106Is as k106Is,
+  wideEventK107Is as k107Is,
+  wideEventK108Is as k108Is,
+  wideEventK109Is as k109Is,
+  wideEventK110Is as k110Is,
+  wideEventK111Is as k111Is,
+  wideEventK112Is as k112Is,
+  wideEventK113Is as k113Is,
+  wideEventK114Is as k114Is,
+  wideEventK115Is as k115Is,
+  wideEventK116Is as k116Is,
+  wideEventK117Is as k117Is,
+  wideEventK118Is as k118Is,
+  wideEventK119Is as k119Is
+} from "../../wide-shapes.js";
+
+## Module wide-shapes/wide-shape/index.ts
+
+export type { WideShape as Type } from "../../wide-shapes.js";
+export {
+  wideShapeToString as toString,
+  wideShapeClone as clone,
+  wideShapeEquals as equals,
+  wideShapeHashCode as hashCode,
+  wideShapeEncode as encode,
+  wideShapeEncodeWithContext as encodeWithContext,
+  wideShapeDecode as decode,
+  wideShapeFromString as fromString,
+  wideShapeDecodeWithContext as decodeWithContext,
+  wideShapeHasShape as hasShape,
+  wideShapeIs as is
+} from "../../wide-shapes.js";
+
+## Module wide-shapes/index.ts
+
+export { WideRecord, WideEvent, WideShape } from "../wide-shapes.js";
 
 ## DTS
 
@@ -14745,7 +14606,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 * derive.
 */
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface WideRecord {
+interface WideRecord {
 	f0: number;
 	f1: string;
 	f2: boolean;
@@ -15096,27 +14957,11 @@ export declare function wideRecordValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function wideRecordHasShape(obj: unknown): boolean;
 export declare function wideRecordIs(obj: unknown): obj is WideRecord;
-export declare const WideRecord: {
-	readonly toString: typeof wideRecordToString;
-	readonly clone: typeof wideRecordClone;
-	readonly equals: typeof wideRecordEquals;
-	readonly hashCode: typeof wideRecordHashCode;
-	readonly defaultValue: typeof wideRecordDefaultValue;
-	readonly encode: typeof wideRecordEncode;
-	readonly encodeWithContext: typeof wideRecordEncodeWithContext;
-	readonly encodePartialWithContext: typeof wideRecordEncodePartialWithContext;
-	readonly decode: typeof wideRecordDecode;
-	readonly fromString: typeof wideRecordFromString;
-	readonly decodeWithContext: typeof wideRecordDecodeWithContext;
-	readonly decodePartialWithContext: typeof wideRecordDecodePartialWithContext;
-	readonly validateField: typeof wideRecordValidateField;
-	readonly validateFields: typeof wideRecordValidateFields;
-	readonly hasShape: typeof wideRecordHasShape;
-	readonly is: typeof wideRecordIs;
-};
+import * as WideRecord from "./wide-shapes/wide-record/index.js";
+export { WideRecord };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ tag: "kind" }) */
-export type WideEvent = {
+type WideEvent = {
 	kind: "k0";
 	at: Date;
 	count: number;
@@ -15991,141 +15836,10 @@ export declare function wideEventK118Is(__v: unknown): __v is Extract<WideEvent,
 export declare function wideEventK119Is(__v: unknown): __v is Extract<WideEvent, {
 	kind: "k119";
 }>;
-export declare const WideEvent: {
-	readonly toString: typeof wideEventToString;
-	readonly clone: typeof wideEventClone;
-	readonly equals: typeof wideEventEquals;
-	readonly hashCode: typeof wideEventHashCode;
-	readonly encode: typeof wideEventEncode;
-	readonly encodeWithContext: typeof wideEventEncodeWithContext;
-	readonly decode: typeof wideEventDecode;
-	readonly fromString: typeof wideEventFromString;
-	readonly decodeWithContext: typeof wideEventDecodeWithContext;
-	readonly hasShape: typeof wideEventHasShape;
-	readonly is: typeof wideEventIs;
-	readonly k0Is: typeof wideEventK0Is;
-	readonly k1Is: typeof wideEventK1Is;
-	readonly k2Is: typeof wideEventK2Is;
-	readonly k3Is: typeof wideEventK3Is;
-	readonly k4Is: typeof wideEventK4Is;
-	readonly k5Is: typeof wideEventK5Is;
-	readonly k6Is: typeof wideEventK6Is;
-	readonly k7Is: typeof wideEventK7Is;
-	readonly k8Is: typeof wideEventK8Is;
-	readonly k9Is: typeof wideEventK9Is;
-	readonly k10Is: typeof wideEventK10Is;
-	readonly k11Is: typeof wideEventK11Is;
-	readonly k12Is: typeof wideEventK12Is;
-	readonly k13Is: typeof wideEventK13Is;
-	readonly k14Is: typeof wideEventK14Is;
-	readonly k15Is: typeof wideEventK15Is;
-	readonly k16Is: typeof wideEventK16Is;
-	readonly k17Is: typeof wideEventK17Is;
-	readonly k18Is: typeof wideEventK18Is;
-	readonly k19Is: typeof wideEventK19Is;
-	readonly k20Is: typeof wideEventK20Is;
-	readonly k21Is: typeof wideEventK21Is;
-	readonly k22Is: typeof wideEventK22Is;
-	readonly k23Is: typeof wideEventK23Is;
-	readonly k24Is: typeof wideEventK24Is;
-	readonly k25Is: typeof wideEventK25Is;
-	readonly k26Is: typeof wideEventK26Is;
-	readonly k27Is: typeof wideEventK27Is;
-	readonly k28Is: typeof wideEventK28Is;
-	readonly k29Is: typeof wideEventK29Is;
-	readonly k30Is: typeof wideEventK30Is;
-	readonly k31Is: typeof wideEventK31Is;
-	readonly k32Is: typeof wideEventK32Is;
-	readonly k33Is: typeof wideEventK33Is;
-	readonly k34Is: typeof wideEventK34Is;
-	readonly k35Is: typeof wideEventK35Is;
-	readonly k36Is: typeof wideEventK36Is;
-	readonly k37Is: typeof wideEventK37Is;
-	readonly k38Is: typeof wideEventK38Is;
-	readonly k39Is: typeof wideEventK39Is;
-	readonly k40Is: typeof wideEventK40Is;
-	readonly k41Is: typeof wideEventK41Is;
-	readonly k42Is: typeof wideEventK42Is;
-	readonly k43Is: typeof wideEventK43Is;
-	readonly k44Is: typeof wideEventK44Is;
-	readonly k45Is: typeof wideEventK45Is;
-	readonly k46Is: typeof wideEventK46Is;
-	readonly k47Is: typeof wideEventK47Is;
-	readonly k48Is: typeof wideEventK48Is;
-	readonly k49Is: typeof wideEventK49Is;
-	readonly k50Is: typeof wideEventK50Is;
-	readonly k51Is: typeof wideEventK51Is;
-	readonly k52Is: typeof wideEventK52Is;
-	readonly k53Is: typeof wideEventK53Is;
-	readonly k54Is: typeof wideEventK54Is;
-	readonly k55Is: typeof wideEventK55Is;
-	readonly k56Is: typeof wideEventK56Is;
-	readonly k57Is: typeof wideEventK57Is;
-	readonly k58Is: typeof wideEventK58Is;
-	readonly k59Is: typeof wideEventK59Is;
-	readonly k60Is: typeof wideEventK60Is;
-	readonly k61Is: typeof wideEventK61Is;
-	readonly k62Is: typeof wideEventK62Is;
-	readonly k63Is: typeof wideEventK63Is;
-	readonly k64Is: typeof wideEventK64Is;
-	readonly k65Is: typeof wideEventK65Is;
-	readonly k66Is: typeof wideEventK66Is;
-	readonly k67Is: typeof wideEventK67Is;
-	readonly k68Is: typeof wideEventK68Is;
-	readonly k69Is: typeof wideEventK69Is;
-	readonly k70Is: typeof wideEventK70Is;
-	readonly k71Is: typeof wideEventK71Is;
-	readonly k72Is: typeof wideEventK72Is;
-	readonly k73Is: typeof wideEventK73Is;
-	readonly k74Is: typeof wideEventK74Is;
-	readonly k75Is: typeof wideEventK75Is;
-	readonly k76Is: typeof wideEventK76Is;
-	readonly k77Is: typeof wideEventK77Is;
-	readonly k78Is: typeof wideEventK78Is;
-	readonly k79Is: typeof wideEventK79Is;
-	readonly k80Is: typeof wideEventK80Is;
-	readonly k81Is: typeof wideEventK81Is;
-	readonly k82Is: typeof wideEventK82Is;
-	readonly k83Is: typeof wideEventK83Is;
-	readonly k84Is: typeof wideEventK84Is;
-	readonly k85Is: typeof wideEventK85Is;
-	readonly k86Is: typeof wideEventK86Is;
-	readonly k87Is: typeof wideEventK87Is;
-	readonly k88Is: typeof wideEventK88Is;
-	readonly k89Is: typeof wideEventK89Is;
-	readonly k90Is: typeof wideEventK90Is;
-	readonly k91Is: typeof wideEventK91Is;
-	readonly k92Is: typeof wideEventK92Is;
-	readonly k93Is: typeof wideEventK93Is;
-	readonly k94Is: typeof wideEventK94Is;
-	readonly k95Is: typeof wideEventK95Is;
-	readonly k96Is: typeof wideEventK96Is;
-	readonly k97Is: typeof wideEventK97Is;
-	readonly k98Is: typeof wideEventK98Is;
-	readonly k99Is: typeof wideEventK99Is;
-	readonly k100Is: typeof wideEventK100Is;
-	readonly k101Is: typeof wideEventK101Is;
-	readonly k102Is: typeof wideEventK102Is;
-	readonly k103Is: typeof wideEventK103Is;
-	readonly k104Is: typeof wideEventK104Is;
-	readonly k105Is: typeof wideEventK105Is;
-	readonly k106Is: typeof wideEventK106Is;
-	readonly k107Is: typeof wideEventK107Is;
-	readonly k108Is: typeof wideEventK108Is;
-	readonly k109Is: typeof wideEventK109Is;
-	readonly k110Is: typeof wideEventK110Is;
-	readonly k111Is: typeof wideEventK111Is;
-	readonly k112Is: typeof wideEventK112Is;
-	readonly k113Is: typeof wideEventK113Is;
-	readonly k114Is: typeof wideEventK114Is;
-	readonly k115Is: typeof wideEventK115Is;
-	readonly k116Is: typeof wideEventK116Is;
-	readonly k117Is: typeof wideEventK117Is;
-	readonly k118Is: typeof wideEventK118Is;
-	readonly k119Is: typeof wideEventK119Is;
-};
+import * as WideEvent from "./wide-shapes/wide-event/index.js";
+export { WideEvent };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type WideShape = {
+type WideShape = {
 	shape: "s0";
 	at: Date;
 	size: number;
@@ -16640,19 +16354,8 @@ export declare function wideShapeFromString(text: string, opts?: __mf_DecodeOpti
 export declare function wideShapeDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): WideShape | __mf_PendingRef;
 export declare function wideShapeHasShape(value: unknown): boolean;
 export declare function wideShapeIs(value: unknown): value is WideShape;
-export declare const WideShape: {
-	readonly toString: typeof wideShapeToString;
-	readonly clone: typeof wideShapeClone;
-	readonly equals: typeof wideShapeEquals;
-	readonly hashCode: typeof wideShapeHashCode;
-	readonly encode: typeof wideShapeEncode;
-	readonly encodeWithContext: typeof wideShapeEncodeWithContext;
-	readonly decode: typeof wideShapeDecode;
-	readonly fromString: typeof wideShapeFromString;
-	readonly decodeWithContext: typeof wideShapeDecodeWithContext;
-	readonly hasShape: typeof wideShapeHasShape;
-	readonly is: typeof wideShapeIs;
-};
+import * as WideShape from "./wide-shapes/wide-shape/index.js";
+export { WideShape };
 
 ## Diagnostics
 
@@ -16660,33 +16363,36 @@ export declare const WideShape: {
 
 ## Mapping
 
-original 0..6475 -> expanded 1466..7941
-original 6475..12244 -> expanded 399307..405076
-original 12244..17982 -> expanded 541236..546974
-original 17982..17983 -> expanded 719541..719542
+original 0..246 -> expanded 1466..1712
+original 253..6475 -> expanded 1712..7934
+original 6475..6570 -> expanded 397866..397961
+original 6577..12244 -> expanded 397961..403628
+original 12244..12308 -> expanded 531002..531066
+original 12315..17982 -> expanded 531066..536733
+original 17982..17983 -> expanded 708474..708475
 generated 0..1466 <- imports
-generated 7941..22638 <- Debug
-generated 22638..31662 <- Clone
-generated 31662..60856 <- PartialEq
-generated 60856..101676 <- Hash
-generated 101676..106640 <- Default
-generated 106640..176064 <- Encode
-generated 176064..397783 <- Decode
-generated 397783..399307 <- __convenience_const
-generated 405076..405202 <- Debug
-generated 405202..405307 <- Clone
-generated 405307..405451 <- PartialEq
-generated 405451..405555 <- Hash
-generated 405555..488851 <- Encode
-generated 488851..532363 <- Decode
-generated 532363..541236 <- __convenience_const
-generated 546974..547100 <- Debug
-generated 547100..547205 <- Clone
-generated 547205..547349 <- PartialEq
-generated 547349..547453 <- Hash
-generated 547453..638313 <- Encode
-generated 638313..718628 <- Decode
-generated 718628..719541 <- __convenience_const
+generated 7934..22631 <- Debug
+generated 22631..31655 <- Clone
+generated 31655..60849 <- PartialEq
+generated 60849..101669 <- Hash
+generated 101669..106633 <- Default
+generated 106633..176057 <- Encode
+generated 176057..397776 <- Decode
+generated 397776..397866 <- __module
+generated 403628..403754 <- Debug
+generated 403754..403859 <- Clone
+generated 403859..404003 <- PartialEq
+generated 404003..404107 <- Hash
+generated 404107..487403 <- Encode
+generated 487403..530915 <- Decode
+generated 530915..531002 <- __module
+generated 536733..536859 <- Debug
+generated 536859..536964 <- Clone
+generated 536964..537108 <- PartialEq
+generated 537108..537212 <- Hash
+generated 537212..628072 <- Encode
+generated 628072..708387 <- Decode
+generated 708387..708474 <- __module
 
 ## Metadata
 
