@@ -1,13 +1,13 @@
 # fix(svelte): distinguish store member access from macro calls
 
 - **Date:** 2026-12-12 22:15
-- **Commit:** this commit
+- **Commit:** `912153e6b`
 - **Area:** Expansion gate, Svelte completions
 
 ## Problem
 
-Typing `$store.` in a component sent an incomplete expression to the macro parser and logged
-a parse error during completion.
+Typing `$store.` in a component sent an incomplete expression to the macro parser and logged a parse
+error during completion.
 
 ## Cause
 
@@ -16,8 +16,8 @@ The gate treated a dollar-prefixed identifier followed by a dot as a possible ca
 ## Introduced
 
 `c729f98c7` (2026-09-22, "Release 0.3.0") checked for a dollar sign followed by a letter.
-`48fc5def5` (2026-10-02, "perf: make macro expansion 3.7x faster on real projects") added a
-lexer with Svelte rune detection but kept the match for store members.
+`48fc5def5` (2026-10-02, "perf: make macro expansion 3.7x faster on real projects") added a lexer
+with Svelte rune detection but kept the match for store members.
 
 ## Fix
 

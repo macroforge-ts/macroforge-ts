@@ -21,11 +21,10 @@ test('loads macroforge.config.ts from project root', async (t) => {
 
     t.after(() => cleanupTempDir(tempDir));
 
-    // Create macroforge.config.ts with keepDecorators: true
     writeTestFile(
         tempDir,
         'macroforge.config.ts',
-        `export default { keepDecorators: true };`
+        `export default { vite: { typesOutputDir: 'my-declarations' } };`
     );
 
     // Create a source file with macro
@@ -40,19 +39,16 @@ export { User };`
     );
 
     const plugin = await macroforge();
-    initializePlugin(plugin, tempDir);
+    await initializePlugin(plugin, tempDir);
 
     const code = fs.readFileSync(path.join(tempDir, 'src/test.ts'), 'utf-8');
     const id = path.join(tempDir, 'src/test.ts');
 
     const { result, error } = await invokeTransform(plugin, code, id);
 
-    // Should transform without error
     assert.equal(error, null);
-    // With macros present, should return transformed code
-    if (result) {
-        assert.ok(result.code);
-    }
+    assert.ok(result.code);
+    assert.ok(fs.existsSync(path.join(tempDir, 'my-declarations/src/test.d.ts')));
 });
 
 test('falls back to default config when macroforge.config.ts not found', async (t) => {
@@ -84,7 +80,7 @@ export { PlainClass };`
     assert.equal(error, null);
 });
 
-test('handles malformed macroforge.config.ts gracefully', async (t) => {
+test('reports the path of a malformed project config', async (t) => {
     const tempDir = createTempDir();
 
     t.after(() => cleanupTempDir(tempDir));
@@ -96,26 +92,8 @@ test('handles malformed macroforge.config.ts gracefully', async (t) => {
         'export default { invalid syntax'
     );
 
-    // Create a source file
-    writeTestFile(
-        tempDir,
-        'src/test.ts',
-        `class PlainClass {
-  value: number;
-}
-export { PlainClass };`
-    );
-
     const plugin = await macroforge();
-    initializePlugin(plugin, tempDir);
-
-    const code = fs.readFileSync(path.join(tempDir, 'src/test.ts'), 'utf-8');
-    const id = path.join(tempDir, 'src/test.ts');
-
-    const { result, error } = await invokeTransform(plugin, code, id);
-
-    // Should fallback to defaults and not crash
-    assert.equal(error, null);
+    await assert.rejects(initializePlugin(plugin, tempDir), /macroforge\.config\.ts/);
 });
 
 test('handles empty macroforge.config.ts gracefully', async (t) => {
@@ -137,7 +115,7 @@ export { PlainClass };`
     );
 
     const plugin = await macroforge();
-    initializePlugin(plugin, tempDir);
+    await initializePlugin(plugin, tempDir);
 
     const code = fs.readFileSync(path.join(tempDir, 'src/test.ts'), 'utf-8');
     const id = path.join(tempDir, 'src/test.ts');
@@ -172,7 +150,7 @@ export { PlainClass };`
 
     const projectRoot = path.join(tempDir, 'packages/my-package');
     const plugin = await macroforge();
-    initializePlugin(plugin, projectRoot);
+    await initializePlugin(plugin, projectRoot);
 
     const code = fs.readFileSync(path.join(projectRoot, 'src/test.ts'), 'utf-8');
     const id = path.join(projectRoot, 'src/test.ts');

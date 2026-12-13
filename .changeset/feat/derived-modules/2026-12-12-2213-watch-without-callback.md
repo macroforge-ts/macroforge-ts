@@ -15,8 +15,8 @@ JavaScript skipped evaluation of the argument, including the write.
 
 ## Introduced
 
-`cfbe66610` (2026-11-09, "fix(core)!: make the built-in derives right at the edges of what a type can say")
-moved expansion and failure handling into the optional call.
+`cfbe66610` (2026-11-09, "fix(core)!: make the built-in derives right at the edges of what a type
+can say") moved expansion and failure handling into the optional call.
 
 ## Fix
 
@@ -24,5 +24,5 @@ Expand the file before reporting the result. Log failures when no callback is re
 
 ## Verified
 
-`pixi run deno task --cwd packages/deno-plugin test` passed all 15 tests. The watcher test
-renamed a derived interface without registering `onFile` and read the new helper from the mirror.
+`pixi run deno task --cwd packages/deno-plugin test` passed all 15 tests. The watcher test renamed a
+derived interface without registering `onFile` and read the new helper from the mirror.

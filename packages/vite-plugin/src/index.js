@@ -361,12 +361,11 @@ function warnMisplacedRegistry(name, file) {
 /**
  * Creates a Vite plugin for Macroforge build-time macro expansion.
  *
- * Configuration is loaded from `macroforge.config.js` (or .ts/.mjs/.cjs).
+ * The `configResolved` hook looks for `macroforge.config.js` (or .ts/.mjs/.cjs)
+ * starting at Vite's project root. It reports the path if the import fails.
  * Vite-specific options can be set under the `vite` key in the config file.
  *
  * @return {Promise<import('vite').Plugin>}
- * @throws {Error} If a config file is found but cannot be imported (e.g. it
- *   has a syntax error); the underlying import error message is included.
  *
  * @example
  * ```typescript
@@ -410,15 +409,8 @@ export async function macroforge() {
      */
     let declarativeRegistryId;
 
-    // Load config upfront (the engine parses foreign types)
-    const macroConfig = loadMacroConfig(process.cwd(), engine.loadConfig);
-
-    if (macroConfig.hasForeignTypes) {
-        console.log(
-            '[@macroforge/vite-plugin] Loaded config with foreign types from:',
-            macroConfig.configPath
-        );
-    }
+    /** @type {ReturnType<typeof loadMacroConfig>} */
+    let macroConfig;
 
     // Vite options resolved from config (with defaults)
     /** @type {boolean} */
@@ -432,10 +424,9 @@ export async function macroforge() {
     /** @type {boolean} */
     let devCacheEnabled = true;
 
-    // Load vite-specific options from the config file
-    if (macroConfig.configPath) {
+    async function loadViteOptions(configPath) {
         try {
-            const configModule = await import(macroConfig.configPath);
+            const configModule = await import(configPath);
             const userConfig = configModule.default || configModule;
             const viteConfig = userConfig.vite;
 
@@ -458,7 +449,7 @@ export async function macroforge() {
             }
         } catch (error) {
             throw new Error(
-                `[@macroforge/vite-plugin] Failed to load config from ${macroConfig.configPath}: ${error.message}`
+                `[@macroforge/vite-plugin] Failed to load config from ${configPath}: ${error.message}`
             );
         }
     }
@@ -1235,9 +1226,11 @@ export async function macroforge() {
         /**
          * @param {{ root: string, command: string }} config
          */
-        configResolved(config) {
+        async configResolved(config) {
             projectRoot = config.root;
             isDevMode = config.command === 'serve';
+            macroConfig = loadMacroConfig(projectRoot, engine.loadConfig);
+            if (macroConfig.configPath) await loadViteOptions(macroConfig.configPath);
 
             if (isDevMode && devCacheEnabled) {
                 engineHash = null;
