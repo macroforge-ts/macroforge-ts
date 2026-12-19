@@ -16,3 +16,5 @@ In commit order.
 | 2026-12-13 00:31 | `f03e31e17` | [docs(expansion): show how to emit and use derived modules](2026-12-13-0031-derived-module-docs.md)                   | `3edef0702` |
 | 2026-12-13 08:24 | `05376235e` | [fix(deps): clear RustSec advisories and yanked versions from both Cargo locks](2026-12-13-0824-rust-dependencies.md) | `48fc5def5` |
 | 2026-12-13 08:25 | `eb934a0e0` | [feat(verify): check each Cargo lockfile with cargo-deny before building](2026-12-13-0825-cargo-deny.md)              |             |
+| 2026-12-19 03:48 | `d0c5b0a09` | [fix(endec): reject forbidden host spaces in URL validation and decoding](2026-12-19-0348-url-host-spaces.md)         | `1cc2f3c4b`, `cfbe66610` |
+| 2026-12-19 03:49 | `a03fba7f4` | [fix(deps): update wasmtime to 51.0.2 in both Cargo lockfiles](2026-12-19-0349-wasmtime-51-0-2.md)                    | `05376235e` |
