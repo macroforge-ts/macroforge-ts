@@ -250,7 +250,9 @@ export function profileDecodeWithContext(value: unknown, ctx: __mf_DecodeContext
                     instance.site = ((__raw: unknown) => ((v) => {
                 	const raw: unknown = v;
                 	if (typeof raw !== "string") throw new TypeError("expected the text of a URL");
-                	return new URL(raw);
+                	const url = new URL(raw);
+                	if (/^(?:https?|wss?|ftp|file):$/.test(url.protocol) && /[% ]/.test(url.hostname)) throw new TypeError("invalid URL host");
+                	return url;
                 })(__raw) as URL)(obj["site"]);
                 } catch (__error) {
                     errors.push({ field: "site", message: __error instanceof Error ? __error.message : String(__error) });
@@ -678,29 +680,29 @@ export { Cents };
 original 0..155 -> expanded 601..756
 original 162..373 -> expanded 756..967
 original 389..428 -> expanded 1011..1050
-original 428..474 -> expanded 13673..13719
-original 481..535 -> expanded 13719..13773
-original 535..581 -> expanded 17223..17269
-original 588..601 -> expanded 17269..17282
-original 617..618 -> expanded 17326..17327
-original 618..619 -> expanded 21207..21208
+original 428..474 -> expanded 13848..13894
+original 481..535 -> expanded 13894..13948
+original 535..581 -> expanded 17398..17444
+original 588..601 -> expanded 17444..17457
+original 617..618 -> expanded 17501..17502
+original 618..619 -> expanded 21382..21383
 generated 0..511 <- imports
 generated 511..556 <- $Newtype
 generated 556..601 <- $Newtype
 generated 967..1011 <- $Newtype
-generated 1050..13588 <- Decode
-generated 13588..13673 <- __module
-generated 13773..14481 <- Encode
-generated 14481..16844 <- Decode
-generated 16844..17038 <- Hash
-generated 17038..17141 <- Debug
-generated 17141..17223 <- __module
-generated 17282..17326 <- $Newtype
-generated 17327..18067 <- Encode
-generated 18067..20874 <- Decode
-generated 20874..21028 <- Hash
-generated 21028..21128 <- Debug
-generated 21128..21207 <- __module
+generated 1050..13763 <- Decode
+generated 13763..13848 <- __module
+generated 13948..14656 <- Encode
+generated 14656..17019 <- Decode
+generated 17019..17213 <- Hash
+generated 17213..17316 <- Debug
+generated 17316..17398 <- __module
+generated 17457..17501 <- $Newtype
+generated 17502..18242 <- Encode
+generated 18242..21049 <- Decode
+generated 21049..21203 <- Hash
+generated 21203..21303 <- Debug
+generated 21303..21382 <- __module
 
 ## Metadata
 

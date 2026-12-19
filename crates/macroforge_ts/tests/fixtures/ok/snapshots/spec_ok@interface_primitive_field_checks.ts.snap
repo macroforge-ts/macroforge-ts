@@ -264,7 +264,9 @@ export function profileDecodeWithContext(value: unknown, ctx: __mf_DecodeContext
                     instance.site = ((__raw: unknown) => ((v) => {
                 	const raw: unknown = v;
                 	if (typeof raw !== "string") throw new TypeError("expected the text of a URL");
-                	return new URL(raw);
+                	const url = new URL(raw);
+                	if (/^(?:https?|wss?|ftp|file):$/.test(url.protocol) && /[% ]/.test(url.hostname)) throw new TypeError("invalid URL host");
+                	return url;
                 })(__raw) as URL)(obj["site"]);
                 } catch (__error) {
                     errors.push({ field: "site", message: __error instanceof Error ? __error.message : String(__error) });
@@ -634,23 +636,23 @@ export type { Loose as __mf_LooseType };
 
 original 22..216 -> expanded 556..750
 original 232..267 -> expanded 794..829
-original 267..269 -> expanded 13499..13501
-original 312..367 -> expanded 13501..13556
-original 367..369 -> expanded 17046..17048
-original 391..417 -> expanded 17048..17074
-original 417..418 -> expanded 19420..19421
+original 267..269 -> expanded 13674..13676
+original 312..367 -> expanded 13676..13731
+original 367..369 -> expanded 17221..17223
+original 391..417 -> expanded 17223..17249
+original 417..418 -> expanded 19595..19596
 generated 0..511 <- imports
 generated 511..556 <- $Newtype
 generated 750..794 <- $Newtype
-generated 829..13373 <- Decode
-generated 13373..13499 <- __module
-generated 13556..14264 <- Encode
-generated 14264..16627 <- Decode
-generated 16627..16821 <- Hash
-generated 16821..16924 <- Debug
-generated 16924..17046 <- __module
-generated 17074..19302 <- Decode
-generated 19302..19420 <- __module
+generated 829..13548 <- Decode
+generated 13548..13674 <- __module
+generated 13731..14439 <- Encode
+generated 14439..16802 <- Decode
+generated 16802..16996 <- Hash
+generated 16996..17099 <- Debug
+generated 17099..17221 <- __module
+generated 17249..19477 <- Decode
+generated 19477..19595 <- __module
 
 ## Metadata
 

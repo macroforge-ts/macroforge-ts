@@ -68,25 +68,25 @@ Validators on any other arm are rejected at expansion; put them on the variant's
 
 ## String validators
 
-| Validator          | Checks                                       |
-| ------------------ | -------------------------------------------- |
-| `email`            | Valid email address                          |
-| `url`              | Parses as a URL (`URL.canParse`), any scheme |
-| `uuid`             | Valid UUID                                   |
-| `pattern("re")`    | Matches the regular expression               |
-| `minLength(n)`     | Length ≥ n                                   |
-| `maxLength(n)`     | Length ≤ n                                   |
-| `length(n)`        | Length exactly n                             |
-| `length(min, max)` | Length within range                          |
-| `nonEmpty`         | Not the empty string                         |
-| `trimmed`          | No leading/trailing whitespace               |
-| `lowercase`        | All lowercase                                |
-| `uppercase`        | All uppercase                                |
-| `capitalized`      | First character uppercase                    |
-| `uncapitalized`    | First character lowercase                    |
-| `startsWith(s)`    | Has the prefix                               |
-| `endsWith(s)`      | Has the suffix                               |
-| `includes(s)`      | Contains the substring                       |
+| Validator          | Checks                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| `email`            | Valid email address                                                                                 |
+| `url`              | Parses as a WHATWG URL, any scheme (rejects spaces and `%` in special-scheme hosts across browsers) |
+| `uuid`             | Valid UUID                                                                                          |
+| `pattern("re")`    | Matches the regular expression                                                                      |
+| `minLength(n)`     | Length ≥ n                                                                                          |
+| `maxLength(n)`     | Length ≤ n                                                                                          |
+| `length(n)`        | Length exactly n                                                                                    |
+| `length(min, max)` | Length within range                                                                                 |
+| `nonEmpty`         | Not the empty string                                                                                |
+| `trimmed`          | No leading/trailing whitespace                                                                      |
+| `lowercase`        | All lowercase                                                                                       |
+| `uppercase`        | All uppercase                                                                                       |
+| `capitalized`      | First character uppercase                                                                           |
+| `uncapitalized`    | First character lowercase                                                                           |
+| `startsWith(s)`    | Has the prefix                                                                                      |
+| `endsWith(s)`      | Has the suffix                                                                                      |
+| `includes(s)`      | Contains the substring                                                                              |
 
 ## Number validators
 

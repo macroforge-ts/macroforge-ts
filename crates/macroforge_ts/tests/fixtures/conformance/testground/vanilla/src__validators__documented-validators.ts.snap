@@ -12,7 +12,7 @@ true
 
 ## Output
 
-import { holdsAll as __mf_holdsAll, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, isMultipleOf as __mf_isMultipleOf, decodeNumber as __mf_decodeNumber, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
+import { holdsAll as __mf_holdsAll, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, isUrl as __mf_isUrl, isMultipleOf as __mf_isMultipleOf, decodeNumber as __mf_decodeNumber, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
  * One class per validator in the endec validators documentation, each holding
@@ -327,7 +327,7 @@ static decodeWithContext(value: unknown, ctx: __mf_DecodeContext, __fields?: __m
             errors.push({ field: "value", message: __raw_value == null ? "DocUrl.value is required" : "expected string" });
         } else {
             if (__raw_value == null) { errors.push({ field: "value", message: "DocUrl.value is required" }); } else {
-                if (!URL.canParse(__raw_value)) { errors.push({ field: "value", message: "DocUrl.value must be a valid URL" }); }
+                if (!__mf_isUrl(__raw_value)) { errors.push({ field: "value", message: "DocUrl.value must be a valid URL" }); }
             }
             instance.value = __raw_value;
         }
@@ -345,7 +345,7 @@ static validateField<K extends keyof DocUrl>(field: K, value: unknown): Array<{ 
     if (field === "value") {
         const __val = value as string;
         if (__val == null) { errors.push({ field: "value", message: "DocUrl.value is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "value", message: "DocUrl.value must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "value", message: "DocUrl.value must be a valid URL" }); }
         }
     }
     return errors;
@@ -356,7 +356,7 @@ static validateFields(partial: { readonly [K in keyof DocUrl]?: unknown }): Arra
     if ("value" in partial && partial.value !== undefined) {
         const __val = partial.value as string;
         if (__val == null) { errors.push({ field: "value", message: "DocUrl.value is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "value", message: "DocUrl.value must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "value", message: "DocUrl.value must be a valid URL" }); }
         }
     }
     return errors;
@@ -15261,232 +15261,232 @@ export declare function docMessageEscapingIs(value: unknown): value is DocMessag
 
 ## Mapping
 
-original 0..320 -> expanded 544..864
-original 320..321 -> expanded 7462..7463
-original 321..428 -> expanded 9647..9754
-original 428..429 -> expanded 16221..16222
-original 429..538 -> expanded 18370..18479
-original 538..539 -> expanded 25154..25155
-original 539..668 -> expanded 27321..27450
-original 668..669 -> expanded 34086..34087
-original 669..802 -> expanded 36307..36440
-original 802..803 -> expanded 43328..43329
-original 803..925 -> expanded 45711..45833
-original 925..926 -> expanded 52510..52511
-original 926..1048 -> expanded 54767..54889
-original 1048..1049 -> expanded 61563..61564
-original 1049..1165 -> expanded 63820..63936
-original 1165..1166 -> expanded 70523..70524
-original 1166..1290 -> expanded 72726..72850
-original 1290..1291 -> expanded 79670..79671
-original 1291..1408 -> expanded 81963..82080
-original 1408..1409 -> expanded 88690..88691
-original 1409..1524 -> expanded 90929..91044
-original 1524..1525 -> expanded 97635..97636
-original 1525..1644 -> expanded 99856..99975
-original 1644..1645 -> expanded 106655..106656
-original 1645..1764 -> expanded 108912..109031
-original 1764..1765 -> expanded 115711..115712
-original 1765..1888 -> expanded 117968..118091
-original 1888..1889 -> expanded 124923..124924
-original 1889..2016 -> expanded 127216..127343
-original 2016..2017 -> expanded 134243..134244
-original 2017..2145 -> expanded 136572..136700
-original 2145..2146 -> expanded 143402..143403
-original 2146..2281 -> expanded 145677..145812
-original 2281..2282 -> expanded 152675..152676
-original 2282..2406 -> expanded 155040..155164
-original 2406..2407 -> expanded 161792..161793
-original 2407..2531 -> expanded 164031..164155
-original 2531..2532 -> expanded 170780..170781
-original 2532..2658 -> expanded 173019..173145
-original 2658..2659 -> expanded 179882..179883
-original 2659..2803 -> expanded 182175..182319
-original 2803..2804 -> expanded 189368..189369
-original 2804..2924 -> expanded 191823..191943
-original 2924..2925 -> expanded 198578..198579
-original 2925..3063 -> expanded 200817..200955
-original 3063..3064 -> expanded 207902..207903
-original 3064..3186 -> expanded 210303..210425
-original 3186..3187 -> expanded 217089..217090
-original 3187..3294 -> expanded 219310..219417
-original 3294..3295 -> expanded 225936..225937
-original 3295..3424 -> expanded 228085..228214
-original 3424..3425 -> expanded 235155..235156
-original 3425..3536 -> expanded 237502..237613
-original 3536..3537 -> expanded 244281..244282
-original 3537..3670 -> expanded 246466..246599
-original 3670..3671 -> expanded 253591..253592
-original 3671..3802 -> expanded 255992..256123
-original 3802..3803 -> expanded 263103..263104
-original 3803..3920 -> expanded 265504..265621
-original 3920..3921 -> expanded 272247..272248
-original 3921..4044 -> expanded 274486..274609
-original 4044..4045 -> expanded 281337..281338
-original 4045..4162 -> expanded 283630..283747
-original 4162..4163 -> expanded 290373..290374
-original 4163..4286 -> expanded 292612..292735
-original 4286..4287 -> expanded 299463..299464
-original 4287..4400 -> expanded 301756..301869
-original 4400..4401 -> expanded 308423..308424
-original 4401..4514 -> expanded 310626..310739
-original 4514..4515 -> expanded 317369..317370
-original 4515..4644 -> expanded 319572..319701
-original 4644..4645 -> expanded 326812..326813
-original 4645..4780 -> expanded 329159..329294
-original 4780..4781 -> expanded 336504..336505
-original 4781..4910 -> expanded 338905..339034
-original 4910..4911 -> expanded 346145..346146
-original 4911..5046 -> expanded 348492..348627
-original 5046..5047 -> expanded 355837..355838
-original 5047..5185 -> expanded 358238..358376
-original 5185..5186 -> expanded 365595..365596
-original 5186..5342 -> expanded 367996..368152
-original 5342..5343 -> expanded 375674..375675
-original 5343..5475 -> expanded 378237..378369
-original 5475..5476 -> expanded 385489..385490
-original 5476..5626 -> expanded 387836..387986
-original 5626..5627 -> expanded 395409..395410
-original 5627..5761 -> expanded 397918..398052
-original 5761..5762 -> expanded 405208..405209
-original 5762..5879 -> expanded 407537..407654
-original 5879..5880 -> expanded 414498..414499
-original 5880..6023 -> expanded 416755..416898
-original 6023..6024 -> expanded 424045..424046
-original 6024..6185 -> expanded 426410..426571
-original 6185..6186 -> expanded 434012..434013
-original 6186..6323 -> expanded 436539..436676
-original 6323..6324 -> expanded 443733..443734
-original 6324..6479 -> expanded 446044..446199
-original 6479..6480 -> expanded 453550..453551
-original 6480..6629 -> expanded 456023..456172
-original 6629..6630 -> expanded 463409..463410
-original 6630..6752 -> expanded 465702..465824
-original 6752..6753 -> expanded 473073..473074
-original 6753..6875 -> expanded 475312..475434
-original 6875..6876 -> expanded 482680..482681
-original 6876..7002 -> expanded 484919..485045
-original 7002..7003 -> expanded 492359..492360
-original 7003..7140 -> expanded 494634..494771
-original 7140..7141 -> expanded 501394..501395
-original 7141..7290 -> expanded 503795..503944
-original 7290..7291 -> expanded 510794..510795
-original 7291..7463 -> expanded 513105..513277
-original 7463..7464 -> expanded 520041..520042
-original 7464..7465 -> expanded 522406..522407
-generated 0..544 <- imports
-generated 864..7462 <- Decode
-generated 7463..9647 <- Decode
-generated 9754..16221 <- Decode
-generated 16222..18370 <- Decode
-generated 18479..25154 <- Decode
-generated 25155..27321 <- Decode
-generated 27450..34086 <- Decode
-generated 34087..36307 <- Decode
-generated 36440..43328 <- Decode
-generated 43329..45711 <- Decode
-generated 45833..52510 <- Decode
-generated 52511..54767 <- Decode
-generated 54889..61563 <- Decode
-generated 61564..63820 <- Decode
-generated 63936..70523 <- Decode
-generated 70524..72726 <- Decode
-generated 72850..79670 <- Decode
-generated 79671..81963 <- Decode
-generated 82080..88690 <- Decode
-generated 88691..90929 <- Decode
-generated 91044..97635 <- Decode
-generated 97636..99856 <- Decode
-generated 99975..106655 <- Decode
-generated 106656..108912 <- Decode
-generated 109031..115711 <- Decode
-generated 115712..117968 <- Decode
-generated 118091..124923 <- Decode
-generated 124924..127216 <- Decode
-generated 127343..134243 <- Decode
-generated 134244..136572 <- Decode
-generated 136700..143402 <- Decode
-generated 143403..145677 <- Decode
-generated 145812..152675 <- Decode
-generated 152676..155040 <- Decode
-generated 155164..161792 <- Decode
-generated 161793..164031 <- Decode
-generated 164155..170780 <- Decode
-generated 170781..173019 <- Decode
-generated 173145..179882 <- Decode
-generated 179883..182175 <- Decode
-generated 182319..189368 <- Decode
-generated 189369..191823 <- Decode
-generated 191943..198578 <- Decode
-generated 198579..200817 <- Decode
-generated 200955..207902 <- Decode
-generated 207903..210303 <- Decode
-generated 210425..217089 <- Decode
-generated 217090..219310 <- Decode
-generated 219417..225936 <- Decode
-generated 225937..228085 <- Decode
-generated 228214..235155 <- Decode
-generated 235156..237502 <- Decode
-generated 237613..244281 <- Decode
-generated 244282..246466 <- Decode
-generated 246599..253591 <- Decode
-generated 253592..255992 <- Decode
-generated 256123..263103 <- Decode
-generated 263104..265504 <- Decode
-generated 265621..272247 <- Decode
-generated 272248..274486 <- Decode
-generated 274609..281337 <- Decode
-generated 281338..283630 <- Decode
-generated 283747..290373 <- Decode
-generated 290374..292612 <- Decode
-generated 292735..299463 <- Decode
-generated 299464..301756 <- Decode
-generated 301869..308423 <- Decode
-generated 308424..310626 <- Decode
-generated 310739..317369 <- Decode
-generated 317370..319572 <- Decode
-generated 319701..326812 <- Decode
-generated 326813..329159 <- Decode
-generated 329294..336504 <- Decode
-generated 336505..338905 <- Decode
-generated 339034..346145 <- Decode
-generated 346146..348492 <- Decode
-generated 348627..355837 <- Decode
-generated 355838..358238 <- Decode
-generated 358376..365595 <- Decode
-generated 365596..367996 <- Decode
-generated 368152..375674 <- Decode
-generated 375675..378237 <- Decode
-generated 378369..385489 <- Decode
-generated 385490..387836 <- Decode
-generated 387986..395409 <- Decode
-generated 395410..397918 <- Decode
-generated 398052..405208 <- Decode
-generated 405209..407537 <- Decode
-generated 407654..414498 <- Decode
-generated 414499..416755 <- Decode
-generated 416898..424045 <- Decode
-generated 424046..426410 <- Decode
-generated 426571..434012 <- Decode
-generated 434013..436539 <- Decode
-generated 436676..443733 <- Decode
-generated 443734..446044 <- Decode
-generated 446199..453550 <- Decode
-generated 453551..456023 <- Decode
-generated 456172..463409 <- Decode
-generated 463410..465702 <- Decode
-generated 465824..473073 <- Decode
-generated 473074..475312 <- Decode
-generated 475434..482680 <- Decode
-generated 482681..484919 <- Decode
-generated 485045..492359 <- Decode
-generated 492360..494634 <- Decode
-generated 494771..501394 <- Decode
-generated 501395..503795 <- Decode
-generated 503944..510794 <- Decode
-generated 510795..513105 <- Decode
-generated 513277..520041 <- Decode
-generated 520042..522406 <- Decode
+original 0..320 -> expanded 565..885
+original 320..321 -> expanded 7483..7484
+original 321..428 -> expanded 9668..9775
+original 428..429 -> expanded 16236..16237
+original 429..538 -> expanded 18385..18494
+original 538..539 -> expanded 25169..25170
+original 539..668 -> expanded 27336..27465
+original 668..669 -> expanded 34101..34102
+original 669..802 -> expanded 36322..36455
+original 802..803 -> expanded 43343..43344
+original 803..925 -> expanded 45726..45848
+original 925..926 -> expanded 52525..52526
+original 926..1048 -> expanded 54782..54904
+original 1048..1049 -> expanded 61578..61579
+original 1049..1165 -> expanded 63835..63951
+original 1165..1166 -> expanded 70538..70539
+original 1166..1290 -> expanded 72741..72865
+original 1290..1291 -> expanded 79685..79686
+original 1291..1408 -> expanded 81978..82095
+original 1408..1409 -> expanded 88705..88706
+original 1409..1524 -> expanded 90944..91059
+original 1524..1525 -> expanded 97650..97651
+original 1525..1644 -> expanded 99871..99990
+original 1644..1645 -> expanded 106670..106671
+original 1645..1764 -> expanded 108927..109046
+original 1764..1765 -> expanded 115726..115727
+original 1765..1888 -> expanded 117983..118106
+original 1888..1889 -> expanded 124938..124939
+original 1889..2016 -> expanded 127231..127358
+original 2016..2017 -> expanded 134258..134259
+original 2017..2145 -> expanded 136587..136715
+original 2145..2146 -> expanded 143417..143418
+original 2146..2281 -> expanded 145692..145827
+original 2281..2282 -> expanded 152690..152691
+original 2282..2406 -> expanded 155055..155179
+original 2406..2407 -> expanded 161807..161808
+original 2407..2531 -> expanded 164046..164170
+original 2531..2532 -> expanded 170795..170796
+original 2532..2658 -> expanded 173034..173160
+original 2658..2659 -> expanded 179897..179898
+original 2659..2803 -> expanded 182190..182334
+original 2803..2804 -> expanded 189383..189384
+original 2804..2924 -> expanded 191838..191958
+original 2924..2925 -> expanded 198593..198594
+original 2925..3063 -> expanded 200832..200970
+original 3063..3064 -> expanded 207917..207918
+original 3064..3186 -> expanded 210318..210440
+original 3186..3187 -> expanded 217104..217105
+original 3187..3294 -> expanded 219325..219432
+original 3294..3295 -> expanded 225951..225952
+original 3295..3424 -> expanded 228100..228229
+original 3424..3425 -> expanded 235170..235171
+original 3425..3536 -> expanded 237517..237628
+original 3536..3537 -> expanded 244296..244297
+original 3537..3670 -> expanded 246481..246614
+original 3670..3671 -> expanded 253606..253607
+original 3671..3802 -> expanded 256007..256138
+original 3802..3803 -> expanded 263118..263119
+original 3803..3920 -> expanded 265519..265636
+original 3920..3921 -> expanded 272262..272263
+original 3921..4044 -> expanded 274501..274624
+original 4044..4045 -> expanded 281352..281353
+original 4045..4162 -> expanded 283645..283762
+original 4162..4163 -> expanded 290388..290389
+original 4163..4286 -> expanded 292627..292750
+original 4286..4287 -> expanded 299478..299479
+original 4287..4400 -> expanded 301771..301884
+original 4400..4401 -> expanded 308438..308439
+original 4401..4514 -> expanded 310641..310754
+original 4514..4515 -> expanded 317384..317385
+original 4515..4644 -> expanded 319587..319716
+original 4644..4645 -> expanded 326827..326828
+original 4645..4780 -> expanded 329174..329309
+original 4780..4781 -> expanded 336519..336520
+original 4781..4910 -> expanded 338920..339049
+original 4910..4911 -> expanded 346160..346161
+original 4911..5046 -> expanded 348507..348642
+original 5046..5047 -> expanded 355852..355853
+original 5047..5185 -> expanded 358253..358391
+original 5185..5186 -> expanded 365610..365611
+original 5186..5342 -> expanded 368011..368167
+original 5342..5343 -> expanded 375689..375690
+original 5343..5475 -> expanded 378252..378384
+original 5475..5476 -> expanded 385504..385505
+original 5476..5626 -> expanded 387851..388001
+original 5626..5627 -> expanded 395424..395425
+original 5627..5761 -> expanded 397933..398067
+original 5761..5762 -> expanded 405223..405224
+original 5762..5879 -> expanded 407552..407669
+original 5879..5880 -> expanded 414513..414514
+original 5880..6023 -> expanded 416770..416913
+original 6023..6024 -> expanded 424060..424061
+original 6024..6185 -> expanded 426425..426586
+original 6185..6186 -> expanded 434027..434028
+original 6186..6323 -> expanded 436554..436691
+original 6323..6324 -> expanded 443748..443749
+original 6324..6479 -> expanded 446059..446214
+original 6479..6480 -> expanded 453565..453566
+original 6480..6629 -> expanded 456038..456187
+original 6629..6630 -> expanded 463424..463425
+original 6630..6752 -> expanded 465717..465839
+original 6752..6753 -> expanded 473088..473089
+original 6753..6875 -> expanded 475327..475449
+original 6875..6876 -> expanded 482695..482696
+original 6876..7002 -> expanded 484934..485060
+original 7002..7003 -> expanded 492374..492375
+original 7003..7140 -> expanded 494649..494786
+original 7140..7141 -> expanded 501409..501410
+original 7141..7290 -> expanded 503810..503959
+original 7290..7291 -> expanded 510809..510810
+original 7291..7463 -> expanded 513120..513292
+original 7463..7464 -> expanded 520056..520057
+original 7464..7465 -> expanded 522421..522422
+generated 0..565 <- imports
+generated 885..7483 <- Decode
+generated 7484..9668 <- Decode
+generated 9775..16236 <- Decode
+generated 16237..18385 <- Decode
+generated 18494..25169 <- Decode
+generated 25170..27336 <- Decode
+generated 27465..34101 <- Decode
+generated 34102..36322 <- Decode
+generated 36455..43343 <- Decode
+generated 43344..45726 <- Decode
+generated 45848..52525 <- Decode
+generated 52526..54782 <- Decode
+generated 54904..61578 <- Decode
+generated 61579..63835 <- Decode
+generated 63951..70538 <- Decode
+generated 70539..72741 <- Decode
+generated 72865..79685 <- Decode
+generated 79686..81978 <- Decode
+generated 82095..88705 <- Decode
+generated 88706..90944 <- Decode
+generated 91059..97650 <- Decode
+generated 97651..99871 <- Decode
+generated 99990..106670 <- Decode
+generated 106671..108927 <- Decode
+generated 109046..115726 <- Decode
+generated 115727..117983 <- Decode
+generated 118106..124938 <- Decode
+generated 124939..127231 <- Decode
+generated 127358..134258 <- Decode
+generated 134259..136587 <- Decode
+generated 136715..143417 <- Decode
+generated 143418..145692 <- Decode
+generated 145827..152690 <- Decode
+generated 152691..155055 <- Decode
+generated 155179..161807 <- Decode
+generated 161808..164046 <- Decode
+generated 164170..170795 <- Decode
+generated 170796..173034 <- Decode
+generated 173160..179897 <- Decode
+generated 179898..182190 <- Decode
+generated 182334..189383 <- Decode
+generated 189384..191838 <- Decode
+generated 191958..198593 <- Decode
+generated 198594..200832 <- Decode
+generated 200970..207917 <- Decode
+generated 207918..210318 <- Decode
+generated 210440..217104 <- Decode
+generated 217105..219325 <- Decode
+generated 219432..225951 <- Decode
+generated 225952..228100 <- Decode
+generated 228229..235170 <- Decode
+generated 235171..237517 <- Decode
+generated 237628..244296 <- Decode
+generated 244297..246481 <- Decode
+generated 246614..253606 <- Decode
+generated 253607..256007 <- Decode
+generated 256138..263118 <- Decode
+generated 263119..265519 <- Decode
+generated 265636..272262 <- Decode
+generated 272263..274501 <- Decode
+generated 274624..281352 <- Decode
+generated 281353..283645 <- Decode
+generated 283762..290388 <- Decode
+generated 290389..292627 <- Decode
+generated 292750..299478 <- Decode
+generated 299479..301771 <- Decode
+generated 301884..308438 <- Decode
+generated 308439..310641 <- Decode
+generated 310754..317384 <- Decode
+generated 317385..319587 <- Decode
+generated 319716..326827 <- Decode
+generated 326828..329174 <- Decode
+generated 329309..336519 <- Decode
+generated 336520..338920 <- Decode
+generated 339049..346160 <- Decode
+generated 346161..348507 <- Decode
+generated 348642..355852 <- Decode
+generated 355853..358253 <- Decode
+generated 358391..365610 <- Decode
+generated 365611..368011 <- Decode
+generated 368167..375689 <- Decode
+generated 375690..378252 <- Decode
+generated 378384..385504 <- Decode
+generated 385505..387851 <- Decode
+generated 388001..395424 <- Decode
+generated 395425..397933 <- Decode
+generated 398067..405223 <- Decode
+generated 405224..407552 <- Decode
+generated 407669..414513 <- Decode
+generated 414514..416770 <- Decode
+generated 416913..424060 <- Decode
+generated 424061..426425 <- Decode
+generated 426586..434027 <- Decode
+generated 434028..436554 <- Decode
+generated 436691..443748 <- Decode
+generated 443749..446059 <- Decode
+generated 446214..453565 <- Decode
+generated 453566..456038 <- Decode
+generated 456187..463424 <- Decode
+generated 463425..465717 <- Decode
+generated 465839..473088 <- Decode
+generated 473089..475327 <- Decode
+generated 475449..482695 <- Decode
+generated 482696..484934 <- Decode
+generated 485060..492374 <- Decode
+generated 492375..494649 <- Decode
+generated 494786..501409 <- Decode
+generated 501410..503810 <- Decode
+generated 503959..510809 <- Decode
+generated 510810..513120 <- Decode
+generated 513292..520056 <- Decode
+generated 520057..522421 <- Decode
 
 ## Metadata
 

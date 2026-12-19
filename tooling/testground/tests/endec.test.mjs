@@ -1204,8 +1204,9 @@ describe('Built-in type endec', () => {
             'Should encode URL with toString()'
         );
         assert.ok(
-            result.code.includes('return new URL(raw);'),
-            'Should decode URL with new URL()'
+            result.code.includes('const url = new URL(raw);') &&
+                result.code.includes('url.hostname'),
+            'Should decode URL with new URL() and host validation'
         );
     });
 
@@ -1256,7 +1257,7 @@ describe('Built-in type endec', () => {
         );
         assert.ok(
             result.code.includes('.map(') &&
-                result.code.includes('return new URL(raw);'),
+                result.code.includes('const url = new URL(raw);'),
             'Should decode URL[] by mapping new URL()'
         );
     });
@@ -1275,7 +1276,7 @@ describe('Built-in type endec', () => {
         );
         assert.ok(
             result.code.includes('__mf_decodeSet(') &&
-                result.code.includes('return new URL(raw);'),
+                result.code.includes('const url = new URL(raw);'),
             'Should decode Set<URL> with new Set and new URL()'
         );
     });
@@ -1294,7 +1295,7 @@ describe('Built-in type endec', () => {
         );
         assert.ok(
             result.code.includes('__mf_decodeMap(') &&
-                result.code.includes('return new URL(raw);'),
+                result.code.includes('const url = new URL(raw);'),
             'Should decode Map<string, URL> with new Map and new URL()'
         );
     });
@@ -1398,7 +1399,7 @@ describe('Built-in type endec', () => {
         );
         assert.ok(
             result.code.includes('__mf_decodeRecord(') &&
-                result.code.includes('return new URL(raw);'),
+                result.code.includes('const url = new URL(raw);'),
             'Should decode Record<string, URL> with Object.entries and new URL()'
         );
     });

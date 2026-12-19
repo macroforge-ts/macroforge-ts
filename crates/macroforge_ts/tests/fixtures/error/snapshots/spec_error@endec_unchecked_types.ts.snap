@@ -460,7 +460,9 @@ export function readDecodeWithContext(value: unknown, ctx: __mf_DecodeContext, _
                     instance.at = ((__raw: unknown) => ((v) => {
                 	const raw: unknown = v;
                 	if (typeof raw !== "string") throw new TypeError("expected the text of a URL");
-                	return new URL(raw);
+                	const url = new URL(raw);
+                	if (/^(?:https?|wss?|ftp|file):$/.test(url.protocol) && /[% ]/.test(url.hostname)) throw new TypeError("invalid URL host");
+                	return url;
                 })(__raw) as URL)(obj["at"]);
                 } catch (__error) {
                     errors.push({ field: "at", message: __error instanceof Error ? __error.message : String(__error) });
@@ -721,14 +723,14 @@ original 798..841 -> expanded 1447..1490
 original 841..941 -> expanded 9699..9799
 original 971..972 -> expanded 9799..9800
 original 979..1105 -> expanded 9800..9926
-original 1105..1106 -> expanded 21182..21183
+original 1105..1106 -> expanded 21357..21358
 generated 0..716 <- imports
 generated 1490..3653 <- Encode
 generated 3653..9600 <- Decode
 generated 9600..9699 <- __module
 generated 9926..12870 <- Encode
-generated 12870..21101 <- Decode
-generated 21101..21182 <- __module
+generated 12870..21276 <- Decode
+generated 21276..21357 <- __module
 
 ## Metadata
 

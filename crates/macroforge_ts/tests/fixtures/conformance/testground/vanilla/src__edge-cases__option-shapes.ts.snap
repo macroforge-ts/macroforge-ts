@@ -3628,7 +3628,9 @@ export function optionKindsDecodeWithContext(value: unknown, ctx: __mf_DecodeCon
                     instance.link = ((__raw: unknown) => ((v) => {
                 	const raw: unknown = v;
                 	if (typeof raw !== "string") throw new TypeError("expected the text of a URL");
-                	return new URL(raw);
+                	const url = new URL(raw);
+                	if (/^(?:https?|wss?|ftp|file):$/.test(url.protocol) && /[% ]/.test(url.hostname)) throw new TypeError("invalid URL host");
+                	return url;
                 })(__raw) as URL)(obj["link"]);
                 } catch (__error) {
                     errors.push({ field: "link", message: __error instanceof Error ? __error.message : String(__error) });
@@ -5518,11 +5520,11 @@ original 3984..4017 -> expanded 117729..117762
 original 4024..4627 -> expanded 117762..118365
 original 4627..4660 -> expanded 141591..141624
 original 4667..5235 -> expanded 141624..142192
-original 5235..5261 -> expanded 177496..177522
-original 5268..5710 -> expanded 177522..177964
-original 5710..6103 -> expanded 178507..178900
-original 6103..6104 -> expanded 203856..203857
-original 6104..6105 -> expanded 207719..207720
+original 5235..5261 -> expanded 177671..177697
+original 5268..5710 -> expanded 177697..178139
+original 5710..6103 -> expanded 178682..179075
+original 6103..6104 -> expanded 204031..204032
+original 6104..6105 -> expanded 207894..207895
 generated 0..1585 <- imports
 generated 2258..2679 <- Debug
 generated 2679..2925 <- Clone
@@ -5568,17 +5570,17 @@ generated 118365..122466 <- Encode
 generated 122466..141484 <- Decode
 generated 141484..141591 <- __module
 generated 142192..149925 <- Encode
-generated 149925..177401 <- Decode
-generated 177401..177496 <- __module
-generated 177964..178390 <- Default
-generated 178390..178507 <- __module
-generated 178900..179649 <- Default
-generated 179649..184289 <- Encode
-generated 184289..184628 <- Encode
-generated 184628..203856 <- Decode
-generated 203857..203971 <- Default
-generated 203971..205391 <- Encode
-generated 205391..207719 <- Decode
+generated 149925..177576 <- Decode
+generated 177576..177671 <- __module
+generated 178139..178565 <- Default
+generated 178565..178682 <- __module
+generated 179075..179824 <- Default
+generated 179824..184464 <- Encode
+generated 184464..184803 <- Encode
+generated 184803..204031 <- Decode
+generated 204032..204146 <- Default
+generated 204146..205566 <- Encode
+generated 205566..207894 <- Decode
 
 ## Metadata
 

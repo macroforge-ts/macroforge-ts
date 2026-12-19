@@ -67,7 +67,7 @@ Validators on any other arm are rejected at expansion; put them on the variant's
 | Validator | Checks |
 | --- | --- |
 | `email` | Valid email address |
-| `url` | Parses as a URL (`URL.canParse`), any scheme |
+| `url` | Parses as a WHATWG URL, any scheme (rejects spaces and `%` in special-scheme hosts across browsers) |
 | `uuid` | Valid UUID |
 | `pattern("re")` | Matches the regular expression |
 | `minLength(n)` | Length ≥ n |
