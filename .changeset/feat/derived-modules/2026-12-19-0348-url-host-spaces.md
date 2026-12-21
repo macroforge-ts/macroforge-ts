@@ -6,11 +6,11 @@
 
 ## Problem
 
-Per WHATWG URL Standard §3.2, a space in a host is a forbidden code point, so Firefox, Safari,
-Deno, and Rust's `url::Url::parse` reject inputs such as `https://our main site`. Chromium's
+Per WHATWG URL Standard §3.2, a space in a host is a forbidden code point, so Firefox, Safari, Deno,
+and Rust's `url::Url::parse` reject inputs such as `https://our main site`. Chromium's
 `URL.canParse` and `new URL` instead percent-encode spaces in special-scheme hosts (`http:`,
-`https:`, `ws:`, `wss:`, `ftp:`, `file:`) and accept them. Macroforge's `url` validator and
-built-in `URL` foreign type decoder therefore gave different answers across browsers.
+`https:`, `ws:`, `wss:`, `ftp:`, `file:`) and accept them. Macroforge's `url` validator and built-in
+`URL` foreign type decoder therefore gave different answers across browsers.
 
 ## Cause
 
@@ -34,6 +34,6 @@ conformance/spec snapshots, validator tests, and website/MCP docs.
 
 ## Verified
 
-`pixi run verify` passed all 9 steps: Cargo advisory checks, API doc extraction, dependency
-install, package builds, diagnostics, Rust tests (including conformance), package tests, testground
-unit and Playwright E2E tests (110 passed), WASI extensions, and MCP doc extraction.
+`pixi run verify` passed all 9 steps: Cargo advisory checks, API doc extraction, dependency install,
+package builds, diagnostics, Rust tests (including conformance), package tests, testground unit and
+Playwright E2E tests (110 passed), WASI extensions, and MCP doc extraction.
