@@ -18,3 +18,4 @@ In commit order.
 | 2026-12-13 08:25 | `eb934a0e0` | [feat(verify): check each Cargo lockfile with cargo-deny before building](2026-12-13-0825-cargo-deny.md)              |                          |
 | 2026-12-19 03:48 | `d0c5b0a09` | [fix(endec): reject forbidden host spaces in URL validation and decoding](2026-12-19-0348-url-host-spaces.md)         | `1cc2f3c4b`, `cfbe66610` |
 | 2026-12-19 03:49 | `a03fba7f4` | [fix(deps): update wasmtime to 51.0.2 in both Cargo lockfiles](2026-12-19-0349-wasmtime-51-0-2.md)                    | `05376235e`              |
+| 2026-12-21 01:49 | `de4201b44` | [fix(ci): give the restored home cache back to the container's root](2026-12-21-0149-ci-home-ownership.md)            | `379620155`, `eb934a0e0` |
