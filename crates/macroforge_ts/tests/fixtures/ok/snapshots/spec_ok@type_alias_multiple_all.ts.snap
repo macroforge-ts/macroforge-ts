@@ -256,42 +256,34 @@ export function coordinateIs(obj: unknown): obj is Coordinate {
     return coordinateHasShape(obj) && coordinateDecode(obj).success;
 }
 
-const Coordinate: {
-  readonly toString: typeof coordinateToString;
-  readonly clone: typeof coordinateClone;
-  readonly equals: typeof coordinateEquals;
-  readonly hashCode: typeof coordinateHashCode;
-  readonly encode: typeof coordinateEncode;
-  readonly encodeWithContext: typeof coordinateEncodeWithContext;
-  readonly encodePartialWithContext: typeof coordinateEncodePartialWithContext;
-  readonly decode: typeof coordinateDecode;
-  readonly fromString: typeof coordinateFromString;
-  readonly decodeWithContext: typeof coordinateDecodeWithContext;
-  readonly decodePartialWithContext: typeof coordinateDecodePartialWithContext;
-  readonly validateField: typeof coordinateValidateField;
-  readonly validateFields: typeof coordinateValidateFields;
-  readonly hasShape: typeof coordinateHasShape;
-  readonly is: typeof coordinateIs;
-} = {
-  toString: coordinateToString,
-  clone: coordinateClone,
-  equals: coordinateEquals,
-  hashCode: coordinateHashCode,
-  encode: coordinateEncode,
-  encodeWithContext: coordinateEncodeWithContext,
-  encodePartialWithContext: coordinateEncodePartialWithContext,
-  decode: coordinateDecode,
-  fromString: coordinateFromString,
-  decodeWithContext: coordinateDecodeWithContext,
-  decodePartialWithContext: coordinateDecodePartialWithContext,
-  validateField: coordinateValidateField,
-  validateFields: coordinateValidateFields,
-  hasShape: coordinateHasShape,
-  is: coordinateIs
-};
+import * as Coordinate from "./type_alias_multiple_all/coordinate/index.js";
+export type { Coordinate as __mf_CoordinateType };
+
+## Module type_alias_multiple_all/coordinate/index.ts
+
+export type { __mf_CoordinateType as Type } from "../../type_alias_multiple_all.js";
+export {
+  coordinateToString as toString,
+  coordinateClone as clone,
+  coordinateEquals as equals,
+  coordinateHashCode as hashCode,
+  coordinateEncode as encode,
+  coordinateEncodeWithContext as encodeWithContext,
+  coordinateEncodePartialWithContext as encodePartialWithContext,
+  coordinateDecode as decode,
+  coordinateFromString as fromString,
+  coordinateDecodeWithContext as decodeWithContext,
+  coordinateDecodePartialWithContext as decodePartialWithContext,
+  coordinateValidateField as validateField,
+  coordinateValidateFields as validateFields,
+  coordinateHasShape as hasShape,
+  coordinateIs as is
+} from "../../type_alias_multiple_all.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 type Coordinate = {
 	lat: number;
 	lng: number;
@@ -344,7 +336,8 @@ export declare function coordinateValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function coordinateHasShape(obj: unknown): boolean;
 export declare function coordinateIs(obj: unknown): obj is Coordinate;
-export {};
+import * as Coordinate from "./type_alias_multiple_all/coordinate/index.js";
+export type { Coordinate as __mf_CoordinateType };
 
 ## Diagnostics
 
@@ -353,7 +346,7 @@ export {};
 ## Mapping
 
 original 61..118 -> expanded 871..928
-original 118..119 -> expanded 12819..12820
+original 118..119 -> expanded 11527..11528
 generated 0..871 <- imports
 generated 928..1233 <- Debug
 generated 1233..1394 <- Clone
@@ -361,7 +354,7 @@ generated 1394..1729 <- PartialEq
 generated 1729..2226 <- Hash
 generated 2226..4728 <- Encode
 generated 4728..11398 <- Decode
-generated 11398..12819 <- __convenience_const
+generated 11398..11527 <- __module
 
 ## Metadata
 

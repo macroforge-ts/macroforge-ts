@@ -22,7 +22,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Hash, PartialOrd, Encode, Decode) */
-export interface VariantCircle {
+interface VariantCircle {
     radius: number;
 }
 
@@ -225,44 +225,11 @@ export function variantCircleIs(obj: unknown): obj is VariantCircle {
     return variantCircleHasShape(obj) && variantCircleDecode(obj).success;
 }
 
-export const VariantCircle: {
-  readonly toString: typeof variantCircleToString;
-  readonly clone: typeof variantCircleClone;
-  readonly equals: typeof variantCircleEquals;
-  readonly hashCode: typeof variantCircleHashCode;
-  readonly partialCompare: typeof variantCirclePartialCompare;
-  readonly encode: typeof variantCircleEncode;
-  readonly encodeWithContext: typeof variantCircleEncodeWithContext;
-  readonly encodePartialWithContext: typeof variantCircleEncodePartialWithContext;
-  readonly decode: typeof variantCircleDecode;
-  readonly fromString: typeof variantCircleFromString;
-  readonly decodeWithContext: typeof variantCircleDecodeWithContext;
-  readonly decodePartialWithContext: typeof variantCircleDecodePartialWithContext;
-  readonly validateField: typeof variantCircleValidateField;
-  readonly validateFields: typeof variantCircleValidateFields;
-  readonly hasShape: typeof variantCircleHasShape;
-  readonly is: typeof variantCircleIs;
-} = {
-  toString: variantCircleToString,
-  clone: variantCircleClone,
-  equals: variantCircleEquals,
-  hashCode: variantCircleHashCode,
-  partialCompare: variantCirclePartialCompare,
-  encode: variantCircleEncode,
-  encodeWithContext: variantCircleEncodeWithContext,
-  encodePartialWithContext: variantCircleEncodePartialWithContext,
-  decode: variantCircleDecode,
-  fromString: variantCircleFromString,
-  decodeWithContext: variantCircleDecodeWithContext,
-  decodePartialWithContext: variantCircleDecodePartialWithContext,
-  validateField: variantCircleValidateField,
-  validateFields: variantCircleValidateFields,
-  hasShape: variantCircleHasShape,
-  is: variantCircleIs
-};
+import * as VariantCircle from "./variant-shapes/variant-circle/index.js";
+export { VariantCircle };
 
 /** @derive(Debug, Clone, PartialEq, Hash, PartialOrd, Encode, Decode) */
-export interface VariantRect {
+interface VariantRect {
     size: [number, number];
     label?: `r-${string}`;
 }
@@ -528,44 +495,11 @@ export function variantRectIs(obj: unknown): obj is VariantRect {
     return variantRectHasShape(obj) && variantRectDecode(obj).success;
 }
 
-export const VariantRect: {
-  readonly toString: typeof variantRectToString;
-  readonly clone: typeof variantRectClone;
-  readonly equals: typeof variantRectEquals;
-  readonly hashCode: typeof variantRectHashCode;
-  readonly partialCompare: typeof variantRectPartialCompare;
-  readonly encode: typeof variantRectEncode;
-  readonly encodeWithContext: typeof variantRectEncodeWithContext;
-  readonly encodePartialWithContext: typeof variantRectEncodePartialWithContext;
-  readonly decode: typeof variantRectDecode;
-  readonly fromString: typeof variantRectFromString;
-  readonly decodeWithContext: typeof variantRectDecodeWithContext;
-  readonly decodePartialWithContext: typeof variantRectDecodePartialWithContext;
-  readonly validateField: typeof variantRectValidateField;
-  readonly validateFields: typeof variantRectValidateFields;
-  readonly hasShape: typeof variantRectHasShape;
-  readonly is: typeof variantRectIs;
-} = {
-  toString: variantRectToString,
-  clone: variantRectClone,
-  equals: variantRectEquals,
-  hashCode: variantRectHashCode,
-  partialCompare: variantRectPartialCompare,
-  encode: variantRectEncode,
-  encodeWithContext: variantRectEncodeWithContext,
-  encodePartialWithContext: variantRectEncodePartialWithContext,
-  decode: variantRectDecode,
-  fromString: variantRectFromString,
-  decodeWithContext: variantRectDecodeWithContext,
-  decodePartialWithContext: variantRectDecodePartialWithContext,
-  validateField: variantRectValidateField,
-  validateFields: variantRectValidateFields,
-  hasShape: variantRectHasShape,
-  is: variantRectIs
-};
+import * as VariantRect from "./variant-shapes/variant-rect/index.js";
+export { VariantRect };
 
 /** @derive(Debug, Clone, PartialEq, Hash, PartialOrd, Encode, Decode) */
-export type VariantInternal = VariantCircle | VariantRect | 'none' | `id-${number}` | 7 | null;
+type VariantInternal = VariantCircle | VariantRect | 'none' | `id-${number}` | 7 | null;
 
 export function variantInternalToString(value: VariantInternal): string {
     return "VariantInternal(" + __mf_structuralDebug(value) + ")";
@@ -763,37 +697,12 @@ export function variantInternalIs(value: unknown): value is VariantInternal {
     return variantInternalHasShape(value) && variantInternalDecode(value).success;
 }
 
-export const VariantInternal: {
-  readonly toString: typeof variantInternalToString;
-  readonly clone: typeof variantInternalClone;
-  readonly equals: typeof variantInternalEquals;
-  readonly hashCode: typeof variantInternalHashCode;
-  readonly partialCompare: typeof variantInternalPartialCompare;
-  readonly encode: typeof variantInternalEncode;
-  readonly encodeWithContext: typeof variantInternalEncodeWithContext;
-  readonly decode: typeof variantInternalDecode;
-  readonly fromString: typeof variantInternalFromString;
-  readonly decodeWithContext: typeof variantInternalDecodeWithContext;
-  readonly hasShape: typeof variantInternalHasShape;
-  readonly is: typeof variantInternalIs;
-} = {
-  toString: variantInternalToString,
-  clone: variantInternalClone,
-  equals: variantInternalEquals,
-  hashCode: variantInternalHashCode,
-  partialCompare: variantInternalPartialCompare,
-  encode: variantInternalEncode,
-  encodeWithContext: variantInternalEncodeWithContext,
-  decode: variantInternalDecode,
-  fromString: variantInternalFromString,
-  decodeWithContext: variantInternalDecodeWithContext,
-  hasShape: variantInternalHasShape,
-  is: variantInternalIs
-};
+import * as VariantInternal from "./variant-shapes/variant-internal/index.js";
+export { VariantInternal };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ tag: "t", content: "c" }) */
-export type VariantAdjacent = VariantCircle | VariantRect;
+type VariantAdjacent = VariantCircle | VariantRect;
 
 export function variantAdjacentToString(value: VariantAdjacent): string {
     return "VariantAdjacent(" + __mf_structuralDebug(value) + ")";
@@ -939,35 +848,12 @@ export function variantAdjacentIs(value: unknown): value is VariantAdjacent {
     return variantAdjacentHasShape(value) && variantAdjacentDecode(value).success;
 }
 
-export const VariantAdjacent: {
-  readonly toString: typeof variantAdjacentToString;
-  readonly clone: typeof variantAdjacentClone;
-  readonly equals: typeof variantAdjacentEquals;
-  readonly hashCode: typeof variantAdjacentHashCode;
-  readonly encode: typeof variantAdjacentEncode;
-  readonly encodeWithContext: typeof variantAdjacentEncodeWithContext;
-  readonly decode: typeof variantAdjacentDecode;
-  readonly fromString: typeof variantAdjacentFromString;
-  readonly decodeWithContext: typeof variantAdjacentDecodeWithContext;
-  readonly hasShape: typeof variantAdjacentHasShape;
-  readonly is: typeof variantAdjacentIs;
-} = {
-  toString: variantAdjacentToString,
-  clone: variantAdjacentClone,
-  equals: variantAdjacentEquals,
-  hashCode: variantAdjacentHashCode,
-  encode: variantAdjacentEncode,
-  encodeWithContext: variantAdjacentEncodeWithContext,
-  decode: variantAdjacentDecode,
-  fromString: variantAdjacentFromString,
-  decodeWithContext: variantAdjacentDecodeWithContext,
-  hasShape: variantAdjacentHasShape,
-  is: variantAdjacentIs
-};
+import * as VariantAdjacent from "./variant-shapes/variant-adjacent/index.js";
+export { VariantAdjacent };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ externallyTagged: true }) */
-export type VariantExternal = VariantCircle | VariantRect;
+type VariantExternal = VariantCircle | VariantRect;
 
 export function variantExternalToString(value: VariantExternal): string {
     return "VariantExternal(" + __mf_structuralDebug(value) + ")";
@@ -1127,35 +1013,12 @@ export function variantExternalIs(value: unknown): value is VariantExternal {
     return variantExternalHasShape(value) && variantExternalDecode(value).success;
 }
 
-export const VariantExternal: {
-  readonly toString: typeof variantExternalToString;
-  readonly clone: typeof variantExternalClone;
-  readonly equals: typeof variantExternalEquals;
-  readonly hashCode: typeof variantExternalHashCode;
-  readonly encode: typeof variantExternalEncode;
-  readonly encodeWithContext: typeof variantExternalEncodeWithContext;
-  readonly decode: typeof variantExternalDecode;
-  readonly fromString: typeof variantExternalFromString;
-  readonly decodeWithContext: typeof variantExternalDecodeWithContext;
-  readonly hasShape: typeof variantExternalHasShape;
-  readonly is: typeof variantExternalIs;
-} = {
-  toString: variantExternalToString,
-  clone: variantExternalClone,
-  equals: variantExternalEquals,
-  hashCode: variantExternalHashCode,
-  encode: variantExternalEncode,
-  encodeWithContext: variantExternalEncodeWithContext,
-  decode: variantExternalDecode,
-  fromString: variantExternalFromString,
-  decodeWithContext: variantExternalDecodeWithContext,
-  hasShape: variantExternalHasShape,
-  is: variantExternalIs
-};
+import * as VariantExternal from "./variant-shapes/variant-external/index.js";
+export { VariantExternal };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ untagged: true }) */
-export type VariantUntagged = VariantCircle | VariantRect | string | number;
+type VariantUntagged = VariantCircle | VariantRect | string | number;
 
 export function variantUntaggedToString(value: VariantUntagged): string {
     return "VariantUntagged(" + __mf_structuralDebug(value) + ")";
@@ -1298,31 +1161,8 @@ export function variantUntaggedIs(value: unknown): value is VariantUntagged {
     return variantUntaggedHasShape(value) && variantUntaggedDecode(value).success;
 }
 
-export const VariantUntagged: {
-  readonly toString: typeof variantUntaggedToString;
-  readonly clone: typeof variantUntaggedClone;
-  readonly equals: typeof variantUntaggedEquals;
-  readonly hashCode: typeof variantUntaggedHashCode;
-  readonly encode: typeof variantUntaggedEncode;
-  readonly encodeWithContext: typeof variantUntaggedEncodeWithContext;
-  readonly decode: typeof variantUntaggedDecode;
-  readonly fromString: typeof variantUntaggedFromString;
-  readonly decodeWithContext: typeof variantUntaggedDecodeWithContext;
-  readonly hasShape: typeof variantUntaggedHasShape;
-  readonly is: typeof variantUntaggedIs;
-} = {
-  toString: variantUntaggedToString,
-  clone: variantUntaggedClone,
-  equals: variantUntaggedEquals,
-  hashCode: variantUntaggedHashCode,
-  encode: variantUntaggedEncode,
-  encodeWithContext: variantUntaggedEncodeWithContext,
-  decode: variantUntaggedDecode,
-  fromString: variantUntaggedFromString,
-  decodeWithContext: variantUntaggedDecodeWithContext,
-  hasShape: variantUntaggedHasShape,
-  is: variantUntaggedIs
-};
+import * as VariantUntagged from "./variant-shapes/variant-untagged/index.js";
+export { VariantUntagged };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class VariantBase {
@@ -2602,7 +2442,7 @@ export function variantLeafIs(value: unknown): value is VariantLeaf {
 }
 
 /** @derive(Encode) */
-export interface VariantCat {
+interface VariantCat {
     kind: 'cat';
     born: Date;
 }
@@ -2655,18 +2495,11 @@ function variantCatEncodeFields(value: VariantCat, _ctx: __mf_EncodeContext, res
     }
 }
 
-export const VariantCat: {
-  readonly encode: typeof variantCatEncode;
-  readonly encodeWithContext: typeof variantCatEncodeWithContext;
-  readonly encodePartialWithContext: typeof variantCatEncodePartialWithContext;
-} = {
-  encode: variantCatEncode,
-  encodeWithContext: variantCatEncodeWithContext,
-  encodePartialWithContext: variantCatEncodePartialWithContext
-};
+import * as VariantCat from "./variant-shapes/variant-cat/index.js";
+export { VariantCat };
 
 /** @derive(Encode) */
-export interface VariantFish {
+interface VariantFish {
     fins: number;
     seen: Date;
 }
@@ -2719,19 +2552,12 @@ function variantFishEncodeFields(value: VariantFish, _ctx: __mf_EncodeContext, r
     }
 }
 
-export const VariantFish: {
-  readonly encode: typeof variantFishEncode;
-  readonly encodeWithContext: typeof variantFishEncodeWithContext;
-  readonly encodePartialWithContext: typeof variantFishEncodePartialWithContext;
-} = {
-  encode: variantFishEncode,
-  encodeWithContext: variantFishEncodeWithContext,
-  encodePartialWithContext: variantFishEncodePartialWithContext
-};
+import * as VariantFish from "./variant-shapes/variant-fish/index.js";
+export { VariantFish };
 
 /** Members that derive only `Encode`, told by their tag or by their own fields. */
 /** @derive(Encode) */
-export type VariantPet = VariantCat | VariantFish | { kind: 'bird'; at: Date };
+type VariantPet = VariantCat | VariantFish | { kind: 'bird'; at: Date };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function variantPetEncode(value: VariantPet, keepMetadata?: boolean): string {
@@ -2778,23 +2604,163 @@ export function variantPetEncodeWithContext(value: VariantPet, ctx: __mf_EncodeC
     return __variant;
 }
 
-export const VariantPet: {
-  readonly encode: typeof variantPetEncode;
-  readonly encodeWithContext: typeof variantPetEncodeWithContext;
-} = {
-  encode: variantPetEncode,
-  encodeWithContext: variantPetEncodeWithContext
-};
+import * as VariantPet from "./variant-shapes/variant-pet/index.js";
+export { VariantPet };
+
+## Module variant-shapes/variant-circle/index.ts
+
+export type { VariantCircle as Type } from "../../variant-shapes.js";
+export {
+  variantCircleToString as toString,
+  variantCircleClone as clone,
+  variantCircleEquals as equals,
+  variantCircleHashCode as hashCode,
+  variantCirclePartialCompare as partialCompare,
+  variantCircleEncode as encode,
+  variantCircleEncodeWithContext as encodeWithContext,
+  variantCircleEncodePartialWithContext as encodePartialWithContext,
+  variantCircleDecode as decode,
+  variantCircleFromString as fromString,
+  variantCircleDecodeWithContext as decodeWithContext,
+  variantCircleDecodePartialWithContext as decodePartialWithContext,
+  variantCircleValidateField as validateField,
+  variantCircleValidateFields as validateFields,
+  variantCircleHasShape as hasShape,
+  variantCircleIs as is
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-rect/index.ts
+
+export type { VariantRect as Type } from "../../variant-shapes.js";
+export {
+  variantRectToString as toString,
+  variantRectClone as clone,
+  variantRectEquals as equals,
+  variantRectHashCode as hashCode,
+  variantRectPartialCompare as partialCompare,
+  variantRectEncode as encode,
+  variantRectEncodeWithContext as encodeWithContext,
+  variantRectEncodePartialWithContext as encodePartialWithContext,
+  variantRectDecode as decode,
+  variantRectFromString as fromString,
+  variantRectDecodeWithContext as decodeWithContext,
+  variantRectDecodePartialWithContext as decodePartialWithContext,
+  variantRectValidateField as validateField,
+  variantRectValidateFields as validateFields,
+  variantRectHasShape as hasShape,
+  variantRectIs as is
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-internal/index.ts
+
+export type { VariantInternal as Type } from "../../variant-shapes.js";
+export {
+  variantInternalToString as toString,
+  variantInternalClone as clone,
+  variantInternalEquals as equals,
+  variantInternalHashCode as hashCode,
+  variantInternalPartialCompare as partialCompare,
+  variantInternalEncode as encode,
+  variantInternalEncodeWithContext as encodeWithContext,
+  variantInternalDecode as decode,
+  variantInternalFromString as fromString,
+  variantInternalDecodeWithContext as decodeWithContext,
+  variantInternalHasShape as hasShape,
+  variantInternalIs as is
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-adjacent/index.ts
+
+export type { VariantAdjacent as Type } from "../../variant-shapes.js";
+export {
+  variantAdjacentToString as toString,
+  variantAdjacentClone as clone,
+  variantAdjacentEquals as equals,
+  variantAdjacentHashCode as hashCode,
+  variantAdjacentEncode as encode,
+  variantAdjacentEncodeWithContext as encodeWithContext,
+  variantAdjacentDecode as decode,
+  variantAdjacentFromString as fromString,
+  variantAdjacentDecodeWithContext as decodeWithContext,
+  variantAdjacentHasShape as hasShape,
+  variantAdjacentIs as is
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-external/index.ts
+
+export type { VariantExternal as Type } from "../../variant-shapes.js";
+export {
+  variantExternalToString as toString,
+  variantExternalClone as clone,
+  variantExternalEquals as equals,
+  variantExternalHashCode as hashCode,
+  variantExternalEncode as encode,
+  variantExternalEncodeWithContext as encodeWithContext,
+  variantExternalDecode as decode,
+  variantExternalFromString as fromString,
+  variantExternalDecodeWithContext as decodeWithContext,
+  variantExternalHasShape as hasShape,
+  variantExternalIs as is
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-untagged/index.ts
+
+export type { VariantUntagged as Type } from "../../variant-shapes.js";
+export {
+  variantUntaggedToString as toString,
+  variantUntaggedClone as clone,
+  variantUntaggedEquals as equals,
+  variantUntaggedHashCode as hashCode,
+  variantUntaggedEncode as encode,
+  variantUntaggedEncodeWithContext as encodeWithContext,
+  variantUntaggedDecode as decode,
+  variantUntaggedFromString as fromString,
+  variantUntaggedDecodeWithContext as decodeWithContext,
+  variantUntaggedHasShape as hasShape,
+  variantUntaggedIs as is
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-cat/index.ts
+
+export type { VariantCat as Type } from "../../variant-shapes.js";
+export {
+  variantCatEncode as encode,
+  variantCatEncodeWithContext as encodeWithContext,
+  variantCatEncodePartialWithContext as encodePartialWithContext
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-fish/index.ts
+
+export type { VariantFish as Type } from "../../variant-shapes.js";
+export {
+  variantFishEncode as encode,
+  variantFishEncodeWithContext as encodeWithContext,
+  variantFishEncodePartialWithContext as encodePartialWithContext
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/variant-pet/index.ts
+
+export type { VariantPet as Type } from "../../variant-shapes.js";
+export {
+  variantPetEncode as encode,
+  variantPetEncodeWithContext as encodeWithContext
+} from "../../variant-shapes.js";
+
+## Module variant-shapes/index.ts
+
+export { VariantCircle, VariantRect, VariantInternal, VariantAdjacent, VariantExternal, VariantUntagged, VariantCat, VariantFish, VariantPet } from "../variant-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Unions whose members are objects, literals and template literal types, in
 * every tagging mode, and a class three levels deep whose fields are typed
 * by their initializers.
 */
 /** @derive(Debug, Clone, PartialEq, Hash, PartialOrd, Encode, Decode) */
-export interface VariantCircle {
+interface VariantCircle {
 	radius: number;
 }
 export declare function variantCircleToString(value: VariantCircle): string;
@@ -2846,26 +2812,10 @@ export declare function variantCircleValidateFields(partial: { readonly [K in ke
 }>;
 export declare function variantCircleHasShape(obj: unknown): boolean;
 export declare function variantCircleIs(obj: unknown): obj is VariantCircle;
-export declare const VariantCircle: {
-	readonly toString: typeof variantCircleToString;
-	readonly clone: typeof variantCircleClone;
-	readonly equals: typeof variantCircleEquals;
-	readonly hashCode: typeof variantCircleHashCode;
-	readonly partialCompare: typeof variantCirclePartialCompare;
-	readonly encode: typeof variantCircleEncode;
-	readonly encodeWithContext: typeof variantCircleEncodeWithContext;
-	readonly encodePartialWithContext: typeof variantCircleEncodePartialWithContext;
-	readonly decode: typeof variantCircleDecode;
-	readonly fromString: typeof variantCircleFromString;
-	readonly decodeWithContext: typeof variantCircleDecodeWithContext;
-	readonly decodePartialWithContext: typeof variantCircleDecodePartialWithContext;
-	readonly validateField: typeof variantCircleValidateField;
-	readonly validateFields: typeof variantCircleValidateFields;
-	readonly hasShape: typeof variantCircleHasShape;
-	readonly is: typeof variantCircleIs;
-};
+import * as VariantCircle from "./variant-shapes/variant-circle/index.js";
+export { VariantCircle };
 /** @derive(Debug, Clone, PartialEq, Hash, PartialOrd, Encode, Decode) */
-export interface VariantRect {
+interface VariantRect {
 	size: [number, number];
 	label?: `r-${string}`;
 }
@@ -2918,26 +2868,10 @@ export declare function variantRectValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function variantRectHasShape(obj: unknown): boolean;
 export declare function variantRectIs(obj: unknown): obj is VariantRect;
-export declare const VariantRect: {
-	readonly toString: typeof variantRectToString;
-	readonly clone: typeof variantRectClone;
-	readonly equals: typeof variantRectEquals;
-	readonly hashCode: typeof variantRectHashCode;
-	readonly partialCompare: typeof variantRectPartialCompare;
-	readonly encode: typeof variantRectEncode;
-	readonly encodeWithContext: typeof variantRectEncodeWithContext;
-	readonly encodePartialWithContext: typeof variantRectEncodePartialWithContext;
-	readonly decode: typeof variantRectDecode;
-	readonly fromString: typeof variantRectFromString;
-	readonly decodeWithContext: typeof variantRectDecodeWithContext;
-	readonly decodePartialWithContext: typeof variantRectDecodePartialWithContext;
-	readonly validateField: typeof variantRectValidateField;
-	readonly validateFields: typeof variantRectValidateFields;
-	readonly hasShape: typeof variantRectHasShape;
-	readonly is: typeof variantRectIs;
-};
+import * as VariantRect from "./variant-shapes/variant-rect/index.js";
+export { VariantRect };
 /** @derive(Debug, Clone, PartialEq, Hash, PartialOrd, Encode, Decode) */
-export type VariantInternal = VariantCircle | VariantRect | "none" | `id-${number}` | 7 | null;
+type VariantInternal = VariantCircle | VariantRect | "none" | `id-${number}` | 7 | null;
 export declare function variantInternalToString(value: VariantInternal): string;
 export declare function variantInternalClone(value: VariantInternal): VariantInternal;
 export declare function variantInternalEquals(a: VariantInternal, b: VariantInternal): boolean;
@@ -2973,23 +2907,11 @@ export declare function variantInternalFromString(text: string, opts?: __mf_Deco
 export declare function variantInternalDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): VariantInternal | __mf_PendingRef;
 export declare function variantInternalHasShape(value: unknown): boolean;
 export declare function variantInternalIs(value: unknown): value is VariantInternal;
-export declare const VariantInternal: {
-	readonly toString: typeof variantInternalToString;
-	readonly clone: typeof variantInternalClone;
-	readonly equals: typeof variantInternalEquals;
-	readonly hashCode: typeof variantInternalHashCode;
-	readonly partialCompare: typeof variantInternalPartialCompare;
-	readonly encode: typeof variantInternalEncode;
-	readonly encodeWithContext: typeof variantInternalEncodeWithContext;
-	readonly decode: typeof variantInternalDecode;
-	readonly fromString: typeof variantInternalFromString;
-	readonly decodeWithContext: typeof variantInternalDecodeWithContext;
-	readonly hasShape: typeof variantInternalHasShape;
-	readonly is: typeof variantInternalIs;
-};
+import * as VariantInternal from "./variant-shapes/variant-internal/index.js";
+export { VariantInternal };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ tag: "t", content: "c" }) */
-export type VariantAdjacent = VariantCircle | VariantRect;
+type VariantAdjacent = VariantCircle | VariantRect;
 export declare function variantAdjacentToString(value: VariantAdjacent): string;
 export declare function variantAdjacentClone(value: VariantAdjacent): VariantAdjacent;
 export declare function variantAdjacentEquals(a: VariantAdjacent, b: VariantAdjacent): boolean;
@@ -3024,22 +2946,11 @@ export declare function variantAdjacentFromString(text: string, opts?: __mf_Deco
 export declare function variantAdjacentDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): VariantAdjacent | __mf_PendingRef;
 export declare function variantAdjacentHasShape(value: unknown): boolean;
 export declare function variantAdjacentIs(value: unknown): value is VariantAdjacent;
-export declare const VariantAdjacent: {
-	readonly toString: typeof variantAdjacentToString;
-	readonly clone: typeof variantAdjacentClone;
-	readonly equals: typeof variantAdjacentEquals;
-	readonly hashCode: typeof variantAdjacentHashCode;
-	readonly encode: typeof variantAdjacentEncode;
-	readonly encodeWithContext: typeof variantAdjacentEncodeWithContext;
-	readonly decode: typeof variantAdjacentDecode;
-	readonly fromString: typeof variantAdjacentFromString;
-	readonly decodeWithContext: typeof variantAdjacentDecodeWithContext;
-	readonly hasShape: typeof variantAdjacentHasShape;
-	readonly is: typeof variantAdjacentIs;
-};
+import * as VariantAdjacent from "./variant-shapes/variant-adjacent/index.js";
+export { VariantAdjacent };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ externallyTagged: true }) */
-export type VariantExternal = VariantCircle | VariantRect;
+type VariantExternal = VariantCircle | VariantRect;
 export declare function variantExternalToString(value: VariantExternal): string;
 export declare function variantExternalClone(value: VariantExternal): VariantExternal;
 export declare function variantExternalEquals(a: VariantExternal, b: VariantExternal): boolean;
@@ -3074,22 +2985,11 @@ export declare function variantExternalFromString(text: string, opts?: __mf_Deco
 export declare function variantExternalDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): VariantExternal | __mf_PendingRef;
 export declare function variantExternalHasShape(value: unknown): boolean;
 export declare function variantExternalIs(value: unknown): value is VariantExternal;
-export declare const VariantExternal: {
-	readonly toString: typeof variantExternalToString;
-	readonly clone: typeof variantExternalClone;
-	readonly equals: typeof variantExternalEquals;
-	readonly hashCode: typeof variantExternalHashCode;
-	readonly encode: typeof variantExternalEncode;
-	readonly encodeWithContext: typeof variantExternalEncodeWithContext;
-	readonly decode: typeof variantExternalDecode;
-	readonly fromString: typeof variantExternalFromString;
-	readonly decodeWithContext: typeof variantExternalDecodeWithContext;
-	readonly hasShape: typeof variantExternalHasShape;
-	readonly is: typeof variantExternalIs;
-};
+import * as VariantExternal from "./variant-shapes/variant-external/index.js";
+export { VariantExternal };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 /** @endec({ untagged: true }) */
-export type VariantUntagged = VariantCircle | VariantRect | string | number;
+type VariantUntagged = VariantCircle | VariantRect | string | number;
 export declare function variantUntaggedToString(value: VariantUntagged): string;
 export declare function variantUntaggedClone(value: VariantUntagged): VariantUntagged;
 export declare function variantUntaggedEquals(a: VariantUntagged, b: VariantUntagged): boolean;
@@ -3124,19 +3024,8 @@ export declare function variantUntaggedFromString(text: string, opts?: __mf_Deco
 export declare function variantUntaggedDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): VariantUntagged | __mf_PendingRef;
 export declare function variantUntaggedHasShape(value: unknown): boolean;
 export declare function variantUntaggedIs(value: unknown): value is VariantUntagged;
-export declare const VariantUntagged: {
-	readonly toString: typeof variantUntaggedToString;
-	readonly clone: typeof variantUntaggedClone;
-	readonly equals: typeof variantUntaggedEquals;
-	readonly hashCode: typeof variantUntaggedHashCode;
-	readonly encode: typeof variantUntaggedEncode;
-	readonly encodeWithContext: typeof variantUntaggedEncodeWithContext;
-	readonly decode: typeof variantUntaggedDecode;
-	readonly fromString: typeof variantUntaggedFromString;
-	readonly decodeWithContext: typeof variantUntaggedDecodeWithContext;
-	readonly hasShape: typeof variantUntaggedHasShape;
-	readonly is: typeof variantUntaggedIs;
-};
+import * as VariantUntagged from "./variant-shapes/variant-untagged/index.js";
+export { VariantUntagged };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class VariantBase {
 	#private;
@@ -3444,7 +3333,7 @@ export declare function variantLeafDecodePartialWithContext(value: unknown, ctx:
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function variantLeafIs(value: unknown): value is VariantLeaf;
 /** @derive(Encode) */
-export interface VariantCat {
+interface VariantCat {
 	kind: "cat";
 	born: Date;
 }
@@ -3454,13 +3343,10 @@ export declare function variantCatEncode(value: VariantCat, keepMetadata?: boole
 export declare function variantCatEncodeWithContext(value: VariantCat, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function variantCatEncodePartialWithContext(value: Partial<VariantCat>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof VariantCat>): Record<string, unknown>;
-export declare const VariantCat: {
-	readonly encode: typeof variantCatEncode;
-	readonly encodeWithContext: typeof variantCatEncodeWithContext;
-	readonly encodePartialWithContext: typeof variantCatEncodePartialWithContext;
-};
+import * as VariantCat from "./variant-shapes/variant-cat/index.js";
+export { VariantCat };
 /** @derive(Encode) */
-export interface VariantFish {
+interface VariantFish {
 	fins: number;
 	seen: Date;
 }
@@ -3470,14 +3356,11 @@ export declare function variantFishEncode(value: VariantFish, keepMetadata?: boo
 export declare function variantFishEncodeWithContext(value: VariantFish, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function variantFishEncodePartialWithContext(value: Partial<VariantFish>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof VariantFish>): Record<string, unknown>;
-export declare const VariantFish: {
-	readonly encode: typeof variantFishEncode;
-	readonly encodeWithContext: typeof variantFishEncodeWithContext;
-	readonly encodePartialWithContext: typeof variantFishEncodePartialWithContext;
-};
+import * as VariantFish from "./variant-shapes/variant-fish/index.js";
+export { VariantFish };
 /** Members that derive only `Encode`, told by their tag or by their own fields. */
 /** @derive(Encode) */
-export type VariantPet = VariantCat | VariantFish | {
+type VariantPet = VariantCat | VariantFish | {
 	kind: "bird";
 	at: Date;
 };
@@ -3485,10 +3368,8 @@ export type VariantPet = VariantCat | VariantFish | {
 export declare function variantPetEncode(value: VariantPet, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
 export declare function variantPetEncodeWithContext(value: VariantPet, ctx: __mf_EncodeContext): unknown;
-export declare const VariantPet: {
-	readonly encode: typeof variantPetEncode;
-	readonly encodeWithContext: typeof variantPetEncodeWithContext;
-};
+import * as VariantPet from "./variant-shapes/variant-pet/index.js";
+export { VariantPet };
 
 ## Diagnostics
 
@@ -3496,119 +3377,128 @@ export declare const VariantPet: {
 
 ## Mapping
 
-original 0..316 -> expanded 1521..1837
-original 316..479 -> expanded 13119..13282
-original 479..650 -> expanded 26600..26771
-original 650..814 -> expanded 36906..37070
-original 814..978 -> expanded 44956..45120
-original 978..1152 -> expanded 53574..53748
-original 1152..1318 -> expanded 61238..61404
-original 1318..1319 -> expanded 73241..73242
-original 1319..1510 -> expanded 77392..77583
-original 1510..1511 -> expanded 92777..92778
-original 1511..1727 -> expanded 96883..97099
-original 1727..1728 -> expanded 117727..117728
-original 1728..1817 -> expanded 121878..121967
-original 1817..1908 -> expanded 124859..124950
-original 1908..2096 -> expanded 127864..128052
-original 2096..2097 -> expanded 131103..131104
+original 0..262 -> expanded 1521..1783
+original 269..316 -> expanded 1783..1830
+original 316..392 -> expanded 11583..11659
+original 399..479 -> expanded 11659..11739
+original 479..555 -> expanded 23588..23664
+original 562..650 -> expanded 23664..23752
+original 650..756 -> expanded 32830..32936
+original 763..814 -> expanded 32936..32987
+original 814..920 -> expanded 39930..40036
+original 927..978 -> expanded 40036..40087
+original 978..1076 -> expanded 47598..47696
+original 1083..1152 -> expanded 47696..47765
+original 1152..1318 -> expanded 54312..54478
+original 1318..1319 -> expanded 66315..66316
+original 1319..1510 -> expanded 70466..70657
+original 1510..1511 -> expanded 85851..85852
+original 1511..1727 -> expanded 89957..90173
+original 1727..1728 -> expanded 110801..110802
+original 1728..1753 -> expanded 114952..114977
+original 1760..1817 -> expanded 114977..115034
+original 1817..1842 -> expanded 117651..117676
+original 1849..1908 -> expanded 117676..117735
+original 1908..2017 -> expanded 120370..120479
+original 2024..2096 -> expanded 120479..120551
+original 2096..2097 -> expanded 123471..123472
 generated 0..1521 <- imports
-generated 1837..2112 <- Debug
-generated 2112..2273 <- Clone
-generated 2273..2527 <- PartialEq
-generated 2527..2872 <- Hash
-generated 2872..3204 <- PartialOrd
-generated 3204..5416 <- Encode
-generated 5416..11488 <- Decode
-generated 11488..13119 <- __convenience_const
-generated 13282..13610 <- Debug
-generated 13610..13834 <- Clone
-generated 13834..14142 <- PartialEq
-generated 14142..14517 <- Hash
-generated 14517..15033 <- PartialOrd
-generated 15033..17562 <- Encode
-generated 17562..25035 <- Decode
-generated 25035..26600 <- __convenience_const
-generated 26771..26915 <- Debug
-generated 26915..27038 <- Clone
-generated 27038..27200 <- PartialEq
-generated 27200..27316 <- Hash
-generated 27316..27463 <- PartialOrd
-generated 27463..29651 <- Encode
-generated 29651..35741 <- Decode
-generated 35741..36906 <- __convenience_const
-generated 37070..37214 <- Debug
-generated 37214..37337 <- Clone
-generated 37337..37499 <- PartialEq
-generated 37499..37615 <- Hash
-generated 37615..39770 <- Encode
-generated 39770..43905 <- Decode
-generated 43905..44956 <- __convenience_const
-generated 45120..45264 <- Debug
-generated 45264..45387 <- Clone
-generated 45387..45549 <- PartialEq
-generated 45549..45665 <- Hash
-generated 45665..47822 <- Encode
-generated 47822..52523 <- Decode
-generated 52523..53574 <- __convenience_const
-generated 53748..53892 <- Debug
-generated 53892..54015 <- Clone
-generated 54015..54177 <- PartialEq
-generated 54177..54293 <- Hash
-generated 54293..56439 <- Encode
-generated 56439..60187 <- Decode
-generated 60187..61238 <- __convenience_const
-generated 61404..61785 <- Debug
-generated 61785..62010 <- Clone
-generated 62010..62547 <- PartialEq
-generated 62547..63081 <- Hash
-generated 63081..63352 <- Default
-generated 63352..65521 <- Encode
-generated 65521..65850 <- Encode
-generated 65850..73241 <- Decode
-generated 73242..73351 <- Debug
-generated 73351..73459 <- Clone
-generated 73459..73576 <- PartialEq
-generated 73576..73685 <- Hash
-generated 73685..73784 <- Default
-generated 73784..75154 <- Encode
-generated 75154..77392 <- Decode
-generated 77583..78087 <- Debug
-generated 78087..78382 <- Clone
-generated 78382..79151 <- PartialEq
-generated 79151..80039 <- Hash
-generated 80039..80418 <- Default
-generated 80418..83056 <- Encode
-generated 83056..83392 <- Encode
-generated 83392..92777 <- Decode
-generated 92778..92884 <- Debug
-generated 92884..92988 <- Clone
-generated 92988..93101 <- PartialEq
-generated 93101..93207 <- Hash
-generated 93207..93303 <- Default
-generated 93303..94663 <- Encode
-generated 94663..96883 <- Decode
-generated 97099..97825 <- Debug
-generated 97825..98279 <- Clone
-generated 98279..99472 <- PartialEq
-generated 99472..100697 <- Hash
-generated 100697..101218 <- Default
-generated 101218..104656 <- Encode
-generated 104656..104994 <- Encode
-generated 104994..117727 <- Decode
-generated 117728..117837 <- Debug
-generated 117837..117945 <- Clone
-generated 117945..118062 <- PartialEq
-generated 118062..118171 <- Hash
-generated 118171..118270 <- Default
-generated 118270..119640 <- Encode
-generated 119640..121878 <- Decode
-generated 121967..124491 <- Encode
-generated 124491..124859 <- __convenience_const
-generated 124950..127489 <- Encode
-generated 127489..127864 <- __convenience_const
-generated 128052..130879 <- Encode
-generated 130879..131103 <- __convenience_const
+generated 1830..2105 <- Debug
+generated 2105..2266 <- Clone
+generated 2266..2520 <- PartialEq
+generated 2520..2865 <- Hash
+generated 2865..3197 <- PartialOrd
+generated 3197..5409 <- Encode
+generated 5409..11481 <- Decode
+generated 11481..11583 <- __module
+generated 11739..12067 <- Debug
+generated 12067..12291 <- Clone
+generated 12291..12599 <- PartialEq
+generated 12599..12974 <- Hash
+generated 12974..13490 <- PartialOrd
+generated 13490..16019 <- Encode
+generated 16019..23492 <- Decode
+generated 23492..23588 <- __module
+generated 23752..23896 <- Debug
+generated 23896..24019 <- Clone
+generated 24019..24181 <- PartialEq
+generated 24181..24297 <- Hash
+generated 24297..24444 <- PartialOrd
+generated 24444..26632 <- Encode
+generated 26632..32722 <- Decode
+generated 32722..32830 <- __module
+generated 32987..33131 <- Debug
+generated 33131..33254 <- Clone
+generated 33254..33416 <- PartialEq
+generated 33416..33532 <- Hash
+generated 33532..35687 <- Encode
+generated 35687..39822 <- Decode
+generated 39822..39930 <- __module
+generated 40087..40231 <- Debug
+generated 40231..40354 <- Clone
+generated 40354..40516 <- PartialEq
+generated 40516..40632 <- Hash
+generated 40632..42789 <- Encode
+generated 42789..47490 <- Decode
+generated 47490..47598 <- __module
+generated 47765..47909 <- Debug
+generated 47909..48032 <- Clone
+generated 48032..48194 <- PartialEq
+generated 48194..48310 <- Hash
+generated 48310..50456 <- Encode
+generated 50456..54204 <- Decode
+generated 54204..54312 <- __module
+generated 54478..54859 <- Debug
+generated 54859..55084 <- Clone
+generated 55084..55621 <- PartialEq
+generated 55621..56155 <- Hash
+generated 56155..56426 <- Default
+generated 56426..58595 <- Encode
+generated 58595..58924 <- Encode
+generated 58924..66315 <- Decode
+generated 66316..66425 <- Debug
+generated 66425..66533 <- Clone
+generated 66533..66650 <- PartialEq
+generated 66650..66759 <- Hash
+generated 66759..66858 <- Default
+generated 66858..68228 <- Encode
+generated 68228..70466 <- Decode
+generated 70657..71161 <- Debug
+generated 71161..71456 <- Clone
+generated 71456..72225 <- PartialEq
+generated 72225..73113 <- Hash
+generated 73113..73492 <- Default
+generated 73492..76130 <- Encode
+generated 76130..76466 <- Encode
+generated 76466..85851 <- Decode
+generated 85852..85958 <- Debug
+generated 85958..86062 <- Clone
+generated 86062..86175 <- PartialEq
+generated 86175..86281 <- Hash
+generated 86281..86377 <- Default
+generated 86377..87737 <- Encode
+generated 87737..89957 <- Decode
+generated 90173..90899 <- Debug
+generated 90899..91353 <- Clone
+generated 91353..92546 <- PartialEq
+generated 92546..93771 <- Hash
+generated 93771..94292 <- Default
+generated 94292..97730 <- Encode
+generated 97730..98068 <- Encode
+generated 98068..110801 <- Decode
+generated 110802..110911 <- Debug
+generated 110911..111019 <- Clone
+generated 111019..111136 <- PartialEq
+generated 111136..111245 <- Hash
+generated 111245..111344 <- Default
+generated 111344..112714 <- Encode
+generated 112714..114952 <- Decode
+generated 115034..117558 <- Encode
+generated 117558..117651 <- __module
+generated 117735..120274 <- Encode
+generated 120274..120370 <- __module
+generated 120551..123378 <- Encode
+generated 123378..123471 <- __module
 
 ## Metadata
 

@@ -1,6 +1,6 @@
 {
     "name": "@macroforge/deno-plugin",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "Deno-native macro expansion for projects that don't use Vite",
     "exports": [
         {
@@ -71,6 +71,30 @@
                 }
             ],
             "returns": "Promise<ExpandResult>"
+        },
+        {
+            "name": "denoModules",
+            "kind": "function",
+            "type": "(code: string, filepath: string, files: GeneratedModule[]) => string",
+            "description": "Adjust compiled-module references for direct execution by Deno.",
+            "params": [
+                {
+                    "name": "code",
+                    "type": "string",
+                    "description": ""
+                },
+                {
+                    "name": "filepath",
+                    "type": "string",
+                    "description": ""
+                },
+                {
+                    "name": "files",
+                    "type": "GeneratedModule[]",
+                    "description": ""
+                }
+            ],
+            "returns": "string"
         }
     ]
 }

@@ -11,6 +11,64 @@ import { type ExpandFileEvent, expandProject, watchProject } from '../src/projec
 const GOOD = '/** @derive(Default) */\nexport interface Good {\n    count: number;\n}\n';
 const ENDLESS = '/** @derive(Default) */\nexport interface Good {\n    next: Good;\n}\n';
 
+async function cacheProject(root: string) {
+    const written = await new Deno.Command(cli, {
+        args: ['cache', root],
+        cwd: root
+    }).output();
+    assert(written.success, new TextDecoder().decode(written.stderr));
+}
+
+Deno.test('parent, index and direct imports share one helper; obsolete groups disappear', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        const source = join(root, 'models.ts');
+        await Deno.writeTextFile(source, GOOD.replaceAll('Good', 'UserProfile'));
+        await cacheProject(root);
+        const options = { root, outDir: 'out', copyPassthrough: true };
+        const [event] = await expandProject(options);
+        assert(!event.failed, JSON.stringify(event.diagnostics));
+        const direct = join(root, 'out/models/user-profile/index.ts');
+        const barrel = join(root, 'out/models/index.ts');
+        const user = await import(direct);
+        const parent = await import(event.dest);
+        assertEquals(user.defaultValue(), { count: 0 });
+        assert(user.defaultValue === parent.UserProfile.defaultValue);
+        assert(user.defaultValue === parent.userProfileDefaultValue);
+        assert((await import(barrel)).UserProfile === parent.UserProfile);
+        await Deno.writeTextFile(source, 'export interface UserProfile { count: number }');
+        await expandProject(options);
+        assert(!await isWritten(direct));
+        assert(!await isWritten(barrel));
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
+
+Deno.test('a case-only folder change keeps the new module on disk', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        await Deno.writeTextFile(join(root, 'models.ts'), GOOD);
+        await cacheProject(root);
+        const options = { root, outDir: 'out' };
+        await expandProject(options);
+        assert(await isWritten(join(root, 'out/models/good/index.ts')));
+        await Deno.writeTextFile(
+            join(root, 'macroforge.config.ts'),
+            'export default { modules: { folderCase: "PascalCase" } };'
+        );
+        const events = await expandProject(options);
+        assertEquals(events.filter((event) => event.failed), []);
+        const entries = await Array.fromAsync(Deno.readDir(join(root, 'out/models')));
+        assertEquals(entries.filter((entry) => entry.isDirectory).map((entry) => entry.name), [
+            'Good'
+        ]);
+        assert(await isWritten(join(root, 'out/models/Good/index.ts')));
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
+
 /** Whether a file is at `file`. */
 async function isWritten(file: string): Promise<boolean> {
     try {
@@ -32,13 +90,11 @@ async function eventually(settled: () => boolean | Promise<boolean>): Promise<bo
 }
 
 Deno.test('a file whose expansion reports an error is not written', async () => {
-    const root = await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' });
+    const root = await Deno.realPath(await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' }));
     try {
         await Deno.writeTextFile(join(root, 'deno.json'), '{}\n');
-        await Deno.writeTextFile(
-            join(root, 'good.ts'),
-            '/** @derive(Default) */\nexport interface Good {\n    count: number;\n}\n'
-        );
+        await Deno.writeTextFile(join(root, 'good.ts'), GOOD);
+        await cacheProject(root);
         await Deno.writeTextFile(
             join(root, 'bad.ts'),
             '/** @derive(Default) */\nexport interface Chain {\n    next: Chain;\n}\n'
@@ -64,21 +120,14 @@ Deno.test('a file whose expansion reports an error is not written', async () => 
                 diag.level === 'error' && diag.message.includes("needs a default of 'Chain' itself")
             )
         );
-        let written = true;
-        try {
-            await Deno.stat(join(root, 'out', 'bad.ts'));
-        } catch (error) {
-            if (!(error instanceof Deno.errors.NotFound)) throw error;
-            written = false;
-        }
-        assertEquals(written, false, 'a failed file leaves nothing in the mirror');
+        assert(!await isWritten(join(root, 'out', 'bad.ts')));
     } finally {
         await Deno.remove(root, { recursive: true });
     }
 });
 
 Deno.test('every kind of TypeScript module is expanded, and imported as it compiles', async () => {
-    const root = await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' });
+    const root = await Deno.realPath(await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' }));
     try {
         await Deno.writeTextFile(join(root, 'deno.json'), '{}\n');
         await Deno.writeTextFile(join(root, 'esm.mts'), GOOD.replaceAll('Good', 'Esm'));
@@ -90,6 +139,7 @@ Deno.test('every kind of TypeScript module is expanded, and imported as it compi
                 '/** @derive(Default) */\nexport interface Holder {\n    esm: Esm;\n    common: Common;\n}\n'
         );
 
+        await cacheProject(root);
         const events = await expandProject({ root, outDir: 'out' });
         assertEquals(
             events.map((event) => [basename(event.source), event.expanded]).sort(),
@@ -116,10 +166,11 @@ Deno.test('every kind of TypeScript module is expanded, and imported as it compi
 });
 
 Deno.test('a file that stops expanding loses its copy in the mirror', async () => {
-    const root = await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' });
+    const root = await Deno.realPath(await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' }));
     try {
         await Deno.writeTextFile(join(root, 'deno.json'), '{}\n');
         await Deno.writeTextFile(join(root, 'good.ts'), GOOD);
+        await cacheProject(root);
         await expandProject({ root, outDir: 'out' });
         assert(await isWritten(join(root, 'out', 'good.ts')));
 
@@ -140,12 +191,43 @@ Deno.test('a file that stops expanding loses its copy in the mirror', async () =
     }
 });
 
+Deno.test('watching without an event callback still updates the mirror', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        const source = join(root, 'models.ts');
+        await Deno.writeTextFile(source, GOOD);
+        await cacheProject(root);
+        const stop = await watchProject({ root, outDir: 'out' });
+        try {
+            await Deno.writeTextFile(source, GOOD.replaceAll('Good', 'Updated'));
+            assert(
+                await eventually(async () =>
+                    (await Deno.readTextFile(join(root, 'out/models.ts'))).includes(
+                        'updatedDefaultValue'
+                    )
+                )
+            );
+            assert(await eventually(() => isWritten(join(root, 'out/models/updated/index.ts'))));
+            assert(
+                await eventually(async () =>
+                    !await isWritten(join(root, 'out/models/good/index.ts'))
+                )
+            );
+        } finally {
+            stop();
+        }
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
+
 Deno.test('the watcher reports a change that fails and follows a file that is removed', async () => {
     const root = await Deno.realPath(await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' }));
     const events: ExpandFileEvent[] = [];
     const stop = await (async () => {
         await Deno.writeTextFile(join(root, 'deno.json'), '{}\n');
         await Deno.writeTextFile(join(root, 'good.ts'), GOOD);
+        await cacheProject(root);
         return watchProject({ root, outDir: 'out', onFile: (event) => events.push(event) });
     })();
     try {
@@ -180,6 +262,42 @@ Deno.test('the watcher reports a change that fails and follows a file that is re
 const cli = Deno.env.get('MACROFORGE_CLI') ??
     new URL('../../../target/debug/macroforge', import.meta.url).pathname;
 
+Deno.test('type-under resolves aliased parent and direct imports across derived files', async () => {
+    const root = await Deno.realPath(await Deno.makeTempDir());
+    try {
+        await Deno.writeTextFile(join(root, 'deno.json'), '{}\n');
+        await Deno.writeTextFile(
+            join(root, 'macroforge.config.ts'),
+            'export default { modules: { style: "type-under", folderCase: "PascalCase" } };'
+        );
+        await Deno.writeTextFile(join(root, 'models.ts'), GOOD.replaceAll('Good', 'UserProfile'));
+        await Deno.writeTextFile(
+            join(root, 'pair.ts'),
+            `import * as Direct from "./models/UserProfile/index.ts";
+import { UserProfile as Parent } from "./models.ts";
+/** @derive(Default) */
+export interface Pair {
+    first: Direct.Type;
+    second: Parent.Type;
+}
+export const pair: Pair.Type = Pair.defaultValue();
+`
+        );
+        await cacheProject(root);
+        const events = await expandProject({ root, outDir: 'out' });
+        assertEquals(events.filter((event) => event.failed), []);
+        const checked = await new Deno.Command(Deno.execPath(), {
+            args: ['run', '--check', 'out/pair.ts'],
+            cwd: root
+        }).output();
+        assert(checked.success, new TextDecoder().decode(checked.stderr));
+        const { pair } = await import(join(root, 'out/pair.ts'));
+        assertEquals(pair, { first: { count: 0 }, second: { count: 0 } });
+    } finally {
+        await Deno.remove(root, { recursive: true });
+    }
+});
+
 Deno.test('a project is expanded with the registry the CLI wrote for it', async () => {
     const root = await Deno.realPath(await Deno.makeTempDir({ prefix: 'macroforge-deno-plugin-' }));
     const warnings: string[] = [];
@@ -203,13 +321,7 @@ Deno.test('a project is expanded with the registry the CLI wrote for it', async 
         assertEquals(await encodesInherited(), false);
         assert(warnings.some((said) => said.includes('No type registry')), warnings.join('\n'));
 
-        const written = await new Deno.Command(cli, {
-            args: ['cache', root],
-            cwd: root,
-            stdout: 'piped',
-            stderr: 'piped'
-        }).output();
-        assert(written.success, new TextDecoder().decode(written.stderr));
+        await cacheProject(root);
 
         const events = await expandProject({ root, outDir: 'out' });
         assertEquals(events.filter((event) => event.failed), []);

@@ -616,46 +616,37 @@ export function nameLateIs(obj: unknown): obj is NameLate {
     return nameLateHasShape(obj) && nameLateDecode(obj).success;
 }
 
-const NameLate: {
-  readonly toString: typeof nameLateToString;
-  readonly clone: typeof nameLateClone;
-  readonly equals: typeof nameLateEquals;
-  readonly hashCode: typeof nameLateHashCode;
-  readonly defaultValue: typeof nameLateDefaultValue;
-  readonly encode: typeof nameLateEncode;
-  readonly encodeWithContext: typeof nameLateEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameLateEncodePartialWithContext;
-  readonly decode: typeof nameLateDecode;
-  readonly fromString: typeof nameLateFromString;
-  readonly decodeWithContext: typeof nameLateDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameLateDecodePartialWithContext;
-  readonly validateField: typeof nameLateValidateField;
-  readonly validateFields: typeof nameLateValidateFields;
-  readonly hasShape: typeof nameLateHasShape;
-  readonly is: typeof nameLateIs;
-} = {
-  toString: nameLateToString,
-  clone: nameLateClone,
-  equals: nameLateEquals,
-  hashCode: nameLateHashCode,
-  defaultValue: nameLateDefaultValue,
-  encode: nameLateEncode,
-  encodeWithContext: nameLateEncodeWithContext,
-  encodePartialWithContext: nameLateEncodePartialWithContext,
-  decode: nameLateDecode,
-  fromString: nameLateFromString,
-  decodeWithContext: nameLateDecodeWithContext,
-  decodePartialWithContext: nameLateDecodePartialWithContext,
-  validateField: nameLateValidateField,
-  validateFields: nameLateValidateFields,
-  hasShape: nameLateHasShape,
-  is: nameLateIs
-};
+import * as NameLate from "./name-exports/name-late/index.js";
+export type { NameLate as __mf_NameLateType };
 
 export type { NameLate as NameShown };
 
+## Module name-exports/name-late/index.ts
+
+export type { __mf_NameLateType as Type } from "../../name-exports.js";
+export {
+  nameLateToString as toString,
+  nameLateClone as clone,
+  nameLateEquals as equals,
+  nameLateHashCode as hashCode,
+  nameLateDefaultValue as defaultValue,
+  nameLateEncode as encode,
+  nameLateEncodeWithContext as encodeWithContext,
+  nameLateEncodePartialWithContext as encodePartialWithContext,
+  nameLateDecode as decode,
+  nameLateFromString as fromString,
+  nameLateDecodeWithContext as decodeWithContext,
+  nameLateDecodePartialWithContext as decodePartialWithContext,
+  nameLateValidateField as validateField,
+  nameLateValidateFields as validateFields,
+  nameLateHasShape as hasShape,
+  nameLateIs as is
+} from "../../name-exports.js";
+
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Types a module exports under a name other than the one they are declared
 * by: a default export, and a declaration exported under an alias.
@@ -814,24 +805,8 @@ export declare function nameLateValidateFields(partial: { readonly [K in keyof N
 }>;
 export declare function nameLateHasShape(obj: unknown): boolean;
 export declare function nameLateIs(obj: unknown): obj is NameLate;
-declare const NameLate: {
-	readonly toString: typeof nameLateToString;
-	readonly clone: typeof nameLateClone;
-	readonly equals: typeof nameLateEquals;
-	readonly hashCode: typeof nameLateHashCode;
-	readonly defaultValue: typeof nameLateDefaultValue;
-	readonly encode: typeof nameLateEncode;
-	readonly encodeWithContext: typeof nameLateEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameLateEncodePartialWithContext;
-	readonly decode: typeof nameLateDecode;
-	readonly fromString: typeof nameLateFromString;
-	readonly decodeWithContext: typeof nameLateDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameLateDecodePartialWithContext;
-	readonly validateField: typeof nameLateValidateField;
-	readonly validateFields: typeof nameLateValidateFields;
-	readonly hasShape: typeof nameLateHasShape;
-	readonly is: typeof nameLateIs;
-};
+import * as NameLate from "./name-exports/name-late/index.js";
+export type { NameLate as __mf_NameLateType };
 export type { NameLate as NameShown };
 
 ## Diagnostics
@@ -843,7 +818,7 @@ export type { NameLate as NameShown };
 original 0..309 -> expanded 902..1211
 original 309..310 -> expanded 11520..11521
 original 310..516 -> expanded 15581..15787
-original 516..557 -> expanded 28721..28762
+original 516..557 -> expanded 27381..27422
 generated 0..902 <- imports
 generated 1211..1529 <- Debug
 generated 1529..1715 <- Clone
@@ -867,7 +842,7 @@ generated 16696..17029 <- Hash
 generated 17029..17163 <- Default
 generated 17163..19877 <- Encode
 generated 19877..27270 <- Decode
-generated 27270..28721 <- __convenience_const
+generated 27270..27381 <- __module
 
 ## Metadata
 

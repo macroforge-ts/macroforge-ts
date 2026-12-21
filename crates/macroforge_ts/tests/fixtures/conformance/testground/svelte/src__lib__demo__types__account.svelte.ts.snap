@@ -40,7 +40,7 @@ import type { TaxRate } from './tax-rate.svelte';
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Account {
+interface Account {
     
     id: string;
     
@@ -1885,40 +1885,39 @@ export function accountFromFormData(formData: FormData): Exit.Exit<Account, Arra
     return toExit(accountDecode(obj));
 }
 
-export const Account: {
-  readonly defaultValue: typeof accountDefaultValue;
-  readonly encode: typeof accountEncode;
-  readonly encodeWithContext: typeof accountEncodeWithContext;
-  readonly encodePartialWithContext: typeof accountEncodePartialWithContext;
-  readonly decode: typeof accountDecode;
-  readonly fromString: typeof accountFromString;
-  readonly decodeWithContext: typeof accountDecodeWithContext;
-  readonly decodePartialWithContext: typeof accountDecodePartialWithContext;
-  readonly validateField: typeof accountValidateField;
-  readonly validateFields: typeof accountValidateFields;
-  readonly hasShape: typeof accountHasShape;
-  readonly is: typeof accountIs;
-  readonly createForm: typeof accountCreateForm;
-  readonly fromFormData: typeof accountFromFormData;
-} = {
-  defaultValue: accountDefaultValue,
-  encode: accountEncode,
-  encodeWithContext: accountEncodeWithContext,
-  encodePartialWithContext: accountEncodePartialWithContext,
-  decode: accountDecode,
-  fromString: accountFromString,
-  decodeWithContext: accountDecodeWithContext,
-  decodePartialWithContext: accountDecodePartialWithContext,
-  validateField: accountValidateField,
-  validateFields: accountValidateFields,
-  hasShape: accountHasShape,
-  is: accountIs,
-  createForm: accountCreateForm,
-  fromFormData: accountFromFormData
-};
+import * as Account from "./account.svelte/account/index.js";
+export { Account };
+
+## Module account.svelte/account/index.ts
+
+export type { Account as Type } from "../../account.svelte.js";
+export {
+  accountDefaultValue as defaultValue,
+  accountEncode as encode,
+  accountEncodeWithContext as encodeWithContext,
+  accountEncodePartialWithContext as encodePartialWithContext,
+  accountDecode as decode,
+  accountFromString as fromString,
+  accountDecodeWithContext as decodeWithContext,
+  accountDecodePartialWithContext as decodePartialWithContext,
+  accountValidateField as validateField,
+  accountValidateFields as validateFields,
+  accountHasShape as hasShape,
+  accountIs as is,
+  accountCreateForm as createForm,
+  accountFromFormData as fromFormData
+} from "../../account.svelte.js";
+
+## Module account.svelte/index.ts
+
+export { Account } from "../account.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 import type { AccountName } from "./account-name.svelte";
 import type { Colors } from "./colors.svelte";
 import type { Did } from "./did.svelte";
@@ -1930,7 +1929,7 @@ import type { Sector } from "./sector.svelte";
 import type { Site } from "./site.svelte";
 import type { TaxRate } from "./tax-rate.svelte";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Account {
+interface Account {
 	id: string;
 	taxRate: string | TaxRate;
 	site: string | Site;
@@ -2094,22 +2093,8 @@ export declare function accountFromFormData(formData: FormData): Exit.Exit<Accou
 	field: string;
 	message: string;
 }>>;
-export declare const Account: {
-	readonly defaultValue: typeof accountDefaultValue;
-	readonly encode: typeof accountEncode;
-	readonly encodeWithContext: typeof accountEncodeWithContext;
-	readonly encodePartialWithContext: typeof accountEncodePartialWithContext;
-	readonly decode: typeof accountDecode;
-	readonly fromString: typeof accountFromString;
-	readonly decodeWithContext: typeof accountDecodeWithContext;
-	readonly decodePartialWithContext: typeof accountDecodePartialWithContext;
-	readonly validateField: typeof accountValidateField;
-	readonly validateFields: typeof accountValidateFields;
-	readonly hasShape: typeof accountHasShape;
-	readonly is: typeof accountIs;
-	readonly createForm: typeof accountCreateForm;
-	readonly fromFormData: typeof accountFromFormData;
-};
+import * as Account from "./account.svelte/account/index.js";
+export { Account };
 
 ## Diagnostics
 
@@ -2118,43 +2103,44 @@ export declare const Account: {
 ## Mapping
 
 original 0..551 -> expanded 1906..2457
-original 600..632 -> expanded 2457..2489
-original 660..681 -> expanded 2489..2510
-original 781..786 -> expanded 2510..2515
-original 805..841 -> expanded 2515..2551
-original 890..895 -> expanded 2551..2556
-original 914..944 -> expanded 2556..2586
-original 1033..1078 -> expanded 2586..2631
-original 1106..1139 -> expanded 2631..2664
-original 1167..1198 -> expanded 2664..2695
-original 1258..1306 -> expanded 2695..2743
-original 1438..1473 -> expanded 2743..2778
-original 1654..1659 -> expanded 2778..2783
-original 1689..1714 -> expanded 2783..2808
-original 1759..1789 -> expanded 2808..2838
-original 1842..1879 -> expanded 2838..2875
-original 1927..1950 -> expanded 2875..2898
-original 2021..2026 -> expanded 2898..2903
-original 2067..2096 -> expanded 2903..2932
-original 2124..2149 -> expanded 2932..2957
-original 2200..2231 -> expanded 2957..2988
-original 2279..2307 -> expanded 2988..3016
-original 2379..2384 -> expanded 3016..3021
-original 2425..2455 -> expanded 3021..3051
-original 2522..2527 -> expanded 3051..3056
-original 2568..2594 -> expanded 3056..3082
-original 2643..2674 -> expanded 3082..3113
-original 2747..2752 -> expanded 3113..3118
-original 2793..2824 -> expanded 3118..3149
-original 2865..2895 -> expanded 3149..3179
-original 2923..2948 -> expanded 3179..3204
-original 2948..2949 -> expanded 83191..83192
+original 600..601 -> expanded 2457..2458
+original 608..632 -> expanded 2458..2482
+original 660..681 -> expanded 2482..2503
+original 781..786 -> expanded 2503..2508
+original 805..841 -> expanded 2508..2544
+original 890..895 -> expanded 2544..2549
+original 914..944 -> expanded 2549..2579
+original 1033..1078 -> expanded 2579..2624
+original 1106..1139 -> expanded 2624..2657
+original 1167..1198 -> expanded 2657..2688
+original 1258..1306 -> expanded 2688..2736
+original 1438..1473 -> expanded 2736..2771
+original 1654..1659 -> expanded 2771..2776
+original 1689..1714 -> expanded 2776..2801
+original 1759..1789 -> expanded 2801..2831
+original 1842..1879 -> expanded 2831..2868
+original 1927..1950 -> expanded 2868..2891
+original 2021..2026 -> expanded 2891..2896
+original 2067..2096 -> expanded 2896..2925
+original 2124..2149 -> expanded 2925..2950
+original 2200..2231 -> expanded 2950..2981
+original 2279..2307 -> expanded 2981..3009
+original 2379..2384 -> expanded 3009..3014
+original 2425..2455 -> expanded 3014..3044
+original 2522..2527 -> expanded 3044..3049
+original 2568..2594 -> expanded 3049..3075
+original 2643..2674 -> expanded 3075..3106
+original 2747..2752 -> expanded 3106..3111
+original 2793..2824 -> expanded 3111..3142
+original 2865..2895 -> expanded 3142..3172
+original 2923..2948 -> expanded 3172..3197
+original 2948..2949 -> expanded 81946..81947
 generated 0..1906 <- imports
-generated 3204..3834 <- Default
-generated 3834..11647 <- Encode
-generated 11647..44151 <- Decode
-generated 44151..81870 <- Gigaform
-generated 81870..83191 <- __convenience_const
+generated 3197..3827 <- Default
+generated 3827..11640 <- Encode
+generated 11640..44144 <- Decode
+generated 44144..81863 <- Gigaform
+generated 81863..81946 <- __module
 
 ## Metadata
 

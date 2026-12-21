@@ -224,41 +224,8 @@ export function modulePrivateIs(obj: unknown): obj is ModulePrivate {
     return modulePrivateHasShape(obj) && modulePrivateDecode(obj).success;
 }
 
-const ModulePrivate: {
-  readonly toString: typeof modulePrivateToString;
-  readonly clone: typeof modulePrivateClone;
-  readonly equals: typeof modulePrivateEquals;
-  readonly hashCode: typeof modulePrivateHashCode;
-  readonly defaultValue: typeof modulePrivateDefaultValue;
-  readonly encode: typeof modulePrivateEncode;
-  readonly encodeWithContext: typeof modulePrivateEncodeWithContext;
-  readonly encodePartialWithContext: typeof modulePrivateEncodePartialWithContext;
-  readonly decode: typeof modulePrivateDecode;
-  readonly fromString: typeof modulePrivateFromString;
-  readonly decodeWithContext: typeof modulePrivateDecodeWithContext;
-  readonly decodePartialWithContext: typeof modulePrivateDecodePartialWithContext;
-  readonly validateField: typeof modulePrivateValidateField;
-  readonly validateFields: typeof modulePrivateValidateFields;
-  readonly hasShape: typeof modulePrivateHasShape;
-  readonly is: typeof modulePrivateIs;
-} = {
-  toString: modulePrivateToString,
-  clone: modulePrivateClone,
-  equals: modulePrivateEquals,
-  hashCode: modulePrivateHashCode,
-  defaultValue: modulePrivateDefaultValue,
-  encode: modulePrivateEncode,
-  encodeWithContext: modulePrivateEncodeWithContext,
-  encodePartialWithContext: modulePrivateEncodePartialWithContext,
-  decode: modulePrivateDecode,
-  fromString: modulePrivateFromString,
-  decodeWithContext: modulePrivateDecodeWithContext,
-  decodePartialWithContext: modulePrivateDecodePartialWithContext,
-  validateField: modulePrivateValidateField,
-  validateFields: modulePrivateValidateFields,
-  hasShape: modulePrivateHasShape,
-  is: modulePrivateIs
-};
+import * as ModulePrivate from "./module-shapes/module-private/index.js";
+export type { ModulePrivate as __mf_ModulePrivateType };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 class ModulePrivateClass {
@@ -744,41 +711,8 @@ export function modulePrivateAliasIs(obj: unknown): obj is ModulePrivateAlias {
     return modulePrivateAliasHasShape(obj) && modulePrivateAliasDecode(obj).success;
 }
 
-const ModulePrivateAlias: {
-  readonly toString: typeof modulePrivateAliasToString;
-  readonly clone: typeof modulePrivateAliasClone;
-  readonly equals: typeof modulePrivateAliasEquals;
-  readonly hashCode: typeof modulePrivateAliasHashCode;
-  readonly defaultValue: typeof modulePrivateAliasDefaultValue;
-  readonly encode: typeof modulePrivateAliasEncode;
-  readonly encodeWithContext: typeof modulePrivateAliasEncodeWithContext;
-  readonly encodePartialWithContext: typeof modulePrivateAliasEncodePartialWithContext;
-  readonly decode: typeof modulePrivateAliasDecode;
-  readonly fromString: typeof modulePrivateAliasFromString;
-  readonly decodeWithContext: typeof modulePrivateAliasDecodeWithContext;
-  readonly decodePartialWithContext: typeof modulePrivateAliasDecodePartialWithContext;
-  readonly validateField: typeof modulePrivateAliasValidateField;
-  readonly validateFields: typeof modulePrivateAliasValidateFields;
-  readonly hasShape: typeof modulePrivateAliasHasShape;
-  readonly is: typeof modulePrivateAliasIs;
-} = {
-  toString: modulePrivateAliasToString,
-  clone: modulePrivateAliasClone,
-  equals: modulePrivateAliasEquals,
-  hashCode: modulePrivateAliasHashCode,
-  defaultValue: modulePrivateAliasDefaultValue,
-  encode: modulePrivateAliasEncode,
-  encodeWithContext: modulePrivateAliasEncodeWithContext,
-  encodePartialWithContext: modulePrivateAliasEncodePartialWithContext,
-  decode: modulePrivateAliasDecode,
-  fromString: modulePrivateAliasFromString,
-  decodeWithContext: modulePrivateAliasDecodeWithContext,
-  decodePartialWithContext: modulePrivateAliasDecodePartialWithContext,
-  validateField: modulePrivateAliasValidateField,
-  validateFields: modulePrivateAliasValidateFields,
-  hasShape: modulePrivateAliasHasShape,
-  is: modulePrivateAliasIs
-};
+import * as ModulePrivateAlias from "./module-shapes/module-private-alias/index.js";
+export type { ModulePrivateAlias as __mf_ModulePrivateAliasType };
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
 enum ModulePrivateEnum {
@@ -1096,39 +1030,8 @@ export function moduleLaterIs(obj: unknown): obj is ModuleLater {
     return moduleLaterHasShape(obj) && moduleLaterDecode(obj).success;
 }
 
-const ModuleLater: {
-  readonly toString: typeof moduleLaterToString;
-  readonly clone: typeof moduleLaterClone;
-  readonly equals: typeof moduleLaterEquals;
-  readonly hashCode: typeof moduleLaterHashCode;
-  readonly encode: typeof moduleLaterEncode;
-  readonly encodeWithContext: typeof moduleLaterEncodeWithContext;
-  readonly encodePartialWithContext: typeof moduleLaterEncodePartialWithContext;
-  readonly decode: typeof moduleLaterDecode;
-  readonly fromString: typeof moduleLaterFromString;
-  readonly decodeWithContext: typeof moduleLaterDecodeWithContext;
-  readonly decodePartialWithContext: typeof moduleLaterDecodePartialWithContext;
-  readonly validateField: typeof moduleLaterValidateField;
-  readonly validateFields: typeof moduleLaterValidateFields;
-  readonly hasShape: typeof moduleLaterHasShape;
-  readonly is: typeof moduleLaterIs;
-} = {
-  toString: moduleLaterToString,
-  clone: moduleLaterClone,
-  equals: moduleLaterEquals,
-  hashCode: moduleLaterHashCode,
-  encode: moduleLaterEncode,
-  encodeWithContext: moduleLaterEncodeWithContext,
-  encodePartialWithContext: moduleLaterEncodePartialWithContext,
-  decode: moduleLaterDecode,
-  fromString: moduleLaterFromString,
-  decodeWithContext: moduleLaterDecodeWithContext,
-  decodePartialWithContext: moduleLaterDecodePartialWithContext,
-  validateField: moduleLaterValidateField,
-  validateFields: moduleLaterValidateFields,
-  hasShape: moduleLaterHasShape,
-  is: moduleLaterIs
-};
+import * as ModuleLater from "./module-shapes/module-later/index.js";
+export type { ModuleLater as __mf_ModuleLaterType };
 export type { ModuleLater };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
@@ -3296,8 +3199,75 @@ export function moduleOptionalMethodsIs(value: unknown): value is ModuleOptional
     return ModuleOptionalMethods.is(value);
 }
 
+## Module module-shapes/module-private/index.ts
+
+export type { __mf_ModulePrivateType as Type } from "../../module-shapes.js";
+export {
+  modulePrivateToString as toString,
+  modulePrivateClone as clone,
+  modulePrivateEquals as equals,
+  modulePrivateHashCode as hashCode,
+  modulePrivateDefaultValue as defaultValue,
+  modulePrivateEncode as encode,
+  modulePrivateEncodeWithContext as encodeWithContext,
+  modulePrivateEncodePartialWithContext as encodePartialWithContext,
+  modulePrivateDecode as decode,
+  modulePrivateFromString as fromString,
+  modulePrivateDecodeWithContext as decodeWithContext,
+  modulePrivateDecodePartialWithContext as decodePartialWithContext,
+  modulePrivateValidateField as validateField,
+  modulePrivateValidateFields as validateFields,
+  modulePrivateHasShape as hasShape,
+  modulePrivateIs as is
+} from "../../module-shapes.js";
+
+## Module module-shapes/module-private-alias/index.ts
+
+export type { __mf_ModulePrivateAliasType as Type } from "../../module-shapes.js";
+export {
+  modulePrivateAliasToString as toString,
+  modulePrivateAliasClone as clone,
+  modulePrivateAliasEquals as equals,
+  modulePrivateAliasHashCode as hashCode,
+  modulePrivateAliasDefaultValue as defaultValue,
+  modulePrivateAliasEncode as encode,
+  modulePrivateAliasEncodeWithContext as encodeWithContext,
+  modulePrivateAliasEncodePartialWithContext as encodePartialWithContext,
+  modulePrivateAliasDecode as decode,
+  modulePrivateAliasFromString as fromString,
+  modulePrivateAliasDecodeWithContext as decodeWithContext,
+  modulePrivateAliasDecodePartialWithContext as decodePartialWithContext,
+  modulePrivateAliasValidateField as validateField,
+  modulePrivateAliasValidateFields as validateFields,
+  modulePrivateAliasHasShape as hasShape,
+  modulePrivateAliasIs as is
+} from "../../module-shapes.js";
+
+## Module module-shapes/module-later/index.ts
+
+export type { __mf_ModuleLaterType as Type } from "../../module-shapes.js";
+export {
+  moduleLaterToString as toString,
+  moduleLaterClone as clone,
+  moduleLaterEquals as equals,
+  moduleLaterHashCode as hashCode,
+  moduleLaterEncode as encode,
+  moduleLaterEncodeWithContext as encodeWithContext,
+  moduleLaterEncodePartialWithContext as encodePartialWithContext,
+  moduleLaterDecode as decode,
+  moduleLaterFromString as fromString,
+  moduleLaterDecodeWithContext as decodeWithContext,
+  moduleLaterDecodePartialWithContext as decodePartialWithContext,
+  moduleLaterValidateField as validateField,
+  moduleLaterValidateFields as validateFields,
+  moduleLaterHasShape as hasShape,
+  moduleLaterIs as is
+} from "../../module-shapes.js";
+
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions, Encoder as __mf_Encoder, Decoder as __mf_Decoder } from "@macroforge/core/endec";
 /**
 * Declarations by where and how a module writes them: types it keeps to
 * itself or exports apart from their declaration, classes with static
@@ -3356,6 +3326,8 @@ export declare function modulePrivateValidateFields(partial: { readonly [K in ke
 }>;
 export declare function modulePrivateHasShape(obj: unknown): boolean;
 export declare function modulePrivateIs(obj: unknown): obj is ModulePrivate;
+import * as ModulePrivate from "./module-shapes/module-private/index.js";
+export type { ModulePrivate as __mf_ModulePrivateType };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 declare class ModulePrivateClass {
 	#private;
@@ -3505,6 +3477,8 @@ export declare function modulePrivateAliasValidateFields(partial: { readonly [K 
 }>;
 export declare function modulePrivateAliasHasShape(obj: unknown): boolean;
 export declare function modulePrivateAliasIs(obj: unknown): obj is ModulePrivateAlias;
+import * as ModulePrivateAlias from "./module-shapes/module-private-alias/index.js";
+export type { ModulePrivateAlias as __mf_ModulePrivateAliasType };
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
 declare enum ModulePrivateEnum {
 	/** @default */
@@ -3597,23 +3571,8 @@ export declare function moduleLaterValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function moduleLaterHasShape(obj: unknown): boolean;
 export declare function moduleLaterIs(obj: unknown): obj is ModuleLater;
-declare const ModuleLater: {
-	readonly toString: typeof moduleLaterToString;
-	readonly clone: typeof moduleLaterClone;
-	readonly equals: typeof moduleLaterEquals;
-	readonly hashCode: typeof moduleLaterHashCode;
-	readonly encode: typeof moduleLaterEncode;
-	readonly encodeWithContext: typeof moduleLaterEncodeWithContext;
-	readonly encodePartialWithContext: typeof moduleLaterEncodePartialWithContext;
-	readonly decode: typeof moduleLaterDecode;
-	readonly fromString: typeof moduleLaterFromString;
-	readonly decodeWithContext: typeof moduleLaterDecodeWithContext;
-	readonly decodePartialWithContext: typeof moduleLaterDecodePartialWithContext;
-	readonly validateField: typeof moduleLaterValidateField;
-	readonly validateFields: typeof moduleLaterValidateFields;
-	readonly hasShape: typeof moduleLaterHasShape;
-	readonly is: typeof moduleLaterIs;
-};
+import * as ModuleLater from "./module-shapes/module-later/index.js";
+export type { ModuleLater as __mf_ModuleLaterType };
 export type { ModuleLater };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class ModuleStatics {
@@ -4317,26 +4276,26 @@ export declare function moduleOptionalMethodsIs(value: unknown): value is Module
 ## Mapping
 
 original 0..345 -> expanded 1322..1667
-original 345..465 -> expanded 12417..12537
-original 465..466 -> expanded 21381..21382
-original 466..579 -> expanded 25847..25960
-original 579..744 -> expanded 37192..37357
-original 744..1215 -> expanded 41825..42296
-original 1215..1537 -> expanded 52657..52979
-original 1537..1538 -> expanded 61694..61695
-original 1538..1823 -> expanded 65935..66220
-original 1823..1824 -> expanded 75070..75071
-original 1824..1953 -> expanded 79446..79575
-original 1953..1954 -> expanded 89423..89424
-original 1954..2167 -> expanded 93981..94194
-original 2167..2168 -> expanded 104864..104865
-original 2168..2449 -> expanded 109330..109611
-original 2449..2450 -> expanded 118416..118417
-original 2450..2614 -> expanded 122747..122911
-original 2614..2615 -> expanded 131671..131672
-original 2615..2870 -> expanded 135957..136212
-original 2870..2871 -> expanded 149918..149919
-original 2871..2872 -> expanded 154519..154520
+original 345..465 -> expanded 10933..11053
+original 465..466 -> expanded 19897..19898
+original 466..579 -> expanded 24363..24476
+original 579..744 -> expanded 34080..34245
+original 744..1215 -> expanded 38713..39184
+original 1215..1537 -> expanded 48217..48539
+original 1537..1538 -> expanded 57254..57255
+original 1538..1823 -> expanded 61495..61780
+original 1823..1824 -> expanded 70630..70631
+original 1824..1953 -> expanded 75006..75135
+original 1953..1954 -> expanded 84983..84984
+original 1954..2167 -> expanded 89541..89754
+original 2167..2168 -> expanded 100424..100425
+original 2168..2449 -> expanded 104890..105171
+original 2449..2450 -> expanded 113976..113977
+original 2450..2614 -> expanded 118307..118471
+original 2614..2615 -> expanded 127231..127232
+original 2615..2870 -> expanded 131517..131772
+original 2870..2871 -> expanded 145478..145479
+original 2871..2872 -> expanded 150079..150080
 generated 0..1322 <- imports
 generated 1667..1932 <- Debug
 generated 1932..2083 <- Clone
@@ -4345,152 +4304,152 @@ generated 2277..2562 <- Hash
 generated 2562..2661 <- Default
 generated 2661..4853 <- Encode
 generated 4853..10801 <- Decode
-generated 10801..12417 <- __convenience_const
-generated 12537..12818 <- Debug
-generated 12818..12954 <- Clone
-generated 12954..13168 <- PartialEq
-generated 13168..13464 <- Hash
-generated 13464..13659 <- Default
-generated 13659..15278 <- Encode
-generated 15278..15621 <- Encode
-generated 15621..21381 <- Decode
-generated 21382..21512 <- Debug
-generated 21512..21648 <- Clone
-generated 21648..21793 <- PartialEq
-generated 21793..21923 <- Hash
-generated 21923..22043 <- Default
-generated 22043..23483 <- Encode
-generated 23483..25847 <- Decode
-generated 25960..26240 <- Debug
-generated 26240..26411 <- Clone
-generated 26411..26612 <- PartialEq
-generated 26612..26907 <- Hash
-generated 26907..27016 <- Default
-generated 27016..29283 <- Encode
-generated 29283..35411 <- Decode
-generated 35411..37192 <- __convenience_const
-generated 37357..37701 <- Debug
-generated 37701..37808 <- Clone
-generated 37808..37926 <- PartialEq
-generated 37926..38103 <- Hash
-generated 38103..38336 <- PartialOrd
-generated 38336..38555 <- Ord
-generated 38555..38659 <- Default
-generated 38659..39135 <- Encode
-generated 39135..40619 <- Decode
-generated 40619..41825 <- __convenience_const
-generated 42296..42555 <- Debug
-generated 42555..42698 <- Clone
-generated 42698..42886 <- PartialEq
-generated 42886..43167 <- Hash
-generated 43167..45329 <- Encode
-generated 45329..51205 <- Decode
-generated 51205..52657 <- __convenience_const
-generated 52979..53256 <- Debug
-generated 53256..53388 <- Clone
-generated 53388..53598 <- PartialEq
-generated 53598..53892 <- Hash
-generated 53892..54083 <- Default
-generated 54083..55669 <- Encode
-generated 55669..56002 <- Encode
-generated 56002..61694 <- Decode
-generated 61695..61810 <- Debug
-generated 61810..61926 <- Clone
-generated 61926..62051 <- PartialEq
-generated 62051..62166 <- Hash
-generated 62166..62271 <- Default
-generated 62271..63661 <- Encode
-generated 63661..65935 <- Decode
-generated 66220..66503 <- Debug
-generated 66503..66641 <- Clone
-generated 66641..66857 <- PartialEq
-generated 66857..67154 <- Hash
-generated 67154..67351 <- Default
-generated 67351..68964 <- Encode
-generated 68964..69303 <- Encode
-generated 69303..75070 <- Decode
-generated 75071..75195 <- Debug
-generated 75195..75323 <- Clone
-generated 75323..75460 <- PartialEq
-generated 75460..75584 <- Hash
-generated 75584..75698 <- Default
-generated 75698..77118 <- Encode
-generated 77118..79446 <- Decode
-generated 79575..79866 <- Debug
-generated 79866..80023 <- Clone
-generated 80023..80256 <- PartialEq
-generated 80256..80498 <- Hash
-generated 80498..80693 <- Default
-generated 80693..82476 <- Encode
-generated 82476..82849 <- Encode
-generated 82849..89423 <- Decode
-generated 89424..89539 <- Debug
-generated 89539..89655 <- Clone
-generated 89655..89780 <- PartialEq
-generated 89780..89895 <- Hash
-generated 89895..90000 <- Default
-generated 90000..91507 <- Encode
-generated 91507..93981 <- Decode
-generated 94194..94545 <- Debug
-generated 94545..94735 <- Clone
-generated 94735..95121 <- PartialEq
-generated 95121..95598 <- Hash
-generated 95598..95839 <- Default
-generated 95839..97829 <- Encode
-generated 97829..98172 <- Encode
-generated 98172..104864 <- Decode
-generated 104865..104995 <- Debug
-generated 104995..105131 <- Clone
-generated 105131..105276 <- PartialEq
-generated 105276..105406 <- Hash
-generated 105406..105526 <- Default
-generated 105526..106966 <- Encode
-generated 106966..109330 <- Decode
-generated 109611..109892 <- Debug
-generated 109892..110028 <- Clone
-generated 110028..110242 <- PartialEq
-generated 110242..110538 <- Hash
-generated 110538..110733 <- Default
-generated 110733..112337 <- Encode
-generated 112337..112674 <- Encode
-generated 112674..118416 <- Decode
-generated 118417..118538 <- Debug
-generated 118538..118662 <- Clone
-generated 118662..118795 <- PartialEq
-generated 118795..118916 <- Hash
-generated 118916..119027 <- Default
-generated 119027..120437 <- Encode
-generated 120437..122747 <- Decode
-generated 122911..123190 <- Debug
-generated 123190..123324 <- Clone
-generated 123324..123536 <- PartialEq
-generated 123536..123831 <- Hash
-generated 123831..124024 <- Default
-generated 124024..125619 <- Encode
-generated 125619..125954 <- Encode
-generated 125954..131671 <- Decode
-generated 131672..131790 <- Debug
-generated 131790..131910 <- Clone
-generated 131910..132039 <- PartialEq
-generated 132039..132157 <- Hash
-generated 132157..132265 <- Default
-generated 132265..133665 <- Encode
-generated 133665..135957 <- Decode
-generated 136212..136635 <- Debug
-generated 136635..136881 <- Clone
-generated 136881..137521 <- PartialEq
-generated 137521..138082 <- Hash
-generated 138082..138397 <- Default
-generated 138397..140630 <- Encode
-generated 140630..140979 <- Encode
-generated 140979..149918 <- Decode
-generated 149919..150058 <- Debug
-generated 150058..150206 <- Clone
-generated 150206..150363 <- PartialEq
-generated 150363..150502 <- Hash
-generated 150502..150631 <- Default
-generated 150631..152101 <- Encode
-generated 152101..154519 <- Decode
+generated 10801..10933 <- __module
+generated 11053..11334 <- Debug
+generated 11334..11470 <- Clone
+generated 11470..11684 <- PartialEq
+generated 11684..11980 <- Hash
+generated 11980..12175 <- Default
+generated 12175..13794 <- Encode
+generated 13794..14137 <- Encode
+generated 14137..19897 <- Decode
+generated 19898..20028 <- Debug
+generated 20028..20164 <- Clone
+generated 20164..20309 <- PartialEq
+generated 20309..20439 <- Hash
+generated 20439..20559 <- Default
+generated 20559..21999 <- Encode
+generated 21999..24363 <- Decode
+generated 24476..24756 <- Debug
+generated 24756..24927 <- Clone
+generated 24927..25128 <- PartialEq
+generated 25128..25423 <- Hash
+generated 25423..25532 <- Default
+generated 25532..27799 <- Encode
+generated 27799..33927 <- Decode
+generated 33927..34080 <- __module
+generated 34245..34589 <- Debug
+generated 34589..34696 <- Clone
+generated 34696..34814 <- PartialEq
+generated 34814..34991 <- Hash
+generated 34991..35224 <- PartialOrd
+generated 35224..35443 <- Ord
+generated 35443..35547 <- Default
+generated 35547..36023 <- Encode
+generated 36023..37507 <- Decode
+generated 37507..38713 <- __convenience_const
+generated 39184..39443 <- Debug
+generated 39443..39586 <- Clone
+generated 39586..39774 <- PartialEq
+generated 39774..40055 <- Hash
+generated 40055..42217 <- Encode
+generated 42217..48093 <- Decode
+generated 48093..48217 <- __module
+generated 48539..48816 <- Debug
+generated 48816..48948 <- Clone
+generated 48948..49158 <- PartialEq
+generated 49158..49452 <- Hash
+generated 49452..49643 <- Default
+generated 49643..51229 <- Encode
+generated 51229..51562 <- Encode
+generated 51562..57254 <- Decode
+generated 57255..57370 <- Debug
+generated 57370..57486 <- Clone
+generated 57486..57611 <- PartialEq
+generated 57611..57726 <- Hash
+generated 57726..57831 <- Default
+generated 57831..59221 <- Encode
+generated 59221..61495 <- Decode
+generated 61780..62063 <- Debug
+generated 62063..62201 <- Clone
+generated 62201..62417 <- PartialEq
+generated 62417..62714 <- Hash
+generated 62714..62911 <- Default
+generated 62911..64524 <- Encode
+generated 64524..64863 <- Encode
+generated 64863..70630 <- Decode
+generated 70631..70755 <- Debug
+generated 70755..70883 <- Clone
+generated 70883..71020 <- PartialEq
+generated 71020..71144 <- Hash
+generated 71144..71258 <- Default
+generated 71258..72678 <- Encode
+generated 72678..75006 <- Decode
+generated 75135..75426 <- Debug
+generated 75426..75583 <- Clone
+generated 75583..75816 <- PartialEq
+generated 75816..76058 <- Hash
+generated 76058..76253 <- Default
+generated 76253..78036 <- Encode
+generated 78036..78409 <- Encode
+generated 78409..84983 <- Decode
+generated 84984..85099 <- Debug
+generated 85099..85215 <- Clone
+generated 85215..85340 <- PartialEq
+generated 85340..85455 <- Hash
+generated 85455..85560 <- Default
+generated 85560..87067 <- Encode
+generated 87067..89541 <- Decode
+generated 89754..90105 <- Debug
+generated 90105..90295 <- Clone
+generated 90295..90681 <- PartialEq
+generated 90681..91158 <- Hash
+generated 91158..91399 <- Default
+generated 91399..93389 <- Encode
+generated 93389..93732 <- Encode
+generated 93732..100424 <- Decode
+generated 100425..100555 <- Debug
+generated 100555..100691 <- Clone
+generated 100691..100836 <- PartialEq
+generated 100836..100966 <- Hash
+generated 100966..101086 <- Default
+generated 101086..102526 <- Encode
+generated 102526..104890 <- Decode
+generated 105171..105452 <- Debug
+generated 105452..105588 <- Clone
+generated 105588..105802 <- PartialEq
+generated 105802..106098 <- Hash
+generated 106098..106293 <- Default
+generated 106293..107897 <- Encode
+generated 107897..108234 <- Encode
+generated 108234..113976 <- Decode
+generated 113977..114098 <- Debug
+generated 114098..114222 <- Clone
+generated 114222..114355 <- PartialEq
+generated 114355..114476 <- Hash
+generated 114476..114587 <- Default
+generated 114587..115997 <- Encode
+generated 115997..118307 <- Decode
+generated 118471..118750 <- Debug
+generated 118750..118884 <- Clone
+generated 118884..119096 <- PartialEq
+generated 119096..119391 <- Hash
+generated 119391..119584 <- Default
+generated 119584..121179 <- Encode
+generated 121179..121514 <- Encode
+generated 121514..127231 <- Decode
+generated 127232..127350 <- Debug
+generated 127350..127470 <- Clone
+generated 127470..127599 <- PartialEq
+generated 127599..127717 <- Hash
+generated 127717..127825 <- Default
+generated 127825..129225 <- Encode
+generated 129225..131517 <- Decode
+generated 131772..132195 <- Debug
+generated 132195..132441 <- Clone
+generated 132441..133081 <- PartialEq
+generated 133081..133642 <- Hash
+generated 133642..133957 <- Default
+generated 133957..136190 <- Encode
+generated 136190..136539 <- Encode
+generated 136539..145478 <- Decode
+generated 145479..145618 <- Debug
+generated 145618..145766 <- Clone
+generated 145766..145923 <- PartialEq
+generated 145923..146062 <- Hash
+generated 146062..146191 <- Default
+generated 146191..147661 <- Encode
+generated 147661..150079 <- Decode
 
 ## Metadata
 

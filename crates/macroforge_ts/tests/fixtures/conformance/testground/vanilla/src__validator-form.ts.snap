@@ -14,7 +14,7 @@ true
 
 import { centsDecodeWithContext, metersDecodeWithContext, usernameDecodeWithContext } from "./validators/newtype-validator-tests.ts";
 import { contactDecodeWithContext } from "./validators/union-arm-validator-tests.ts";
-import { holdsAll as __mf_holdsAll, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, decodeString as __mf_decodeString, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
+import { holdsAll as __mf_holdsAll, isUrl as __mf_isUrl, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, decodeString as __mf_decodeString, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
  * Validator form model for E2E testing.
@@ -215,7 +215,7 @@ static decodeWithContext(value: unknown, ctx: __mf_DecodeContext, __fields?: __m
                     errors.push({ field: "website", message: __raw_website == null ? "UserRegistrationForm.website is required" : "expected string" });
                 } else {
                     if (__raw_website == null) { errors.push({ field: "website", message: "UserRegistrationForm.website is required" }); } else {
-                        if (!URL.canParse(__raw_website)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
+                        if (!__mf_isUrl(__raw_website)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
                     }
                     instance.website = __raw_website;
                 }
@@ -266,7 +266,7 @@ static validateField<K extends keyof UserRegistrationForm>(field: K, value: unkn
     if (field === "website") {
         const __val = value as string;
         if (__val == null) { errors.push({ field: "website", message: "UserRegistrationForm.website is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
         }
     }
     return errors;
@@ -306,7 +306,7 @@ static validateFields(partial: { readonly [K in keyof UserRegistrationForm]?: un
     if ("website" in partial && partial.website !== undefined) {
         const __val = partial.website as string;
         if (__val == null) { errors.push({ field: "website", message: "UserRegistrationForm.website is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
         }
     }
     return errors;
@@ -1332,6 +1332,8 @@ export function validateMeasurement(data: unknown): ValidationResult<Measurement
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * Validator form model for E2E testing.
 * Tests string, number, array, and date validators with real form validation,
@@ -1694,24 +1696,24 @@ export declare function validateMeasurement(data: unknown): ValidationResult<Mea
 
 ## Mapping
 
-original 0..840 -> expanded 729..1569
-original 840..841 -> expanded 18159..18160
-original 841..1291 -> expanded 20560..21010
-original 1291..1292 -> expanded 36862..36863
-original 1292..1677 -> expanded 39101..39486
-original 1677..1678 -> expanded 53379..53380
-original 1678..1821 -> expanded 55582..55725
-original 1821..1822 -> expanded 65984..65985
-original 1822..2692 -> expanded 68295..69165
-generated 0..729 <- imports
-generated 1569..18159 <- Decode
-generated 18160..20560 <- Decode
-generated 21010..36862 <- Decode
-generated 36863..39101 <- Decode
-generated 39486..53379 <- Decode
-generated 53380..55582 <- Decode
-generated 55725..65984 <- Decode
-generated 65985..68295 <- Decode
+original 0..840 -> expanded 750..1590
+original 840..841 -> expanded 18174..18175
+original 841..1291 -> expanded 20575..21025
+original 1291..1292 -> expanded 36877..36878
+original 1292..1677 -> expanded 39116..39501
+original 1677..1678 -> expanded 53394..53395
+original 1678..1821 -> expanded 55597..55740
+original 1821..1822 -> expanded 65999..66000
+original 1822..2692 -> expanded 68310..69180
+generated 0..750 <- imports
+generated 1590..18174 <- Decode
+generated 18175..20575 <- Decode
+generated 21025..36877 <- Decode
+generated 36878..39116 <- Decode
+generated 39501..53394 <- Decode
+generated 53395..55597 <- Decode
+generated 55740..65999 <- Decode
+generated 66000..68310 <- Decode
 
 ## Metadata
 

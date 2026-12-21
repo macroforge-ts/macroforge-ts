@@ -74,8 +74,31 @@ function createEnv(files) {
     const plugin = initPlugin({ typescript: ts });
     const pluginService = plugin.create(info);
 
-    return { info, pluginService };
+    return { info, pluginService, snapshots, versions };
 }
+
+test('a direct import discovers the owner and follows edits and removal', () => {
+    const owner = '/virtual/models.ts';
+    const file = '/virtual/models/user-profile/index.ts';
+    const source = '/** @derive(Default) */\nexport interface UserProfile { count: number }';
+    const { info, snapshots, versions } = createEnv({ [owner]: source });
+    const host = info.languageServiceHost;
+    const resolved = ts.resolveModuleName('./models/user-profile/index.js', '/virtual/main.ts', {
+        moduleResolution: ts.ModuleResolutionKind.Bundler
+    }, host);
+    assert.equal(resolved.resolvedModule?.resolvedFileName, file);
+    const read = () => {
+        const snapshot = host.getScriptSnapshot(file);
+        return snapshot.getText(0, snapshot.getLength());
+    };
+    assert.match(read(), /as defaultValue/);
+    snapshots.set(owner, createSnapshot(source.replace('Default', 'Clone')));
+    versions.set(owner, '2');
+    assert.match(read(), /as clone/);
+    assert.doesNotMatch(read(), /as defaultValue/);
+    snapshots.delete(owner);
+    assert.equal(host.fileExists(file), false);
+});
 
 const LIB_DTS = `
 interface Object { toString(): string; }

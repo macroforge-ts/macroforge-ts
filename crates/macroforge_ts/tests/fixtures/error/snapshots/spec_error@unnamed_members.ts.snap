@@ -250,31 +250,8 @@ export function keyedIs(obj: unknown): obj is Keyed {
     return keyedHasShape(obj) && keyedDecode(obj).success;
 }
 
-const Keyed: {
-  readonly encode: typeof keyedEncode;
-  readonly encodeWithContext: typeof keyedEncodeWithContext;
-  readonly encodePartialWithContext: typeof keyedEncodePartialWithContext;
-  readonly decode: typeof keyedDecode;
-  readonly fromString: typeof keyedFromString;
-  readonly decodeWithContext: typeof keyedDecodeWithContext;
-  readonly decodePartialWithContext: typeof keyedDecodePartialWithContext;
-  readonly validateField: typeof keyedValidateField;
-  readonly validateFields: typeof keyedValidateFields;
-  readonly hasShape: typeof keyedHasShape;
-  readonly is: typeof keyedIs;
-} = {
-  encode: keyedEncode,
-  encodeWithContext: keyedEncodeWithContext,
-  encodePartialWithContext: keyedEncodePartialWithContext,
-  decode: keyedDecode,
-  fromString: keyedFromString,
-  decodeWithContext: keyedDecodeWithContext,
-  decodePartialWithContext: keyedDecodePartialWithContext,
-  validateField: keyedValidateField,
-  validateFields: keyedValidateFields,
-  hasShape: keyedHasShape,
-  is: keyedIs
-};
+import * as Keyed from "./unnamed_members/keyed/index.js";
+export type { Keyed as __mf_KeyedType };
 
 
 type Shape = { kind: 'dot' } | { kind: 'bag'; [key: string]: string };
@@ -283,19 +260,42 @@ export function shapeDefaultValue(): Shape {
     return ({ kind: "dot" });
 }
 
-const Shape: {
-  readonly defaultValue: typeof shapeDefaultValue;
-} = {
-  defaultValue: shapeDefaultValue
-};
+import * as Shape from "./unnamed_members/shape/index.js";
+export type { Shape as __mf_ShapeType };
 
 
 interface Holder {
     entries: { id: string; [key: string]: Date };
 }
 
+## Module unnamed_members/keyed/index.ts
+
+export type { __mf_KeyedType as Type } from "../../unnamed_members.js";
+export {
+  keyedEncode as encode,
+  keyedEncodeWithContext as encodeWithContext,
+  keyedEncodePartialWithContext as encodePartialWithContext,
+  keyedDecode as decode,
+  keyedFromString as fromString,
+  keyedDecodeWithContext as decodeWithContext,
+  keyedDecodePartialWithContext as decodePartialWithContext,
+  keyedValidateField as validateField,
+  keyedValidateFields as validateFields,
+  keyedHasShape as hasShape,
+  keyedIs as is
+} from "../../unnamed_members.js";
+
+## Module unnamed_members/shape/index.ts
+
+export type { __mf_ShapeType as Type } from "../../unnamed_members.js";
+export {
+  shapeDefaultValue as defaultValue
+} from "../../unnamed_members.js";
+
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 declare const KEY = "computed";
 type Keyed = {
 	id: string;
@@ -345,6 +345,8 @@ export declare function keyedValidateFields(partial: { readonly [K in keyof Keye
 }>;
 export declare function keyedHasShape(obj: unknown): boolean;
 export declare function keyedIs(obj: unknown): obj is Keyed;
+import * as Keyed from "./unnamed_members/keyed/index.js";
+export type { Keyed as __mf_KeyedType };
 type Shape = {
 	kind: "dot";
 } | {
@@ -352,7 +354,8 @@ type Shape = {
 	[key: string]: string;
 };
 export declare function shapeDefaultValue(): Shape;
-export {};
+import * as Shape from "./unnamed_members/shape/index.js";
+export type { Shape as __mf_ShapeType };
 
 ## Diagnostics
 
@@ -371,16 +374,16 @@ original 0..25 -> expanded 687..712
 original 53..117 -> expanded 712..776
 original 148..213 -> expanded 776..841
 original 243..287 -> expanded 841..885
-original 287..289 -> expanded 10813..10815
-original 312..383 -> expanded 10815..10886
-original 383..385 -> expanded 11074..11076
-original 415..487 -> expanded 11076..11148
+original 287..289 -> expanded 9908..9910
+original 312..383 -> expanded 9910..9981
+original 383..385 -> expanded 10160..10162
+original 415..487 -> expanded 10162..10234
 generated 0..687 <- imports
 generated 885..3322 <- Encode
 generated 3322..9807 <- Decode
-generated 9807..10813 <- __convenience_const
-generated 10886..10964 <- Default
-generated 10964..11074 <- __convenience_const
+generated 9807..9908 <- __module
+generated 9981..10059 <- Default
+generated 10059..10160 <- __module
 
 ## Metadata
 

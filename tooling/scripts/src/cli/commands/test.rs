@@ -5,7 +5,7 @@
 use crate::cli::args::TestArgs;
 use crate::core::config::Config;
 use crate::core::repos::RepoType;
-use crate::core::shell;
+use crate::core::{manifests, shell};
 use anyhow::{Context, Result};
 use colored::Colorize;
 use std::io::{self, Write};
@@ -55,9 +55,7 @@ pub fn run_rust_tests(config: &Config) -> Result<()> {
     );
     prepare_testground_apps(config)?;
 
-    let mut rust_roots = vec![config.root.clone()];
-    rust_roots.extend(crate::diagnostics::clippy::excluded_crates(&config.root)?);
-    for rust_root in &rust_roots {
+    for rust_root in &manifests::cargo_roots(&config.root)? {
         let label = rust_root
             .strip_prefix(&config.root)
             .ok()

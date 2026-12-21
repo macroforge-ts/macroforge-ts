@@ -25,7 +25,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { EdgeCard, EdgeItem } from './edge-types';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericBox<T> {
+interface GenericBox<T> {
     held: T;
     list: T[];
     maybe: T | null;
@@ -529,42 +529,11 @@ export function genericBoxIs<T>(obj: unknown, __isT: (value: unknown) => value i
     return genericBoxHasShape(obj) && genericBoxDecode(obj, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const GenericBox: {
-  readonly toString: typeof genericBoxToString;
-  readonly clone: typeof genericBoxClone;
-  readonly equals: typeof genericBoxEquals;
-  readonly hashCode: typeof genericBoxHashCode;
-  readonly encode: typeof genericBoxEncode;
-  readonly encodeWithContext: typeof genericBoxEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericBoxEncodePartialWithContext;
-  readonly decode: typeof genericBoxDecode;
-  readonly fromString: typeof genericBoxFromString;
-  readonly decodeWithContext: typeof genericBoxDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericBoxDecodePartialWithContext;
-  readonly validateField: typeof genericBoxValidateField;
-  readonly validateFields: typeof genericBoxValidateFields;
-  readonly hasShape: typeof genericBoxHasShape;
-  readonly is: typeof genericBoxIs;
-} = {
-  toString: genericBoxToString,
-  clone: genericBoxClone,
-  equals: genericBoxEquals,
-  hashCode: genericBoxHashCode,
-  encode: genericBoxEncode,
-  encodeWithContext: genericBoxEncodeWithContext,
-  encodePartialWithContext: genericBoxEncodePartialWithContext,
-  decode: genericBoxDecode,
-  fromString: genericBoxFromString,
-  decodeWithContext: genericBoxDecodeWithContext,
-  decodePartialWithContext: genericBoxDecodePartialWithContext,
-  validateField: genericBoxValidateField,
-  validateFields: genericBoxValidateFields,
-  hasShape: genericBoxHasShape,
-  is: genericBoxIs
-};
+import * as GenericBox from "./generic-shapes/generic-box/index.js";
+export { GenericBox };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericPair<Left, Right = Left> {
+interface GenericPair<Left, Right = Left> {
     left: Left;
     right: Right;
 }
@@ -825,42 +794,11 @@ export function genericPairIs<Left, Right = Left>(obj: unknown, __isLeft: (value
     return genericPairHasShape(obj) && genericPairDecode(obj, undefined, __mf_guardedDecoder(__isLeft, "Left"), __mf_guardedDecoder(__isRight, "Right")).success;
 }
 
-export const GenericPair: {
-  readonly toString: typeof genericPairToString;
-  readonly clone: typeof genericPairClone;
-  readonly equals: typeof genericPairEquals;
-  readonly hashCode: typeof genericPairHashCode;
-  readonly encode: typeof genericPairEncode;
-  readonly encodeWithContext: typeof genericPairEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericPairEncodePartialWithContext;
-  readonly decode: typeof genericPairDecode;
-  readonly fromString: typeof genericPairFromString;
-  readonly decodeWithContext: typeof genericPairDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericPairDecodePartialWithContext;
-  readonly validateField: typeof genericPairValidateField;
-  readonly validateFields: typeof genericPairValidateFields;
-  readonly hasShape: typeof genericPairHasShape;
-  readonly is: typeof genericPairIs;
-} = {
-  toString: genericPairToString,
-  clone: genericPairClone,
-  equals: genericPairEquals,
-  hashCode: genericPairHashCode,
-  encode: genericPairEncode,
-  encodeWithContext: genericPairEncodeWithContext,
-  encodePartialWithContext: genericPairEncodePartialWithContext,
-  decode: genericPairDecode,
-  fromString: genericPairFromString,
-  decodeWithContext: genericPairDecodeWithContext,
-  decodePartialWithContext: genericPairDecodePartialWithContext,
-  validateField: genericPairValidateField,
-  validateFields: genericPairValidateFields,
-  hasShape: genericPairHasShape,
-  is: genericPairIs
-};
+import * as GenericPair from "./generic-shapes/generic-pair/index.js";
+export { GenericPair };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericConstrained<Item extends EdgeItem, Name extends string = string> {
+interface GenericConstrained<Item extends EdgeItem, Name extends string = string> {
     item: Item;
     name: Name;
     items: Item[];
@@ -1162,39 +1100,8 @@ export function genericConstrainedIs<Item extends EdgeItem, Name extends string 
     return genericConstrainedHasShape(obj) && genericConstrainedDecode(obj, undefined, __mf_guardedDecoder(__isItem, "Item"), __mf_guardedDecoder(__isName, "Name")).success;
 }
 
-export const GenericConstrained: {
-  readonly toString: typeof genericConstrainedToString;
-  readonly clone: typeof genericConstrainedClone;
-  readonly equals: typeof genericConstrainedEquals;
-  readonly hashCode: typeof genericConstrainedHashCode;
-  readonly encode: typeof genericConstrainedEncode;
-  readonly encodeWithContext: typeof genericConstrainedEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericConstrainedEncodePartialWithContext;
-  readonly decode: typeof genericConstrainedDecode;
-  readonly fromString: typeof genericConstrainedFromString;
-  readonly decodeWithContext: typeof genericConstrainedDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericConstrainedDecodePartialWithContext;
-  readonly validateField: typeof genericConstrainedValidateField;
-  readonly validateFields: typeof genericConstrainedValidateFields;
-  readonly hasShape: typeof genericConstrainedHasShape;
-  readonly is: typeof genericConstrainedIs;
-} = {
-  toString: genericConstrainedToString,
-  clone: genericConstrainedClone,
-  equals: genericConstrainedEquals,
-  hashCode: genericConstrainedHashCode,
-  encode: genericConstrainedEncode,
-  encodeWithContext: genericConstrainedEncodeWithContext,
-  encodePartialWithContext: genericConstrainedEncodePartialWithContext,
-  decode: genericConstrainedDecode,
-  fromString: genericConstrainedFromString,
-  decodeWithContext: genericConstrainedDecodeWithContext,
-  decodePartialWithContext: genericConstrainedDecodePartialWithContext,
-  validateField: genericConstrainedValidateField,
-  validateFields: genericConstrainedValidateFields,
-  hasShape: genericConstrainedHasShape,
-  is: genericConstrainedIs
-};
+import * as GenericConstrained from "./generic-shapes/generic-constrained/index.js";
+export { GenericConstrained };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class GenericStack<T> {
@@ -1579,7 +1486,7 @@ export function genericStackIs<T>(value: unknown, __isT: (value: unknown) => val
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericResult<Value, Failure> =
+type GenericResult<Value, Failure> =
     | { ok: true; value: Value }
     | { ok: false; failure: Failure };
 
@@ -1748,34 +1655,11 @@ export function genericResultIs<Value, Failure>(value: unknown, __isValue: (valu
     return genericResultHasShape(value) && genericResultDecode(value, undefined, __mf_guardedDecoder(__isValue, "Value"), __mf_guardedDecoder(__isFailure, "Failure")).success;
 }
 
-export const GenericResult: {
-  readonly toString: typeof genericResultToString;
-  readonly clone: typeof genericResultClone;
-  readonly equals: typeof genericResultEquals;
-  readonly hashCode: typeof genericResultHashCode;
-  readonly encode: typeof genericResultEncode;
-  readonly encodeWithContext: typeof genericResultEncodeWithContext;
-  readonly decode: typeof genericResultDecode;
-  readonly fromString: typeof genericResultFromString;
-  readonly decodeWithContext: typeof genericResultDecodeWithContext;
-  readonly hasShape: typeof genericResultHasShape;
-  readonly is: typeof genericResultIs;
-} = {
-  toString: genericResultToString,
-  clone: genericResultClone,
-  equals: genericResultEquals,
-  hashCode: genericResultHashCode,
-  encode: genericResultEncode,
-  encodeWithContext: genericResultEncodeWithContext,
-  decode: genericResultDecode,
-  fromString: genericResultFromString,
-  decodeWithContext: genericResultDecodeWithContext,
-  hasShape: genericResultHasShape,
-  is: genericResultIs
-};
+import * as GenericResult from "./generic-shapes/generic-result/index.js";
+export { GenericResult };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericList<T> = T[];
+type GenericList<T> = T[];
 
 export function genericListToString<T>(value: GenericList<T>): string {
     return "GenericList(" + __mf_structuralDebug(value) + ")";
@@ -1902,34 +1786,11 @@ export function genericListFromString<T>(text: string, opts?: __mf_DecodeOptions
     return __mf_decodedText(text, (value) => genericListDecode<T>(value, opts, __decodeT));
 }
 
-export const GenericList: {
-  readonly toString: typeof genericListToString;
-  readonly clone: typeof genericListClone;
-  readonly equals: typeof genericListEquals;
-  readonly hashCode: typeof genericListHashCode;
-  readonly encode: typeof genericListEncode;
-  readonly encodeWithContext: typeof genericListEncodeWithContext;
-  readonly decode: typeof genericListDecode;
-  readonly is: typeof genericListIs;
-  readonly decodeWithContext: typeof genericListDecodeWithContext;
-  readonly hasShape: typeof genericListHasShape;
-  readonly fromString: typeof genericListFromString;
-} = {
-  toString: genericListToString,
-  clone: genericListClone,
-  equals: genericListEquals,
-  hashCode: genericListHashCode,
-  encode: genericListEncode,
-  encodeWithContext: genericListEncodeWithContext,
-  decode: genericListDecode,
-  is: genericListIs,
-  decodeWithContext: genericListDecodeWithContext,
-  hasShape: genericListHasShape,
-  fromString: genericListFromString
-};
+import * as GenericList from "./generic-shapes/generic-list/index.js";
+export { GenericList };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericMaybe<T> = T | null;
+type GenericMaybe<T> = T | null;
 
 export function genericMaybeToString<T>(value: GenericMaybe<T>): string {
     return "GenericMaybe(" + __mf_structuralDebug(value) + ")";
@@ -2052,34 +1913,11 @@ export function genericMaybeIs<T>(value: unknown, __isT: (value: unknown) => val
     return genericMaybeHasShape(value) && genericMaybeDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const GenericMaybe: {
-  readonly toString: typeof genericMaybeToString;
-  readonly clone: typeof genericMaybeClone;
-  readonly equals: typeof genericMaybeEquals;
-  readonly hashCode: typeof genericMaybeHashCode;
-  readonly encode: typeof genericMaybeEncode;
-  readonly encodeWithContext: typeof genericMaybeEncodeWithContext;
-  readonly decode: typeof genericMaybeDecode;
-  readonly fromString: typeof genericMaybeFromString;
-  readonly decodeWithContext: typeof genericMaybeDecodeWithContext;
-  readonly hasShape: typeof genericMaybeHasShape;
-  readonly is: typeof genericMaybeIs;
-} = {
-  toString: genericMaybeToString,
-  clone: genericMaybeClone,
-  equals: genericMaybeEquals,
-  hashCode: genericMaybeHashCode,
-  encode: genericMaybeEncode,
-  encodeWithContext: genericMaybeEncodeWithContext,
-  decode: genericMaybeDecode,
-  fromString: genericMaybeFromString,
-  decodeWithContext: genericMaybeDecodeWithContext,
-  hasShape: genericMaybeHasShape,
-  is: genericMaybeIs
-};
+import * as GenericMaybe from "./generic-shapes/generic-maybe/index.js";
+export { GenericMaybe };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericUses {
+interface GenericUses {
     text: GenericBox<string>;
     item: GenericBox<EdgeItem>;
     nested: GenericBox<GenericBox<number>>;
@@ -2655,42 +2493,11 @@ export function genericUsesIs(obj: unknown): obj is GenericUses {
     return genericUsesHasShape(obj) && genericUsesDecode(obj).success;
 }
 
-export const GenericUses: {
-  readonly toString: typeof genericUsesToString;
-  readonly clone: typeof genericUsesClone;
-  readonly equals: typeof genericUsesEquals;
-  readonly hashCode: typeof genericUsesHashCode;
-  readonly encode: typeof genericUsesEncode;
-  readonly encodeWithContext: typeof genericUsesEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericUsesEncodePartialWithContext;
-  readonly decode: typeof genericUsesDecode;
-  readonly fromString: typeof genericUsesFromString;
-  readonly decodeWithContext: typeof genericUsesDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericUsesDecodePartialWithContext;
-  readonly validateField: typeof genericUsesValidateField;
-  readonly validateFields: typeof genericUsesValidateFields;
-  readonly hasShape: typeof genericUsesHasShape;
-  readonly is: typeof genericUsesIs;
-} = {
-  toString: genericUsesToString,
-  clone: genericUsesClone,
-  equals: genericUsesEquals,
-  hashCode: genericUsesHashCode,
-  encode: genericUsesEncode,
-  encodeWithContext: genericUsesEncodeWithContext,
-  encodePartialWithContext: genericUsesEncodePartialWithContext,
-  decode: genericUsesDecode,
-  fromString: genericUsesFromString,
-  decodeWithContext: genericUsesDecodeWithContext,
-  decodePartialWithContext: genericUsesDecodePartialWithContext,
-  validateField: genericUsesValidateField,
-  validateFields: genericUsesValidateFields,
-  hasShape: genericUsesHasShape,
-  is: genericUsesIs
-};
+import * as GenericUses from "./generic-shapes/generic-uses/index.js";
+export { GenericUses };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericWrapper<T> {
+interface GenericWrapper<T> {
     inner: GenericBox<T>;
     pairs: GenericPair<T, T[]>[];
 }
@@ -2957,42 +2764,11 @@ export function genericWrapperIs<T>(obj: unknown, __isT: (value: unknown) => val
     return genericWrapperHasShape(obj) && genericWrapperDecode(obj, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const GenericWrapper: {
-  readonly toString: typeof genericWrapperToString;
-  readonly clone: typeof genericWrapperClone;
-  readonly equals: typeof genericWrapperEquals;
-  readonly hashCode: typeof genericWrapperHashCode;
-  readonly encode: typeof genericWrapperEncode;
-  readonly encodeWithContext: typeof genericWrapperEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericWrapperEncodePartialWithContext;
-  readonly decode: typeof genericWrapperDecode;
-  readonly fromString: typeof genericWrapperFromString;
-  readonly decodeWithContext: typeof genericWrapperDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericWrapperDecodePartialWithContext;
-  readonly validateField: typeof genericWrapperValidateField;
-  readonly validateFields: typeof genericWrapperValidateFields;
-  readonly hasShape: typeof genericWrapperHasShape;
-  readonly is: typeof genericWrapperIs;
-} = {
-  toString: genericWrapperToString,
-  clone: genericWrapperClone,
-  equals: genericWrapperEquals,
-  hashCode: genericWrapperHashCode,
-  encode: genericWrapperEncode,
-  encodeWithContext: genericWrapperEncodeWithContext,
-  encodePartialWithContext: genericWrapperEncodePartialWithContext,
-  decode: genericWrapperDecode,
-  fromString: genericWrapperFromString,
-  decodeWithContext: genericWrapperDecodeWithContext,
-  decodePartialWithContext: genericWrapperDecodePartialWithContext,
-  validateField: genericWrapperValidateField,
-  validateFields: genericWrapperValidateFields,
-  hasShape: genericWrapperHasShape,
-  is: genericWrapperIs
-};
+import * as GenericWrapper from "./generic-shapes/generic-wrapper/index.js";
+export { GenericWrapper };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericOutcome<T> = GenericPair<T, T[]> | 'none';
+type GenericOutcome<T> = GenericPair<T, T[]> | 'none';
 
 export function genericOutcomeToString<T>(value: GenericOutcome<T>): string {
     return "GenericOutcome(" + __mf_structuralDebug(value) + ")";
@@ -3163,34 +2939,11 @@ export function genericOutcomeIs<T>(value: unknown, __isT: (value: unknown) => v
     return genericOutcomeHasShape(value) && genericOutcomeDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const GenericOutcome: {
-  readonly toString: typeof genericOutcomeToString;
-  readonly clone: typeof genericOutcomeClone;
-  readonly equals: typeof genericOutcomeEquals;
-  readonly hashCode: typeof genericOutcomeHashCode;
-  readonly encode: typeof genericOutcomeEncode;
-  readonly encodeWithContext: typeof genericOutcomeEncodeWithContext;
-  readonly decode: typeof genericOutcomeDecode;
-  readonly fromString: typeof genericOutcomeFromString;
-  readonly decodeWithContext: typeof genericOutcomeDecodeWithContext;
-  readonly hasShape: typeof genericOutcomeHasShape;
-  readonly is: typeof genericOutcomeIs;
-} = {
-  toString: genericOutcomeToString,
-  clone: genericOutcomeClone,
-  equals: genericOutcomeEquals,
-  hashCode: genericOutcomeHashCode,
-  encode: genericOutcomeEncode,
-  encodeWithContext: genericOutcomeEncodeWithContext,
-  decode: genericOutcomeDecode,
-  fromString: genericOutcomeFromString,
-  decodeWithContext: genericOutcomeDecodeWithContext,
-  hasShape: genericOutcomeHasShape,
-  is: genericOutcomeIs
-};
+import * as GenericOutcome from "./generic-shapes/generic-outcome/index.js";
+export { GenericOutcome };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericArguments {
+interface GenericArguments {
     dated: GenericBox<Date>;
     maybe: GenericBox<Date> | null;
     optional?: GenericBox<EdgeCard>;
@@ -3922,39 +3675,8 @@ export function genericArgumentsIs(obj: unknown): obj is GenericArguments {
     return genericArgumentsHasShape(obj) && genericArgumentsDecode(obj).success;
 }
 
-export const GenericArguments: {
-  readonly toString: typeof genericArgumentsToString;
-  readonly clone: typeof genericArgumentsClone;
-  readonly equals: typeof genericArgumentsEquals;
-  readonly hashCode: typeof genericArgumentsHashCode;
-  readonly encode: typeof genericArgumentsEncode;
-  readonly encodeWithContext: typeof genericArgumentsEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericArgumentsEncodePartialWithContext;
-  readonly decode: typeof genericArgumentsDecode;
-  readonly fromString: typeof genericArgumentsFromString;
-  readonly decodeWithContext: typeof genericArgumentsDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericArgumentsDecodePartialWithContext;
-  readonly validateField: typeof genericArgumentsValidateField;
-  readonly validateFields: typeof genericArgumentsValidateFields;
-  readonly hasShape: typeof genericArgumentsHasShape;
-  readonly is: typeof genericArgumentsIs;
-} = {
-  toString: genericArgumentsToString,
-  clone: genericArgumentsClone,
-  equals: genericArgumentsEquals,
-  hashCode: genericArgumentsHashCode,
-  encode: genericArgumentsEncode,
-  encodeWithContext: genericArgumentsEncodeWithContext,
-  encodePartialWithContext: genericArgumentsEncodePartialWithContext,
-  decode: genericArgumentsDecode,
-  fromString: genericArgumentsFromString,
-  decodeWithContext: genericArgumentsDecodeWithContext,
-  decodePartialWithContext: genericArgumentsDecodePartialWithContext,
-  validateField: genericArgumentsValidateField,
-  validateFields: genericArgumentsValidateFields,
-  hasShape: genericArgumentsHasShape,
-  is: genericArgumentsIs
-};
+import * as GenericArguments from "./generic-shapes/generic-arguments/index.js";
+export { GenericArguments };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class GenericDefaults<T extends string | number = string, U = T[]> {
@@ -4352,7 +4074,7 @@ export function genericDefaultsIs<T extends string | number = string, U = T[]>(v
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericDefaulted {
+interface GenericDefaulted {
     text: GenericDefaults;
     counted: GenericDefaults<number>;
     explicit: GenericDefaults<string, string[]>;
@@ -4652,44 +4374,13 @@ export function genericDefaultedIs(obj: unknown): obj is GenericDefaulted {
     return genericDefaultedHasShape(obj) && genericDefaultedDecode(obj).success;
 }
 
-export const GenericDefaulted: {
-  readonly toString: typeof genericDefaultedToString;
-  readonly clone: typeof genericDefaultedClone;
-  readonly equals: typeof genericDefaultedEquals;
-  readonly hashCode: typeof genericDefaultedHashCode;
-  readonly encode: typeof genericDefaultedEncode;
-  readonly encodeWithContext: typeof genericDefaultedEncodeWithContext;
-  readonly encodePartialWithContext: typeof genericDefaultedEncodePartialWithContext;
-  readonly decode: typeof genericDefaultedDecode;
-  readonly fromString: typeof genericDefaultedFromString;
-  readonly decodeWithContext: typeof genericDefaultedDecodeWithContext;
-  readonly decodePartialWithContext: typeof genericDefaultedDecodePartialWithContext;
-  readonly validateField: typeof genericDefaultedValidateField;
-  readonly validateFields: typeof genericDefaultedValidateFields;
-  readonly hasShape: typeof genericDefaultedHasShape;
-  readonly is: typeof genericDefaultedIs;
-} = {
-  toString: genericDefaultedToString,
-  clone: genericDefaultedClone,
-  equals: genericDefaultedEquals,
-  hashCode: genericDefaultedHashCode,
-  encode: genericDefaultedEncode,
-  encodeWithContext: genericDefaultedEncodeWithContext,
-  encodePartialWithContext: genericDefaultedEncodePartialWithContext,
-  decode: genericDefaultedDecode,
-  fromString: genericDefaultedFromString,
-  decodeWithContext: genericDefaultedDecodeWithContext,
-  decodePartialWithContext: genericDefaultedDecodePartialWithContext,
-  validateField: genericDefaultedValidateField,
-  validateFields: genericDefaultedValidateFields,
-  hasShape: genericDefaultedHasShape,
-  is: genericDefaultedIs
-};
+import * as GenericDefaulted from "./generic-shapes/generic-defaulted/index.js";
+export { GenericDefaulted };
 
 /** A member tagged in place over a type parameter, coded by the coders handed in for it. */
 /** @derive(Encode, Decode) */
 /** @endec({ tag: "kind" }) */
-export type GenericTagged<T> = ({ kind: 'Held' } & T) | { kind: 'Empty'; size: number };
+type GenericTagged<T> = ({ kind: 'Held' } & T) | { kind: 'Empty'; size: number };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function genericTaggedEncode<T>(value: GenericTagged<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string {
@@ -4834,30 +4525,247 @@ export function genericTaggedHeldIs<T>(__v: GenericTagged<T>): __v is Extract<Ge
     return __mf_member(__v, "kind") === "Held";
 }
 
-export const GenericTagged: {
-  readonly encode: typeof genericTaggedEncode;
-  readonly encodeWithContext: typeof genericTaggedEncodeWithContext;
-  readonly decode: typeof genericTaggedDecode;
-  readonly fromString: typeof genericTaggedFromString;
-  readonly decodeWithContext: typeof genericTaggedDecodeWithContext;
-  readonly hasShape: typeof genericTaggedHasShape;
-  readonly is: typeof genericTaggedIs;
-  readonly emptyIs: typeof genericTaggedEmptyIs;
-  readonly heldIs: typeof genericTaggedHeldIs;
-} = {
-  encode: genericTaggedEncode,
-  encodeWithContext: genericTaggedEncodeWithContext,
-  decode: genericTaggedDecode,
-  fromString: genericTaggedFromString,
-  decodeWithContext: genericTaggedDecodeWithContext,
-  hasShape: genericTaggedHasShape,
-  is: genericTaggedIs,
-  emptyIs: genericTaggedEmptyIs,
-  heldIs: genericTaggedHeldIs
-};
+import * as GenericTagged from "./generic-shapes/generic-tagged/index.js";
+export { GenericTagged };
+
+## Module generic-shapes/generic-box/index.ts
+
+export type { GenericBox as Type } from "../../generic-shapes.js";
+export {
+  genericBoxToString as toString,
+  genericBoxClone as clone,
+  genericBoxEquals as equals,
+  genericBoxHashCode as hashCode,
+  genericBoxEncode as encode,
+  genericBoxEncodeWithContext as encodeWithContext,
+  genericBoxEncodePartialWithContext as encodePartialWithContext,
+  genericBoxDecode as decode,
+  genericBoxFromString as fromString,
+  genericBoxDecodeWithContext as decodeWithContext,
+  genericBoxDecodePartialWithContext as decodePartialWithContext,
+  genericBoxValidateField as validateField,
+  genericBoxValidateFields as validateFields,
+  genericBoxHasShape as hasShape,
+  genericBoxIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-pair/index.ts
+
+export type { GenericPair as Type } from "../../generic-shapes.js";
+export {
+  genericPairToString as toString,
+  genericPairClone as clone,
+  genericPairEquals as equals,
+  genericPairHashCode as hashCode,
+  genericPairEncode as encode,
+  genericPairEncodeWithContext as encodeWithContext,
+  genericPairEncodePartialWithContext as encodePartialWithContext,
+  genericPairDecode as decode,
+  genericPairFromString as fromString,
+  genericPairDecodeWithContext as decodeWithContext,
+  genericPairDecodePartialWithContext as decodePartialWithContext,
+  genericPairValidateField as validateField,
+  genericPairValidateFields as validateFields,
+  genericPairHasShape as hasShape,
+  genericPairIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-constrained/index.ts
+
+export type { GenericConstrained as Type } from "../../generic-shapes.js";
+export {
+  genericConstrainedToString as toString,
+  genericConstrainedClone as clone,
+  genericConstrainedEquals as equals,
+  genericConstrainedHashCode as hashCode,
+  genericConstrainedEncode as encode,
+  genericConstrainedEncodeWithContext as encodeWithContext,
+  genericConstrainedEncodePartialWithContext as encodePartialWithContext,
+  genericConstrainedDecode as decode,
+  genericConstrainedFromString as fromString,
+  genericConstrainedDecodeWithContext as decodeWithContext,
+  genericConstrainedDecodePartialWithContext as decodePartialWithContext,
+  genericConstrainedValidateField as validateField,
+  genericConstrainedValidateFields as validateFields,
+  genericConstrainedHasShape as hasShape,
+  genericConstrainedIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-result/index.ts
+
+export type { GenericResult as Type } from "../../generic-shapes.js";
+export {
+  genericResultToString as toString,
+  genericResultClone as clone,
+  genericResultEquals as equals,
+  genericResultHashCode as hashCode,
+  genericResultEncode as encode,
+  genericResultEncodeWithContext as encodeWithContext,
+  genericResultDecode as decode,
+  genericResultFromString as fromString,
+  genericResultDecodeWithContext as decodeWithContext,
+  genericResultHasShape as hasShape,
+  genericResultIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-list/index.ts
+
+export type { GenericList as Type } from "../../generic-shapes.js";
+export {
+  genericListToString as toString,
+  genericListClone as clone,
+  genericListEquals as equals,
+  genericListHashCode as hashCode,
+  genericListEncode as encode,
+  genericListEncodeWithContext as encodeWithContext,
+  genericListDecode as decode,
+  genericListIs as is,
+  genericListDecodeWithContext as decodeWithContext,
+  genericListHasShape as hasShape,
+  genericListFromString as fromString
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-maybe/index.ts
+
+export type { GenericMaybe as Type } from "../../generic-shapes.js";
+export {
+  genericMaybeToString as toString,
+  genericMaybeClone as clone,
+  genericMaybeEquals as equals,
+  genericMaybeHashCode as hashCode,
+  genericMaybeEncode as encode,
+  genericMaybeEncodeWithContext as encodeWithContext,
+  genericMaybeDecode as decode,
+  genericMaybeFromString as fromString,
+  genericMaybeDecodeWithContext as decodeWithContext,
+  genericMaybeHasShape as hasShape,
+  genericMaybeIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-uses/index.ts
+
+export type { GenericUses as Type } from "../../generic-shapes.js";
+export {
+  genericUsesToString as toString,
+  genericUsesClone as clone,
+  genericUsesEquals as equals,
+  genericUsesHashCode as hashCode,
+  genericUsesEncode as encode,
+  genericUsesEncodeWithContext as encodeWithContext,
+  genericUsesEncodePartialWithContext as encodePartialWithContext,
+  genericUsesDecode as decode,
+  genericUsesFromString as fromString,
+  genericUsesDecodeWithContext as decodeWithContext,
+  genericUsesDecodePartialWithContext as decodePartialWithContext,
+  genericUsesValidateField as validateField,
+  genericUsesValidateFields as validateFields,
+  genericUsesHasShape as hasShape,
+  genericUsesIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-wrapper/index.ts
+
+export type { GenericWrapper as Type } from "../../generic-shapes.js";
+export {
+  genericWrapperToString as toString,
+  genericWrapperClone as clone,
+  genericWrapperEquals as equals,
+  genericWrapperHashCode as hashCode,
+  genericWrapperEncode as encode,
+  genericWrapperEncodeWithContext as encodeWithContext,
+  genericWrapperEncodePartialWithContext as encodePartialWithContext,
+  genericWrapperDecode as decode,
+  genericWrapperFromString as fromString,
+  genericWrapperDecodeWithContext as decodeWithContext,
+  genericWrapperDecodePartialWithContext as decodePartialWithContext,
+  genericWrapperValidateField as validateField,
+  genericWrapperValidateFields as validateFields,
+  genericWrapperHasShape as hasShape,
+  genericWrapperIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-outcome/index.ts
+
+export type { GenericOutcome as Type } from "../../generic-shapes.js";
+export {
+  genericOutcomeToString as toString,
+  genericOutcomeClone as clone,
+  genericOutcomeEquals as equals,
+  genericOutcomeHashCode as hashCode,
+  genericOutcomeEncode as encode,
+  genericOutcomeEncodeWithContext as encodeWithContext,
+  genericOutcomeDecode as decode,
+  genericOutcomeFromString as fromString,
+  genericOutcomeDecodeWithContext as decodeWithContext,
+  genericOutcomeHasShape as hasShape,
+  genericOutcomeIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-arguments/index.ts
+
+export type { GenericArguments as Type } from "../../generic-shapes.js";
+export {
+  genericArgumentsToString as toString,
+  genericArgumentsClone as clone,
+  genericArgumentsEquals as equals,
+  genericArgumentsHashCode as hashCode,
+  genericArgumentsEncode as encode,
+  genericArgumentsEncodeWithContext as encodeWithContext,
+  genericArgumentsEncodePartialWithContext as encodePartialWithContext,
+  genericArgumentsDecode as decode,
+  genericArgumentsFromString as fromString,
+  genericArgumentsDecodeWithContext as decodeWithContext,
+  genericArgumentsDecodePartialWithContext as decodePartialWithContext,
+  genericArgumentsValidateField as validateField,
+  genericArgumentsValidateFields as validateFields,
+  genericArgumentsHasShape as hasShape,
+  genericArgumentsIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-defaulted/index.ts
+
+export type { GenericDefaulted as Type } from "../../generic-shapes.js";
+export {
+  genericDefaultedToString as toString,
+  genericDefaultedClone as clone,
+  genericDefaultedEquals as equals,
+  genericDefaultedHashCode as hashCode,
+  genericDefaultedEncode as encode,
+  genericDefaultedEncodeWithContext as encodeWithContext,
+  genericDefaultedEncodePartialWithContext as encodePartialWithContext,
+  genericDefaultedDecode as decode,
+  genericDefaultedFromString as fromString,
+  genericDefaultedDecodeWithContext as decodeWithContext,
+  genericDefaultedDecodePartialWithContext as decodePartialWithContext,
+  genericDefaultedValidateField as validateField,
+  genericDefaultedValidateFields as validateFields,
+  genericDefaultedHasShape as hasShape,
+  genericDefaultedIs as is
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/generic-tagged/index.ts
+
+export type { GenericTagged as Type } from "../../generic-shapes.js";
+export {
+  genericTaggedEncode as encode,
+  genericTaggedEncodeWithContext as encodeWithContext,
+  genericTaggedDecode as decode,
+  genericTaggedFromString as fromString,
+  genericTaggedDecodeWithContext as decodeWithContext,
+  genericTaggedHasShape as hasShape,
+  genericTaggedIs as is,
+  genericTaggedEmptyIs as emptyIs,
+  genericTaggedHeldIs as heldIs
+} from "../../generic-shapes.js";
+
+## Module generic-shapes/index.ts
+
+export { GenericBox, GenericPair, GenericConstrained, GenericResult, GenericList, GenericMaybe, GenericUses, GenericWrapper, GenericOutcome, GenericArguments, GenericDefaulted, GenericTagged } from "../generic-shapes.js";
 
 ## DTS
 
+import type { Encoder as __mf_Encoder, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, Decoder as __mf_Decoder, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 /**
 * Generic types: parameters with constraints and defaults, parameters used
 * in every position a field can hold one, and fields that instantiate
@@ -4865,7 +4773,7 @@ export const GenericTagged: {
 */
 import type { EdgeCard, EdgeItem } from "./edge-types";
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericBox<T> {
+interface GenericBox<T> {
 	held: T;
 	list: T[];
 	maybe: T | null;
@@ -4926,25 +4834,10 @@ export declare function genericBoxValidateFields<T>(partial: { readonly [K in ke
 }>;
 export declare function genericBoxHasShape(obj: unknown): boolean;
 export declare function genericBoxIs<T>(obj: unknown, __isT: (value: unknown) => value is T): obj is GenericBox<T>;
-export declare const GenericBox: {
-	readonly toString: typeof genericBoxToString;
-	readonly clone: typeof genericBoxClone;
-	readonly equals: typeof genericBoxEquals;
-	readonly hashCode: typeof genericBoxHashCode;
-	readonly encode: typeof genericBoxEncode;
-	readonly encodeWithContext: typeof genericBoxEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericBoxEncodePartialWithContext;
-	readonly decode: typeof genericBoxDecode;
-	readonly fromString: typeof genericBoxFromString;
-	readonly decodeWithContext: typeof genericBoxDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericBoxDecodePartialWithContext;
-	readonly validateField: typeof genericBoxValidateField;
-	readonly validateFields: typeof genericBoxValidateFields;
-	readonly hasShape: typeof genericBoxHasShape;
-	readonly is: typeof genericBoxIs;
-};
+import * as GenericBox from "./generic-shapes/generic-box/index.js";
+export { GenericBox };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericPair<
+interface GenericPair<
 	Left,
 	Right = Left
 > {
@@ -5045,25 +4938,10 @@ export declare function genericPairIs<
 	Left,
 	Right = Left
 >(obj: unknown, __isLeft: (value: unknown) => value is Left, __isRight: (value: unknown) => value is Right): obj is GenericPair<Left, Right>;
-export declare const GenericPair: {
-	readonly toString: typeof genericPairToString;
-	readonly clone: typeof genericPairClone;
-	readonly equals: typeof genericPairEquals;
-	readonly hashCode: typeof genericPairHashCode;
-	readonly encode: typeof genericPairEncode;
-	readonly encodeWithContext: typeof genericPairEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericPairEncodePartialWithContext;
-	readonly decode: typeof genericPairDecode;
-	readonly fromString: typeof genericPairFromString;
-	readonly decodeWithContext: typeof genericPairDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericPairDecodePartialWithContext;
-	readonly validateField: typeof genericPairValidateField;
-	readonly validateFields: typeof genericPairValidateFields;
-	readonly hasShape: typeof genericPairHasShape;
-	readonly is: typeof genericPairIs;
-};
+import * as GenericPair from "./generic-shapes/generic-pair/index.js";
+export { GenericPair };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericConstrained<
+interface GenericConstrained<
 	Item extends EdgeItem,
 	Name extends string = string
 > {
@@ -5165,23 +5043,8 @@ export declare function genericConstrainedIs<
 	Item extends EdgeItem,
 	Name extends string = string
 >(obj: unknown, __isItem: (value: unknown) => value is Item, __isName: (value: unknown) => value is Name): obj is GenericConstrained<Item, Name>;
-export declare const GenericConstrained: {
-	readonly toString: typeof genericConstrainedToString;
-	readonly clone: typeof genericConstrainedClone;
-	readonly equals: typeof genericConstrainedEquals;
-	readonly hashCode: typeof genericConstrainedHashCode;
-	readonly encode: typeof genericConstrainedEncode;
-	readonly encodeWithContext: typeof genericConstrainedEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericConstrainedEncodePartialWithContext;
-	readonly decode: typeof genericConstrainedDecode;
-	readonly fromString: typeof genericConstrainedFromString;
-	readonly decodeWithContext: typeof genericConstrainedDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericConstrainedDecodePartialWithContext;
-	readonly validateField: typeof genericConstrainedValidateField;
-	readonly validateFields: typeof genericConstrainedValidateFields;
-	readonly hasShape: typeof genericConstrainedHasShape;
-	readonly is: typeof genericConstrainedIs;
-};
+import * as GenericConstrained from "./generic-shapes/generic-constrained/index.js";
+export { GenericConstrained };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class GenericStack<T> {
 	#private;
@@ -5286,7 +5149,7 @@ export declare function genericStackDecodePartialWithContext<T>(value: unknown, 
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function genericStackIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is GenericStack<T>;
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericResult<
+type GenericResult<
 	Value,
 	Failure
 > = {
@@ -5360,21 +5223,10 @@ export declare function genericResultIs<
 	Value,
 	Failure
 >(value: unknown, __isValue: (value: unknown) => value is Value, __isFailure: (value: unknown) => value is Failure): value is GenericResult<Value, Failure>;
-export declare const GenericResult: {
-	readonly toString: typeof genericResultToString;
-	readonly clone: typeof genericResultClone;
-	readonly equals: typeof genericResultEquals;
-	readonly hashCode: typeof genericResultHashCode;
-	readonly encode: typeof genericResultEncode;
-	readonly encodeWithContext: typeof genericResultEncodeWithContext;
-	readonly decode: typeof genericResultDecode;
-	readonly fromString: typeof genericResultFromString;
-	readonly decodeWithContext: typeof genericResultDecodeWithContext;
-	readonly hasShape: typeof genericResultHasShape;
-	readonly is: typeof genericResultIs;
-};
+import * as GenericResult from "./generic-shapes/generic-result/index.js";
+export { GenericResult };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericList<T> = T[];
+type GenericList<T> = T[];
 export declare function genericListToString<T>(value: GenericList<T>): string;
 export declare function genericListClone<T>(value: GenericList<T>): GenericList<T>;
 export declare function genericListEquals<T>(a: GenericList<T>, b: GenericList<T>): boolean;
@@ -5409,21 +5261,10 @@ export declare function genericListFromString<T>(text: string, opts?: __mf_Decod
 		message: string;
 	}>;
 };
-export declare const GenericList: {
-	readonly toString: typeof genericListToString;
-	readonly clone: typeof genericListClone;
-	readonly equals: typeof genericListEquals;
-	readonly hashCode: typeof genericListHashCode;
-	readonly encode: typeof genericListEncode;
-	readonly encodeWithContext: typeof genericListEncodeWithContext;
-	readonly decode: typeof genericListDecode;
-	readonly is: typeof genericListIs;
-	readonly decodeWithContext: typeof genericListDecodeWithContext;
-	readonly hasShape: typeof genericListHasShape;
-	readonly fromString: typeof genericListFromString;
-};
+import * as GenericList from "./generic-shapes/generic-list/index.js";
+export { GenericList };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericMaybe<T> = T | null;
+type GenericMaybe<T> = T | null;
 export declare function genericMaybeToString<T>(value: GenericMaybe<T>): string;
 export declare function genericMaybeClone<T>(value: GenericMaybe<T>): GenericMaybe<T>;
 export declare function genericMaybeEquals<T>(a: GenericMaybe<T>, b: GenericMaybe<T>): boolean;
@@ -5458,21 +5299,10 @@ export declare function genericMaybeFromString<T>(text: string, opts?: __mf_Deco
 export declare function genericMaybeDecodeWithContext<T>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): GenericMaybe<T> | __mf_PendingRef;
 export declare function genericMaybeHasShape(_value: unknown): boolean;
 export declare function genericMaybeIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is GenericMaybe<T>;
-export declare const GenericMaybe: {
-	readonly toString: typeof genericMaybeToString;
-	readonly clone: typeof genericMaybeClone;
-	readonly equals: typeof genericMaybeEquals;
-	readonly hashCode: typeof genericMaybeHashCode;
-	readonly encode: typeof genericMaybeEncode;
-	readonly encodeWithContext: typeof genericMaybeEncodeWithContext;
-	readonly decode: typeof genericMaybeDecode;
-	readonly fromString: typeof genericMaybeFromString;
-	readonly decodeWithContext: typeof genericMaybeDecodeWithContext;
-	readonly hasShape: typeof genericMaybeHasShape;
-	readonly is: typeof genericMaybeIs;
-};
+import * as GenericMaybe from "./generic-shapes/generic-maybe/index.js";
+export { GenericMaybe };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericUses {
+interface GenericUses {
 	text: GenericBox<string>;
 	item: GenericBox<EdgeItem>;
 	nested: GenericBox<GenericBox<number>>;
@@ -5532,25 +5362,10 @@ export declare function genericUsesValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function genericUsesHasShape(obj: unknown): boolean;
 export declare function genericUsesIs(obj: unknown): obj is GenericUses;
-export declare const GenericUses: {
-	readonly toString: typeof genericUsesToString;
-	readonly clone: typeof genericUsesClone;
-	readonly equals: typeof genericUsesEquals;
-	readonly hashCode: typeof genericUsesHashCode;
-	readonly encode: typeof genericUsesEncode;
-	readonly encodeWithContext: typeof genericUsesEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericUsesEncodePartialWithContext;
-	readonly decode: typeof genericUsesDecode;
-	readonly fromString: typeof genericUsesFromString;
-	readonly decodeWithContext: typeof genericUsesDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericUsesDecodePartialWithContext;
-	readonly validateField: typeof genericUsesValidateField;
-	readonly validateFields: typeof genericUsesValidateFields;
-	readonly hasShape: typeof genericUsesHasShape;
-	readonly is: typeof genericUsesIs;
-};
+import * as GenericUses from "./generic-shapes/generic-uses/index.js";
+export { GenericUses };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericWrapper<T> {
+interface GenericWrapper<T> {
 	inner: GenericBox<T>;
 	pairs: GenericPair<T, T[]>[];
 }
@@ -5605,25 +5420,10 @@ export declare function genericWrapperValidateFields<T>(partial: { readonly [K i
 }>;
 export declare function genericWrapperHasShape(obj: unknown): boolean;
 export declare function genericWrapperIs<T>(obj: unknown, __isT: (value: unknown) => value is T): obj is GenericWrapper<T>;
-export declare const GenericWrapper: {
-	readonly toString: typeof genericWrapperToString;
-	readonly clone: typeof genericWrapperClone;
-	readonly equals: typeof genericWrapperEquals;
-	readonly hashCode: typeof genericWrapperHashCode;
-	readonly encode: typeof genericWrapperEncode;
-	readonly encodeWithContext: typeof genericWrapperEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericWrapperEncodePartialWithContext;
-	readonly decode: typeof genericWrapperDecode;
-	readonly fromString: typeof genericWrapperFromString;
-	readonly decodeWithContext: typeof genericWrapperDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericWrapperDecodePartialWithContext;
-	readonly validateField: typeof genericWrapperValidateField;
-	readonly validateFields: typeof genericWrapperValidateFields;
-	readonly hasShape: typeof genericWrapperHasShape;
-	readonly is: typeof genericWrapperIs;
-};
+import * as GenericWrapper from "./generic-shapes/generic-wrapper/index.js";
+export { GenericWrapper };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type GenericOutcome<T> = GenericPair<T, T[]> | "none";
+type GenericOutcome<T> = GenericPair<T, T[]> | "none";
 export declare function genericOutcomeToString<T>(value: GenericOutcome<T>): string;
 export declare function genericOutcomeClone<T>(value: GenericOutcome<T>): GenericOutcome<T>;
 export declare function genericOutcomeEquals<T>(a: GenericOutcome<T>, b: GenericOutcome<T>): boolean;
@@ -5658,21 +5458,10 @@ export declare function genericOutcomeFromString<T>(text: string, opts?: __mf_De
 export declare function genericOutcomeDecodeWithContext<T>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): GenericOutcome<T> | __mf_PendingRef;
 export declare function genericOutcomeHasShape(value: unknown): boolean;
 export declare function genericOutcomeIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is GenericOutcome<T>;
-export declare const GenericOutcome: {
-	readonly toString: typeof genericOutcomeToString;
-	readonly clone: typeof genericOutcomeClone;
-	readonly equals: typeof genericOutcomeEquals;
-	readonly hashCode: typeof genericOutcomeHashCode;
-	readonly encode: typeof genericOutcomeEncode;
-	readonly encodeWithContext: typeof genericOutcomeEncodeWithContext;
-	readonly decode: typeof genericOutcomeDecode;
-	readonly fromString: typeof genericOutcomeFromString;
-	readonly decodeWithContext: typeof genericOutcomeDecodeWithContext;
-	readonly hasShape: typeof genericOutcomeHasShape;
-	readonly is: typeof genericOutcomeIs;
-};
+import * as GenericOutcome from "./generic-shapes/generic-outcome/index.js";
+export { GenericOutcome };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericArguments {
+interface GenericArguments {
 	dated: GenericBox<Date>;
 	maybe: GenericBox<Date> | null;
 	optional?: GenericBox<EdgeCard>;
@@ -5736,23 +5525,8 @@ export declare function genericArgumentsValidateFields(partial: { readonly [K in
 }>;
 export declare function genericArgumentsHasShape(obj: unknown): boolean;
 export declare function genericArgumentsIs(obj: unknown): obj is GenericArguments;
-export declare const GenericArguments: {
-	readonly toString: typeof genericArgumentsToString;
-	readonly clone: typeof genericArgumentsClone;
-	readonly equals: typeof genericArgumentsEquals;
-	readonly hashCode: typeof genericArgumentsHashCode;
-	readonly encode: typeof genericArgumentsEncode;
-	readonly encodeWithContext: typeof genericArgumentsEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericArgumentsEncodePartialWithContext;
-	readonly decode: typeof genericArgumentsDecode;
-	readonly fromString: typeof genericArgumentsFromString;
-	readonly decodeWithContext: typeof genericArgumentsDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericArgumentsDecodePartialWithContext;
-	readonly validateField: typeof genericArgumentsValidateField;
-	readonly validateFields: typeof genericArgumentsValidateFields;
-	readonly hasShape: typeof genericArgumentsHasShape;
-	readonly is: typeof genericArgumentsIs;
-};
+import * as GenericArguments from "./generic-shapes/generic-arguments/index.js";
+export { GenericArguments };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class GenericDefaults<
 	T extends string | number = string,
@@ -5942,7 +5716,7 @@ export declare function genericDefaultsIs<
 	U = T[]
 >(value: unknown, __isT: (value: unknown) => value is T, __isU: (value: unknown) => value is U): value is GenericDefaults<T, U>;
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface GenericDefaulted {
+interface GenericDefaulted {
 	text: GenericDefaults;
 	counted: GenericDefaults<number>;
 	explicit: GenericDefaults<string, string[]>;
@@ -5995,27 +5769,12 @@ export declare function genericDefaultedValidateFields(partial: { readonly [K in
 }>;
 export declare function genericDefaultedHasShape(obj: unknown): boolean;
 export declare function genericDefaultedIs(obj: unknown): obj is GenericDefaulted;
-export declare const GenericDefaulted: {
-	readonly toString: typeof genericDefaultedToString;
-	readonly clone: typeof genericDefaultedClone;
-	readonly equals: typeof genericDefaultedEquals;
-	readonly hashCode: typeof genericDefaultedHashCode;
-	readonly encode: typeof genericDefaultedEncode;
-	readonly encodeWithContext: typeof genericDefaultedEncodeWithContext;
-	readonly encodePartialWithContext: typeof genericDefaultedEncodePartialWithContext;
-	readonly decode: typeof genericDefaultedDecode;
-	readonly fromString: typeof genericDefaultedFromString;
-	readonly decodeWithContext: typeof genericDefaultedDecodeWithContext;
-	readonly decodePartialWithContext: typeof genericDefaultedDecodePartialWithContext;
-	readonly validateField: typeof genericDefaultedValidateField;
-	readonly validateFields: typeof genericDefaultedValidateFields;
-	readonly hasShape: typeof genericDefaultedHasShape;
-	readonly is: typeof genericDefaultedIs;
-};
+import * as GenericDefaulted from "./generic-shapes/generic-defaulted/index.js";
+export { GenericDefaulted };
 /** A member tagged in place over a type parameter, coded by the coders handed in for it. */
 /** @derive(Encode, Decode) */
 /** @endec({ tag: "kind" }) */
-export type GenericTagged<T> = ({
+type GenericTagged<T> = ({
 	kind: "Held";
 } & T) | {
 	kind: "Empty";
@@ -6057,17 +5816,8 @@ export declare function genericTaggedEmptyIs<T>(__v: GenericTagged<T>): __v is E
 export declare function genericTaggedHeldIs<T>(__v: GenericTagged<T>): __v is Extract<GenericTagged<T>, {
 	kind: "Held";
 }>;
-export declare const GenericTagged: {
-	readonly encode: typeof genericTaggedEncode;
-	readonly encodeWithContext: typeof genericTaggedEncodeWithContext;
-	readonly decode: typeof genericTaggedDecode;
-	readonly fromString: typeof genericTaggedFromString;
-	readonly decodeWithContext: typeof genericTaggedDecodeWithContext;
-	readonly hasShape: typeof genericTaggedHasShape;
-	readonly is: typeof genericTaggedIs;
-	readonly emptyIs: typeof genericTaggedEmptyIs;
-	readonly heldIs: typeof genericTaggedHeldIs;
-};
+import * as GenericTagged from "./generic-shapes/generic-tagged/index.js";
+export { GenericTagged };
 
 ## Diagnostics
 
@@ -6075,134 +5825,146 @@ export declare const GenericTagged: {
 
 ## Mapping
 
-original 0..519 -> expanded 1876..2395
-original 519..669 -> expanded 29330..29480
-original 669..876 -> expanded 44551..44758
-original 876..1050 -> expanded 63206..63380
-original 1050..1051 -> expanded 77436..77437
-original 1051..1230 -> expanded 82084..82263
-original 1230..1327 -> expanded 92095..92192
-original 1327..1430 -> expanded 98918..99021
-original 1430..1885 -> expanded 105307..105762
-original 1885..2047 -> expanded 135029..135191
-original 2047..2172 -> expanded 150317..150442
-original 2172..2817 -> expanded 160463..161108
-original 2817..3053 -> expanded 200028..200264
-original 3053..3054 -> expanded 216203..216204
-original 3054..3269 -> expanded 221945..222160
-original 3269..3514 -> expanded 237948..238193
-original 3514..3515 -> expanded 245834..245835
+original 0..324 -> expanded 1876..2200
+original 331..519 -> expanded 2200..2388
+original 519..583 -> expanded 27988..28052
+original 590..669 -> expanded 28052..28131
+original 669..733 -> expanded 41839..41903
+original 740..876 -> expanded 41903..42039
+original 876..1050 -> expanded 58928..59102
+original 1050..1051 -> expanded 73158..73159
+original 1051..1115 -> expanded 77806..77870
+original 1122..1230 -> expanded 77870..77978
+original 1230..1294 -> expanded 86907..86971
+original 1301..1327 -> expanded 86971..86997
+original 1327..1391 -> expanded 92860..92924
+original 1398..1430 -> expanded 92924..92956
+original 1430..1494 -> expanded 98359..98423
+original 1501..1885 -> expanded 98423..98807
+original 1885..1949 -> expanded 126711..126775
+original 1956..2047 -> expanded 126775..126866
+original 2047..2111 -> expanded 140545..140609
+original 2118..2172 -> expanded 140609..140663
+original 2172..2236 -> expanded 149761..149825
+original 2243..2817 -> expanded 149825..150399
+original 2817..3053 -> expanded 187816..188052
+original 3053..3054 -> expanded 203991..203992
+original 3054..3118 -> expanded 209733..209797
+original 3125..3269 -> expanded 209797..209941
+original 3269..3426 -> expanded 224226..224383
+original 3433..3514 -> expanded 224383..224464
+original 3514..3515 -> expanded 231366..231367
 generated 0..1876 <- imports
-generated 2395..3120 <- Debug
-generated 3120..3845 <- Clone
-generated 3845..5125 <- PartialEq
-generated 5125..6138 <- Hash
-generated 6138..11008 <- Encode
-generated 11008..27902 <- Decode
-generated 27902..29330 <- __convenience_const
-generated 29480..29855 <- Debug
-generated 29855..30129 <- Clone
-generated 30129..30503 <- PartialEq
-generated 30503..30830 <- Hash
-generated 30830..34059 <- Encode
-generated 34059..43092 <- Decode
-generated 43092..44551 <- __convenience_const
-generated 44758..45247 <- Debug
-generated 45247..45646 <- Clone
-generated 45646..46340 <- PartialEq
-generated 46340..46845 <- Hash
-generated 46845..50598 <- Encode
-generated 50598..61530 <- Decode
-generated 61530..63206 <- __convenience_const
-generated 63380..63793 <- Debug
-generated 63793..64075 <- Clone
-generated 64075..64776 <- PartialEq
-generated 64776..65333 <- Hash
-generated 65333..65602 <- Default
-generated 65602..68060 <- Encode
-generated 68060..68437 <- Encode
-generated 68437..77436 <- Decode
-generated 77437..77558 <- Debug
-generated 77558..77682 <- Clone
-generated 77682..77815 <- PartialEq
-generated 77815..77936 <- Hash
-generated 77936..78047 <- Default
-generated 78047..79574 <- Encode
-generated 79574..82084 <- Decode
-generated 82263..82433 <- Debug
-generated 82433..82598 <- Clone
-generated 82598..82802 <- PartialEq
-generated 82802..82946 <- Hash
-generated 82946..85967 <- Encode
-generated 85967..91090 <- Decode
-generated 91090..92095 <- __convenience_const
-generated 92192..92330 <- Debug
-generated 92330..92476 <- Clone
-generated 92476..92798 <- PartialEq
-generated 92798..92980 <- Hash
-generated 92980..94069 <- Encode
-generated 94069..97959 <- Decode
-generated 97959..98918 <- __convenience_const
-generated 99021..99162 <- Debug
-generated 99162..99285 <- Clone
-generated 99285..99447 <- PartialEq
-generated 99447..99563 <- Hash
-generated 99563..101149 <- Encode
-generated 101149..104325 <- Decode
-generated 104325..105307 <- __convenience_const
-generated 105762..106622 <- Debug
-generated 106622..107300 <- Clone
-generated 107300..108514 <- PartialEq
-generated 108514..109574 <- Hash
-generated 109574..114735 <- Encode
-generated 114735..133570 <- Decode
-generated 133570..135029 <- __convenience_const
-generated 135191..135574 <- Debug
-generated 135574..135832 <- Clone
-generated 135832..136382 <- PartialEq
-generated 136382..136756 <- Hash
-generated 136756..139873 <- Encode
-generated 139873..148765 <- Decode
-generated 148765..150317 <- __convenience_const
-generated 150442..150589 <- Debug
-generated 150589..150718 <- Clone
-generated 150718..150886 <- PartialEq
-generated 150886..151006 <- Hash
-generated 151006..153407 <- Encode
-generated 153407..159435 <- Decode
-generated 159435..160463 <- __convenience_const
-generated 161108..162380 <- Debug
-generated 162380..163273 <- Clone
-generated 163273..164675 <- PartialEq
-generated 164675..165908 <- Hash
-generated 165908..173046 <- Encode
-generated 173046..198414 <- Decode
-generated 198414..200028 <- __convenience_const
-generated 200264..200742 <- Debug
-generated 200742..201074 <- Clone
-generated 201074..201568 <- PartialEq
-generated 201568..201997 <- Hash
-generated 201997..202334 <- Default
-generated 202334..205254 <- Encode
-generated 205254..205722 <- Encode
-generated 205722..216203 <- Decode
-generated 216204..216382 <- Debug
-generated 216382..216569 <- Clone
-generated 216569..216765 <- PartialEq
-generated 216765..216943 <- Hash
-generated 216943..217111 <- Default
-generated 217111..218932 <- Encode
-generated 218932..221945 <- Decode
-generated 222160..222599 <- Debug
-generated 222599..222887 <- Clone
-generated 222887..223299 <- PartialEq
-generated 223299..223685 <- Hash
-generated 223685..226653 <- Encode
-generated 226653..236334 <- Decode
-generated 236334..237948 <- __convenience_const
-generated 238193..240561 <- Encode
-generated 240561..244993 <- Decode
-generated 244993..245834 <- __convenience_const
+generated 2388..3113 <- Debug
+generated 3113..3838 <- Clone
+generated 3838..5118 <- PartialEq
+generated 5118..6131 <- Hash
+generated 6131..11001 <- Encode
+generated 11001..27895 <- Decode
+generated 27895..27988 <- __module
+generated 28131..28506 <- Debug
+generated 28506..28780 <- Clone
+generated 28780..29154 <- PartialEq
+generated 29154..29481 <- Hash
+generated 29481..32710 <- Encode
+generated 32710..41743 <- Decode
+generated 41743..41839 <- __module
+generated 42039..42528 <- Debug
+generated 42528..42927 <- Clone
+generated 42927..43621 <- PartialEq
+generated 43621..44126 <- Hash
+generated 44126..47879 <- Encode
+generated 47879..58811 <- Decode
+generated 58811..58928 <- __module
+generated 59102..59515 <- Debug
+generated 59515..59797 <- Clone
+generated 59797..60498 <- PartialEq
+generated 60498..61055 <- Hash
+generated 61055..61324 <- Default
+generated 61324..63782 <- Encode
+generated 63782..64159 <- Encode
+generated 64159..73158 <- Decode
+generated 73159..73280 <- Debug
+generated 73280..73404 <- Clone
+generated 73404..73537 <- PartialEq
+generated 73537..73658 <- Hash
+generated 73658..73769 <- Default
+generated 73769..75296 <- Encode
+generated 75296..77806 <- Decode
+generated 77978..78148 <- Debug
+generated 78148..78313 <- Clone
+generated 78313..78517 <- PartialEq
+generated 78517..78661 <- Hash
+generated 78661..81682 <- Encode
+generated 81682..86805 <- Decode
+generated 86805..86907 <- __module
+generated 86997..87135 <- Debug
+generated 87135..87281 <- Clone
+generated 87281..87603 <- PartialEq
+generated 87603..87785 <- Hash
+generated 87785..88874 <- Encode
+generated 88874..92764 <- Decode
+generated 92764..92860 <- __module
+generated 92956..93097 <- Debug
+generated 93097..93220 <- Clone
+generated 93220..93382 <- PartialEq
+generated 93382..93498 <- Hash
+generated 93498..95084 <- Encode
+generated 95084..98260 <- Decode
+generated 98260..98359 <- __module
+generated 98807..99667 <- Debug
+generated 99667..100345 <- Clone
+generated 100345..101559 <- PartialEq
+generated 101559..102619 <- Hash
+generated 102619..107780 <- Encode
+generated 107780..126615 <- Decode
+generated 126615..126711 <- __module
+generated 126866..127249 <- Debug
+generated 127249..127507 <- Clone
+generated 127507..128057 <- PartialEq
+generated 128057..128431 <- Hash
+generated 128431..131548 <- Encode
+generated 131548..140440 <- Decode
+generated 140440..140545 <- __module
+generated 140663..140810 <- Debug
+generated 140810..140939 <- Clone
+generated 140939..141107 <- PartialEq
+generated 141107..141227 <- Hash
+generated 141227..143628 <- Encode
+generated 143628..149656 <- Decode
+generated 149656..149761 <- __module
+generated 150399..151671 <- Debug
+generated 151671..152564 <- Clone
+generated 152564..153966 <- PartialEq
+generated 153966..155199 <- Hash
+generated 155199..162337 <- Encode
+generated 162337..187705 <- Decode
+generated 187705..187816 <- __module
+generated 188052..188530 <- Debug
+generated 188530..188862 <- Clone
+generated 188862..189356 <- PartialEq
+generated 189356..189785 <- Hash
+generated 189785..190122 <- Default
+generated 190122..193042 <- Encode
+generated 193042..193510 <- Encode
+generated 193510..203991 <- Decode
+generated 203992..204170 <- Debug
+generated 204170..204357 <- Clone
+generated 204357..204553 <- PartialEq
+generated 204553..204731 <- Hash
+generated 204731..204899 <- Default
+generated 204899..206720 <- Encode
+generated 206720..209733 <- Decode
+generated 209941..210380 <- Debug
+generated 210380..210668 <- Clone
+generated 210668..211080 <- PartialEq
+generated 211080..211466 <- Hash
+generated 211466..214434 <- Encode
+generated 214434..224115 <- Decode
+generated 224115..224226 <- __module
+generated 224464..226832 <- Encode
+generated 226832..231264 <- Decode
+generated 231264..231366 <- __module
 
 ## Metadata
 

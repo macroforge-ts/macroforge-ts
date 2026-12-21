@@ -89,6 +89,8 @@ export function pointEncodePartialWithContext(value: Partial<Point>, ctx: __mf_E
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 declare class Point {
 	#private;
 	x: number;

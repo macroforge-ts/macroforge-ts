@@ -7,4 +7,5 @@ mod existing_declaration;
 mod external_type_function_import;
 mod failing_derive;
 mod generated_fields;
+mod modules;
 mod type_depth;

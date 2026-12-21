@@ -831,7 +831,7 @@ describe('Gigaform integration with other macros', () => {
         );
     });
 
-    test('all three macros generate non-conflicting code', () => {
+    test('Default, Encode, Decode and Gigaform share one module', () => {
         const code = `
       /** @derive(Default, Encode, Decode, Gigaform) */
       interface FullForm {
@@ -841,31 +841,14 @@ describe('Gigaform integration with other macros', () => {
     `;
         const result = expandSync(withGigaformImport(code), 'test.ts');
 
-        // Default macro
-        assert.ok(
-            result.code.includes('defaultValue'),
-            "Should have Default's defaultValue"
-        );
-
-        // Encode macro
-        assert.ok(
-            result.code.includes('toStringifiedJSON') ||
-                result.code.includes('EncodeWithContext'),
-            'Should have Encode methods'
-        );
-
-        // Decode macro
-        assert.ok(
-            result.code.includes('fromStringifiedJSON') ||
-                result.code.includes('DecodeWithContext'),
-            'Should have Decode methods'
-        );
-
-        // Gigaform macro
-        assert.ok(
-            result.code.includes('fullFormCreateForm'),
-            "Should have Gigaform's fullFormCreateForm"
-        );
+        assert.equal(result.generatedModules.length, 1);
+        const [group] = result.generatedModules;
+        assert.equal(group.path, 'test/full-form/index.ts');
+        for (const operation of ['defaultValue', 'encode', 'decode', 'createForm']) {
+            const helper = `fullForm${operation[0].toUpperCase()}${operation.slice(1)}`;
+            assert.ok(result.code.includes(`export function ${helper}(`), helper);
+            assert.ok(group.code.includes(`${helper} as ${operation}`), operation);
+        }
         assert.ok(
             result.code.includes('export type FullFormErrors'),
             "Should have Gigaform's FullFormErrors type"

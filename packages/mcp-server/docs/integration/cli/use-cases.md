@@ -7,7 +7,6 @@ Use `macroforge tsc` in your CI pipeline to type-check with macro expansion:
 JSON
 
 ```
-# package.json
 {
   "scripts": {
     "typecheck": "macroforge tsc"
@@ -27,14 +26,11 @@ macroforge expand src/models/user.ts --print | less
 
 ### Build Pipeline
 
-Generate expanded files as part of a custom build:
+Preserve the directory structure under `src` and write the expanded sources and declarations to
+separate trees:
 
 Bash
 
 ```
-#!/bin/bash
-for file in src/**/*.ts; do
-  outfile="dist/$(basename "$file" .ts).js"
-  macroforge expand "$file" --out "$outfile"
-done
+macroforge expand --scan src --out expanded --types-out types
 ```

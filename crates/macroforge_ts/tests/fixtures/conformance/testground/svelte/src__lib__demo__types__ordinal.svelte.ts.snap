@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Ordinal {
+interface Ordinal {
     north: number;
     northeast: number;
     east: number;
@@ -678,42 +678,41 @@ export function ordinalFromFormData(formData: FormData): Exit.Exit<Ordinal, Arra
     return toExit(ordinalDecode(obj));
 }
 
-export const Ordinal: {
-  readonly defaultValue: typeof ordinalDefaultValue;
-  readonly encode: typeof ordinalEncode;
-  readonly encodeWithContext: typeof ordinalEncodeWithContext;
-  readonly encodePartialWithContext: typeof ordinalEncodePartialWithContext;
-  readonly decode: typeof ordinalDecode;
-  readonly fromString: typeof ordinalFromString;
-  readonly decodeWithContext: typeof ordinalDecodeWithContext;
-  readonly decodePartialWithContext: typeof ordinalDecodePartialWithContext;
-  readonly validateField: typeof ordinalValidateField;
-  readonly validateFields: typeof ordinalValidateFields;
-  readonly hasShape: typeof ordinalHasShape;
-  readonly is: typeof ordinalIs;
-  readonly createForm: typeof ordinalCreateForm;
-  readonly fromFormData: typeof ordinalFromFormData;
-} = {
-  defaultValue: ordinalDefaultValue,
-  encode: ordinalEncode,
-  encodeWithContext: ordinalEncodeWithContext,
-  encodePartialWithContext: ordinalEncodePartialWithContext,
-  decode: ordinalDecode,
-  fromString: ordinalFromString,
-  decodeWithContext: ordinalDecodeWithContext,
-  decodePartialWithContext: ordinalDecodePartialWithContext,
-  validateField: ordinalValidateField,
-  validateFields: ordinalValidateFields,
-  hasShape: ordinalHasShape,
-  is: ordinalIs,
-  createForm: ordinalCreateForm,
-  fromFormData: ordinalFromFormData
-};
+import * as Ordinal from "./ordinal.svelte/ordinal/index.js";
+export { Ordinal };
+
+## Module ordinal.svelte/ordinal/index.ts
+
+export type { Ordinal as Type } from "../../ordinal.svelte.js";
+export {
+  ordinalDefaultValue as defaultValue,
+  ordinalEncode as encode,
+  ordinalEncodeWithContext as encodeWithContext,
+  ordinalEncodePartialWithContext as encodePartialWithContext,
+  ordinalDecode as decode,
+  ordinalFromString as fromString,
+  ordinalDecodeWithContext as decodeWithContext,
+  ordinalDecodePartialWithContext as decodePartialWithContext,
+  ordinalValidateField as validateField,
+  ordinalValidateFields as validateFields,
+  ordinalHasShape as hasShape,
+  ordinalIs as is,
+  ordinalCreateForm as createForm,
+  ordinalFromFormData as fromFormData
+} from "../../ordinal.svelte.js";
+
+## Module ordinal.svelte/index.ts
+
+export { Ordinal } from "../ordinal.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Ordinal {
+interface Ordinal {
 	north: number;
 	northeast: number;
 	east: number;
@@ -821,22 +820,8 @@ export declare function ordinalFromFormData(formData: FormData): Exit.Exit<Ordin
 	field: string;
 	message: string;
 }>>;
-export declare const Ordinal: {
-	readonly defaultValue: typeof ordinalDefaultValue;
-	readonly encode: typeof ordinalEncode;
-	readonly encodeWithContext: typeof ordinalEncodeWithContext;
-	readonly encodePartialWithContext: typeof ordinalEncodePartialWithContext;
-	readonly decode: typeof ordinalDecode;
-	readonly fromString: typeof ordinalFromString;
-	readonly decodeWithContext: typeof ordinalDecodeWithContext;
-	readonly decodePartialWithContext: typeof ordinalDecodePartialWithContext;
-	readonly validateField: typeof ordinalValidateField;
-	readonly validateFields: typeof ordinalValidateFields;
-	readonly hasShape: typeof ordinalHasShape;
-	readonly is: typeof ordinalIs;
-	readonly createForm: typeof ordinalCreateForm;
-	readonly fromFormData: typeof ordinalFromFormData;
-};
+import * as Ordinal from "./ordinal.svelte/ordinal/index.js";
+export { Ordinal };
 
 ## Diagnostics
 
@@ -845,14 +830,15 @@ export declare const Ordinal: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..302 -> expanded 904..1099
-original 302..303 -> expanded 29651..29652
+original 107..108 -> expanded 904..905
+original 115..302 -> expanded 905..1092
+original 302..303 -> expanded 28406..28407
 generated 0..846 <- imports
-generated 1099..1329 <- Default
-generated 1329..5226 <- Encode
-generated 5226..15913 <- Decode
-generated 15913..28330 <- Gigaform
-generated 28330..29651 <- __convenience_const
+generated 1092..1322 <- Default
+generated 1322..5219 <- Encode
+generated 5219..15906 <- Decode
+generated 15906..28323 <- Gigaform
+generated 28323..28406 <- __module
 
 ## Metadata
 

@@ -123,6 +123,7 @@ pub struct SourceMappingResult {
 /// // Create an ExpandResult programmatically
 /// let result = ExpandResult {
 ///     code: "class User {}".to_string(),
+///     generated_modules: vec![],
 ///     types: None,
 ///     metadata: None,
 ///     diagnostics: vec![],
@@ -140,6 +141,9 @@ pub struct SourceMappingResult {
 pub struct ExpandResult {
     /// The expanded TypeScript code with all macros processed.
     pub code: String,
+    /// Additional ES modules, relative to the expanded file's directory.
+    #[serde(default)]
+    pub generated_modules: Vec<GeneratedModule>,
     /// Optional TypeScript type declarations for generated methods.
     pub types: Option<String>,
     /// Optional JSON metadata about processed classes.
@@ -175,6 +179,7 @@ impl ExpandResult {
     pub fn unchanged(code: &str) -> Self {
         Self {
             code: code.to_string(),
+            generated_modules: Vec::new(),
             types: None,
             metadata: None,
             diagnostics: vec![],
@@ -182,6 +187,15 @@ impl ExpandResult {
             buildtime_dependencies: vec![],
         }
     }
+}
+
+/// A generated sibling file. Its re-exports are also valid declaration code.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GeneratedModule {
+    /// Output path relative to the directory of the expanded source.
+    pub path: String,
+    /// The generated TypeScript module.
+    pub code: String,
 }
 
 /// Information about an imported identifier from a TypeScript module.
@@ -420,8 +434,10 @@ pub struct ScanResult {
 pub struct LoadConfigResult {
     /// Whether to preserve @derive decorators in the output code.
     pub keep_decorators: bool,
-    /// Whether to generate a convenience const for non-class types.
+    /// Deprecated grouping switch for non-class types.
     pub generate_convenience_const: bool,
+    /// Generated ES module settings.
+    pub modules: macroforge_ts_syn::config::ModulesConfig,
     /// Whether the config has any foreign type handlers defined.
     pub has_foreign_types: bool,
     /// Number of foreign types configured.

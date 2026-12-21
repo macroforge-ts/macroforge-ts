@@ -47,6 +47,9 @@ pub(crate) struct CacheManifest {
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct CacheEntry {
+    /// Companion files served by the Vite plugin on a cache hit.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) generated_modules: Vec<macroforge_ts::GeneratedModule>,
     /// SHA-256 of the source file content.
     pub(crate) source_hash: String,
     /// Whether the file contained macros.
@@ -306,7 +309,7 @@ pub(crate) fn write_cache_file(
 /// Returns true if `path` is a TypeScript module that should be processed.
 pub(crate) fn is_watchable_ts_file(path: &Path, root: &Path) -> bool {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
-    if !is_typescript_source(&name) || name.contains(".expanded.") {
+    if !is_typescript_source(&name) || crate::expand::is_debug_output(path, root) {
         return false;
     }
     let rel = path.strip_prefix(root).unwrap_or(path).to_string_lossy();
@@ -353,6 +356,7 @@ pub(crate) fn project_registries() -> Result<ProjectRegistries> {
 /// has no business writing output a macro said it could not produce.
 pub(crate) struct CacheExpansion {
     pub(crate) code: String,
+    pub(crate) generated_modules: Vec<macroforge_ts::GeneratedModule>,
     /// Error-level diagnostics, already rendered for display.
     pub(crate) errors: Vec<String>,
     /// The type registry lookups the expansion made, so a cache can tell which
@@ -477,6 +481,7 @@ pub(crate) fn expand_for_cache(
 
     Ok(Some(CacheExpansion {
         code: expansion.code,
+        generated_modules: expansion.generated_modules,
         errors,
         registry_reads,
     }))
@@ -528,6 +533,7 @@ pub(crate) fn warm_cache(
                 manifest.entries.insert(
                     rel_path,
                     CacheEntry {
+                        generated_modules: entry.generated_modules.clone(),
                         source_hash,
                         has_macros: entry.has_macros,
                         normalized_hash: norm_hash,
@@ -613,8 +619,10 @@ pub(crate) fn record_expansion(
     normalized_hash: String,
     expansion: Result<Option<CacheExpansion>>,
 ) -> Cached {
+    let mut generated_modules = Vec::new();
     let has_macros = match expansion {
         Ok(Some(expansion)) if expansion.errors.is_empty() => {
+            generated_modules = expansion.generated_modules;
             write_cache_file(cache_dir, rel_path, &expansion.code)
                 .map(|()| true)
                 .map_err(|error| vec![format!("{error:#}")])
@@ -628,6 +636,7 @@ pub(crate) fn record_expansion(
             manifest.entries.insert(
                 rel_path.to_string(),
                 CacheEntry {
+                    generated_modules,
                     source_hash,
                     has_macros,
                     normalized_hash,

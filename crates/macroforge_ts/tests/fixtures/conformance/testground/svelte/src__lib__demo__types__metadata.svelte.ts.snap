@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Metadata {
+interface Metadata {
     createdAt: string;
     lastLogin: string | null;
     isActive: boolean;
@@ -480,42 +480,41 @@ export function metadataFromFormData(formData: FormData): Exit.Exit<Metadata, Ar
     return toExit(metadataDecode(obj));
 }
 
-export const Metadata: {
-  readonly defaultValue: typeof metadataDefaultValue;
-  readonly encode: typeof metadataEncode;
-  readonly encodeWithContext: typeof metadataEncodeWithContext;
-  readonly encodePartialWithContext: typeof metadataEncodePartialWithContext;
-  readonly decode: typeof metadataDecode;
-  readonly fromString: typeof metadataFromString;
-  readonly decodeWithContext: typeof metadataDecodeWithContext;
-  readonly decodePartialWithContext: typeof metadataDecodePartialWithContext;
-  readonly validateField: typeof metadataValidateField;
-  readonly validateFields: typeof metadataValidateFields;
-  readonly hasShape: typeof metadataHasShape;
-  readonly is: typeof metadataIs;
-  readonly createForm: typeof metadataCreateForm;
-  readonly fromFormData: typeof metadataFromFormData;
-} = {
-  defaultValue: metadataDefaultValue,
-  encode: metadataEncode,
-  encodeWithContext: metadataEncodeWithContext,
-  encodePartialWithContext: metadataEncodePartialWithContext,
-  decode: metadataDecode,
-  fromString: metadataFromString,
-  decodeWithContext: metadataDecodeWithContext,
-  decodePartialWithContext: metadataDecodePartialWithContext,
-  validateField: metadataValidateField,
-  validateFields: metadataValidateFields,
-  hasShape: metadataHasShape,
-  is: metadataIs,
-  createForm: metadataCreateForm,
-  fromFormData: metadataFromFormData
-};
+import * as Metadata from "./metadata.svelte/metadata/index.js";
+export { Metadata };
+
+## Module metadata.svelte/metadata/index.ts
+
+export type { Metadata as Type } from "../../metadata.svelte.js";
+export {
+  metadataDefaultValue as defaultValue,
+  metadataEncode as encode,
+  metadataEncodeWithContext as encodeWithContext,
+  metadataEncodePartialWithContext as encodePartialWithContext,
+  metadataDecode as decode,
+  metadataFromString as fromString,
+  metadataDecodeWithContext as decodeWithContext,
+  metadataDecodePartialWithContext as decodePartialWithContext,
+  metadataValidateField as validateField,
+  metadataValidateFields as validateFields,
+  metadataHasShape as hasShape,
+  metadataIs as is,
+  metadataCreateForm as createForm,
+  metadataFromFormData as fromFormData
+} from "../../metadata.svelte.js";
+
+## Module metadata.svelte/index.ts
+
+export { Metadata } from "../metadata.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Metadata {
+interface Metadata {
 	createdAt: string;
 	lastLogin: string | null;
 	isActive: boolean;
@@ -607,22 +606,8 @@ export declare function metadataFromFormData(formData: FormData): Exit.Exit<Meta
 	field: string;
 	message: string;
 }>>;
-export declare const Metadata: {
-	readonly defaultValue: typeof metadataDefaultValue;
-	readonly encode: typeof metadataEncode;
-	readonly encodeWithContext: typeof metadataEncodeWithContext;
-	readonly encodePartialWithContext: typeof metadataEncodePartialWithContext;
-	readonly decode: typeof metadataDecode;
-	readonly fromString: typeof metadataFromString;
-	readonly decodeWithContext: typeof metadataDecodeWithContext;
-	readonly decodePartialWithContext: typeof metadataDecodePartialWithContext;
-	readonly validateField: typeof metadataValidateField;
-	readonly validateFields: typeof metadataValidateFields;
-	readonly hasShape: typeof metadataHasShape;
-	readonly is: typeof metadataIs;
-	readonly createForm: typeof metadataCreateForm;
-	readonly fromFormData: typeof metadataFromFormData;
-};
+import * as Metadata from "./metadata.svelte/metadata/index.js";
+export { Metadata };
 
 ## Diagnostics
 
@@ -631,14 +616,15 @@ export declare const Metadata: {
 ## Mapping
 
 original 0..58 -> expanded 936..994
-original 107..239 -> expanded 994..1126
-original 239..240 -> expanded 21819..21820
+original 107..108 -> expanded 994..995
+original 115..239 -> expanded 995..1119
+original 239..240 -> expanded 20549..20550
 generated 0..936 <- imports
-generated 1126..1292 <- Default
-generated 1292..4280 <- Encode
-generated 4280..12971 <- Decode
-generated 12971..20469 <- Gigaform
-generated 20469..21819 <- __convenience_const
+generated 1119..1285 <- Default
+generated 1285..4273 <- Encode
+generated 4273..12964 <- Decode
+generated 12964..20462 <- Gigaform
+generated 20462..20549 <- __module
 
 ## Metadata
 

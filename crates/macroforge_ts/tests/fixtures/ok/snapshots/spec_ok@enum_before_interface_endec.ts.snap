@@ -91,7 +91,7 @@ export namespace Stage {
 }
 
 
-export interface Job {
+interface Job {
     stage: Stage;
 }
 
@@ -274,34 +274,34 @@ export function jobIs(obj: unknown): obj is Job {
     return jobHasShape(obj) && jobDecode(obj).success;
 }
 
-export const Job: {
-  readonly encode: typeof jobEncode;
-  readonly encodeWithContext: typeof jobEncodeWithContext;
-  readonly encodePartialWithContext: typeof jobEncodePartialWithContext;
-  readonly decode: typeof jobDecode;
-  readonly fromString: typeof jobFromString;
-  readonly decodeWithContext: typeof jobDecodeWithContext;
-  readonly decodePartialWithContext: typeof jobDecodePartialWithContext;
-  readonly validateField: typeof jobValidateField;
-  readonly validateFields: typeof jobValidateFields;
-  readonly hasShape: typeof jobHasShape;
-  readonly is: typeof jobIs;
-} = {
-  encode: jobEncode,
-  encodeWithContext: jobEncodeWithContext,
-  encodePartialWithContext: jobEncodePartialWithContext,
-  decode: jobDecode,
-  fromString: jobFromString,
-  decodeWithContext: jobDecodeWithContext,
-  decodePartialWithContext: jobDecodePartialWithContext,
-  validateField: jobValidateField,
-  validateFields: jobValidateFields,
-  hasShape: jobHasShape,
-  is: jobIs
-};
+import * as Job from "./enum_before_interface_endec/job/index.js";
+export { Job };
+
+## Module enum_before_interface_endec/job/index.ts
+
+export type { Job as Type } from "../../enum_before_interface_endec.js";
+export {
+  jobEncode as encode,
+  jobEncodeWithContext as encodeWithContext,
+  jobEncodePartialWithContext as encodePartialWithContext,
+  jobDecode as decode,
+  jobFromString as fromString,
+  jobDecodeWithContext as decodeWithContext,
+  jobDecodePartialWithContext as decodePartialWithContext,
+  jobValidateField as validateField,
+  jobValidateFields as validateFields,
+  jobHasShape as hasShape,
+  jobIs as is
+} from "../../enum_before_interface_endec.js";
+
+## Module enum_before_interface_endec/index.ts
+
+export { Job } from "../enum_before_interface_endec.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 export declare enum Stage {
 	Draft = 0,
 	Active = 1,
@@ -326,7 +326,7 @@ export declare namespace Stage {
 	const decodeWithContext: typeof stageDecodeWithContext;
 	const is: typeof stageIs;
 }
-export interface Job {
+interface Job {
 	stage: Stage;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -373,19 +373,8 @@ export declare function jobValidateFields(partial: { readonly [K in keyof Job]?:
 }>;
 export declare function jobHasShape(obj: unknown): boolean;
 export declare function jobIs(obj: unknown): obj is Job;
-export declare const Job: {
-	readonly encode: typeof jobEncode;
-	readonly encodeWithContext: typeof jobEncodeWithContext;
-	readonly encodePartialWithContext: typeof jobEncodePartialWithContext;
-	readonly decode: typeof jobDecode;
-	readonly fromString: typeof jobFromString;
-	readonly decodeWithContext: typeof jobDecodeWithContext;
-	readonly decodePartialWithContext: typeof jobDecodePartialWithContext;
-	readonly validateField: typeof jobValidateField;
-	readonly validateFields: typeof jobValidateFields;
-	readonly hasShape: typeof jobHasShape;
-	readonly is: typeof jobIs;
-};
+import * as Job from "./enum_before_interface_endec/job/index.js";
+export { Job };
 
 ## Diagnostics
 
@@ -395,15 +384,16 @@ export declare const Job: {
 
 original 30..106 -> expanded 718..794
 original 106..108 -> expanded 3073..3075
-original 138..181 -> expanded 3075..3118
-original 181..182 -> expanded 12299..12300
+original 138..139 -> expanded 3075..3076
+original 146..181 -> expanded 3076..3111
+original 181..182 -> expanded 11409..11410
 generated 0..718 <- imports
 generated 794..1198 <- Encode
 generated 1198..2637 <- Decode
 generated 2637..3073 <- __convenience_const
-generated 3118..5204 <- Encode
-generated 5204..11332 <- Decode
-generated 11332..12299 <- __convenience_const
+generated 3111..5197 <- Encode
+generated 5197..11325 <- Decode
+generated 11325..11409 <- __module
 
 ## Metadata
 

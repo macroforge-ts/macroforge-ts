@@ -37,7 +37,7 @@ declare const __mf_newtype_3: unique symbol;
 declare const __mf_newtype_4: unique symbol;
 declare const __mf_newtype_5: unique symbol;
 
-export type Meters = number & { readonly [__mf_newtype_1]: true };
+type Meters = number & { readonly [__mf_newtype_1]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function metersEncode(value: Meters, keepMetadata?: boolean): string;
@@ -115,26 +115,11 @@ export function metersFromString(text: string, opts?: __mf_DecodeOptions): { suc
     return __mf_decodedText(text, (value) => metersDecode(value, opts));
 }
 
-export const Meters: {
-  readonly encode: typeof metersEncode;
-  readonly encodeWithContext: typeof metersEncodeWithContext;
-  readonly decode: typeof metersDecode;
-  readonly decodeWithContext: typeof metersDecodeWithContext;
-  readonly hasShape: typeof metersHasShape;
-  readonly is: typeof metersIs;
-  readonly fromString: typeof metersFromString;
-} = {
-  encode: metersEncode,
-  encodeWithContext: metersEncodeWithContext,
-  decode: metersDecode,
-  decodeWithContext: metersDecodeWithContext,
-  hasShape: metersHasShape,
-  is: metersIs,
-  fromString: metersFromString
-};
+import * as Meters from "./newtype_basic/meters/index.js";
+export { Meters };
 
 
-export type Username = string & { readonly [__mf_newtype_2]: true };
+type Username = string & { readonly [__mf_newtype_2]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function usernameEncode(value: Username, keepMetadata?: boolean): string;
@@ -216,28 +201,11 @@ export function usernameDefaultValue(): Username {
     return "guest" as Username;
 }
 
-export const Username: {
-  readonly encode: typeof usernameEncode;
-  readonly encodeWithContext: typeof usernameEncodeWithContext;
-  readonly decode: typeof usernameDecode;
-  readonly decodeWithContext: typeof usernameDecodeWithContext;
-  readonly hasShape: typeof usernameHasShape;
-  readonly is: typeof usernameIs;
-  readonly fromString: typeof usernameFromString;
-  readonly defaultValue: typeof usernameDefaultValue;
-} = {
-  encode: usernameEncode,
-  encodeWithContext: usernameEncodeWithContext,
-  decode: usernameDecode,
-  decodeWithContext: usernameDecodeWithContext,
-  hasShape: usernameHasShape,
-  is: usernameIs,
-  fromString: usernameFromString,
-  defaultValue: usernameDefaultValue
-};
+import * as Username from "./newtype_basic/username/index.js";
+export { Username };
 
 
-export type Flag = boolean & { readonly [__mf_newtype_3]: true };
+type Flag = boolean & { readonly [__mf_newtype_3]: true };
 
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export function flagDecode(input: unknown, opts?: __mf_DecodeOptions): { success: true; value: Flag } | { success: false; errors: Array<{ field: string; message: string }> } {
@@ -299,24 +267,13 @@ export function flagFromString(text: string, opts?: __mf_DecodeOptions): { succe
     return __mf_decodedText(text, (value) => flagDecode(value, opts));
 }
 
-export const Flag: {
-  readonly decode: typeof flagDecode;
-  readonly decodeWithContext: typeof flagDecodeWithContext;
-  readonly hasShape: typeof flagHasShape;
-  readonly is: typeof flagIs;
-  readonly fromString: typeof flagFromString;
-} = {
-  decode: flagDecode,
-  decodeWithContext: flagDecodeWithContext,
-  hasShape: flagHasShape,
-  is: flagIs,
-  fromString: flagFromString
-};
+import * as Flag from "./newtype_basic/flag/index.js";
+export { Flag };
 
 export type Either = (string | number) & { readonly [__mf_newtype_4]: true };
 
 
-export type Cents = bigint & { readonly [__mf_newtype_5]: true };
+type Cents = bigint & { readonly [__mf_newtype_5]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function centsEncode(value: Cents, keepMetadata?: boolean): string;
@@ -414,36 +371,76 @@ export function centsToString(value: Cents): string {
     return "Cents(" + String(value) + ")";
 }
 
-export const Cents: {
-  readonly encode: typeof centsEncode;
-  readonly encodeWithContext: typeof centsEncodeWithContext;
-  readonly decode: typeof centsDecode;
-  readonly decodeWithContext: typeof centsDecodeWithContext;
-  readonly hasShape: typeof centsHasShape;
-  readonly is: typeof centsIs;
-  readonly fromString: typeof centsFromString;
-  readonly hashCode: typeof centsHashCode;
-  readonly toString: typeof centsToString;
-} = {
-  encode: centsEncode,
-  encodeWithContext: centsEncodeWithContext,
-  decode: centsDecode,
-  decodeWithContext: centsDecodeWithContext,
-  hasShape: centsHasShape,
-  is: centsIs,
-  fromString: centsFromString,
-  hashCode: centsHashCode,
-  toString: centsToString
-};
+import * as Cents from "./newtype_basic/cents/index.js";
+export { Cents };
+
+## Module newtype_basic/meters/index.ts
+
+export type { Meters as Type } from "../../newtype_basic.js";
+export {
+  metersEncode as encode,
+  metersEncodeWithContext as encodeWithContext,
+  metersDecode as decode,
+  metersDecodeWithContext as decodeWithContext,
+  metersHasShape as hasShape,
+  metersIs as is,
+  metersFromString as fromString
+} from "../../newtype_basic.js";
+
+## Module newtype_basic/username/index.ts
+
+export type { Username as Type } from "../../newtype_basic.js";
+export {
+  usernameEncode as encode,
+  usernameEncodeWithContext as encodeWithContext,
+  usernameDecode as decode,
+  usernameDecodeWithContext as decodeWithContext,
+  usernameHasShape as hasShape,
+  usernameIs as is,
+  usernameFromString as fromString,
+  usernameDefaultValue as defaultValue
+} from "../../newtype_basic.js";
+
+## Module newtype_basic/flag/index.ts
+
+export type { Flag as Type } from "../../newtype_basic.js";
+export {
+  flagDecode as decode,
+  flagDecodeWithContext as decodeWithContext,
+  flagHasShape as hasShape,
+  flagIs as is,
+  flagFromString as fromString
+} from "../../newtype_basic.js";
+
+## Module newtype_basic/cents/index.ts
+
+export type { Cents as Type } from "../../newtype_basic.js";
+export {
+  centsEncode as encode,
+  centsEncodeWithContext as encodeWithContext,
+  centsDecode as decode,
+  centsDecodeWithContext as decodeWithContext,
+  centsHasShape as hasShape,
+  centsIs as is,
+  centsFromString as fromString,
+  centsHashCode as hashCode,
+  centsToString as toString
+} from "../../newtype_basic.js";
+
+## Module newtype_basic/index.ts
+
+export { Meters, Username, Flag, Cents } from "../newtype_basic.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 declare const __mf_newtype_2: unique symbol;
 declare const __mf_newtype_3: unique symbol;
 declare const __mf_newtype_4: unique symbol;
 declare const __mf_newtype_5: unique symbol;
-export type Meters = number & {
+type Meters = number & {
 	readonly [__mf_newtype_1]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -476,16 +473,9 @@ export declare function metersFromString(text: string, opts?: __mf_DecodeOptions
 		message: string;
 	}>;
 };
-export declare const Meters: {
-	readonly encode: typeof metersEncode;
-	readonly encodeWithContext: typeof metersEncodeWithContext;
-	readonly decode: typeof metersDecode;
-	readonly decodeWithContext: typeof metersDecodeWithContext;
-	readonly hasShape: typeof metersHasShape;
-	readonly is: typeof metersIs;
-	readonly fromString: typeof metersFromString;
-};
-export type Username = string & {
+import * as Meters from "./newtype_basic/meters/index.js";
+export { Meters };
+type Username = string & {
 	readonly [__mf_newtype_2]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -519,17 +509,9 @@ export declare function usernameFromString(text: string, opts?: __mf_DecodeOptio
 	}>;
 };
 export declare function usernameDefaultValue(): Username;
-export declare const Username: {
-	readonly encode: typeof usernameEncode;
-	readonly encodeWithContext: typeof usernameEncodeWithContext;
-	readonly decode: typeof usernameDecode;
-	readonly decodeWithContext: typeof usernameDecodeWithContext;
-	readonly hasShape: typeof usernameHasShape;
-	readonly is: typeof usernameIs;
-	readonly fromString: typeof usernameFromString;
-	readonly defaultValue: typeof usernameDefaultValue;
-};
-export type Flag = boolean & {
+import * as Username from "./newtype_basic/username/index.js";
+export { Username };
+type Flag = boolean & {
 	readonly [__mf_newtype_3]: true;
 };
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
@@ -558,17 +540,12 @@ export declare function flagFromString(text: string, opts?: __mf_DecodeOptions):
 		message: string;
 	}>;
 };
-export declare const Flag: {
-	readonly decode: typeof flagDecode;
-	readonly decodeWithContext: typeof flagDecodeWithContext;
-	readonly hasShape: typeof flagHasShape;
-	readonly is: typeof flagIs;
-	readonly fromString: typeof flagFromString;
-};
+import * as Flag from "./newtype_basic/flag/index.js";
+export { Flag };
 export type Either = (string | number) & {
 	readonly [__mf_newtype_4]: true;
 };
-export type Cents = bigint & {
+type Cents = bigint & {
 	readonly [__mf_newtype_5]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -603,18 +580,8 @@ export declare function centsFromString(text: string, opts?: __mf_DecodeOptions)
 };
 export declare function centsHashCode(value: Cents): number;
 export declare function centsToString(value: Cents): string;
-export declare const Cents: {
-	readonly encode: typeof centsEncode;
-	readonly encodeWithContext: typeof centsEncodeWithContext;
-	readonly decode: typeof centsDecode;
-	readonly decodeWithContext: typeof centsDecodeWithContext;
-	readonly hasShape: typeof centsHasShape;
-	readonly is: typeof centsIs;
-	readonly fromString: typeof centsFromString;
-	readonly hashCode: typeof centsHashCode;
-	readonly toString: typeof centsToString;
-};
-export {};
+import * as Cents from "./newtype_basic/cents/index.js";
+export { Cents };
 
 ## Diagnostics
 
@@ -622,44 +589,48 @@ export {};
 
 ## Mapping
 
-original 65..87 -> expanded 522..544
-original 103..104 -> expanded 588..589
-original 104..106 -> expanded 4494..4496
-original 209..233 -> expanded 4496..4520
-original 249..250 -> expanded 4564..4565
-original 250..252 -> expanded 8665..8667
-original 274..294 -> expanded 8667..8687
-original 311..312 -> expanded 8732..8733
-original 312..335 -> expanded 11333..11356
-original 360..363 -> expanded 11411..11414
-original 439..460 -> expanded 11414..11435
-original 476..477 -> expanded 11479..11480
-original 477..478 -> expanded 16175..16176
+original 65..66 -> expanded 522..523
+original 73..87 -> expanded 523..537
+original 103..104 -> expanded 581..582
+original 104..106 -> expanded 3990..3992
+original 209..210 -> expanded 3992..3993
+original 217..233 -> expanded 3993..4009
+original 249..250 -> expanded 4053..4054
+original 250..252 -> expanded 7541..7543
+original 274..275 -> expanded 7543..7544
+original 282..294 -> expanded 7544..7556
+original 311..312 -> expanded 7601..7602
+original 312..335 -> expanded 9893..9916
+original 360..363 -> expanded 9971..9974
+original 439..440 -> expanded 9974..9975
+original 447..460 -> expanded 9975..9988
+original 476..477 -> expanded 10032..10033
+original 477..478 -> expanded 14103..14104
 generated 0..297 <- imports
 generated 297..342 <- $Newtype
 generated 342..387 <- $Newtype
 generated 387..432 <- $Newtype
 generated 432..477 <- $Newtype
 generated 477..522 <- $Newtype
-generated 544..588 <- $Newtype
-generated 589..1297 <- Encode
-generated 1297..3918 <- Decode
-generated 3918..4494 <- __convenience_const
-generated 4520..4564 <- $Newtype
-generated 4565..5289 <- Encode
-generated 5289..7881 <- Decode
-generated 7881..7967 <- Default
-generated 7967..8665 <- __convenience_const
-generated 8687..8732 <- $Newtype
-generated 8733..10951 <- Decode
-generated 10951..11333 <- __convenience_const
-generated 11356..11411 <- $Newtype
-generated 11435..11479 <- $Newtype
-generated 11480..12220 <- Encode
-generated 12220..15220 <- Decode
-generated 15220..15374 <- Hash
-generated 15374..15474 <- Debug
-generated 15474..16175 <- __convenience_const
+generated 537..581 <- $Newtype
+generated 582..1290 <- Encode
+generated 1290..3911 <- Decode
+generated 3911..3990 <- __module
+generated 4009..4053 <- $Newtype
+generated 4054..4778 <- Encode
+generated 4778..7370 <- Decode
+generated 7370..7456 <- Default
+generated 7456..7541 <- __module
+generated 7556..7601 <- $Newtype
+generated 7602..9820 <- Decode
+generated 9820..9893 <- __module
+generated 9916..9971 <- $Newtype
+generated 9988..10032 <- $Newtype
+generated 10033..10773 <- Encode
+generated 10773..13773 <- Decode
+generated 13773..13927 <- Hash
+generated 13927..14027 <- Debug
+generated 14027..14103 <- __module
 
 ## Metadata
 

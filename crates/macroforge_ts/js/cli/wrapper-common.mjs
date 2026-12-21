@@ -158,9 +158,52 @@ function position(text, offset) {
   return `:${line}:${offset - before.lastIndexOf("\n")}`;
 }
 
-/** Expands `sourceText` like `expandSourceResult`, returning only the code. */
-export function expandSource(plugin, fileName, sourceText, options) {
-  return expandSourceResult(plugin, fileName, sourceText, options).code;
+/** Overlay companions on the compiler's filesystem without touching src/. */
+export function generatedFiles(sys, discover) {
+  const files = new Map();
+  const directories = new Set();
+  const exists = sys.fileExists.bind(sys);
+  const isDirectory = sys.directoryExists.bind(sys);
+  const read = sys.readFile.bind(sys);
+  const tried = new Set();
+  function register(owner, modules = []) {
+    for (const file of modules) {
+      const id = path.resolve(path.dirname(owner), file.path);
+      if (exists(id) || (files.has(id) && files.get(id).owner !== owner)) {
+        throw new Error(`Generated module conflicts with ${id}`);
+      }
+      files.set(id, { owner, code: file.code });
+      directories.add(path.dirname(id));
+      directories.add(path.dirname(path.dirname(id)));
+    }
+  }
+  // A direct import can precede the parent in TypeScript's graph walk.
+  function find(dir) {
+    if (!discover || tried.has(dir) || directories.has(dir)) return;
+    tried.add(dir);
+    for (const stem of [dir, path.dirname(dir)]) {
+      for (const ext of [".ts", ".tsx", ".mts", ".cts"]) {
+        const owner = stem + ext;
+        if (!exists(owner)) continue;
+        const source = read(owner);
+        if (source) register(owner, discover(owner, source));
+        if (directories.has(dir)) return;
+      }
+    }
+  }
+  sys.directoryExists = (dir) => {
+    if (isDirectory(dir)) return true;
+    const key = path.resolve(dir);
+    find(key);
+    return directories.has(key);
+  };
+  sys.fileExists = (name) => {
+    if (exists(name)) return true;
+    if (/[/\\]index\.[cm]?ts$/.test(name)) find(path.dirname(path.resolve(name)));
+    return files.has(path.resolve(name));
+  };
+  sys.readFile = (name, encoding) => files.get(path.resolve(name))?.code ?? read(name, encoding);
+  return { register, files };
 }
 
 /**

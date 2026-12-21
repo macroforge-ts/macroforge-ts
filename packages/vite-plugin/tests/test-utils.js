@@ -112,7 +112,7 @@ export function cleanupTempDir(dir) {
 export function initializePlugin(plugin, root = process.cwd()) {
     const config = createMockResolvedConfig(root);
     if (plugin.configResolved) {
-        plugin.configResolved(config);
+        return plugin.configResolved(config);
     }
 }
 
@@ -127,7 +127,7 @@ export async function createAndInitializePlugin(
     root = process.cwd()
 ) {
     const plugin = await pluginFactory();
-    initializePlugin(plugin, root);
+    await initializePlugin(plugin, root);
     return plugin;
 }
 

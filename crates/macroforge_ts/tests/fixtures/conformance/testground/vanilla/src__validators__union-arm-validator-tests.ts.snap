@@ -19,7 +19,7 @@ import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldS
  */
 
 /** @derive(Decode) */
-export type Contact = /** @endec(email) */ string | number;
+type Contact = /** @endec(email) */ string | number;
 
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export function contactDecode(input: unknown, opts?: __mf_DecodeOptions): { success: true; value: Contact } | { success: false; errors: Array<{ field: string; message: string }> } {
@@ -107,22 +107,11 @@ export function contactIs(value: unknown): value is Contact {
     return contactHasShape(value) && contactDecode(value).success;
 }
 
-export const Contact: {
-  readonly decode: typeof contactDecode;
-  readonly fromString: typeof contactFromString;
-  readonly decodeWithContext: typeof contactDecodeWithContext;
-  readonly hasShape: typeof contactHasShape;
-  readonly is: typeof contactIs;
-} = {
-  decode: contactDecode,
-  fromString: contactFromString,
-  decodeWithContext: contactDecodeWithContext,
-  hasShape: contactHasShape,
-  is: contactIs
-};
+import * as Contact from "./union-arm-validator-tests/contact/index.js";
+export { Contact };
 
 /** @derive(Decode) */
-export interface Phone {
+interface Phone {
     digits: string;
 }
 
@@ -256,28 +245,11 @@ export function phoneIs(obj: unknown): obj is Phone {
     return phoneHasShape(obj) && phoneDecode(obj).success;
 }
 
-export const Phone: {
-  readonly decode: typeof phoneDecode;
-  readonly fromString: typeof phoneFromString;
-  readonly decodeWithContext: typeof phoneDecodeWithContext;
-  readonly decodePartialWithContext: typeof phoneDecodePartialWithContext;
-  readonly validateField: typeof phoneValidateField;
-  readonly validateFields: typeof phoneValidateFields;
-  readonly hasShape: typeof phoneHasShape;
-  readonly is: typeof phoneIs;
-} = {
-  decode: phoneDecode,
-  fromString: phoneFromString,
-  decodeWithContext: phoneDecodeWithContext,
-  decodePartialWithContext: phoneDecodePartialWithContext,
-  validateField: phoneValidateField,
-  validateFields: phoneValidateFields,
-  hasShape: phoneHasShape,
-  is: phoneIs
-};
+import * as Phone from "./union-arm-validator-tests/phone/index.js";
+export { Phone };
 
 /** @derive(Decode) */
-export type Reachable =
+type Reachable =
     | /** @endec(nonEmpty, maxLength(32)) */ string
     | Phone;
 
@@ -409,22 +381,11 @@ export function reachableIs(value: unknown): value is Reachable {
     return reachableHasShape(value) && reachableDecode(value).success;
 }
 
-export const Reachable: {
-  readonly decode: typeof reachableDecode;
-  readonly fromString: typeof reachableFromString;
-  readonly decodeWithContext: typeof reachableDecodeWithContext;
-  readonly hasShape: typeof reachableHasShape;
-  readonly is: typeof reachableIs;
-} = {
-  decode: reachableDecode,
-  fromString: reachableFromString,
-  decodeWithContext: reachableDecodeWithContext,
-  hasShape: reachableHasShape,
-  is: reachableIs
-};
+import * as Reachable from "./union-arm-validator-tests/reachable/index.js";
+export { Reachable };
 
 /** @derive(Decode) */
-export type Fallback = 'none' | /** @endec(email) */ string;
+type Fallback = 'none' | /** @endec(email) */ string;
 
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export function fallbackDecode(input: unknown, opts?: __mf_DecodeOptions): { success: true; value: Fallback } | { success: false; errors: Array<{ field: string; message: string }> } {
@@ -516,27 +477,69 @@ export function fallbackIs(value: unknown): value is Fallback {
     return fallbackHasShape(value) && fallbackDecode(value).success;
 }
 
-export const Fallback: {
-  readonly decode: typeof fallbackDecode;
-  readonly fromString: typeof fallbackFromString;
-  readonly decodeWithContext: typeof fallbackDecodeWithContext;
-  readonly hasShape: typeof fallbackHasShape;
-  readonly is: typeof fallbackIs;
-} = {
-  decode: fallbackDecode,
-  fromString: fallbackFromString,
-  decodeWithContext: fallbackDecodeWithContext,
-  hasShape: fallbackHasShape,
-  is: fallbackIs
-};
+import * as Fallback from "./union-arm-validator-tests/fallback/index.js";
+export { Fallback };
+
+## Module union-arm-validator-tests/contact/index.ts
+
+export type { Contact as Type } from "../../union-arm-validator-tests.js";
+export {
+  contactDecode as decode,
+  contactFromString as fromString,
+  contactDecodeWithContext as decodeWithContext,
+  contactHasShape as hasShape,
+  contactIs as is
+} from "../../union-arm-validator-tests.js";
+
+## Module union-arm-validator-tests/phone/index.ts
+
+export type { Phone as Type } from "../../union-arm-validator-tests.js";
+export {
+  phoneDecode as decode,
+  phoneFromString as fromString,
+  phoneDecodeWithContext as decodeWithContext,
+  phoneDecodePartialWithContext as decodePartialWithContext,
+  phoneValidateField as validateField,
+  phoneValidateFields as validateFields,
+  phoneHasShape as hasShape,
+  phoneIs as is
+} from "../../union-arm-validator-tests.js";
+
+## Module union-arm-validator-tests/reachable/index.ts
+
+export type { Reachable as Type } from "../../union-arm-validator-tests.js";
+export {
+  reachableDecode as decode,
+  reachableFromString as fromString,
+  reachableDecodeWithContext as decodeWithContext,
+  reachableHasShape as hasShape,
+  reachableIs as is
+} from "../../union-arm-validator-tests.js";
+
+## Module union-arm-validator-tests/fallback/index.ts
+
+export type { Fallback as Type } from "../../union-arm-validator-tests.js";
+export {
+  fallbackDecode as decode,
+  fallbackFromString as fromString,
+  fallbackDecodeWithContext as decodeWithContext,
+  fallbackHasShape as hasShape,
+  fallbackIs as is
+} from "../../union-arm-validator-tests.js";
+
+## Module union-arm-validator-tests/index.ts
+
+export { Contact, Phone, Reachable, Fallback } from "../union-arm-validator-tests.js";
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * Untagged unions whose primitive arms carry their own validators.
 */
 /** @derive(Decode) */
-export type Contact = string | number;
+type Contact = string | number;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function contactDecode(input: unknown, opts?: __mf_DecodeOptions): {
 	success: true;
@@ -563,15 +566,10 @@ export declare function contactFromString(text: string, opts?: __mf_DecodeOption
 export declare function contactDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Contact | __mf_PendingRef;
 export declare function contactHasShape(value: unknown): boolean;
 export declare function contactIs(value: unknown): value is Contact;
-export declare const Contact: {
-	readonly decode: typeof contactDecode;
-	readonly fromString: typeof contactFromString;
-	readonly decodeWithContext: typeof contactDecodeWithContext;
-	readonly hasShape: typeof contactHasShape;
-	readonly is: typeof contactIs;
-};
+import * as Contact from "./union-arm-validator-tests/contact/index.js";
+export { Contact };
 /** @derive(Decode) */
-export interface Phone {
+interface Phone {
 	digits: string;
 }
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
@@ -612,18 +610,10 @@ export declare function phoneValidateFields(partial: { readonly [K in keyof Phon
 }>;
 export declare function phoneHasShape(obj: unknown): boolean;
 export declare function phoneIs(obj: unknown): obj is Phone;
-export declare const Phone: {
-	readonly decode: typeof phoneDecode;
-	readonly fromString: typeof phoneFromString;
-	readonly decodeWithContext: typeof phoneDecodeWithContext;
-	readonly decodePartialWithContext: typeof phoneDecodePartialWithContext;
-	readonly validateField: typeof phoneValidateField;
-	readonly validateFields: typeof phoneValidateFields;
-	readonly hasShape: typeof phoneHasShape;
-	readonly is: typeof phoneIs;
-};
+import * as Phone from "./union-arm-validator-tests/phone/index.js";
+export { Phone };
 /** @derive(Decode) */
-export type Reachable = string | Phone;
+type Reachable = string | Phone;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function reachableDecode(input: unknown, opts?: __mf_DecodeOptions): {
 	success: true;
@@ -650,15 +640,10 @@ export declare function reachableFromString(text: string, opts?: __mf_DecodeOpti
 export declare function reachableDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Reachable | __mf_PendingRef;
 export declare function reachableHasShape(value: unknown): boolean;
 export declare function reachableIs(value: unknown): value is Reachable;
-export declare const Reachable: {
-	readonly decode: typeof reachableDecode;
-	readonly fromString: typeof reachableFromString;
-	readonly decodeWithContext: typeof reachableDecodeWithContext;
-	readonly hasShape: typeof reachableHasShape;
-	readonly is: typeof reachableIs;
-};
+import * as Reachable from "./union-arm-validator-tests/reachable/index.js";
+export { Reachable };
 /** @derive(Decode) */
-export type Fallback = "none" | string;
+type Fallback = "none" | string;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function fallbackDecode(input: unknown, opts?: __mf_DecodeOptions): {
 	success: true;
@@ -685,13 +670,8 @@ export declare function fallbackFromString(text: string, opts?: __mf_DecodeOptio
 export declare function fallbackDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Fallback | __mf_PendingRef;
 export declare function fallbackHasShape(value: unknown): boolean;
 export declare function fallbackIs(value: unknown): value is Fallback;
-export declare const Fallback: {
-	readonly decode: typeof fallbackDecode;
-	readonly fromString: typeof fallbackFromString;
-	readonly decodeWithContext: typeof fallbackDecodeWithContext;
-	readonly hasShape: typeof fallbackHasShape;
-	readonly is: typeof fallbackIs;
-};
+import * as Fallback from "./union-arm-validator-tests/fallback/index.js";
+export { Fallback };
 
 ## Diagnostics
 
@@ -699,20 +679,24 @@ export declare const Fallback: {
 
 ## Mapping
 
-original 0..159 -> expanded 464..623
-original 159..230 -> expanded 4316..4387
-original 230..343 -> expanded 10838..10951
-original 343..428 -> expanded 16305..16390
-original 428..429 -> expanded 20260..20261
+original 0..100 -> expanded 464..564
+original 107..159 -> expanded 564..616
+original 159..184 -> expanded 3988..4013
+original 191..230 -> expanded 4013..4052
+original 230..255 -> expanded 9880..9905
+original 262..343 -> expanded 9905..9986
+original 343..368 -> expanded 15003..15028
+original 375..428 -> expanded 15028..15081
+original 428..429 -> expanded 18622..18623
 generated 0..464 <- imports
-generated 623..3901 <- Decode
-generated 3901..4316 <- __convenience_const
-generated 4387..10127 <- Decode
-generated 10127..10838 <- __convenience_const
-generated 10951..15868 <- Decode
-generated 15868..16305 <- __convenience_const
-generated 16390..19834 <- Decode
-generated 19834..20260 <- __convenience_const
+generated 616..3894 <- Decode
+generated 3894..3988 <- __module
+generated 4052..9792 <- Decode
+generated 9792..9880 <- __module
+generated 9986..14903 <- Decode
+generated 14903..15003 <- __module
+generated 15081..18525 <- Decode
+generated 18525..18622 <- __module
 
 ## Metadata
 

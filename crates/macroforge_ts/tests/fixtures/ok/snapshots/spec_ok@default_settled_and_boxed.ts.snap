@@ -25,7 +25,7 @@ true
 
 /** A promise is settled on its value's default, and a generic type defaults through its own function. */
 
-export interface Holder {
+interface Holder {
     pending: Promise<string>;
     done: Promise<void>;
     boxed: String;
@@ -47,16 +47,24 @@ export function holderDefaultValue(): Holder {
     };
 }
 
-export const Holder: {
-  readonly defaultValue: typeof holderDefaultValue;
-} = {
-  defaultValue: holderDefaultValue
-};
+import * as Holder from "./default_settled_and_boxed/holder/index.js";
+export { Holder };
+
+## Module default_settled_and_boxed/holder/index.ts
+
+export type { Holder as Type } from "../../default_settled_and_boxed.js";
+export {
+  holderDefaultValue as defaultValue
+} from "../../default_settled_and_boxed.js";
+
+## Module default_settled_and_boxed/index.ts
+
+export { Holder } from "../default_settled_and_boxed.js";
 
 ## DTS
 
 /** A promise is settled on its value's default, and a generic type defaults through its own function. */
-export interface Holder {
+interface Holder {
 	pending: Promise<string>;
 	done: Promise<void>;
 	boxed: String;
@@ -68,9 +76,8 @@ export interface Holder {
 	};
 }
 export declare function holderDefaultValue(): Holder;
-export declare const Holder: {
-	readonly defaultValue: typeof holderDefaultValue;
-};
+import * as Holder from "./default_settled_and_boxed/holder/index.js";
+export { Holder };
 
 ## Diagnostics
 
@@ -79,10 +86,11 @@ export declare const Holder: {
 ## Mapping
 
 original 0..106 -> expanded 0..106
-original 129..334 -> expanded 106..311
-original 334..335 -> expanded 713..714
-generated 311..593 <- Default
-generated 593..713 <- __convenience_const
+original 129..130 -> expanded 106..107
+original 137..334 -> expanded 107..304
+original 334..335 -> expanded 677..678
+generated 304..586 <- Default
+generated 586..677 <- __module
 
 ## Metadata
 

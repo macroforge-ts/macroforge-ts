@@ -27,7 +27,7 @@ import type { Actor } from './actor.svelte';
 import type { Target } from './target.svelte';
 
 
-export interface Did {
+interface Did {
     
     in: string | Actor;
     
@@ -627,45 +627,44 @@ export function didFromFormData(formData: FormData): Exit.Exit<Did, Array<{ fiel
     return toExit(didDecode(obj));
 }
 
-export const Did: {
-  readonly defaultValue: typeof didDefaultValue;
-  readonly encode: typeof didEncode;
-  readonly encodeWithContext: typeof didEncodeWithContext;
-  readonly encodePartialWithContext: typeof didEncodePartialWithContext;
-  readonly decode: typeof didDecode;
-  readonly fromString: typeof didFromString;
-  readonly decodeWithContext: typeof didDecodeWithContext;
-  readonly decodePartialWithContext: typeof didDecodePartialWithContext;
-  readonly validateField: typeof didValidateField;
-  readonly validateFields: typeof didValidateFields;
-  readonly hasShape: typeof didHasShape;
-  readonly is: typeof didIs;
-  readonly createForm: typeof didCreateForm;
-  readonly fromFormData: typeof didFromFormData;
-} = {
-  defaultValue: didDefaultValue,
-  encode: didEncode,
-  encodeWithContext: didEncodeWithContext,
-  encodePartialWithContext: didEncodePartialWithContext,
-  decode: didDecode,
-  fromString: didFromString,
-  decodeWithContext: didDecodeWithContext,
-  decodePartialWithContext: didDecodePartialWithContext,
-  validateField: didValidateField,
-  validateFields: didValidateFields,
-  hasShape: didHasShape,
-  is: didIs,
-  createForm: didCreateForm,
-  fromFormData: didFromFormData
-};
+import * as Did from "./did.svelte/did/index.js";
+export { Did };
+
+## Module did.svelte/did/index.ts
+
+export type { Did as Type } from "../../did.svelte.js";
+export {
+  didDefaultValue as defaultValue,
+  didEncode as encode,
+  didEncodeWithContext as encodeWithContext,
+  didEncodePartialWithContext as encodePartialWithContext,
+  didDecode as decode,
+  didFromString as fromString,
+  didDecodeWithContext as decodeWithContext,
+  didDecodePartialWithContext as decodePartialWithContext,
+  didValidateField as validateField,
+  didValidateFields as validateFields,
+  didHasShape as hasShape,
+  didIs as is,
+  didCreateForm as createForm,
+  didFromFormData as fromFormData
+} from "../../did.svelte.js";
+
+## Module did.svelte/index.ts
+
+export { Did } from "../did.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { ActivityType } from "./activity-type.svelte";
 import type { Actor } from "./actor.svelte";
 import type { Target } from "./target.svelte";
-export interface Did {
+interface Did {
 	in: string | Actor;
 	out: string | Target;
 	id: string;
@@ -765,22 +764,8 @@ export declare function didFromFormData(formData: FormData): Exit.Exit<Did, Arra
 	field: string;
 	message: string;
 }>>;
-export declare const Did: {
-	readonly defaultValue: typeof didDefaultValue;
-	readonly encode: typeof didEncode;
-	readonly encodeWithContext: typeof didEncodeWithContext;
-	readonly encodePartialWithContext: typeof didEncodePartialWithContext;
-	readonly decode: typeof didDecode;
-	readonly fromString: typeof didFromString;
-	readonly decodeWithContext: typeof didDecodeWithContext;
-	readonly decodePartialWithContext: typeof didDecodePartialWithContext;
-	readonly validateField: typeof didValidateField;
-	readonly validateFields: typeof didValidateFields;
-	readonly hasShape: typeof didHasShape;
-	readonly is: typeof didIs;
-	readonly createForm: typeof didCreateForm;
-	readonly fromFormData: typeof didFromFormData;
-};
+import * as Did from "./did.svelte/did/index.js";
+export { Did };
 
 ## Diagnostics
 
@@ -789,16 +774,17 @@ export declare const Did: {
 ## Mapping
 
 original 0..211 -> expanded 1140..1351
-original 260..288 -> expanded 1351..1379
-original 307..336 -> expanded 1379..1408
-original 355..483 -> expanded 1408..1536
-original 483..484 -> expanded 26935..26936
+original 260..261 -> expanded 1351..1352
+original 268..288 -> expanded 1352..1372
+original 307..336 -> expanded 1372..1401
+original 355..483 -> expanded 1401..1529
+original 483..484 -> expanded 25790..25791
 generated 0..1140 <- imports
-generated 1536..1746 <- Default
-generated 1746..5279 <- Encode
-generated 5279..16347 <- Decode
-generated 16347..25730 <- Gigaform
-generated 25730..26935 <- __convenience_const
+generated 1529..1739 <- Default
+generated 1739..5272 <- Encode
+generated 5272..16340 <- Decode
+generated 16340..25723 <- Gigaform
+generated 25723..25790 <- __module
 
 ## Metadata
 

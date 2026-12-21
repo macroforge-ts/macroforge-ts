@@ -109,6 +109,55 @@ describe('String Validators', () => {
             assertValidationSuccess(result, 'url');
         });
 
+        test('accepts URL with spaces in path', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'https://example.com/our main site' })
+            );
+            assertValidationSuccess(result, 'url');
+        });
+
+        test('accepts file URL with empty host and spaces in path', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'file:///path with spaces' })
+            );
+            assertValidationSuccess(result, 'url');
+        });
+
+        test('accepts non-special URL with percent-encoded opaque host', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'foo://our%20main%20site' })
+            );
+            assertValidationSuccess(result, 'url');
+        });
+
+        test('rejects URL with spaces in special-scheme host', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'https://our main site' })
+            );
+            assertValidationError(result, 'url', 'must be a valid URL');
+        });
+
+        test('rejects URL with percent-encoded spaces in special-scheme host', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'https://our%20main%20site' })
+            );
+            assertValidationError(result, 'url', 'must be a valid URL');
+        });
+
+        test('rejects file URL with spaces in host', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'file://our main site/path' })
+            );
+            assertValidationError(result, 'url', 'must be a valid URL');
+        });
+
+        test('rejects non-special URL with raw spaces in host', () => {
+            const result = mod.UrlValidator.fromString(
+                JSON.stringify({ url: 'foo://our main site' })
+            );
+            assertValidationError(result, 'url', 'must be a valid URL');
+        });
+
         test('rejects string without protocol', () => {
             const result = mod.UrlValidator.fromString(
                 JSON.stringify({ url: 'example.com' })

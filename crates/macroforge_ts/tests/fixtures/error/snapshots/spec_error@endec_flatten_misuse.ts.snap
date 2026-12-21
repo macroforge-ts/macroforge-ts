@@ -44,7 +44,7 @@ true
 import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, encodeSelection as __mf_encodeSelection, encodedAs as __mf_encodedAs, encodedReference as __mf_encodedReference, EncodeContext as __mf_EncodeContext, fieldRequirement as __mf_fieldRequirement, decodedText as __mf_decodedText, ownMembers as __mf_ownMembers, holdsAll as __mf_holdsAll, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, memberCoder as __mf_memberCoder, notTheMember as __mf_notTheMember, encodedMember as __mf_encodedMember, member as __mf_member, derivedEncoder as __mf_derivedEncoder, decodeChecked as __mf_decodeChecked, decodeNumber as __mf_decodeNumber, decodeObject as __mf_decodeObject, holds as __mf_holds, decodedMember as __mf_decodedMember, decodeRecord as __mf_decodeRecord } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 
-export interface Inner {
+interface Inner {
     id: string;
 }
 
@@ -213,34 +213,11 @@ export function innerIs(obj: unknown): obj is Inner {
     return innerHasShape(obj) && innerDecode(obj).success;
 }
 
-export const Inner: {
-  readonly encode: typeof innerEncode;
-  readonly encodeWithContext: typeof innerEncodeWithContext;
-  readonly encodePartialWithContext: typeof innerEncodePartialWithContext;
-  readonly decode: typeof innerDecode;
-  readonly fromString: typeof innerFromString;
-  readonly decodeWithContext: typeof innerDecodeWithContext;
-  readonly decodePartialWithContext: typeof innerDecodePartialWithContext;
-  readonly validateField: typeof innerValidateField;
-  readonly validateFields: typeof innerValidateFields;
-  readonly hasShape: typeof innerHasShape;
-  readonly is: typeof innerIs;
-} = {
-  encode: innerEncode,
-  encodeWithContext: innerEncodeWithContext,
-  encodePartialWithContext: innerEncodePartialWithContext,
-  decode: innerDecode,
-  fromString: innerFromString,
-  decodeWithContext: innerDecodeWithContext,
-  decodePartialWithContext: innerDecodePartialWithContext,
-  validateField: innerValidateField,
-  validateFields: innerValidateFields,
-  hasShape: innerHasShape,
-  is: innerIs
-};
+import * as Inner from "./endec_flatten_misuse/inner/index.js";
+export { Inner };
 
 
-export type Shape = { kind: 'a'; x: number } | { kind: 'b'; y: number };
+type Shape = { kind: 'a'; x: number } | { kind: 'b'; y: number };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function shapeEncode(value: Shape, keepMetadata?: boolean): string {
@@ -390,23 +367,8 @@ export function shapeIs(value: unknown): value is Shape {
     return shapeHasShape(value) && shapeDecode(value).success;
 }
 
-export const Shape: {
-  readonly encode: typeof shapeEncode;
-  readonly encodeWithContext: typeof shapeEncodeWithContext;
-  readonly decode: typeof shapeDecode;
-  readonly fromString: typeof shapeFromString;
-  readonly decodeWithContext: typeof shapeDecodeWithContext;
-  readonly hasShape: typeof shapeHasShape;
-  readonly is: typeof shapeIs;
-} = {
-  encode: shapeEncode,
-  encodeWithContext: shapeEncodeWithContext,
-  decode: shapeDecode,
-  fromString: shapeFromString,
-  decodeWithContext: shapeDecodeWithContext,
-  hasShape: shapeHasShape,
-  is: shapeIs
-};
+import * as Shape from "./endec_flatten_misuse/shape/index.js";
+export { Shape };
 
 
 export interface Flattened<T> {
@@ -430,9 +392,45 @@ export interface Flattened<T> {
     rest: Record<string, number>;
 }
 
+## Module endec_flatten_misuse/inner/index.ts
+
+export type { Inner as Type } from "../../endec_flatten_misuse.js";
+export {
+  innerEncode as encode,
+  innerEncodeWithContext as encodeWithContext,
+  innerEncodePartialWithContext as encodePartialWithContext,
+  innerDecode as decode,
+  innerFromString as fromString,
+  innerDecodeWithContext as decodeWithContext,
+  innerDecodePartialWithContext as decodePartialWithContext,
+  innerValidateField as validateField,
+  innerValidateFields as validateFields,
+  innerHasShape as hasShape,
+  innerIs as is
+} from "../../endec_flatten_misuse.js";
+
+## Module endec_flatten_misuse/shape/index.ts
+
+export type { Shape as Type } from "../../endec_flatten_misuse.js";
+export {
+  shapeEncode as encode,
+  shapeEncodeWithContext as encodeWithContext,
+  shapeDecode as decode,
+  shapeFromString as fromString,
+  shapeDecodeWithContext as decodeWithContext,
+  shapeHasShape as hasShape,
+  shapeIs as is
+} from "../../endec_flatten_misuse.js";
+
+## Module endec_flatten_misuse/index.ts
+
+export { Inner, Shape } from "../endec_flatten_misuse.js";
+
 ## DTS
 
-export interface Inner {
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+interface Inner {
 	id: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -479,20 +477,9 @@ export declare function innerValidateFields(partial: { readonly [K in keyof Inne
 }>;
 export declare function innerHasShape(obj: unknown): boolean;
 export declare function innerIs(obj: unknown): obj is Inner;
-export declare const Inner: {
-	readonly encode: typeof innerEncode;
-	readonly encodeWithContext: typeof innerEncodeWithContext;
-	readonly encodePartialWithContext: typeof innerEncodePartialWithContext;
-	readonly decode: typeof innerDecode;
-	readonly fromString: typeof innerFromString;
-	readonly decodeWithContext: typeof innerDecodeWithContext;
-	readonly decodePartialWithContext: typeof innerDecodePartialWithContext;
-	readonly validateField: typeof innerValidateField;
-	readonly validateFields: typeof innerValidateFields;
-	readonly hasShape: typeof innerHasShape;
-	readonly is: typeof innerIs;
-};
-export type Shape = {
+import * as Inner from "./endec_flatten_misuse/inner/index.js";
+export { Inner };
+type Shape = {
 	kind: "a";
 	x: number;
 } | {
@@ -529,15 +516,8 @@ export declare function shapeFromString(text: string, opts?: __mf_DecodeOptions)
 export declare function shapeDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Shape | __mf_PendingRef;
 export declare function shapeHasShape(value: unknown): boolean;
 export declare function shapeIs(value: unknown): value is Shape;
-export declare const Shape: {
-	readonly encode: typeof shapeEncode;
-	readonly encodeWithContext: typeof shapeEncodeWithContext;
-	readonly decode: typeof shapeDecode;
-	readonly fromString: typeof shapeFromString;
-	readonly decodeWithContext: typeof shapeDecodeWithContext;
-	readonly hasShape: typeof shapeHasShape;
-	readonly is: typeof shapeIs;
-};
+import * as Shape from "./endec_flatten_misuse/shape/index.js";
+export { Shape };
 export interface Flattened<T> {
 	text: string;
 	list: Inner[];
@@ -571,27 +551,29 @@ Error [533..541]: @derive(Decode): field 'held': `flatten` holds a value's field
 
 ## Mapping
 
-original 30..73 -> expanded 1054..1097
-original 73..75 -> expanded 9862..9864
-original 105..178 -> expanded 9864..9937
-original 178..180 -> expanded 17145..17147
-original 210..247 -> expanded 17147..17184
-original 269..292 -> expanded 17184..17207
-original 314..338 -> expanded 17207..17231
-original 360..395 -> expanded 17231..17266
-original 417..451 -> expanded 17266..17300
-original 473..505 -> expanded 17300..17332
-original 527..545 -> expanded 17332..17350
-original 567..590 -> expanded 17350..17373
-original 612..642 -> expanded 17373..17403
-original 664..701 -> expanded 17403..17440
+original 30..31 -> expanded 1054..1055
+original 38..73 -> expanded 1055..1090
+original 73..75 -> expanded 8925..8927
+original 105..106 -> expanded 8927..8928
+original 113..178 -> expanded 8928..8993
+original 178..180 -> expanded 15723..15725
+original 210..247 -> expanded 15725..15762
+original 269..292 -> expanded 15762..15785
+original 314..338 -> expanded 15785..15809
+original 360..395 -> expanded 15809..15844
+original 417..451 -> expanded 15844..15878
+original 473..505 -> expanded 15878..15910
+original 527..545 -> expanded 15910..15928
+original 567..590 -> expanded 15928..15951
+original 612..642 -> expanded 15951..15981
+original 664..701 -> expanded 15981..16018
 generated 0..1054 <- imports
-generated 1097..3173 <- Encode
-generated 3173..8849 <- Decode
-generated 8849..9862 <- __convenience_const
-generated 9937..12463 <- Encode
-generated 12463..16584 <- Decode
-generated 16584..17145 <- __convenience_const
+generated 1090..3166 <- Encode
+generated 3166..8842 <- Decode
+generated 8842..8925 <- __module
+generated 8993..11519 <- Encode
+generated 11519..15640 <- Decode
+generated 15640..15723 <- __module
 
 ## Metadata
 

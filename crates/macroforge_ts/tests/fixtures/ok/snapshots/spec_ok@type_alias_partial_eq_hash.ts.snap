@@ -47,13 +47,16 @@ export function vectorHashCode(value: Vector): number {
     });
 }
 
-const Vector: {
-  readonly equals: typeof vectorEquals;
-  readonly hashCode: typeof vectorHashCode;
-} = {
-  equals: vectorEquals,
-  hashCode: vectorHashCode
-};
+import * as Vector from "./type_alias_partial_eq_hash/vector/index.js";
+export type { Vector as __mf_VectorType };
+
+## Module type_alias_partial_eq_hash/vector/index.ts
+
+export type { __mf_VectorType as Type } from "../../type_alias_partial_eq_hash.js";
+export {
+  vectorEquals as equals,
+  vectorHashCode as hashCode
+} from "../../type_alias_partial_eq_hash.js";
 
 ## DTS
 
@@ -64,7 +67,8 @@ type Vector = {
 };
 export declare function vectorEquals(a: Vector, b: Vector): boolean;
 export declare function vectorHashCode(value: Vector): number;
-export {};
+import * as Vector from "./type_alias_partial_eq_hash/vector/index.js";
+export type { Vector as __mf_VectorType };
 
 ## Diagnostics
 
@@ -73,11 +77,11 @@ export {};
 ## Mapping
 
 original 31..95 -> expanded 114..178
-original 95..96 -> expanded 1333..1334
+original 95..96 -> expanded 1288..1289
 generated 0..114 <- imports
 generated 178..534 <- PartialEq
 generated 534..1172 <- Hash
-generated 1172..1333 <- __convenience_const
+generated 1172..1288 <- __module
 
 ## Metadata
 

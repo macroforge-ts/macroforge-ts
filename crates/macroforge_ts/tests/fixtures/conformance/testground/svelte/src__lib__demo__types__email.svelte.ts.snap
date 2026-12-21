@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Email {
+interface Email {
     
     canEmail: boolean;
     
@@ -376,42 +376,41 @@ export function emailFromFormData(formData: FormData): Exit.Exit<Email, Array<{ 
     return toExit(emailDecode(obj));
 }
 
-export const Email: {
-  readonly defaultValue: typeof emailDefaultValue;
-  readonly encode: typeof emailEncode;
-  readonly encodeWithContext: typeof emailEncodeWithContext;
-  readonly encodePartialWithContext: typeof emailEncodePartialWithContext;
-  readonly decode: typeof emailDecode;
-  readonly fromString: typeof emailFromString;
-  readonly decodeWithContext: typeof emailDecodeWithContext;
-  readonly decodePartialWithContext: typeof emailDecodePartialWithContext;
-  readonly validateField: typeof emailValidateField;
-  readonly validateFields: typeof emailValidateFields;
-  readonly hasShape: typeof emailHasShape;
-  readonly is: typeof emailIs;
-  readonly createForm: typeof emailCreateForm;
-  readonly fromFormData: typeof emailFromFormData;
-} = {
-  defaultValue: emailDefaultValue,
-  encode: emailEncode,
-  encodeWithContext: emailEncodeWithContext,
-  encodePartialWithContext: emailEncodePartialWithContext,
-  decode: emailDecode,
-  fromString: emailFromString,
-  decodeWithContext: emailDecodeWithContext,
-  decodePartialWithContext: emailDecodePartialWithContext,
-  validateField: emailValidateField,
-  validateFields: emailValidateFields,
-  hasShape: emailHasShape,
-  is: emailIs,
-  createForm: emailCreateForm,
-  fromFormData: emailFromFormData
-};
+import * as Email from "./email.svelte/email/index.js";
+export { Email };
+
+## Module email.svelte/email/index.ts
+
+export type { Email as Type } from "../../email.svelte.js";
+export {
+  emailDefaultValue as defaultValue,
+  emailEncode as encode,
+  emailEncodeWithContext as encodeWithContext,
+  emailEncodePartialWithContext as encodePartialWithContext,
+  emailDecode as decode,
+  emailFromString as fromString,
+  emailDecodeWithContext as decodeWithContext,
+  emailDecodePartialWithContext as decodePartialWithContext,
+  emailValidateField as validateField,
+  emailValidateFields as validateFields,
+  emailHasShape as hasShape,
+  emailIs as is,
+  emailCreateForm as createForm,
+  emailFromFormData as fromFormData
+} from "../../email.svelte.js";
+
+## Module email.svelte/index.ts
+
+export { Email } from "../email.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Email {
+interface Email {
 	canEmail: boolean;
 	emailString: string;
 }
@@ -495,22 +494,8 @@ export declare function emailFromFormData(formData: FormData): Exit.Exit<Email, 
 	field: string;
 	message: string;
 }>>;
-export declare const Email: {
-	readonly defaultValue: typeof emailDefaultValue;
-	readonly encode: typeof emailEncode;
-	readonly encodeWithContext: typeof emailEncodeWithContext;
-	readonly encodePartialWithContext: typeof emailEncodePartialWithContext;
-	readonly decode: typeof emailDecode;
-	readonly fromString: typeof emailFromString;
-	readonly decodeWithContext: typeof emailDecodeWithContext;
-	readonly decodePartialWithContext: typeof emailDecodePartialWithContext;
-	readonly validateField: typeof emailValidateField;
-	readonly validateFields: typeof emailValidateFields;
-	readonly hasShape: typeof emailHasShape;
-	readonly is: typeof emailIs;
-	readonly createForm: typeof emailCreateForm;
-	readonly fromFormData: typeof emailFromFormData;
-};
+import * as Email from "./email.svelte/email/index.js";
+export { Email };
 
 ## Diagnostics
 
@@ -519,17 +504,18 @@ export declare const Email: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..137 -> expanded 904..934
-original 185..213 -> expanded 934..962
-original 255..260 -> expanded 962..967
-original 310..337 -> expanded 967..994
-original 337..338 -> expanded 17549..17550
+original 107..108 -> expanded 904..905
+original 115..137 -> expanded 905..927
+original 185..213 -> expanded 927..955
+original 255..260 -> expanded 955..960
+original 310..337 -> expanded 960..987
+original 337..338 -> expanded 16354..16355
 generated 0..846 <- imports
-generated 994..1112 <- Default
-generated 1112..3591 <- Encode
-generated 3591..11709 <- Decode
-generated 11709..16286 <- Gigaform
-generated 16286..17549 <- __convenience_const
+generated 987..1105 <- Default
+generated 1105..3584 <- Encode
+generated 3584..11702 <- Decode
+generated 11702..16279 <- Gigaform
+generated 16279..16354 <- __module
 
 ## Metadata
 

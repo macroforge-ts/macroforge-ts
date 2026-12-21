@@ -17,7 +17,7 @@ true
 
 ## Output
 
-export type UnionWithVariantDefault =
+type UnionWithVariantDefault =
     | /** @default */ VariantA
     | VariantB
     | VariantC;
@@ -26,19 +26,26 @@ export function unionWithVariantDefaultDefaultValue(): UnionWithVariantDefault {
     return variantADefaultValue();
 }
 
-export const UnionWithVariantDefault: {
-  readonly defaultValue: typeof unionWithVariantDefaultDefaultValue;
-} = {
-  defaultValue: unionWithVariantDefaultDefaultValue
-};
+import * as UnionWithVariantDefault from "./type_alias_union_default_variant/union-with-variant-default/index.js";
+export { UnionWithVariantDefault };
+
+## Module type_alias_union_default_variant/union-with-variant-default/index.ts
+
+export type { UnionWithVariantDefault as Type } from "../../type_alias_union_default_variant.js";
+export {
+  unionWithVariantDefaultDefaultValue as defaultValue
+} from "../../type_alias_union_default_variant.js";
+
+## Module type_alias_union_default_variant/index.ts
+
+export { UnionWithVariantDefault } from "../type_alias_union_default_variant.js";
 
 ## DTS
 
-export type UnionWithVariantDefault = VariantA | VariantB | VariantC;
+type UnionWithVariantDefault = VariantA | VariantB | VariantC;
 export declare function unionWithVariantDefaultDefaultValue(): UnionWithVariantDefault;
-export declare const UnionWithVariantDefault: {
-	readonly defaultValue: typeof unionWithVariantDefaultDefaultValue;
-};
+import * as UnionWithVariantDefault from "./type_alias_union_default_variant/union-with-variant-default/index.js";
+export { UnionWithVariantDefault };
 
 ## Diagnostics
 
@@ -46,10 +53,11 @@ export declare const UnionWithVariantDefault: {
 
 ## Mapping
 
-original 23..123 -> expanded 0..100
-original 123..124 -> expanded 390..391
-generated 100..219 <- Default
-generated 219..390 <- __convenience_const
+original 23..24 -> expanded 0..1
+original 31..123 -> expanded 1..93
+original 123..124 -> expanded 364..365
+generated 93..212 <- Default
+generated 212..364 <- __module
 
 ## Metadata
 

@@ -264,7 +264,9 @@ export function profileDecodeWithContext(value: unknown, ctx: __mf_DecodeContext
                     instance.site = ((__raw: unknown) => ((v) => {
                 	const raw: unknown = v;
                 	if (typeof raw !== "string") throw new TypeError("expected the text of a URL");
-                	return new URL(raw);
+                	const url = new URL(raw);
+                	if (/^(?:https?|wss?|ftp|file):$/.test(url.protocol) && /[% ]/.test(url.hostname)) throw new TypeError("invalid URL host");
+                	return url;
                 })(__raw) as URL)(obj["site"]);
                 } catch (__error) {
                     errors.push({ field: "site", message: __error instanceof Error ? __error.message : String(__error) });
@@ -304,25 +306,8 @@ export function profileIs(obj: unknown): obj is Profile {
     return profileHasShape(obj) && profileDecode(obj).success;
 }
 
-const Profile: {
-  readonly decode: typeof profileDecode;
-  readonly fromString: typeof profileFromString;
-  readonly decodeWithContext: typeof profileDecodeWithContext;
-  readonly decodePartialWithContext: typeof profileDecodePartialWithContext;
-  readonly validateField: typeof profileValidateField;
-  readonly validateFields: typeof profileValidateFields;
-  readonly hasShape: typeof profileHasShape;
-  readonly is: typeof profileIs;
-} = {
-  decode: profileDecode,
-  fromString: profileFromString,
-  decodeWithContext: profileDecodeWithContext,
-  decodePartialWithContext: profileDecodePartialWithContext,
-  validateField: profileValidateField,
-  validateFields: profileValidateFields,
-  hasShape: profileHasShape,
-  is: profileIs
-};
+import * as Profile from "./interface_primitive_field_checks/profile/index.js";
+export type { Profile as __mf_ProfileType };
 
 
 type Tagged = number & { readonly __brand: "Tagged" };
@@ -407,27 +392,8 @@ export function taggedToString(value: Tagged): string {
     return "Tagged(" + String(value) + ")";
 }
 
-const Tagged: {
-  readonly encode: typeof taggedEncode;
-  readonly encodeWithContext: typeof taggedEncodeWithContext;
-  readonly decode: typeof taggedDecode;
-  readonly decodeWithContext: typeof taggedDecodeWithContext;
-  readonly hasShape: typeof taggedHasShape;
-  readonly is: typeof taggedIs;
-  readonly fromString: typeof taggedFromString;
-  readonly hashCode: typeof taggedHashCode;
-  readonly toString: typeof taggedToString;
-} = {
-  encode: taggedEncode,
-  encodeWithContext: taggedEncodeWithContext,
-  decode: taggedDecode,
-  decodeWithContext: taggedDecodeWithContext,
-  hasShape: taggedHasShape,
-  is: taggedIs,
-  fromString: taggedFromString,
-  hashCode: taggedHashCode,
-  toString: taggedToString
-};
+import * as Tagged from "./interface_primitive_field_checks/tagged/index.js";
+export type { Tagged as __mf_TaggedType };
 
 
 type Loose = string & {};
@@ -492,22 +458,53 @@ export function looseFromString(text: string, opts?: __mf_DecodeOptions): { succ
     return __mf_decodedText(text, (value) => looseDecode(value, opts));
 }
 
-const Loose: {
-  readonly decode: typeof looseDecode;
-  readonly decodeWithContext: typeof looseDecodeWithContext;
-  readonly hasShape: typeof looseHasShape;
-  readonly is: typeof looseIs;
-  readonly fromString: typeof looseFromString;
-} = {
-  decode: looseDecode,
-  decodeWithContext: looseDecodeWithContext,
-  hasShape: looseHasShape,
-  is: looseIs,
-  fromString: looseFromString
-};
+import * as Loose from "./interface_primitive_field_checks/loose/index.js";
+export type { Loose as __mf_LooseType };
+
+## Module interface_primitive_field_checks/profile/index.ts
+
+export type { __mf_ProfileType as Type } from "../../interface_primitive_field_checks.js";
+export {
+  profileDecode as decode,
+  profileFromString as fromString,
+  profileDecodeWithContext as decodeWithContext,
+  profileDecodePartialWithContext as decodePartialWithContext,
+  profileValidateField as validateField,
+  profileValidateFields as validateFields,
+  profileHasShape as hasShape,
+  profileIs as is
+} from "../../interface_primitive_field_checks.js";
+
+## Module interface_primitive_field_checks/tagged/index.ts
+
+export type { __mf_TaggedType as Type } from "../../interface_primitive_field_checks.js";
+export {
+  taggedEncode as encode,
+  taggedEncodeWithContext as encodeWithContext,
+  taggedDecode as decode,
+  taggedDecodeWithContext as decodeWithContext,
+  taggedHasShape as hasShape,
+  taggedIs as is,
+  taggedFromString as fromString,
+  taggedHashCode as hashCode,
+  taggedToString as toString
+} from "../../interface_primitive_field_checks.js";
+
+## Module interface_primitive_field_checks/loose/index.ts
+
+export type { __mf_LooseType as Type } from "../../interface_primitive_field_checks.js";
+export {
+  looseDecode as decode,
+  looseDecodeWithContext as decodeWithContext,
+  looseHasShape as hasShape,
+  looseIs as is,
+  looseFromString as fromString
+} from "../../interface_primitive_field_checks.js";
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef, EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 interface Profile {
 	name: string;
@@ -562,6 +559,8 @@ export declare function profileValidateFields(partial: { readonly [K in keyof Pr
 }>;
 export declare function profileHasShape(obj: unknown): boolean;
 export declare function profileIs(obj: unknown): obj is Profile;
+import * as Profile from "./interface_primitive_field_checks/profile/index.js";
+export type { Profile as __mf_ProfileType };
 type Tagged = number & {
 	readonly __brand: "Tagged";
 };
@@ -597,6 +596,8 @@ export declare function taggedFromString(text: string, opts?: __mf_DecodeOptions
 };
 export declare function taggedHashCode(value: Tagged): number;
 export declare function taggedToString(value: Tagged): string;
+import * as Tagged from "./interface_primitive_field_checks/tagged/index.js";
+export type { Tagged as __mf_TaggedType };
 type Loose = string & {};
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function looseDecode(input: unknown, opts?: __mf_DecodeOptions): {
@@ -624,7 +625,8 @@ export declare function looseFromString(text: string, opts?: __mf_DecodeOptions)
 		message: string;
 	}>;
 };
-export {};
+import * as Loose from "./interface_primitive_field_checks/loose/index.js";
+export type { Loose as __mf_LooseType };
 
 ## Diagnostics
 
@@ -634,23 +636,23 @@ export {};
 
 original 22..216 -> expanded 556..750
 original 232..267 -> expanded 794..829
-original 267..269 -> expanded 14111..14113
-original 312..367 -> expanded 14113..14168
-original 367..369 -> expanded 18249..18251
-original 391..417 -> expanded 18251..18277
-original 417..418 -> expanded 20891..20892
+original 267..269 -> expanded 13674..13676
+original 312..367 -> expanded 13676..13731
+original 367..369 -> expanded 17221..17223
+original 391..417 -> expanded 17223..17249
+original 417..418 -> expanded 19595..19596
 generated 0..511 <- imports
 generated 511..556 <- $Newtype
 generated 750..794 <- $Newtype
-generated 829..13373 <- Decode
-generated 13373..14111 <- __convenience_const
-generated 14168..14876 <- Encode
-generated 14876..17239 <- Decode
-generated 17239..17433 <- Hash
-generated 17433..17536 <- Debug
-generated 17536..18249 <- __convenience_const
-generated 18277..20505 <- Decode
-generated 20505..20891 <- __convenience_const
+generated 829..13548 <- Decode
+generated 13548..13674 <- __module
+generated 13731..14439 <- Encode
+generated 14439..16802 <- Decode
+generated 16802..16996 <- Hash
+generated 16996..17099 <- Debug
+generated 17099..17221 <- __module
+generated 17249..19477 <- Decode
+generated 19477..19595 <- __module
 
 ## Metadata
 

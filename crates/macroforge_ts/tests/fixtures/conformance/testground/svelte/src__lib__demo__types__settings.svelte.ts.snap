@@ -31,7 +31,7 @@ import type { Page } from './page.svelte';
 import type { ScheduleSettings } from './schedule-settings.svelte';
 
 
-export interface Settings {
+interface Settings {
     appointmentNotifications: AppointmentNotifications | null;
     commissions: Commissions | null;
     scheduleSettings: ScheduleSettings;
@@ -1270,47 +1270,46 @@ export function settingsFromFormData(formData: FormData): Exit.Exit<Settings, Ar
     return toExit(settingsDecode(obj));
 }
 
-export const Settings: {
-  readonly defaultValue: typeof settingsDefaultValue;
-  readonly encode: typeof settingsEncode;
-  readonly encodeWithContext: typeof settingsEncodeWithContext;
-  readonly encodePartialWithContext: typeof settingsEncodePartialWithContext;
-  readonly decode: typeof settingsDecode;
-  readonly fromString: typeof settingsFromString;
-  readonly decodeWithContext: typeof settingsDecodeWithContext;
-  readonly decodePartialWithContext: typeof settingsDecodePartialWithContext;
-  readonly validateField: typeof settingsValidateField;
-  readonly validateFields: typeof settingsValidateFields;
-  readonly hasShape: typeof settingsHasShape;
-  readonly is: typeof settingsIs;
-  readonly createForm: typeof settingsCreateForm;
-  readonly fromFormData: typeof settingsFromFormData;
-} = {
-  defaultValue: settingsDefaultValue,
-  encode: settingsEncode,
-  encodeWithContext: settingsEncodeWithContext,
-  encodePartialWithContext: settingsEncodePartialWithContext,
-  decode: settingsDecode,
-  fromString: settingsFromString,
-  decodeWithContext: settingsDecodeWithContext,
-  decodePartialWithContext: settingsDecodePartialWithContext,
-  validateField: settingsValidateField,
-  validateFields: settingsValidateFields,
-  hasShape: settingsHasShape,
-  is: settingsIs,
-  createForm: settingsCreateForm,
-  fromFormData: settingsFromFormData
-};
+import * as Settings from "./settings.svelte/settings/index.js";
+export { Settings };
+
+## Module settings.svelte/settings/index.ts
+
+export type { Settings as Type } from "../../settings.svelte.js";
+export {
+  settingsDefaultValue as defaultValue,
+  settingsEncode as encode,
+  settingsEncodeWithContext as encodeWithContext,
+  settingsEncodePartialWithContext as encodePartialWithContext,
+  settingsDecode as decode,
+  settingsFromString as fromString,
+  settingsDecodeWithContext as decodeWithContext,
+  settingsDecodePartialWithContext as decodePartialWithContext,
+  settingsValidateField as validateField,
+  settingsValidateFields as validateFields,
+  settingsHasShape as hasShape,
+  settingsIs as is,
+  settingsCreateForm as createForm,
+  settingsFromFormData as fromFormData
+} from "../../settings.svelte.js";
+
+## Module settings.svelte/index.ts
+
+export { Settings } from "../settings.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { AppointmentNotifications } from "./appointment-notifications.svelte";
 import type { Commissions } from "./commissions.svelte";
 import type { OverviewSettings } from "./overview-settings.svelte";
 import type { Page } from "./page.svelte";
 import type { ScheduleSettings } from "./schedule-settings.svelte";
-export interface Settings {
+interface Settings {
 	appointmentNotifications: AppointmentNotifications | null;
 	commissions: Commissions | null;
 	scheduleSettings: ScheduleSettings;
@@ -1434,22 +1433,8 @@ export declare function settingsFromFormData(formData: FormData): Exit.Exit<Sett
 	field: string;
 	message: string;
 }>>;
-export declare const Settings: {
-	readonly defaultValue: typeof settingsDefaultValue;
-	readonly encode: typeof settingsEncode;
-	readonly encodeWithContext: typeof settingsEncodeWithContext;
-	readonly encodePartialWithContext: typeof settingsEncodePartialWithContext;
-	readonly decode: typeof settingsDecode;
-	readonly fromString: typeof settingsFromString;
-	readonly decodeWithContext: typeof settingsDecodeWithContext;
-	readonly decodePartialWithContext: typeof settingsDecodePartialWithContext;
-	readonly validateField: typeof settingsValidateField;
-	readonly validateFields: typeof settingsValidateFields;
-	readonly hasShape: typeof settingsHasShape;
-	readonly is: typeof settingsIs;
-	readonly createForm: typeof settingsCreateForm;
-	readonly fromFormData: typeof settingsFromFormData;
-};
+import * as Settings from "./settings.svelte/settings/index.js";
+export { Settings };
 
 ## Diagnostics
 
@@ -1458,15 +1443,16 @@ export declare const Settings: {
 ## Mapping
 
 original 0..379 -> expanded 1452..1831
-original 428..976 -> expanded 1831..2379
-original 1003..1025 -> expanded 2379..2401
-original 1025..1026 -> expanded 62116..62117
+original 428..429 -> expanded 1831..1832
+original 436..976 -> expanded 1832..2372
+original 1003..1025 -> expanded 2372..2394
+original 1025..1026 -> expanded 60846..60847
 generated 0..1452 <- imports
-generated 2401..3149 <- Default
-generated 3149..9200 <- Encode
-generated 9200..32391 <- Decode
-generated 32391..60766 <- Gigaform
-generated 60766..62116 <- __convenience_const
+generated 2394..3142 <- Default
+generated 3142..9193 <- Encode
+generated 9193..32384 <- Decode
+generated 32384..60759 <- Gigaform
+generated 60759..60846 <- __module
 
 ## Metadata
 

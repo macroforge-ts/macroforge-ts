@@ -27,7 +27,7 @@ import { __foreign__dateTimeDateTimeDefault, __foreign__dateTimeDateTimeEncode, 
 import type { Slug, Stamped } from './stamp';
 
 
-export interface Note {
+interface Note {
     text: string;
 }
 
@@ -202,36 +202,11 @@ export function noteIs(obj: unknown): obj is Note {
     return noteHasShape(obj) && noteDecode(obj).success;
 }
 
-export const Note: {
-  readonly defaultValue: typeof noteDefaultValue;
-  readonly encode: typeof noteEncode;
-  readonly encodeWithContext: typeof noteEncodeWithContext;
-  readonly encodePartialWithContext: typeof noteEncodePartialWithContext;
-  readonly decode: typeof noteDecode;
-  readonly fromString: typeof noteFromString;
-  readonly decodeWithContext: typeof noteDecodeWithContext;
-  readonly decodePartialWithContext: typeof noteDecodePartialWithContext;
-  readonly validateField: typeof noteValidateField;
-  readonly validateFields: typeof noteValidateFields;
-  readonly hasShape: typeof noteHasShape;
-  readonly is: typeof noteIs;
-} = {
-  defaultValue: noteDefaultValue,
-  encode: noteEncode,
-  encodeWithContext: noteEncodeWithContext,
-  encodePartialWithContext: noteEncodePartialWithContext,
-  decode: noteDecode,
-  fromString: noteFromString,
-  decodeWithContext: noteDecodeWithContext,
-  decodePartialWithContext: noteDecodePartialWithContext,
-  validateField: noteValidateField,
-  validateFields: noteValidateFields,
-  hasShape: noteHasShape,
-  is: noteIs
-};
+import * as Note from "./stamped-entry.svelte/note/index.js";
+export { Note };
 
 
-export interface Label {
+interface Label {
     slug: Slug;
 }
 
@@ -420,36 +395,11 @@ export function labelIs(obj: unknown): obj is Label {
     return labelHasShape(obj) && labelDecode(obj).success;
 }
 
-export const Label: {
-  readonly defaultValue: typeof labelDefaultValue;
-  readonly encode: typeof labelEncode;
-  readonly encodeWithContext: typeof labelEncodeWithContext;
-  readonly encodePartialWithContext: typeof labelEncodePartialWithContext;
-  readonly decode: typeof labelDecode;
-  readonly fromString: typeof labelFromString;
-  readonly decodeWithContext: typeof labelDecodeWithContext;
-  readonly decodePartialWithContext: typeof labelDecodePartialWithContext;
-  readonly validateField: typeof labelValidateField;
-  readonly validateFields: typeof labelValidateFields;
-  readonly hasShape: typeof labelHasShape;
-  readonly is: typeof labelIs;
-} = {
-  defaultValue: labelDefaultValue,
-  encode: labelEncode,
-  encodeWithContext: labelEncodeWithContext,
-  encodePartialWithContext: labelEncodePartialWithContext,
-  decode: labelDecode,
-  fromString: labelFromString,
-  decodeWithContext: labelDecodeWithContext,
-  decodePartialWithContext: labelDecodePartialWithContext,
-  validateField: labelValidateField,
-  validateFields: labelValidateFields,
-  hasShape: labelHasShape,
-  is: labelIs
-};
+import * as Label from "./stamped-entry.svelte/label/index.js";
+export { Label };
 
 
-export interface StampedEntry {
+interface StampedEntry {
     at: Stamped<Note>;
     previous: Stamped<Note> | null;
     history: Array<Stamped<Note>>;
@@ -831,36 +781,71 @@ export function stampedEntryIs(obj: unknown): obj is StampedEntry {
     return stampedEntryHasShape(obj) && stampedEntryDecode(obj).success;
 }
 
-export const StampedEntry: {
-  readonly defaultValue: typeof stampedEntryDefaultValue;
-  readonly encode: typeof stampedEntryEncode;
-  readonly encodeWithContext: typeof stampedEntryEncodeWithContext;
-  readonly encodePartialWithContext: typeof stampedEntryEncodePartialWithContext;
-  readonly decode: typeof stampedEntryDecode;
-  readonly fromString: typeof stampedEntryFromString;
-  readonly decodeWithContext: typeof stampedEntryDecodeWithContext;
-  readonly decodePartialWithContext: typeof stampedEntryDecodePartialWithContext;
-  readonly validateField: typeof stampedEntryValidateField;
-  readonly validateFields: typeof stampedEntryValidateFields;
-  readonly hasShape: typeof stampedEntryHasShape;
-  readonly is: typeof stampedEntryIs;
-} = {
-  defaultValue: stampedEntryDefaultValue,
-  encode: stampedEntryEncode,
-  encodeWithContext: stampedEntryEncodeWithContext,
-  encodePartialWithContext: stampedEntryEncodePartialWithContext,
-  decode: stampedEntryDecode,
-  fromString: stampedEntryFromString,
-  decodeWithContext: stampedEntryDecodeWithContext,
-  decodePartialWithContext: stampedEntryDecodePartialWithContext,
-  validateField: stampedEntryValidateField,
-  validateFields: stampedEntryValidateFields,
-  hasShape: stampedEntryHasShape,
-  is: stampedEntryIs
-};
+import * as StampedEntry from "./stamped-entry.svelte/stamped-entry/index.js";
+export { StampedEntry };
+
+## Module stamped-entry.svelte/note/index.ts
+
+export type { Note as Type } from "../../stamped-entry.svelte.js";
+export {
+  noteDefaultValue as defaultValue,
+  noteEncode as encode,
+  noteEncodeWithContext as encodeWithContext,
+  noteEncodePartialWithContext as encodePartialWithContext,
+  noteDecode as decode,
+  noteFromString as fromString,
+  noteDecodeWithContext as decodeWithContext,
+  noteDecodePartialWithContext as decodePartialWithContext,
+  noteValidateField as validateField,
+  noteValidateFields as validateFields,
+  noteHasShape as hasShape,
+  noteIs as is
+} from "../../stamped-entry.svelte.js";
+
+## Module stamped-entry.svelte/label/index.ts
+
+export type { Label as Type } from "../../stamped-entry.svelte.js";
+export {
+  labelDefaultValue as defaultValue,
+  labelEncode as encode,
+  labelEncodeWithContext as encodeWithContext,
+  labelEncodePartialWithContext as encodePartialWithContext,
+  labelDecode as decode,
+  labelFromString as fromString,
+  labelDecodeWithContext as decodeWithContext,
+  labelDecodePartialWithContext as decodePartialWithContext,
+  labelValidateField as validateField,
+  labelValidateFields as validateFields,
+  labelHasShape as hasShape,
+  labelIs as is
+} from "../../stamped-entry.svelte.js";
+
+## Module stamped-entry.svelte/stamped-entry/index.ts
+
+export type { StampedEntry as Type } from "../../stamped-entry.svelte.js";
+export {
+  stampedEntryDefaultValue as defaultValue,
+  stampedEntryEncode as encode,
+  stampedEntryEncodeWithContext as encodeWithContext,
+  stampedEntryEncodePartialWithContext as encodePartialWithContext,
+  stampedEntryDecode as decode,
+  stampedEntryFromString as fromString,
+  stampedEntryDecodeWithContext as decodeWithContext,
+  stampedEntryDecodePartialWithContext as decodePartialWithContext,
+  stampedEntryValidateField as validateField,
+  stampedEntryValidateFields as validateFields,
+  stampedEntryHasShape as hasShape,
+  stampedEntryIs as is
+} from "../../stamped-entry.svelte.js";
+
+## Module stamped-entry.svelte/index.ts
+
+export { Note, Label, StampedEntry } from "../stamped-entry.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Fields typed by `Stamped<T>` from another module, in each position a field
 * can take it: alone, nullable and as array elements. A literal default that
@@ -868,7 +853,7 @@ export const StampedEntry: {
 * newtype, takes it through that type's decoder.
 */
 import type { Slug, Stamped } from "./stamp";
-export interface Note {
+interface Note {
 	text: string;
 }
 export declare function noteDefaultValue(): Note;
@@ -916,21 +901,9 @@ export declare function noteValidateFields(partial: { readonly [K in keyof Note]
 }>;
 export declare function noteHasShape(obj: unknown): boolean;
 export declare function noteIs(obj: unknown): obj is Note;
-export declare const Note: {
-	readonly defaultValue: typeof noteDefaultValue;
-	readonly encode: typeof noteEncode;
-	readonly encodeWithContext: typeof noteEncodeWithContext;
-	readonly encodePartialWithContext: typeof noteEncodePartialWithContext;
-	readonly decode: typeof noteDecode;
-	readonly fromString: typeof noteFromString;
-	readonly decodeWithContext: typeof noteDecodeWithContext;
-	readonly decodePartialWithContext: typeof noteDecodePartialWithContext;
-	readonly validateField: typeof noteValidateField;
-	readonly validateFields: typeof noteValidateFields;
-	readonly hasShape: typeof noteHasShape;
-	readonly is: typeof noteIs;
-};
-export interface Label {
+import * as Note from "./stamped-entry.svelte/note/index.js";
+export { Note };
+interface Label {
 	slug: Slug;
 }
 export declare function labelDefaultValue(): Label;
@@ -978,21 +951,9 @@ export declare function labelValidateFields(partial: { readonly [K in keyof Labe
 }>;
 export declare function labelHasShape(obj: unknown): boolean;
 export declare function labelIs(obj: unknown): obj is Label;
-export declare const Label: {
-	readonly defaultValue: typeof labelDefaultValue;
-	readonly encode: typeof labelEncode;
-	readonly encodeWithContext: typeof labelEncodeWithContext;
-	readonly encodePartialWithContext: typeof labelEncodePartialWithContext;
-	readonly decode: typeof labelDecode;
-	readonly fromString: typeof labelFromString;
-	readonly decodeWithContext: typeof labelDecodeWithContext;
-	readonly decodePartialWithContext: typeof labelDecodePartialWithContext;
-	readonly validateField: typeof labelValidateField;
-	readonly validateFields: typeof labelValidateFields;
-	readonly hasShape: typeof labelHasShape;
-	readonly is: typeof labelIs;
-};
-export interface StampedEntry {
+import * as Label from "./stamped-entry.svelte/label/index.js";
+export { Label };
+interface StampedEntry {
 	at: Stamped<Note>;
 	previous: Stamped<Note> | null;
 	history: Array<Stamped<Note>>;
@@ -1045,20 +1006,8 @@ export declare function stampedEntryValidateFields(partial: { readonly [K in key
 }>;
 export declare function stampedEntryHasShape(obj: unknown): boolean;
 export declare function stampedEntryIs(obj: unknown): obj is StampedEntry;
-export declare const StampedEntry: {
-	readonly defaultValue: typeof stampedEntryDefaultValue;
-	readonly encode: typeof stampedEntryEncode;
-	readonly encodeWithContext: typeof stampedEntryEncodeWithContext;
-	readonly encodePartialWithContext: typeof stampedEntryEncodePartialWithContext;
-	readonly decode: typeof stampedEntryDecode;
-	readonly fromString: typeof stampedEntryFromString;
-	readonly decodeWithContext: typeof stampedEntryDecodeWithContext;
-	readonly decodePartialWithContext: typeof stampedEntryDecodePartialWithContext;
-	readonly validateField: typeof stampedEntryValidateField;
-	readonly validateFields: typeof stampedEntryValidateFields;
-	readonly hasShape: typeof stampedEntryHasShape;
-	readonly is: typeof stampedEntryIs;
-};
+import * as StampedEntry from "./stamped-entry.svelte/stamped-entry/index.js";
+export { StampedEntry };
 
 ## Diagnostics
 
@@ -1067,28 +1016,31 @@ export declare const StampedEntry: {
 ## Mapping
 
 original 0..341 -> expanded 1091..1432
-original 380..424 -> expanded 1432..1476
-original 424..426 -> expanded 10375..10377
-original 465..508 -> expanded 10377..10420
-original 508..510 -> expanded 19911..19913
-original 549..680 -> expanded 19913..20044
-original 703..724 -> expanded 20044..20065
-original 759..782 -> expanded 20065..20088
-original 825..853 -> expanded 20088..20116
-original 853..854 -> expanded 39595..39596
+original 380..381 -> expanded 1432..1433
+original 388..424 -> expanded 1433..1469
+original 424..426 -> expanded 9374..9376
+original 465..466 -> expanded 9376..9377
+original 473..508 -> expanded 9377..9412
+original 508..510 -> expanded 17887..17889
+original 549..550 -> expanded 17889..17890
+original 557..680 -> expanded 17890..18013
+original 703..724 -> expanded 18013..18034
+original 759..782 -> expanded 18034..18057
+original 825..853 -> expanded 18057..18085
+original 853..854 -> expanded 36395..36396
 generated 0..1091 <- imports
-generated 1476..1560 <- Default
-generated 1560..3629 <- Encode
-generated 3629..9301 <- Decode
-generated 9301..10375 <- __convenience_const
-generated 10420..10522 <- Default
-generated 10522..12633 <- Encode
-generated 12633..18812 <- Decode
-generated 18812..19911 <- __convenience_const
-generated 20116..20502 <- Default
-generated 20502..24593 <- Encode
-generated 24593..38321 <- Decode
-generated 38321..39595 <- __convenience_const
+generated 1469..1553 <- Default
+generated 1553..3622 <- Encode
+generated 3622..9294 <- Decode
+generated 9294..9374 <- __module
+generated 9412..9514 <- Default
+generated 9514..11625 <- Encode
+generated 11625..17804 <- Decode
+generated 17804..17887 <- __module
+generated 18085..18471 <- Default
+generated 18471..22562 <- Encode
+generated 22562..36290 <- Decode
+generated 36290..36395 <- __module
 
 ## Metadata
 

@@ -267,7 +267,7 @@ export namespace Color {
 // ==================== TYPE ALIAS EXAMPLES ====================
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type Point = {
+type Point = {
     x: number;
     y: number;
 };
@@ -502,42 +502,11 @@ export function pointIs(obj: unknown): obj is Point {
     return pointHasShape(obj) && pointDecode(obj).success;
 }
 
-export const Point: {
-  readonly toString: typeof pointToString;
-  readonly clone: typeof pointClone;
-  readonly equals: typeof pointEquals;
-  readonly hashCode: typeof pointHashCode;
-  readonly encode: typeof pointEncode;
-  readonly encodeWithContext: typeof pointEncodeWithContext;
-  readonly encodePartialWithContext: typeof pointEncodePartialWithContext;
-  readonly decode: typeof pointDecode;
-  readonly fromString: typeof pointFromString;
-  readonly decodeWithContext: typeof pointDecodeWithContext;
-  readonly decodePartialWithContext: typeof pointDecodePartialWithContext;
-  readonly validateField: typeof pointValidateField;
-  readonly validateFields: typeof pointValidateFields;
-  readonly hasShape: typeof pointHasShape;
-  readonly is: typeof pointIs;
-} = {
-  toString: pointToString,
-  clone: pointClone,
-  equals: pointEquals,
-  hashCode: pointHashCode,
-  encode: pointEncode,
-  encodeWithContext: pointEncodeWithContext,
-  encodePartialWithContext: pointEncodePartialWithContext,
-  decode: pointDecode,
-  fromString: pointFromString,
-  decodeWithContext: pointDecodeWithContext,
-  decodePartialWithContext: pointDecodePartialWithContext,
-  validateField: pointValidateField,
-  validateFields: pointValidateFields,
-  hasShape: pointHasShape,
-  is: pointIs
-};
+import * as Point from "./enum-type-examples/point/index.js";
+export { Point };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type UserProfile = {
+type UserProfile = {
     id: string;
     username: string;
     email: string;
@@ -841,42 +810,11 @@ export function userProfileIs(obj: unknown): obj is UserProfile {
     return userProfileHasShape(obj) && userProfileDecode(obj).success;
 }
 
-export const UserProfile: {
-  readonly toString: typeof userProfileToString;
-  readonly clone: typeof userProfileClone;
-  readonly equals: typeof userProfileEquals;
-  readonly hashCode: typeof userProfileHashCode;
-  readonly encode: typeof userProfileEncode;
-  readonly encodeWithContext: typeof userProfileEncodeWithContext;
-  readonly encodePartialWithContext: typeof userProfileEncodePartialWithContext;
-  readonly decode: typeof userProfileDecode;
-  readonly fromString: typeof userProfileFromString;
-  readonly decodeWithContext: typeof userProfileDecodeWithContext;
-  readonly decodePartialWithContext: typeof userProfileDecodePartialWithContext;
-  readonly validateField: typeof userProfileValidateField;
-  readonly validateFields: typeof userProfileValidateFields;
-  readonly hasShape: typeof userProfileHasShape;
-  readonly is: typeof userProfileIs;
-} = {
-  toString: userProfileToString,
-  clone: userProfileClone,
-  equals: userProfileEquals,
-  hashCode: userProfileHashCode,
-  encode: userProfileEncode,
-  encodeWithContext: userProfileEncodeWithContext,
-  encodePartialWithContext: userProfileEncodePartialWithContext,
-  decode: userProfileDecode,
-  fromString: userProfileFromString,
-  decodeWithContext: userProfileDecodeWithContext,
-  decodePartialWithContext: userProfileDecodePartialWithContext,
-  validateField: userProfileValidateField,
-  validateFields: userProfileValidateFields,
-  hasShape: userProfileHasShape,
-  is: userProfileIs
-};
+import * as UserProfile from "./enum-type-examples/user-profile/index.js";
+export { UserProfile };
 
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export type Coordinate3D = {
+type Coordinate3D = {
     x: number;
     y: number;
     z: number;
@@ -921,20 +859,11 @@ export function coordinate3DHashCode(value: Coordinate3D): number {
     });
 }
 
-export const Coordinate3D: {
-  readonly toString: typeof coordinate3DToString;
-  readonly clone: typeof coordinate3DClone;
-  readonly equals: typeof coordinate3DEquals;
-  readonly hashCode: typeof coordinate3DHashCode;
-} = {
-  toString: coordinate3DToString,
-  clone: coordinate3DClone,
-  equals: coordinate3DEquals,
-  hashCode: coordinate3DHashCode
-};
+import * as Coordinate3D from "./enum-type-examples/coordinate-3-d/index.js";
+export { Coordinate3D };
 
 /** @derive(Debug, PartialEq, Hash) */
-export type ApiStatus = 'loading' | 'success' | 'error';
+type ApiStatus = 'loading' | 'success' | 'error';
 
 export function apiStatusToString(value: ApiStatus): string {
     return "ApiStatus(" + String(value) + ")";
@@ -948,15 +877,8 @@ export function apiStatusHashCode(value: ApiStatus): number {
     return __mf_structuralHash(value);
 }
 
-export const ApiStatus: {
-  readonly toString: typeof apiStatusToString;
-  readonly equals: typeof apiStatusEquals;
-  readonly hashCode: typeof apiStatusHashCode;
-} = {
-  toString: apiStatusToString,
-  equals: apiStatusEquals,
-  hashCode: apiStatusHashCode
-};
+import * as ApiStatus from "./enum-type-examples/api-status/index.js";
+export { ApiStatus };
 
 // ==================== USAGE EXAMPLES ====================
 
@@ -1035,8 +957,75 @@ export function demoTypeFunctions() {
 demoEnumFunctions();
 demoTypeFunctions();
 
+## Module enum-type-examples/point/index.ts
+
+export type { Point as Type } from "../../enum-type-examples.js";
+export {
+  pointToString as toString,
+  pointClone as clone,
+  pointEquals as equals,
+  pointHashCode as hashCode,
+  pointEncode as encode,
+  pointEncodeWithContext as encodeWithContext,
+  pointEncodePartialWithContext as encodePartialWithContext,
+  pointDecode as decode,
+  pointFromString as fromString,
+  pointDecodeWithContext as decodeWithContext,
+  pointDecodePartialWithContext as decodePartialWithContext,
+  pointValidateField as validateField,
+  pointValidateFields as validateFields,
+  pointHasShape as hasShape,
+  pointIs as is
+} from "../../enum-type-examples.js";
+
+## Module enum-type-examples/user-profile/index.ts
+
+export type { UserProfile as Type } from "../../enum-type-examples.js";
+export {
+  userProfileToString as toString,
+  userProfileClone as clone,
+  userProfileEquals as equals,
+  userProfileHashCode as hashCode,
+  userProfileEncode as encode,
+  userProfileEncodeWithContext as encodeWithContext,
+  userProfileEncodePartialWithContext as encodePartialWithContext,
+  userProfileDecode as decode,
+  userProfileFromString as fromString,
+  userProfileDecodeWithContext as decodeWithContext,
+  userProfileDecodePartialWithContext as decodePartialWithContext,
+  userProfileValidateField as validateField,
+  userProfileValidateFields as validateFields,
+  userProfileHasShape as hasShape,
+  userProfileIs as is
+} from "../../enum-type-examples.js";
+
+## Module enum-type-examples/coordinate-3-d/index.ts
+
+export type { Coordinate3D as Type } from "../../enum-type-examples.js";
+export {
+  coordinate3DToString as toString,
+  coordinate3DClone as clone,
+  coordinate3DEquals as equals,
+  coordinate3DHashCode as hashCode
+} from "../../enum-type-examples.js";
+
+## Module enum-type-examples/api-status/index.ts
+
+export type { ApiStatus as Type } from "../../enum-type-examples.js";
+export {
+  apiStatusToString as toString,
+  apiStatusEquals as equals,
+  apiStatusHashCode as hashCode
+} from "../../enum-type-examples.js";
+
+## Module enum-type-examples/index.ts
+
+export { Point, UserProfile, Coordinate3D, ApiStatus } from "../enum-type-examples.js";
+
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Examples demonstrating derive macros on enums and type aliases.
 * These showcase the new enum and type alias support for all built-in macros.
@@ -1127,7 +1116,7 @@ export declare namespace Color {
 	const hashCode: typeof colorHashCode;
 }
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type Point = {
+type Point = {
 	x: number;
 	y: number;
 };
@@ -1179,25 +1168,10 @@ export declare function pointValidateFields(partial: { readonly [K in keyof Poin
 }>;
 export declare function pointHasShape(obj: unknown): boolean;
 export declare function pointIs(obj: unknown): obj is Point;
-export declare const Point: {
-	readonly toString: typeof pointToString;
-	readonly clone: typeof pointClone;
-	readonly equals: typeof pointEquals;
-	readonly hashCode: typeof pointHashCode;
-	readonly encode: typeof pointEncode;
-	readonly encodeWithContext: typeof pointEncodeWithContext;
-	readonly encodePartialWithContext: typeof pointEncodePartialWithContext;
-	readonly decode: typeof pointDecode;
-	readonly fromString: typeof pointFromString;
-	readonly decodeWithContext: typeof pointDecodeWithContext;
-	readonly decodePartialWithContext: typeof pointDecodePartialWithContext;
-	readonly validateField: typeof pointValidateField;
-	readonly validateFields: typeof pointValidateFields;
-	readonly hasShape: typeof pointHasShape;
-	readonly is: typeof pointIs;
-};
+import * as Point from "./enum-type-examples/point/index.js";
+export { Point };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export type UserProfile = {
+type UserProfile = {
 	id: string;
 	username: string;
 	email: string;
@@ -1252,25 +1226,10 @@ export declare function userProfileValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function userProfileHasShape(obj: unknown): boolean;
 export declare function userProfileIs(obj: unknown): obj is UserProfile;
-export declare const UserProfile: {
-	readonly toString: typeof userProfileToString;
-	readonly clone: typeof userProfileClone;
-	readonly equals: typeof userProfileEquals;
-	readonly hashCode: typeof userProfileHashCode;
-	readonly encode: typeof userProfileEncode;
-	readonly encodeWithContext: typeof userProfileEncodeWithContext;
-	readonly encodePartialWithContext: typeof userProfileEncodePartialWithContext;
-	readonly decode: typeof userProfileDecode;
-	readonly fromString: typeof userProfileFromString;
-	readonly decodeWithContext: typeof userProfileDecodeWithContext;
-	readonly decodePartialWithContext: typeof userProfileDecodePartialWithContext;
-	readonly validateField: typeof userProfileValidateField;
-	readonly validateFields: typeof userProfileValidateFields;
-	readonly hasShape: typeof userProfileHasShape;
-	readonly is: typeof userProfileIs;
-};
+import * as UserProfile from "./enum-type-examples/user-profile/index.js";
+export { UserProfile };
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export type Coordinate3D = {
+type Coordinate3D = {
 	x: number;
 	y: number;
 	z: number;
@@ -1279,22 +1238,15 @@ export declare function coordinate3DToString(value: Coordinate3D): string;
 export declare function coordinate3DClone(value: Coordinate3D): Coordinate3D;
 export declare function coordinate3DEquals(a: Coordinate3D, b: Coordinate3D): boolean;
 export declare function coordinate3DHashCode(value: Coordinate3D): number;
-export declare const Coordinate3D: {
-	readonly toString: typeof coordinate3DToString;
-	readonly clone: typeof coordinate3DClone;
-	readonly equals: typeof coordinate3DEquals;
-	readonly hashCode: typeof coordinate3DHashCode;
-};
+import * as Coordinate3D from "./enum-type-examples/coordinate-3-d/index.js";
+export { Coordinate3D };
 /** @derive(Debug, PartialEq, Hash) */
-export type ApiStatus = "loading" | "success" | "error";
+type ApiStatus = "loading" | "success" | "error";
 export declare function apiStatusToString(value: ApiStatus): string;
 export declare function apiStatusEquals(a: ApiStatus, b: ApiStatus): boolean;
 export declare function apiStatusHashCode(value: ApiStatus): number;
-export declare const ApiStatus: {
-	readonly toString: typeof apiStatusToString;
-	readonly equals: typeof apiStatusEquals;
-	readonly hashCode: typeof apiStatusHashCode;
-};
+import * as ApiStatus from "./enum-type-examples/api-status/index.js";
+export { ApiStatus };
 export declare const currentStatus: unknown;
 export declare const highPriority: unknown;
 export declare function demoEnumFunctions();
@@ -1311,11 +1263,15 @@ export declare function demoTypeFunctions();
 original 0..527 -> expanded 941..1468
 original 527..675 -> expanded 4709..4857
 original 675..766 -> expanded 8469..8560
-original 766..950 -> expanded 9390..9574
-original 950..1143 -> expanded 20861..21054
-original 1143..1267 -> expanded 36203..36327
-original 1267..1364 -> expanded 38223..38320
-original 1364..3696 -> expanded 38891..41223
+original 766..896 -> expanded 9390..9520
+original 903..950 -> expanded 9520..9567
+original 950..1014 -> expanded 19662..19726
+original 1021..1143 -> expanded 19726..19848
+original 1143..1191 -> expanded 33638..33686
+original 1198..1267 -> expanded 33686..33755
+original 1267..1308 -> expanded 35401..35442
+original 1315..1364 -> expanded 35442..35491
+original 1364..3696 -> expanded 35895..38227
 generated 0..941 <- imports
 generated 1468..1836 <- Debug
 generated 1836..1910 <- Clone
@@ -1335,29 +1291,29 @@ generated 8560..8901 <- Debug
 generated 8901..8983 <- PartialEq
 generated 8983..9179 <- Hash
 generated 9179..9390 <- __convenience_const
-generated 9574..9856 <- Debug
-generated 9856..9989 <- Clone
-generated 9989..10285 <- PartialEq
-generated 10285..10760 <- Hash
-generated 10760..13171 <- Encode
-generated 13171..19588 <- Decode
-generated 19588..20861 <- __convenience_const
-generated 21054..21523 <- Debug
-generated 21523..21765 <- Clone
-generated 21765..22184 <- PartialEq
-generated 22184..22939 <- Hash
-generated 22939..26168 <- Encode
-generated 26168..34744 <- Decode
-generated 34744..36203 <- __convenience_const
-generated 36327..36671 <- Debug
-generated 36671..36845 <- Clone
-generated 36845..37219 <- PartialEq
-generated 37219..37869 <- Hash
-generated 37869..38223 <- __convenience_const
-generated 38320..38432 <- Debug
-generated 38432..38526 <- PartialEq
-generated 38526..38630 <- Hash
-generated 38630..38891 <- __convenience_const
+generated 9567..9849 <- Debug
+generated 9849..9982 <- Clone
+generated 9982..10278 <- PartialEq
+generated 10278..10753 <- Hash
+generated 10753..13164 <- Encode
+generated 13164..19581 <- Decode
+generated 19581..19662 <- __module
+generated 19848..20317 <- Debug
+generated 20317..20559 <- Clone
+generated 20559..20978 <- PartialEq
+generated 20978..21733 <- Hash
+generated 21733..24962 <- Encode
+generated 24962..33538 <- Decode
+generated 33538..33638 <- __module
+generated 33755..34099 <- Debug
+generated 34099..34273 <- Clone
+generated 34273..34647 <- PartialEq
+generated 34647..35297 <- Hash
+generated 35297..35401 <- __module
+generated 35491..35603 <- Debug
+generated 35603..35697 <- PartialEq
+generated 35697..35801 <- Hash
+generated 35801..35895 <- __module
 
 ## Metadata
 

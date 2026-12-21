@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Coordinates {
+interface Coordinates {
     lat: number;
     lng: number;
 }
@@ -360,42 +360,41 @@ export function coordinatesFromFormData(formData: FormData): Exit.Exit<Coordinat
     return toExit(coordinatesDecode(obj));
 }
 
-export const Coordinates: {
-  readonly defaultValue: typeof coordinatesDefaultValue;
-  readonly encode: typeof coordinatesEncode;
-  readonly encodeWithContext: typeof coordinatesEncodeWithContext;
-  readonly encodePartialWithContext: typeof coordinatesEncodePartialWithContext;
-  readonly decode: typeof coordinatesDecode;
-  readonly fromString: typeof coordinatesFromString;
-  readonly decodeWithContext: typeof coordinatesDecodeWithContext;
-  readonly decodePartialWithContext: typeof coordinatesDecodePartialWithContext;
-  readonly validateField: typeof coordinatesValidateField;
-  readonly validateFields: typeof coordinatesValidateFields;
-  readonly hasShape: typeof coordinatesHasShape;
-  readonly is: typeof coordinatesIs;
-  readonly createForm: typeof coordinatesCreateForm;
-  readonly fromFormData: typeof coordinatesFromFormData;
-} = {
-  defaultValue: coordinatesDefaultValue,
-  encode: coordinatesEncode,
-  encodeWithContext: coordinatesEncodeWithContext,
-  encodePartialWithContext: coordinatesEncodePartialWithContext,
-  decode: coordinatesDecode,
-  fromString: coordinatesFromString,
-  decodeWithContext: coordinatesDecodeWithContext,
-  decodePartialWithContext: coordinatesDecodePartialWithContext,
-  validateField: coordinatesValidateField,
-  validateFields: coordinatesValidateFields,
-  hasShape: coordinatesHasShape,
-  is: coordinatesIs,
-  createForm: coordinatesCreateForm,
-  fromFormData: coordinatesFromFormData
-};
+import * as Coordinates from "./coordinates.svelte/coordinates/index.js";
+export { Coordinates };
+
+## Module coordinates.svelte/coordinates/index.ts
+
+export type { Coordinates as Type } from "../../coordinates.svelte.js";
+export {
+  coordinatesDefaultValue as defaultValue,
+  coordinatesEncode as encode,
+  coordinatesEncodeWithContext as encodeWithContext,
+  coordinatesEncodePartialWithContext as encodePartialWithContext,
+  coordinatesDecode as decode,
+  coordinatesFromString as fromString,
+  coordinatesDecodeWithContext as decodeWithContext,
+  coordinatesDecodePartialWithContext as decodePartialWithContext,
+  coordinatesValidateField as validateField,
+  coordinatesValidateFields as validateFields,
+  coordinatesHasShape as hasShape,
+  coordinatesIs as is,
+  coordinatesCreateForm as createForm,
+  coordinatesFromFormData as fromFormData
+} from "../../coordinates.svelte.js";
+
+## Module coordinates.svelte/index.ts
+
+export { Coordinates } from "../coordinates.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Coordinates {
+interface Coordinates {
 	lat: number;
 	lng: number;
 }
@@ -479,22 +478,8 @@ export declare function coordinatesFromFormData(formData: FormData): Exit.Exit<C
 	field: string;
 	message: string;
 }>>;
-export declare const Coordinates: {
-	readonly defaultValue: typeof coordinatesDefaultValue;
-	readonly encode: typeof coordinatesEncode;
-	readonly encodeWithContext: typeof coordinatesEncodeWithContext;
-	readonly encodePartialWithContext: typeof coordinatesEncodePartialWithContext;
-	readonly decode: typeof coordinatesDecode;
-	readonly fromString: typeof coordinatesFromString;
-	readonly decodeWithContext: typeof coordinatesDecodeWithContext;
-	readonly decodePartialWithContext: typeof coordinatesDecodePartialWithContext;
-	readonly validateField: typeof coordinatesValidateField;
-	readonly validateFields: typeof coordinatesValidateFields;
-	readonly hasShape: typeof coordinatesHasShape;
-	readonly is: typeof coordinatesIs;
-	readonly createForm: typeof coordinatesCreateForm;
-	readonly fromFormData: typeof coordinatesFromFormData;
-};
+import * as Coordinates from "./coordinates.svelte/coordinates/index.js";
+export { Coordinates };
 
 ## Diagnostics
 
@@ -503,14 +488,15 @@ export declare const Coordinates: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..174 -> expanded 904..971
-original 174..175 -> expanded 16387..16388
+original 107..108 -> expanded 904..905
+original 115..174 -> expanded 905..964
+original 174..175 -> expanded 15042..15043
 generated 0..846 <- imports
-generated 971..1083 <- Default
-generated 1083..3600 <- Encode
-generated 3600..10307 <- Decode
-generated 10307..14950 <- Gigaform
-generated 14950..16387 <- __convenience_const
+generated 964..1076 <- Default
+generated 1076..3593 <- Encode
+generated 3593..10300 <- Decode
+generated 10300..14943 <- Gigaform
+generated 14943..15042 <- __module
 
 ## Metadata
 

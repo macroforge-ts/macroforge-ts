@@ -22,7 +22,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Default, Encode, Decode) */
-export interface DirectiveTexts {
+interface DirectiveTexts {
     /** @endec({ rename: "skip" }) @debug({ rename: "flatten)" }) */
     renamed: string;
     /** @endec({ default: "\"(\"" }) @default(":(") */
@@ -351,39 +351,12 @@ export function directiveTextsIs(obj: unknown): obj is DirectiveTexts {
     return directiveTextsHasShape(obj) && directiveTextsDecode(obj).success;
 }
 
-export const DirectiveTexts: {
-  readonly toString: typeof directiveTextsToString;
-  readonly defaultValue: typeof directiveTextsDefaultValue;
-  readonly encode: typeof directiveTextsEncode;
-  readonly encodeWithContext: typeof directiveTextsEncodeWithContext;
-  readonly encodePartialWithContext: typeof directiveTextsEncodePartialWithContext;
-  readonly decode: typeof directiveTextsDecode;
-  readonly fromString: typeof directiveTextsFromString;
-  readonly decodeWithContext: typeof directiveTextsDecodeWithContext;
-  readonly decodePartialWithContext: typeof directiveTextsDecodePartialWithContext;
-  readonly validateField: typeof directiveTextsValidateField;
-  readonly validateFields: typeof directiveTextsValidateFields;
-  readonly hasShape: typeof directiveTextsHasShape;
-  readonly is: typeof directiveTextsIs;
-} = {
-  toString: directiveTextsToString,
-  defaultValue: directiveTextsDefaultValue,
-  encode: directiveTextsEncode,
-  encodeWithContext: directiveTextsEncodeWithContext,
-  encodePartialWithContext: directiveTextsEncodePartialWithContext,
-  decode: directiveTextsDecode,
-  fromString: directiveTextsFromString,
-  decodeWithContext: directiveTextsDecodeWithContext,
-  decodePartialWithContext: directiveTextsDecodePartialWithContext,
-  validateField: directiveTextsValidateField,
-  validateFields: directiveTextsValidateFields,
-  hasShape: directiveTextsHasShape,
-  is: directiveTextsIs
-};
+import * as DirectiveTexts from "./directive-shapes/directive-texts/index.js";
+export { DirectiveTexts };
 
 /** @derive(Debug) */
 /** @derive(Clone, PartialEq) */
-export interface DirectiveStacked {
+interface DirectiveStacked {
     name: string;
 }
 
@@ -406,22 +379,15 @@ export function directiveStackedToString(value: DirectiveStacked): string {
     });
 }
 
-export const DirectiveStacked: {
-  readonly clone: typeof directiveStackedClone;
-  readonly equals: typeof directiveStackedEquals;
-  readonly toString: typeof directiveStackedToString;
-} = {
-  clone: directiveStackedClone,
-  equals: directiveStackedEquals,
-  toString: directiveStackedToString
-};
+import * as DirectiveStacked from "./directive-shapes/directive-stacked/index.js";
+export { DirectiveStacked };
 
 /**
  * A point, whose derives are written on two lines.
  * @derive(Debug, Clone)
  * @derive(PartialEq, Clone)
  */
-export interface DirectiveRepeated {
+interface DirectiveRepeated {
     x: number;
 }
 
@@ -444,18 +410,11 @@ export function directiveRepeatedEquals(a: DirectiveRepeated, b: DirectiveRepeat
     });
 }
 
-export const DirectiveRepeated: {
-  readonly toString: typeof directiveRepeatedToString;
-  readonly clone: typeof directiveRepeatedClone;
-  readonly equals: typeof directiveRepeatedEquals;
-} = {
-  toString: directiveRepeatedToString,
-  clone: directiveRepeatedClone,
-  equals: directiveRepeatedEquals
-};
+import * as DirectiveRepeated from "./directive-shapes/directive-repeated/index.js";
+export { DirectiveRepeated };
 
 /** @derive(Encode, Decode) */
-export interface DirectiveSkipped {
+interface DirectiveSkipped {
     name: string;
     /** @endec({ skip: true }) */
     secret: string;
@@ -687,31 +646,8 @@ export function directiveSkippedIs(obj: unknown): obj is DirectiveSkipped {
     return directiveSkippedHasShape(obj) && directiveSkippedDecode(obj).success;
 }
 
-export const DirectiveSkipped: {
-  readonly encode: typeof directiveSkippedEncode;
-  readonly encodeWithContext: typeof directiveSkippedEncodeWithContext;
-  readonly encodePartialWithContext: typeof directiveSkippedEncodePartialWithContext;
-  readonly decode: typeof directiveSkippedDecode;
-  readonly fromString: typeof directiveSkippedFromString;
-  readonly decodeWithContext: typeof directiveSkippedDecodeWithContext;
-  readonly decodePartialWithContext: typeof directiveSkippedDecodePartialWithContext;
-  readonly validateField: typeof directiveSkippedValidateField;
-  readonly validateFields: typeof directiveSkippedValidateFields;
-  readonly hasShape: typeof directiveSkippedHasShape;
-  readonly is: typeof directiveSkippedIs;
-} = {
-  encode: directiveSkippedEncode,
-  encodeWithContext: directiveSkippedEncodeWithContext,
-  encodePartialWithContext: directiveSkippedEncodePartialWithContext,
-  decode: directiveSkippedDecode,
-  fromString: directiveSkippedFromString,
-  decodeWithContext: directiveSkippedDecodeWithContext,
-  decodePartialWithContext: directiveSkippedDecodePartialWithContext,
-  validateField: directiveSkippedValidateField,
-  validateFields: directiveSkippedValidateFields,
-  hasShape: directiveSkippedHasShape,
-  is: directiveSkippedIs
-};
+import * as DirectiveSkipped from "./directive-shapes/directive-skipped/index.js";
+export { DirectiveSkipped };
 
 /** @derive(Encode, Decode) */
 export class DirectiveSkippedClass {
@@ -982,7 +918,7 @@ export function directiveSkippedClassIs(value: unknown): value is DirectiveSkipp
 }
 
 /** @derive(Encode, Decode) */
-export interface DirectiveInner {
+interface DirectiveInner {
     depth: number;
 }
 
@@ -1151,34 +1087,11 @@ export function directiveInnerIs(obj: unknown): obj is DirectiveInner {
     return directiveInnerHasShape(obj) && directiveInnerDecode(obj).success;
 }
 
-export const DirectiveInner: {
-  readonly encode: typeof directiveInnerEncode;
-  readonly encodeWithContext: typeof directiveInnerEncodeWithContext;
-  readonly encodePartialWithContext: typeof directiveInnerEncodePartialWithContext;
-  readonly decode: typeof directiveInnerDecode;
-  readonly fromString: typeof directiveInnerFromString;
-  readonly decodeWithContext: typeof directiveInnerDecodeWithContext;
-  readonly decodePartialWithContext: typeof directiveInnerDecodePartialWithContext;
-  readonly validateField: typeof directiveInnerValidateField;
-  readonly validateFields: typeof directiveInnerValidateFields;
-  readonly hasShape: typeof directiveInnerHasShape;
-  readonly is: typeof directiveInnerIs;
-} = {
-  encode: directiveInnerEncode,
-  encodeWithContext: directiveInnerEncodeWithContext,
-  encodePartialWithContext: directiveInnerEncodePartialWithContext,
-  decode: directiveInnerDecode,
-  fromString: directiveInnerFromString,
-  decodeWithContext: directiveInnerDecodeWithContext,
-  decodePartialWithContext: directiveInnerDecodePartialWithContext,
-  validateField: directiveInnerValidateField,
-  validateFields: directiveInnerValidateFields,
-  hasShape: directiveInnerHasShape,
-  is: directiveInnerIs
-};
+import * as DirectiveInner from "./directive-shapes/directive-inner/index.js";
+export { DirectiveInner };
 
 /** @derive(Encode, Decode) */
-export interface DirectiveFlat {
+interface DirectiveFlat {
     title: string;
     /** @endec(flatten) */
     inner: DirectiveInner | null;
@@ -1390,41 +1303,112 @@ export function directiveFlatIs(obj: unknown): obj is DirectiveFlat {
     return directiveFlatHasShape(obj) && directiveFlatDecode(obj).success;
 }
 
-export const DirectiveFlat: {
-  readonly encode: typeof directiveFlatEncode;
-  readonly encodeWithContext: typeof directiveFlatEncodeWithContext;
-  readonly encodePartialWithContext: typeof directiveFlatEncodePartialWithContext;
-  readonly decode: typeof directiveFlatDecode;
-  readonly fromString: typeof directiveFlatFromString;
-  readonly decodeWithContext: typeof directiveFlatDecodeWithContext;
-  readonly decodePartialWithContext: typeof directiveFlatDecodePartialWithContext;
-  readonly validateField: typeof directiveFlatValidateField;
-  readonly validateFields: typeof directiveFlatValidateFields;
-  readonly hasShape: typeof directiveFlatHasShape;
-  readonly is: typeof directiveFlatIs;
-} = {
-  encode: directiveFlatEncode,
-  encodeWithContext: directiveFlatEncodeWithContext,
-  encodePartialWithContext: directiveFlatEncodePartialWithContext,
-  decode: directiveFlatDecode,
-  fromString: directiveFlatFromString,
-  decodeWithContext: directiveFlatDecodeWithContext,
-  decodePartialWithContext: directiveFlatDecodePartialWithContext,
-  validateField: directiveFlatValidateField,
-  validateFields: directiveFlatValidateFields,
-  hasShape: directiveFlatHasShape,
-  is: directiveFlatIs
-};
+import * as DirectiveFlat from "./directive-shapes/directive-flat/index.js";
+export { DirectiveFlat };
+
+## Module directive-shapes/directive-texts/index.ts
+
+export type { DirectiveTexts as Type } from "../../directive-shapes.js";
+export {
+  directiveTextsToString as toString,
+  directiveTextsDefaultValue as defaultValue,
+  directiveTextsEncode as encode,
+  directiveTextsEncodeWithContext as encodeWithContext,
+  directiveTextsEncodePartialWithContext as encodePartialWithContext,
+  directiveTextsDecode as decode,
+  directiveTextsFromString as fromString,
+  directiveTextsDecodeWithContext as decodeWithContext,
+  directiveTextsDecodePartialWithContext as decodePartialWithContext,
+  directiveTextsValidateField as validateField,
+  directiveTextsValidateFields as validateFields,
+  directiveTextsHasShape as hasShape,
+  directiveTextsIs as is
+} from "../../directive-shapes.js";
+
+## Module directive-shapes/directive-stacked/index.ts
+
+export type { DirectiveStacked as Type } from "../../directive-shapes.js";
+export {
+  directiveStackedClone as clone,
+  directiveStackedEquals as equals,
+  directiveStackedToString as toString
+} from "../../directive-shapes.js";
+
+## Module directive-shapes/directive-repeated/index.ts
+
+export type { DirectiveRepeated as Type } from "../../directive-shapes.js";
+export {
+  directiveRepeatedToString as toString,
+  directiveRepeatedClone as clone,
+  directiveRepeatedEquals as equals
+} from "../../directive-shapes.js";
+
+## Module directive-shapes/directive-skipped/index.ts
+
+export type { DirectiveSkipped as Type } from "../../directive-shapes.js";
+export {
+  directiveSkippedEncode as encode,
+  directiveSkippedEncodeWithContext as encodeWithContext,
+  directiveSkippedEncodePartialWithContext as encodePartialWithContext,
+  directiveSkippedDecode as decode,
+  directiveSkippedFromString as fromString,
+  directiveSkippedDecodeWithContext as decodeWithContext,
+  directiveSkippedDecodePartialWithContext as decodePartialWithContext,
+  directiveSkippedValidateField as validateField,
+  directiveSkippedValidateFields as validateFields,
+  directiveSkippedHasShape as hasShape,
+  directiveSkippedIs as is
+} from "../../directive-shapes.js";
+
+## Module directive-shapes/directive-inner/index.ts
+
+export type { DirectiveInner as Type } from "../../directive-shapes.js";
+export {
+  directiveInnerEncode as encode,
+  directiveInnerEncodeWithContext as encodeWithContext,
+  directiveInnerEncodePartialWithContext as encodePartialWithContext,
+  directiveInnerDecode as decode,
+  directiveInnerFromString as fromString,
+  directiveInnerDecodeWithContext as decodeWithContext,
+  directiveInnerDecodePartialWithContext as decodePartialWithContext,
+  directiveInnerValidateField as validateField,
+  directiveInnerValidateFields as validateFields,
+  directiveInnerHasShape as hasShape,
+  directiveInnerIs as is
+} from "../../directive-shapes.js";
+
+## Module directive-shapes/directive-flat/index.ts
+
+export type { DirectiveFlat as Type } from "../../directive-shapes.js";
+export {
+  directiveFlatEncode as encode,
+  directiveFlatEncodeWithContext as encodeWithContext,
+  directiveFlatEncodePartialWithContext as encodePartialWithContext,
+  directiveFlatDecode as decode,
+  directiveFlatFromString as fromString,
+  directiveFlatDecodeWithContext as decodeWithContext,
+  directiveFlatDecodePartialWithContext as decodePartialWithContext,
+  directiveFlatValidateField as validateField,
+  directiveFlatValidateFields as validateFields,
+  directiveFlatHasShape as hasShape,
+  directiveFlatIs as is
+} from "../../directive-shapes.js";
+
+## Module directive-shapes/index.ts
+
+export { DirectiveTexts, DirectiveStacked, DirectiveRepeated, DirectiveSkipped, DirectiveInner, DirectiveFlat } from "../directive-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Directives whose arguments hold what a scan for brackets, commas and
 * option names could trip on, derives spread over several directives, and
 * fields a decoder never reads.
 */
 /** @derive(Debug, Default, Encode, Decode) */
-export interface DirectiveTexts {
+interface DirectiveTexts {
 	/** @endec({ rename: "skip" }) @debug({ rename: "flatten)" }) */
 	renamed: string;
 	/** @endec({ default: "\"(\"" }) @default(":(") */
@@ -1482,52 +1466,33 @@ export declare function directiveTextsValidateFields(partial: { readonly [K in k
 }>;
 export declare function directiveTextsHasShape(obj: unknown): boolean;
 export declare function directiveTextsIs(obj: unknown): obj is DirectiveTexts;
-export declare const DirectiveTexts: {
-	readonly toString: typeof directiveTextsToString;
-	readonly defaultValue: typeof directiveTextsDefaultValue;
-	readonly encode: typeof directiveTextsEncode;
-	readonly encodeWithContext: typeof directiveTextsEncodeWithContext;
-	readonly encodePartialWithContext: typeof directiveTextsEncodePartialWithContext;
-	readonly decode: typeof directiveTextsDecode;
-	readonly fromString: typeof directiveTextsFromString;
-	readonly decodeWithContext: typeof directiveTextsDecodeWithContext;
-	readonly decodePartialWithContext: typeof directiveTextsDecodePartialWithContext;
-	readonly validateField: typeof directiveTextsValidateField;
-	readonly validateFields: typeof directiveTextsValidateFields;
-	readonly hasShape: typeof directiveTextsHasShape;
-	readonly is: typeof directiveTextsIs;
-};
+import * as DirectiveTexts from "./directive-shapes/directive-texts/index.js";
+export { DirectiveTexts };
 /** @derive(Debug) */
 /** @derive(Clone, PartialEq) */
-export interface DirectiveStacked {
+interface DirectiveStacked {
 	name: string;
 }
 export declare function directiveStackedClone(value: DirectiveStacked): DirectiveStacked;
 export declare function directiveStackedEquals(a: DirectiveStacked, b: DirectiveStacked): boolean;
 export declare function directiveStackedToString(value: DirectiveStacked): string;
-export declare const DirectiveStacked: {
-	readonly clone: typeof directiveStackedClone;
-	readonly equals: typeof directiveStackedEquals;
-	readonly toString: typeof directiveStackedToString;
-};
+import * as DirectiveStacked from "./directive-shapes/directive-stacked/index.js";
+export { DirectiveStacked };
 /**
 * A point, whose derives are written on two lines.
 * @derive(Debug, Clone)
 * @derive(PartialEq, Clone)
 */
-export interface DirectiveRepeated {
+interface DirectiveRepeated {
 	x: number;
 }
 export declare function directiveRepeatedToString(value: DirectiveRepeated): string;
 export declare function directiveRepeatedClone(value: DirectiveRepeated): DirectiveRepeated;
 export declare function directiveRepeatedEquals(a: DirectiveRepeated, b: DirectiveRepeated): boolean;
-export declare const DirectiveRepeated: {
-	readonly toString: typeof directiveRepeatedToString;
-	readonly clone: typeof directiveRepeatedClone;
-	readonly equals: typeof directiveRepeatedEquals;
-};
+import * as DirectiveRepeated from "./directive-shapes/directive-repeated/index.js";
+export { DirectiveRepeated };
 /** @derive(Encode, Decode) */
-export interface DirectiveSkipped {
+interface DirectiveSkipped {
 	name: string;
 	/** @endec({ skip: true }) */
 	secret: string;
@@ -1586,19 +1551,8 @@ export declare function directiveSkippedValidateFields(partial: { readonly [K in
 }>;
 export declare function directiveSkippedHasShape(obj: unknown): boolean;
 export declare function directiveSkippedIs(obj: unknown): obj is DirectiveSkipped;
-export declare const DirectiveSkipped: {
-	readonly encode: typeof directiveSkippedEncode;
-	readonly encodeWithContext: typeof directiveSkippedEncodeWithContext;
-	readonly encodePartialWithContext: typeof directiveSkippedEncodePartialWithContext;
-	readonly decode: typeof directiveSkippedDecode;
-	readonly fromString: typeof directiveSkippedFromString;
-	readonly decodeWithContext: typeof directiveSkippedDecodeWithContext;
-	readonly decodePartialWithContext: typeof directiveSkippedDecodePartialWithContext;
-	readonly validateField: typeof directiveSkippedValidateField;
-	readonly validateFields: typeof directiveSkippedValidateFields;
-	readonly hasShape: typeof directiveSkippedHasShape;
-	readonly is: typeof directiveSkippedIs;
-};
+import * as DirectiveSkipped from "./directive-shapes/directive-skipped/index.js";
+export { DirectiveSkipped };
 /** @derive(Encode, Decode) */
 export declare class DirectiveSkippedClass {
 	#private;
@@ -1692,7 +1646,7 @@ export declare function directiveSkippedClassDecodePartialWithContext(value: unk
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function directiveSkippedClassIs(value: unknown): value is DirectiveSkippedClass;
 /** @derive(Encode, Decode) */
-export interface DirectiveInner {
+interface DirectiveInner {
 	depth: number;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1739,21 +1693,10 @@ export declare function directiveInnerValidateFields(partial: { readonly [K in k
 }>;
 export declare function directiveInnerHasShape(obj: unknown): boolean;
 export declare function directiveInnerIs(obj: unknown): obj is DirectiveInner;
-export declare const DirectiveInner: {
-	readonly encode: typeof directiveInnerEncode;
-	readonly encodeWithContext: typeof directiveInnerEncodeWithContext;
-	readonly encodePartialWithContext: typeof directiveInnerEncodePartialWithContext;
-	readonly decode: typeof directiveInnerDecode;
-	readonly fromString: typeof directiveInnerFromString;
-	readonly decodeWithContext: typeof directiveInnerDecodeWithContext;
-	readonly decodePartialWithContext: typeof directiveInnerDecodePartialWithContext;
-	readonly validateField: typeof directiveInnerValidateField;
-	readonly validateFields: typeof directiveInnerValidateFields;
-	readonly hasShape: typeof directiveInnerHasShape;
-	readonly is: typeof directiveInnerIs;
-};
+import * as DirectiveInner from "./directive-shapes/directive-inner/index.js";
+export { DirectiveInner };
 /** @derive(Encode, Decode) */
-export interface DirectiveFlat {
+interface DirectiveFlat {
 	title: string;
 	/** @endec(flatten) */
 	inner: DirectiveInner | null;
@@ -1802,19 +1745,8 @@ export declare function directiveFlatValidateFields(partial: { readonly [K in ke
 }>;
 export declare function directiveFlatHasShape(obj: unknown): boolean;
 export declare function directiveFlatIs(obj: unknown): obj is DirectiveFlat;
-export declare const DirectiveFlat: {
-	readonly encode: typeof directiveFlatEncode;
-	readonly encodeWithContext: typeof directiveFlatEncodeWithContext;
-	readonly encodePartialWithContext: typeof directiveFlatEncodePartialWithContext;
-	readonly decode: typeof directiveFlatDecode;
-	readonly fromString: typeof directiveFlatFromString;
-	readonly decodeWithContext: typeof directiveFlatDecodeWithContext;
-	readonly decodePartialWithContext: typeof directiveFlatDecodePartialWithContext;
-	readonly validateField: typeof directiveFlatValidateField;
-	readonly validateFields: typeof directiveFlatValidateFields;
-	readonly hasShape: typeof directiveFlatHasShape;
-	readonly is: typeof directiveFlatIs;
-};
+import * as DirectiveFlat from "./directive-shapes/directive-flat/index.js";
+export { DirectiveFlat };
 
 ## Diagnostics
 
@@ -1822,43 +1754,49 @@ export declare const DirectiveFlat: {
 
 ## Mapping
 
-original 0..678 -> expanded 945..1623
-original 678..790 -> expanded 17975..18087
-original 790..959 -> expanded 19043..19212
-original 959..1414 -> expanded 20197..20652
-original 1414..1665 -> expanded 32030..32281
-original 1665..1666 -> expanded 41341..41342
-original 1666..1753 -> expanded 45230..45317
-original 1753..1900 -> expanded 54851..54998
-original 1900..1901 -> expanded 66067..66068
+original 0..236 -> expanded 945..1181
+original 243..678 -> expanded 1181..1616
+original 678..735 -> expanded 16663..16720
+original 742..790 -> expanded 16720..16768
+original 790..906 -> expanded 17539..17655
+original 913..959 -> expanded 17655..17701
+original 959..992 -> expanded 18497..18530
+original 999..1414 -> expanded 18530..18945
+original 1414..1665 -> expanded 29170..29421
+original 1665..1666 -> expanded 38481..38482
+original 1666..1699 -> expanded 42370..42403
+original 1706..1753 -> expanded 42403..42450
+original 1753..1786 -> expanded 50871..50904
+original 1793..1900 -> expanded 50904..51011
+original 1900..1901 -> expanded 60987..60988
 generated 0..945 <- imports
-generated 1623..2118 <- Debug
-generated 2118..2310 <- Default
-generated 2310..5585 <- Encode
-generated 5585..16563 <- Decode
-generated 16563..17975 <- __convenience_const
-generated 18087..18256 <- Clone
-generated 18256..18465 <- PartialEq
-generated 18465..18745 <- Debug
-generated 18745..19043 <- __convenience_const
-generated 19212..19489 <- Debug
-generated 19489..19656 <- Clone
-generated 19656..19892 <- PartialEq
-generated 19892..20197 <- __convenience_const
-generated 20652..23484 <- Encode
-generated 23484..30764 <- Decode
-generated 30764..32030 <- __convenience_const
-generated 32281..34302 <- Encode
-generated 34302..34651 <- Encode
-generated 34651..41341 <- Decode
-generated 41342..42812 <- Encode
-generated 42812..45230 <- Decode
-generated 45317..47540 <- Encode
-generated 47540..53631 <- Decode
-generated 53631..54851 <- __convenience_const
-generated 54998..57785 <- Encode
-generated 57785..64870 <- Decode
-generated 64870..66067 <- __convenience_const
+generated 1616..2111 <- Debug
+generated 2111..2303 <- Default
+generated 2303..5578 <- Encode
+generated 5578..16556 <- Decode
+generated 16556..16663 <- __module
+generated 16768..16937 <- Clone
+generated 16937..17146 <- PartialEq
+generated 17146..17426 <- Debug
+generated 17426..17539 <- __module
+generated 17701..17978 <- Debug
+generated 17978..18145 <- Clone
+generated 18145..18381 <- PartialEq
+generated 18381..18497 <- __module
+generated 18945..21777 <- Encode
+generated 21777..29057 <- Decode
+generated 29057..29170 <- __module
+generated 29421..31442 <- Encode
+generated 31442..31791 <- Encode
+generated 31791..38481 <- Decode
+generated 38482..39952 <- Encode
+generated 39952..42370 <- Decode
+generated 42450..44673 <- Encode
+generated 44673..50764 <- Decode
+generated 50764..50871 <- __module
+generated 51011..53798 <- Encode
+generated 53798..60883 <- Decode
+generated 60883..60987 <- __module
 
 ## Metadata
 

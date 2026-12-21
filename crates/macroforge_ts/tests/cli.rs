@@ -237,6 +237,128 @@ fn scan_with_out_dir_mirrors_expanded_tree() {
 }
 
 #[test]
+fn scan_writes_companions_and_prunes_only_its_own_files() -> anyhow::Result<()> {
+    let project = TempDir::new()?;
+    let root = project.path();
+    setup_scan_fixture(root);
+    let scan = || {
+        macroforge_bin()
+            .current_dir(root)
+            .args([
+                "expand",
+                "--scan",
+                "src",
+                "--out",
+                "out",
+                "--types-out",
+                "types",
+            ])
+            .output()
+    };
+    let first = scan()?;
+    assert!(
+        first.status.success(),
+        "{}",
+        String::from_utf8_lossy(&first.stderr)
+    );
+    let paths = [
+        "out/withmacro/foo/index.ts",
+        "out/withmacro/index.ts",
+        "types/withmacro/foo/index.d.ts",
+        "types/withmacro/index.d.ts",
+    ];
+    for path in paths {
+        assert!(std::fs::read_to_string(root.join(path))?.contains("withmacro.js"));
+    }
+    let sibling = root.join("out/withmacro/custom/index.ts");
+    std::fs::create_dir_all(root.join("out/withmacro/custom"))?;
+    std::fs::write(&sibling, "export const custom = 1;")?;
+    std::fs::write(
+        root.join("macroforge.config.ts"),
+        "export default { modules: { folderCase: 'PascalCase' } };",
+    )?;
+    let renamed = scan()?;
+    assert!(
+        renamed.status.success(),
+        "{}",
+        String::from_utf8_lossy(&renamed.stderr)
+    );
+    for directory in ["out/withmacro", "types/withmacro"] {
+        let names = std::fs::read_dir(root.join(directory))?
+            .map(|entry| entry.map(|entry| entry.file_name()))
+            .collect::<std::io::Result<Vec<_>>>()?;
+        assert!(names.iter().any(|name| name == "Foo"));
+        assert!(!names.iter().any(|name| name == "foo"));
+    }
+    assert!(root.join("out/withmacro/Foo/index.ts").is_file());
+    assert!(root.join("types/withmacro/Foo/index.d.ts").is_file());
+    std::fs::write(
+        root.join("macroforge.config.ts"),
+        "export default { modules: 'none' };",
+    )?;
+    let standalone = scan()?;
+    assert!(
+        standalone.status.success(),
+        "{}",
+        String::from_utf8_lossy(&standalone.stderr)
+    );
+    for file in ["out/withmacro.ts", "types/withmacro.d.ts"] {
+        let text = std::fs::read_to_string(root.join(file))?;
+        assert!(text.contains("function fooDefaultValue("), "{text}");
+        assert!(!text.contains("./withmacro/"), "{text}");
+    }
+    for path in paths {
+        assert!(!root.join(path).exists(), "{path}");
+    }
+    assert!(!root.join("out/withmacro/Foo/index.ts").exists());
+    assert!(!root.join("types/withmacro/Foo/index.d.ts").exists());
+    std::fs::remove_file(root.join("macroforge.config.ts"))?;
+    let restored = scan()?;
+    assert!(
+        restored.status.success(),
+        "{}",
+        String::from_utf8_lossy(&restored.stderr)
+    );
+    for path in paths {
+        assert!(root.join(path).is_file(), "{path}");
+    }
+    std::fs::write(root.join("src/withmacro.ts"), "export interface Foo {}")?;
+    let second = scan()?;
+    assert!(
+        second.status.success(),
+        "{}",
+        String::from_utf8_lossy(&second.stderr)
+    );
+    for path in paths {
+        assert!(!root.join(path).exists(), "{path}");
+    }
+    assert!(!root.join("out/withmacro/Foo/index.ts").exists());
+    assert!(!root.join("types/withmacro/Foo/index.d.ts").exists());
+    assert_eq!(
+        std::fs::read_to_string(sibling)?,
+        "export const custom = 1;"
+    );
+    Ok(())
+}
+
+#[test]
+fn scan_refuses_to_overwrite_an_authored_index() -> anyhow::Result<()> {
+    let project = TempDir::new()?;
+    let root = project.path();
+    setup_scan_fixture(root);
+    std::fs::create_dir_all(root.join("src/withmacro"))?;
+    std::fs::write(root.join("src/withmacro/index.ts"), "export {}")?;
+    let result = macroforge_bin()
+        .current_dir(root)
+        .args(["expand", "--scan", "src", "--out", "out"])
+        .output()?;
+    assert!(!result.status.success());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("generated module conflicts"));
+    assert!(!root.join("out/withmacro/foo/index.ts").exists());
+    Ok(())
+}
+
+#[test]
 fn every_kind_of_typescript_module_is_expanded_cached_and_declared() {
     let temp = TempDir::new().unwrap();
     let root = temp.path();
@@ -280,6 +402,10 @@ fn every_kind_of_typescript_module_is_expanded_cached_and_declared() {
     let staged = |name: &str| std::fs::read_to_string(root.join("staging").join(name)).unwrap();
     assert!(staged("esm.mts").contains("esmDefaultValue"));
     assert!(staged("common.cts").contains("commonDefaultValue"));
+    assert!(staged("esm/esm/index.mts").contains("../../esm.mjs"));
+    assert!(staged("common/common/index.cts").contains("../../common.cjs"));
+    assert!(root.join("types/esm/esm/index.d.mts").is_file());
+    assert!(root.join("types/common/common/index.d.cts").is_file());
     // Each type's functions are imported by the name its module compiles to.
     let holder = staged("holder.ts");
     let imports = |function: &str, module: &str| {
@@ -463,9 +589,13 @@ fn scan_without_output_flags_writes_nothing() {
 }
 
 #[test]
-fn scan_with_emit_expanded_writes_siblings() {
-    let temp = TempDir::new().unwrap();
+fn scan_with_emit_expanded_writes_siblings() -> anyhow::Result<()> {
+    let temp = TempDir::new()?;
     setup_scan_fixture(temp.path());
+    std::fs::write(
+        temp.path().join("src/account.svelte.ts"),
+        "/** @derive(Default) */\nexport interface Account { id: number }\n",
+    )?;
 
     let output = macroforge_bin()
         .current_dir(temp.path())
@@ -492,6 +622,27 @@ fn scan_with_emit_expanded_writes_siblings() {
         !temp.path().join("staging").exists(),
         "no staging tree should be produced without --out"
     );
+    let direct = "account.expanded.svelte/account/index.ts";
+    assert!(
+        std::fs::read_to_string(temp.path().join("src").join(direct))?
+            .contains("../../account.expanded.svelte.js")
+    );
+    let mirrored = macroforge_bin()
+        .current_dir(temp.path())
+        .args(["expand", "--scan", "src", "--out", "staging"])
+        .output()?;
+    assert!(
+        mirrored.status.success(),
+        "{}",
+        String::from_utf8_lossy(&mirrored.stderr)
+    );
+    assert!(!temp.path().join("staging").join(direct).exists());
+    assert!(
+        temp.path()
+            .join("staging/account.svelte/account/index.ts")
+            .is_file()
+    );
+    Ok(())
 }
 
 #[test]

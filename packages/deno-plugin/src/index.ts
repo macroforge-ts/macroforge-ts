@@ -15,7 +15,7 @@
  * import { expandFile } from '@macroforge/deno-plugin';
  *
  * const { code, hasMacros } = await expandFile('./src/forms/User.ts');
- * await Deno.writeTextFile('./build/forms/User.ts', code);
+ * // Use expandProject to also write the generated modules.
  * ```
  *
  * @example CLI
@@ -34,7 +34,8 @@ import {
     setDeclarativeRegistry,
     setTypeRegistry
 } from '@macroforge/core';
-import { loadMacroConfig } from '@macroforge/shared';
+import { type GeneratedModule, loadMacroConfig } from '@macroforge/shared';
+import { denoModules } from './modules.ts';
 
 /** Options for {@link expand} and {@link expandFile}. */
 export interface ExpandOptions {
@@ -90,6 +91,8 @@ export function residentRegistries<T extends ExpandOptions>(
 export interface ExpandResult {
     /** The post-expansion source. Equal to the input when nothing matched. */
     code: string;
+    /** Re-export modules to write relative to the expanded source. */
+    generatedModules: GeneratedModule[];
     /** True if derive macros emitted regions or `@buildtime` rewrote the source. */
     hasMacros: boolean;
     /** Diagnostics emitted by the engine. Errors are reported but not thrown. */
@@ -128,6 +131,10 @@ export function expand(
     });
 
     let outCode = result.code ?? code;
+    // Deno executes the mirror as TypeScript and needs the actual extension,
+    // whereas the core emits specifiers for the compiled JavaScript tree.
+    const generatedModules: ExpandResult['generatedModules'] = result.generatedModules ?? [];
+    outCode = denoModules(outCode, filepath, generatedModules);
 
     // The vite-plugin strips macro-only imports here so SSR doesn't load
     // native bindings. Same reasoning applies to Deno output.
@@ -145,6 +152,7 @@ export function expand(
 
     return {
         code: outCode,
+        generatedModules,
         hasMacros,
         diagnostics: result.diagnostics ?? [],
         buildtimeDependencies: result.buildtimeDependencies ?? [],

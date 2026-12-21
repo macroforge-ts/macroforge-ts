@@ -25,7 +25,7 @@ import type { Account } from './account.svelte';
 import type { Employee } from './employee.svelte';
 
 
-export interface Represents {
+interface Represents {
     
     in: string | Employee;
     
@@ -493,44 +493,43 @@ export function representsFromFormData(formData: FormData): Exit.Exit<Represents
     return toExit(representsDecode(obj));
 }
 
-export const Represents: {
-  readonly defaultValue: typeof representsDefaultValue;
-  readonly encode: typeof representsEncode;
-  readonly encodeWithContext: typeof representsEncodeWithContext;
-  readonly encodePartialWithContext: typeof representsEncodePartialWithContext;
-  readonly decode: typeof representsDecode;
-  readonly fromString: typeof representsFromString;
-  readonly decodeWithContext: typeof representsDecodeWithContext;
-  readonly decodePartialWithContext: typeof representsDecodePartialWithContext;
-  readonly validateField: typeof representsValidateField;
-  readonly validateFields: typeof representsValidateFields;
-  readonly hasShape: typeof representsHasShape;
-  readonly is: typeof representsIs;
-  readonly createForm: typeof representsCreateForm;
-  readonly fromFormData: typeof representsFromFormData;
-} = {
-  defaultValue: representsDefaultValue,
-  encode: representsEncode,
-  encodeWithContext: representsEncodeWithContext,
-  encodePartialWithContext: representsEncodePartialWithContext,
-  decode: representsDecode,
-  fromString: representsFromString,
-  decodeWithContext: representsDecodeWithContext,
-  decodePartialWithContext: representsDecodePartialWithContext,
-  validateField: representsValidateField,
-  validateFields: representsValidateFields,
-  hasShape: representsHasShape,
-  is: representsIs,
-  createForm: representsCreateForm,
-  fromFormData: representsFromFormData
-};
+import * as Represents from "./represents.svelte/represents/index.js";
+export { Represents };
+
+## Module represents.svelte/represents/index.ts
+
+export type { Represents as Type } from "../../represents.svelte.js";
+export {
+  representsDefaultValue as defaultValue,
+  representsEncode as encode,
+  representsEncodeWithContext as encodeWithContext,
+  representsEncodePartialWithContext as encodePartialWithContext,
+  representsDecode as decode,
+  representsFromString as fromString,
+  representsDecodeWithContext as decodeWithContext,
+  representsDecodePartialWithContext as decodePartialWithContext,
+  representsValidateField as validateField,
+  representsValidateFields as validateFields,
+  representsHasShape as hasShape,
+  representsIs as is,
+  representsCreateForm as createForm,
+  representsFromFormData as fromFormData
+} from "../../represents.svelte.js";
+
+## Module represents.svelte/index.ts
+
+export { Represents } from "../represents.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Account } from "./account.svelte";
 import type { Employee } from "./employee.svelte";
-export interface Represents {
+interface Represents {
 	in: string | Employee;
 	out: string | Account;
 	id: string;
@@ -622,22 +621,8 @@ export declare function representsFromFormData(formData: FormData): Exit.Exit<Re
 	field: string;
 	message: string;
 }>>;
-export declare const Represents: {
-	readonly defaultValue: typeof representsDefaultValue;
-	readonly encode: typeof representsEncode;
-	readonly encodeWithContext: typeof representsEncodeWithContext;
-	readonly encodePartialWithContext: typeof representsEncodePartialWithContext;
-	readonly decode: typeof representsDecode;
-	readonly fromString: typeof representsFromString;
-	readonly decodeWithContext: typeof representsDecodeWithContext;
-	readonly decodePartialWithContext: typeof representsDecodePartialWithContext;
-	readonly validateField: typeof representsValidateField;
-	readonly validateFields: typeof representsValidateFields;
-	readonly hasShape: typeof representsHasShape;
-	readonly is: typeof representsIs;
-	readonly createForm: typeof representsCreateForm;
-	readonly fromFormData: typeof representsFromFormData;
-};
+import * as Represents from "./represents.svelte/represents/index.js";
+export { Represents };
 
 ## Diagnostics
 
@@ -646,16 +631,17 @@ export declare const Represents: {
 ## Mapping
 
 original 0..159 -> expanded 1023..1182
-original 208..243 -> expanded 1182..1217
-original 262..294 -> expanded 1217..1249
-original 313..383 -> expanded 1249..1319
-original 383..384 -> expanded 21964..21965
+original 208..209 -> expanded 1182..1183
+original 216..243 -> expanded 1183..1210
+original 262..294 -> expanded 1210..1242
+original 313..383 -> expanded 1242..1312
+original 383..384 -> expanded 20644..20645
 generated 0..1023 <- imports
-generated 1319..1471 <- Default
-generated 1471..4589 <- Encode
-generated 4589..14025 <- Decode
-generated 14025..20556 <- Gigaform
-generated 20556..21964 <- __convenience_const
+generated 1312..1464 <- Default
+generated 1464..4582 <- Encode
+generated 4582..14018 <- Decode
+generated 14018..20549 <- Gigaform
+generated 20549..20644 <- __module
 
 ## Metadata
 

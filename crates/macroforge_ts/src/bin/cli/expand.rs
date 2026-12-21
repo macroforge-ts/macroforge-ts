@@ -1,5 +1,6 @@
 use anyhow::{Context, Result, anyhow};
 use ignore::WalkBuilder;
+use macroforge_ts::builtin::derive::common::js_string;
 use macroforge_ts::host::MacroExpansion;
 use macroforge_ts::host::project::{ProjectRegistries, expand_project_file};
 use macroforge_ts::line_index::LineIndex;
@@ -10,7 +11,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use crate::atomic_fs::write_atomic;
+use crate::atomic_fs::{is_stream, write_atomic};
 
 /// Output routing for a directory scan.
 ///
@@ -117,7 +118,7 @@ pub fn scan_and_expand(
         }
 
         let filename = path.file_name().unwrap_or_default().to_string_lossy();
-        if filename.contains(".expanded.") {
+        if is_debug_output(path, &root) {
             continue;
         }
 
@@ -140,6 +141,24 @@ pub fn scan_and_expand(
             .collect()
     });
 
+    // Check the entire output set before writing: a generated directory may
+    // already contain a hand-written index, or another source's modules.
+    if opts.out_dir.is_some() || opts.types_out_dir.is_some() {
+        let mut owners = std::collections::HashMap::new();
+        for (path, result) in &results {
+            if let Ok(Some(file)) = result {
+                for module in &file.expansion.generated_modules {
+                    let target = path.parent().unwrap_or(&root).join(&module.path);
+                    if target.exists() || owners.insert(target.clone(), path).is_some() {
+                        return Err(anyhow!(
+                            "generated module conflicts with another file: {}",
+                            target.display()
+                        ));
+                    }
+                }
+            }
+        }
+    }
     // Phase 3: Emit sequentially, mirroring each source's path under the outputs.
     let mut files_expanded = 0;
     let mut failures = 0;
@@ -155,22 +174,33 @@ pub fn scan_and_expand(
                 }
 
                 if let Some(out_dir) = &opts.out_dir {
-                    write_file(&out_dir.join(rel), &file.expansion.code)?;
+                    write_expansion(&out_dir.join(rel), &file.expansion, false)?;
                 }
                 if let Some(types_dir) = &opts.types_out_dir
-                    && let Some(types) = file.expansion.type_output.as_ref()
+                    && file.expansion.type_output.is_some()
                 {
                     emit_diagnostics(&file.expansion.type_output_diagnostics, &file.source, path);
-                    write_file(&types_dir.join(type_surface_rel_path(rel)), types)?;
+                    write_expansion(
+                        &types_dir.join(type_surface_rel_path(rel)),
+                        &file.expansion,
+                        true,
+                    )?;
                 }
                 if opts.emit_expanded {
-                    write_file(&get_expanded_path(path), &file.expansion.code)?;
+                    write_expansion(&get_expanded_path(path), &file.expansion, false)?;
                 }
             }
             Ok(None) => {
                 // No macros: keep the mirrored tree complete by copying verbatim.
                 if let Some(out_dir) = &opts.out_dir {
                     copy_file(path, &out_dir.join(rel))?;
+                    prune_generated(&out_dir.join(rel), false, &[])?;
+                }
+                if let Some(types_dir) = &opts.types_out_dir {
+                    prune_generated(&types_dir.join(type_surface_rel_path(rel)), true, &[])?;
+                }
+                if opts.emit_expanded {
+                    prune_generated(&get_expanded_path(path), false, &[])?;
                 }
             }
             Err(e) => {
@@ -236,6 +266,15 @@ fn canonicalized_target(path: &Path) -> PathBuf {
     }
 }
 
+/// A debug sibling or a module under its companion directory, including
+/// compound stems such as `account.expanded.svelte`.
+pub(crate) fn is_debug_output(path: &Path, root: &Path) -> bool {
+    path.strip_prefix(root).unwrap_or(path).iter().any(|part| {
+        let name = part.to_string_lossy();
+        name.contains(".expanded.") || name.ends_with(".expanded")
+    })
+}
+
 /// Expands macros in a single TypeScript file.
 ///
 /// This is the main entry point for single-file expansion. It handles output
@@ -246,7 +285,7 @@ fn canonicalized_target(path: &Path) -> PathBuf {
 /// * `project_root` - The resolved project root that owns `.macroforge/`, or
 ///   `None` outside any project
 /// * `input` - Path to the input TypeScript file
-/// * `out` - Optional path for the expanded output (default: `input.expanded.ts`)
+/// * `out` - Optional path for the expanded output (default: stdout)
 /// * `types_out` - Optional path for the `.d.ts` type output
 /// * `print` - If true, also print expanded code to stdout
 /// * `quiet` - If true, suppress output when no macros are found
@@ -356,6 +395,12 @@ pub(crate) fn try_expand_file(
 ) -> Result<bool> {
     let Some(FileExpansion { source, expansion }) = expand_file_in_memory(project_root, &input)?
     else {
+        if let Some(path) = out {
+            prune_generated(&path, false, &[])?;
+        }
+        if let Some(path) = types_out {
+            prune_generated(&path, true, &[])?;
+        }
         return Ok(false);
     };
 
@@ -394,7 +439,7 @@ fn emit_runtime_output(
 ) -> Result<()> {
     let code = &result.code;
     if let Some(out_path) = explicit_out {
-        write_file(out_path, code)?;
+        write_expansion(out_path, result, false)?;
         eprintln!(
             "[macroforge] wrote expanded output for {} to {}",
             input.display(),
@@ -406,6 +451,9 @@ fn emit_runtime_output(
     }
     println!("// --- {} (expanded) ---", input.display());
     println!("{code}");
+    for module in &result.generated_modules {
+        println!("// --- {} (generated) ---\n{}", module.path, module.code);
+    }
     Ok(())
 }
 
@@ -435,7 +483,7 @@ fn emit_type_output(
     }
 
     if let Some(path) = explicit_out {
-        write_file(path, types)?;
+        write_expansion(path, result, true)?;
         println!(
             "[macroforge] wrote type output for {} to {}",
             input.display(),
@@ -446,6 +494,132 @@ fn emit_type_output(
         println!("{types}");
     }
     Ok(())
+}
+
+fn module_header(path: &Path) -> String {
+    format!(
+        "// Generated by Macroforge for {:?}. Do not edit.",
+        path.file_name().unwrap_or_default()
+    )
+}
+
+fn module_stem(path: &Path, types: bool) -> Result<&str> {
+    let stem = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or_default();
+    let stem = if types {
+        stem.strip_suffix(".d").unwrap_or(stem)
+    } else {
+        stem
+    };
+    if matches!(stem, "" | "." | "..") {
+        return Err(anyhow!("invalid module name: {}", path.display()));
+    }
+    Ok(stem)
+}
+
+/// Removing a derive or changing folderCase must not leave another import
+/// path for the old API. Look only at the two index levels we write.
+fn prune_generated(path: &Path, types: bool, keep: &[PathBuf]) -> Result<()> {
+    let dir = path.with_file_name(module_stem(path, types)?);
+    if !dir.is_dir() || dir.is_symlink() {
+        return Ok(());
+    }
+    let extension = match path.extension().and_then(|s| s.to_str()) {
+        Some("mts") => "mts",
+        Some("cts") => "cts",
+        _ => "ts",
+    };
+    let index = format!("index.{}{extension}", if types { "d." } else { "" });
+    let header = module_header(path);
+    let prune = |directory: &Path| -> Result<()> {
+        let file = directory.join(&index);
+        if !keep.contains(&file)
+            && file.is_file()
+            && !file.is_symlink()
+            && fs::read(&file)?.starts_with(header.as_bytes())
+        {
+            fs::remove_file(file)?;
+            if directory != dir && fs::read_dir(directory)?.next().transpose()?.is_none() {
+                fs::remove_dir(directory)?;
+            }
+        }
+        Ok(())
+    };
+    prune(&dir)?;
+    for entry in fs::read_dir(&dir)? {
+        let entry = entry?;
+        if entry.file_type()?.is_dir() {
+            prune(&entry.path())?;
+        }
+    }
+    Ok(())
+}
+
+/// A single-file `--out` may rename the source. Rebase only the generated
+/// specifiers; authored imports are relative to the user's chosen output.
+fn write_expansion(path: &Path, result: &MacroExpansion, types: bool) -> Result<()> {
+    let mut code = if types {
+        result
+            .type_output
+            .as_deref()
+            .context("missing type output")?
+    } else {
+        &result.code
+    }
+    .to_owned();
+    if fs::metadata(path).is_ok_and(is_stream) {
+        return write_file(path, &code);
+    }
+    let dir = path.parent().unwrap_or(Path::new("."));
+    let stem = module_stem(path, types)?;
+    let header = module_header(path);
+    let newline = if code.contains("\r\n") { "\r\n" } else { "\n" };
+    let mut outputs = Vec::new();
+    for module in &result.generated_modules {
+        let (original, subpath) = module.path.split_once('/').context("invalid module path")?;
+        let rel = format!("{stem}/{subpath}");
+        let target = dir.join(if types { declaration_path(&rel) } else { rel });
+        let mut body = module.code.clone();
+        if original != stem {
+            let js = if subpath.ends_with(".mts") {
+                "mjs"
+            } else if subpath.ends_with(".cts") {
+                "cjs"
+            } else {
+                "js"
+            };
+            let (index, _) = subpath
+                .rsplit_once('.')
+                .context("missing module extension")?;
+            let spec =
+                |name: &str| format!("from {};", js_string(&format!("./{name}/{index}.{js}")));
+            code = code.replace(&spec(original), &spec(stem));
+            let prefix = if subpath.contains('/') {
+                "../../"
+            } else {
+                "../"
+            };
+            let parent = |name: &str| js_string(&format!("{prefix}{name}.{js}"));
+            body = body.replace(&parent(original), &parent(stem));
+        }
+        if target.try_exists()? && !fs::read_to_string(&target)?.starts_with(&header) {
+            return Err(anyhow!("refusing to overwrite {}", target.display()));
+        }
+        outputs.push((target, body));
+    }
+    // On case-insensitive filesystems, writing Foo/index.ts before pruning
+    // foo/index.ts would delete the new file.
+    let keep = outputs
+        .iter()
+        .map(|(path, _)| path.clone())
+        .collect::<Vec<_>>();
+    prune_generated(path, types, &keep)?;
+    for (target, body) in outputs {
+        write_file(&target, &format!("{header}{newline}{body}"))?;
+    }
+    write_file(path, &code)
 }
 
 /// Writes content to a file atomically, creating parent directories as needed.

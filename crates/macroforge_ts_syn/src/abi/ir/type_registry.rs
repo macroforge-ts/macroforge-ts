@@ -1152,6 +1152,16 @@ impl TypeRegistry {
         caller_file_path: &str,
         file_imports: &[FileImportEntry],
     ) -> Option<&TypeRegistryEntry> {
+        // A generated ESM namespace re-exports its declaration as `Type`.
+        // Resolve the binding in the caller's scope, including import aliases.
+        if let Some(namespace) = name.strip_suffix(".Type")
+            && let Some(import) = file_imports.iter().find(|import| {
+                import.local_name == namespace && import.original_name.as_deref() == Some("*")
+            })
+        {
+            return self.direct_module_type(caller_file_path, &import.module_specifier);
+        }
+        let name = name.strip_suffix(".Type").unwrap_or(name);
         self.log.note(|| RegistryRead::Name(name.to_string()));
         // A name the calling file declares itself is that file's type,
         // whether the scan has read the file or not.
@@ -1246,6 +1256,38 @@ impl TypeRegistry {
             .filter(|entry| file_path_module_matches(&entry.file_path, needle));
         let first = matches.next()?;
         matches.next().is_none().then_some(first)
+    }
+
+    /// `import * as Local from "./models/user-profile/index.js"` names
+    /// the type by its directory, independently of the local binding.
+    fn direct_module_type(&self, caller: &str, specifier: &str) -> Option<&TypeRegistryEntry> {
+        use crate::config::FolderCase;
+
+        let path = resolve_relative_module(caller, specifier)?;
+        let stem = strip_source_extension(&path);
+        let (owner, folder) = stem
+            .strip_suffix("/index")
+            .unwrap_or(stem)
+            .rsplit_once('/')?;
+        let owner = match path.strip_prefix(stem)? {
+            ".mts" | ".mjs" => format!("{owner}.mjs"),
+            ".cts" | ".cjs" => format!("{owner}.cjs"),
+            _ => format!("{owner}.js"),
+        };
+        // A folder spelling can match more than one declaration. The set
+        // of candidates, including misses, must invalidate a cached lookup.
+        let mut entries = self.qualified_types.values().filter(|entry| {
+            file_path_is_module(&entry.file_path, &owner)
+                && matches!(
+                    entry.definition,
+                    TypeDefinitionIR::Interface(_) | TypeDefinitionIR::TypeAlias(_)
+                )
+                && [FolderCase::KebabCase, FolderCase::PascalCase]
+                    .into_iter()
+                    .any(|case| case.directory(&entry.name) == folder)
+        });
+        let entry = entries.next()?;
+        entries.next().is_none().then_some(entry)
     }
 
     /// The declaration a module named by a specifier that is not relative
@@ -2173,6 +2215,28 @@ mod tests {
             "/project",
         );
         registry
+    }
+
+    #[test]
+    fn namespace_type_uses_the_companion_path_not_the_local_name() {
+        let registry = registry_with_two_record_links();
+        let caller = "/project/src/lib/app.ts";
+        for specifier in ["./idp/index/record-link/index.js", "./idp/index/RecordLink"] {
+            let mut import = import_from("Local", specifier);
+            import.original_name = Some("*".into());
+            let resolved = registry.resolve_in_file("Local.Type", caller, &[import]);
+            assert_eq!(
+                resolved.map(|entry| entry.file_path.as_str()),
+                Some("/project/src/lib/idp/index.ts")
+            );
+        }
+        let mut foreign = import_from("RecordLink", "another-package");
+        foreign.original_name = Some("*".into());
+        assert!(
+            registry
+                .resolve_in_file("RecordLink.Type", caller, &[foreign])
+                .is_none()
+        );
     }
 
     #[test]

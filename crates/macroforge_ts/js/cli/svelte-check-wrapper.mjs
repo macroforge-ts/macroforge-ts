@@ -21,6 +21,7 @@ import path from "node:path";
 import {
   createExpandOptions,
   expandSourceResult,
+  generatedFiles,
   isMacroSourceFile,
   loadProjectModule,
   loadProjectTypeScript,
@@ -32,6 +33,11 @@ const macros = loadProjectModule("@macroforge/core");
 
 const plugin = new macros.NativePlugin();
 const expandOptions = createExpandOptions(macros);
+const generated = generatedFiles(ts.sys, (file, text) =>
+  macros.hasMacroAnnotations(text, file)
+    ? expandSourceResult(plugin, file, text, expandOptions).generatedModules
+    : [],
+);
 
 /** Expanded files by absolute path: both texts and the mapping between them. */
 const expandedFiles = new Map();
@@ -42,6 +48,7 @@ ts.sys.readFile = (filePath, encoding) => {
   if (content === undefined) return content;
   if (isMacroSourceFile(filePath)) {
     const result = expandSourceResult(plugin, filePath, content, expandOptions);
+    generated.register(filePath, result.generatedModules);
     if (result.sourceMapping) {
       expandedFiles.set(path.resolve(filePath), {
         original: content,

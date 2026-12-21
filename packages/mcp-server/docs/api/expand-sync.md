@@ -1,6 +1,6 @@
 # expandSync()
 
-macroforge v0.6.0
+macroforge v0.7.0
 
 Expands the macros in \`code\`, the source of \`filepath\`, and returns the expanded code, its type
 declarations, diagnostics and source mapping.
@@ -19,11 +19,11 @@ function expandSync(
 
 ## Parameters
 
-| Parameter  | Type            | Description                          |
-| ---------- | --------------- | ------------------------------------ |
-| `code`     | `string`        | TypeScript source code to transform  |
-| `filepath` | `string`        | File path (used for error reporting) |
-| `options`  | `ExpandOptions` | Optional configuration               |
+| Parameter  | Type            | Description                                                 |
+| ---------- | --------------- | ----------------------------------------------------------- |
+| `code`     | `string`        | TypeScript source code to transform                         |
+| `filepath` | `string`        | Source path used for diagnostics and companion module paths |
+| `options`  | `ExpandOptions` | Optional configuration                                      |
 
 ## ExpandOptions
 
@@ -47,9 +47,17 @@ interface ExpandOptions {
   // scanProjectSync(). Required for cross-file "import macro" JSDoc resolution.
   declarativeRegistryJson?: string;
 
-  // "dev" | "prod" (default: "prod"). Controls declarative macro emission:
+  // Registry handles from setTypeRegistry and setDeclarativeRegistry.
+  // For each registry, pass its ID or its JSON, never both.
+  typeRegistryId?: number;
+  declarativeRegistryId?: number;
+
+  // "dev" | "prod" (default: "dev"). Controls declarative macro emission:
   // prod enables reverse monomorphization, dev expands inline.
   buildMode?: string;
+
+  // Set to false to skip serializing class metadata.
+  emitMetadata?: boolean;
 }
 ```
 
@@ -61,6 +69,9 @@ TypeScript
 interface ExpandResult {
   // Transformed TypeScript code
   code: string;
+
+  // ES modules to emit relative to the transformed file's directory
+  generatedModules: Array<{ path: string; code: string }>;
 
   // Generated type declarations (.d.ts content)
   types?: string;
@@ -93,7 +104,12 @@ interface MacroDiagnostic {
 }
 ```
 
-## Example
+## Example: expanding an interface
+
+An integration that writes only `result.code` leaves imports unresolved. Write each
+`generatedModules` entry relative to the directory containing the expanded file, or register it at
+that path in your bundler's virtual file system. For separate declarations, use the same re-exports
+with `.d.ts` filenames.
 
 TypeScript
 
@@ -101,43 +117,42 @@ TypeScript
 import { expandSync } from "@macroforge/core";
 
 const sourceCode = `
-/** @derive(Debug) */
-class User {
+/** @derive(Clone) */
+export interface User {
   name: string;
-  age: number;
-
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
 }
 `;
 
-const result = expandSync(sourceCode, "user.ts");
+const result = expandSync(sourceCode, "models.ts", {});
 
-console.log("Transformed code:");
-console.log(result.code);
+console.log("models.ts", result.code);
+for (const { path, code } of result.generatedModules) {
+  console.log(path, code);
+}
 
 if (result.types) {
   console.log("Type declarations:");
   console.log(result.types);
 }
 
-if (result.diagnostics.length > 0) {
-  for (const diag of result.diagnostics) {
-    console.log(`[${diag.level}] ${diag.message}`);
-  }
+for (const diag of result.diagnostics) {
+  console.log(`[${diag.level}] ${diag.message}`);
 }
 ```
 
+By default, `models/user/index.ts` exports `clone` and the type `Type`. The directory index
+`models/index.ts` re-exports `User`. With `modules: 'none'` in the loaded config, `generatedModules`
+is empty and `models.ts` exports `userClone`.
+
 ## Error Handling
 
-Syntax errors and macro errors are returned in the `diagnostics` array, not thrown as exceptions:
+Check `diagnostics` for errors reported by macros before writing output. The call can also throw,
+for example if `configPath` names a config that you have not loaded with `loadConfig`.
 
 TypeScript
 
 ```
-const result = expandSync(invalidCode, "file.ts");
+const result = expandSync(invalidCode, "file.ts", {});
 
 for (const diag of result.diagnostics) {
   if (diag.level === "error") {

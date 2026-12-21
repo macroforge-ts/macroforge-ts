@@ -22,7 +22,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { DataPath } from './data-path.svelte';
 
 
-export interface ColumnConfig {
+interface ColumnConfig {
     
     heading: string;
     dataPath: DataPath;
@@ -404,43 +404,42 @@ export function columnConfigFromFormData(formData: FormData): Exit.Exit<ColumnCo
     return toExit(columnConfigDecode(obj));
 }
 
-export const ColumnConfig: {
-  readonly defaultValue: typeof columnConfigDefaultValue;
-  readonly encode: typeof columnConfigEncode;
-  readonly encodeWithContext: typeof columnConfigEncodeWithContext;
-  readonly encodePartialWithContext: typeof columnConfigEncodePartialWithContext;
-  readonly decode: typeof columnConfigDecode;
-  readonly fromString: typeof columnConfigFromString;
-  readonly decodeWithContext: typeof columnConfigDecodeWithContext;
-  readonly decodePartialWithContext: typeof columnConfigDecodePartialWithContext;
-  readonly validateField: typeof columnConfigValidateField;
-  readonly validateFields: typeof columnConfigValidateFields;
-  readonly hasShape: typeof columnConfigHasShape;
-  readonly is: typeof columnConfigIs;
-  readonly createForm: typeof columnConfigCreateForm;
-  readonly fromFormData: typeof columnConfigFromFormData;
-} = {
-  defaultValue: columnConfigDefaultValue,
-  encode: columnConfigEncode,
-  encodeWithContext: columnConfigEncodeWithContext,
-  encodePartialWithContext: columnConfigEncodePartialWithContext,
-  decode: columnConfigDecode,
-  fromString: columnConfigFromString,
-  decodeWithContext: columnConfigDecodeWithContext,
-  decodePartialWithContext: columnConfigDecodePartialWithContext,
-  validateField: columnConfigValidateField,
-  validateFields: columnConfigValidateFields,
-  hasShape: columnConfigHasShape,
-  is: columnConfigIs,
-  createForm: columnConfigCreateForm,
-  fromFormData: columnConfigFromFormData
-};
+import * as ColumnConfig from "./column-config.svelte/column-config/index.js";
+export { ColumnConfig };
+
+## Module column-config.svelte/column-config/index.ts
+
+export type { ColumnConfig as Type } from "../../column-config.svelte.js";
+export {
+  columnConfigDefaultValue as defaultValue,
+  columnConfigEncode as encode,
+  columnConfigEncodeWithContext as encodeWithContext,
+  columnConfigEncodePartialWithContext as encodePartialWithContext,
+  columnConfigDecode as decode,
+  columnConfigFromString as fromString,
+  columnConfigDecodeWithContext as decodeWithContext,
+  columnConfigDecodePartialWithContext as decodePartialWithContext,
+  columnConfigValidateField as validateField,
+  columnConfigValidateFields as validateFields,
+  columnConfigHasShape as hasShape,
+  columnConfigIs as is,
+  columnConfigCreateForm as createForm,
+  columnConfigFromFormData as fromFormData
+} from "../../column-config.svelte.js";
+
+## Module column-config.svelte/index.ts
+
+export { ColumnConfig } from "../column-config.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { DataPath } from "./data-path.svelte";
-export interface ColumnConfig {
+interface ColumnConfig {
 	heading: string;
 	dataPath: DataPath;
 }
@@ -524,22 +523,8 @@ export declare function columnConfigFromFormData(formData: FormData): Exit.Exit<
 	field: string;
 	message: string;
 }>>;
-export declare const ColumnConfig: {
-	readonly defaultValue: typeof columnConfigDefaultValue;
-	readonly encode: typeof columnConfigEncode;
-	readonly encodeWithContext: typeof columnConfigEncodeWithContext;
-	readonly encodePartialWithContext: typeof columnConfigEncodePartialWithContext;
-	readonly decode: typeof columnConfigDecode;
-	readonly fromString: typeof columnConfigFromString;
-	readonly decodeWithContext: typeof columnConfigDecodeWithContext;
-	readonly decodePartialWithContext: typeof columnConfigDecodePartialWithContext;
-	readonly validateField: typeof columnConfigValidateField;
-	readonly validateFields: typeof columnConfigValidateFields;
-	readonly hasShape: typeof columnConfigHasShape;
-	readonly is: typeof columnConfigIs;
-	readonly createForm: typeof columnConfigCreateForm;
-	readonly fromFormData: typeof columnConfigFromFormData;
-};
+import * as ColumnConfig from "./column-config.svelte/column-config/index.js";
+export { ColumnConfig };
 
 ## Diagnostics
 
@@ -548,15 +533,16 @@ export declare const ColumnConfig: {
 ## Mapping
 
 original 0..110 -> expanded 959..1069
-original 159..196 -> expanded 1069..1106
-original 237..284 -> expanded 1106..1153
-original 284..285 -> expanded 19002..19003
+original 159..160 -> expanded 1069..1070
+original 167..196 -> expanded 1070..1099
+original 237..284 -> expanded 1099..1146
+original 284..285 -> expanded 17634..17635
 generated 0..959 <- imports
-generated 1153..1298 <- Default
-generated 1298..3897 <- Encode
-generated 3897..12256 <- Decode
-generated 12256..17536 <- Gigaform
-generated 17536..19002 <- __convenience_const
+generated 1146..1291 <- Default
+generated 1291..3890 <- Encode
+generated 3890..12249 <- Decode
+generated 12249..17529 <- Gigaform
+generated 17529..17634 <- __module
 
 ## Metadata
 

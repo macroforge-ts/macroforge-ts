@@ -1,6 +1,6 @@
 # NativePlugin
 
-macroforge v0.6.0
+macroforge v0.7.0
 
 A stateful expander for editor integrations: it caches each file's expansion by version and maps
 positions and diagnostics back to the source.
@@ -29,36 +29,32 @@ processFile(
 ): ExpandResult
 ```
 
+`processFile` accepts the options for [expandSync()](../../docs/api/expand-sync) plus a cache
+version. Register the returned `generatedModules` alongside the expanded file so the language server
+can resolve imports of derived helpers.
+
 TypeScript
 
 ```
-interface ProcessFileOptions {
+interface ProcessFileOptions extends ExpandOptions {
   // Cache key - if unchanged, returns cached result
   version?: string;
-
-  // Keep @derive decorators in output (default: false)
-  keepDecorators?: boolean;
-
-  // External decorator module packages to load
-  externalDecoratorModules?: Array<string>;
-
-  // Path to a previously loaded config file
-  configPath?: string;
-
-  // JSON string of project-wide type registry
-  typeRegistryJson?: string;
-
-  // JSON string of the project-wide declarative macro registry
-  declarativeRegistryJson?: string;
-
-  // "dev" | "prod" (default: "prod")
-  buildMode?: string;
 }
+```
+
+### expandSync()
+
+Expand without reading or updating the plugin cache. The source comes first:
+
+TypeScript
+
+```
+plugin.expandSync(code, "models.ts", {})
 ```
 
 ### getMapper()
 
-Get the position mapper for a previously processed file:
+Get the position mapper for a cached file:
 
 TypeScript
 
@@ -79,20 +75,10 @@ mapDiagnostics(
 ): JsDiagnostic[]
 ```
 
-### log() / setLogFile()
-
-Logging utilities for debugging:
-
-TypeScript
-
-```
-log(message: string): void
-setLogFile(path: string): void
-```
-
 ## Caching Behavior
 
-The plugin caches expansion results by file path and version:
+The plugin caches expansion results by file path and version. Change the version when the source or
+any input to expansion changes. Omitting it bypasses the cache.
 
 TypeScript
 
@@ -137,8 +123,3 @@ class MacroforgeLanguageService {
   }
 }
 ```
-
-## Thread Safety
-
-The `NativePlugin` class is thread-safe and can be used from multiple async contexts. Each file is
-processed in an isolated thread with its own stack space.

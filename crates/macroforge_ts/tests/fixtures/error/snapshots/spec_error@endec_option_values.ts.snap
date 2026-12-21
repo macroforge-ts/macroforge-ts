@@ -121,7 +121,7 @@ export interface Fields {
 
 
 /** @endec({ renameAll: "weird" }) */
-export interface Cased {
+interface Cased {
     firstName: string;
 }
 
@@ -290,35 +290,12 @@ export function casedIs(obj: unknown): obj is Cased {
     return casedHasShape(obj) && casedDecode(obj).success;
 }
 
-export const Cased: {
-  readonly encode: typeof casedEncode;
-  readonly encodeWithContext: typeof casedEncodeWithContext;
-  readonly encodePartialWithContext: typeof casedEncodePartialWithContext;
-  readonly decode: typeof casedDecode;
-  readonly fromString: typeof casedFromString;
-  readonly decodeWithContext: typeof casedDecodeWithContext;
-  readonly decodePartialWithContext: typeof casedDecodePartialWithContext;
-  readonly validateField: typeof casedValidateField;
-  readonly validateFields: typeof casedValidateFields;
-  readonly hasShape: typeof casedHasShape;
-  readonly is: typeof casedIs;
-} = {
-  encode: casedEncode,
-  encodeWithContext: casedEncodeWithContext,
-  encodePartialWithContext: casedEncodePartialWithContext,
-  decode: casedDecode,
-  fromString: casedFromString,
-  decodeWithContext: casedDecodeWithContext,
-  decodePartialWithContext: casedDecodePartialWithContext,
-  validateField: casedValidateField,
-  validateFields: casedValidateFields,
-  hasShape: casedHasShape,
-  is: casedIs
-};
+import * as Cased from "./endec_option_values/cased/index.js";
+export { Cased };
 
 
 /** @endec({ tag: 5, denyUnknownFields: "yes" }) */
-export interface Numbered {
+interface Numbered {
     firstName: string;
 }
 
@@ -487,35 +464,12 @@ export function numberedIs(obj: unknown): obj is Numbered {
     return numberedHasShape(obj) && numberedDecode(obj).success;
 }
 
-export const Numbered: {
-  readonly encode: typeof numberedEncode;
-  readonly encodeWithContext: typeof numberedEncodeWithContext;
-  readonly encodePartialWithContext: typeof numberedEncodePartialWithContext;
-  readonly decode: typeof numberedDecode;
-  readonly fromString: typeof numberedFromString;
-  readonly decodeWithContext: typeof numberedDecodeWithContext;
-  readonly decodePartialWithContext: typeof numberedDecodePartialWithContext;
-  readonly validateField: typeof numberedValidateField;
-  readonly validateFields: typeof numberedValidateFields;
-  readonly hasShape: typeof numberedHasShape;
-  readonly is: typeof numberedIs;
-} = {
-  encode: numberedEncode,
-  encodeWithContext: numberedEncodeWithContext,
-  encodePartialWithContext: numberedEncodePartialWithContext,
-  decode: numberedDecode,
-  fromString: numberedFromString,
-  decodeWithContext: numberedDecodeWithContext,
-  decodePartialWithContext: numberedDecodePartialWithContext,
-  validateField: numberedValidateField,
-  validateFields: numberedValidateFields,
-  hasShape: numberedHasShape,
-  is: numberedIs
-};
+import * as Numbered from "./endec_option_values/numbered/index.js";
+export { Numbered };
 
 
 /** @endec({ skip: true }) */
-export interface Skipped {
+interface Skipped {
     firstName: string;
 }
 
@@ -684,35 +638,12 @@ export function skippedIs(obj: unknown): obj is Skipped {
     return skippedHasShape(obj) && skippedDecode(obj).success;
 }
 
-export const Skipped: {
-  readonly encode: typeof skippedEncode;
-  readonly encodeWithContext: typeof skippedEncodeWithContext;
-  readonly encodePartialWithContext: typeof skippedEncodePartialWithContext;
-  readonly decode: typeof skippedDecode;
-  readonly fromString: typeof skippedFromString;
-  readonly decodeWithContext: typeof skippedDecodeWithContext;
-  readonly decodePartialWithContext: typeof skippedDecodePartialWithContext;
-  readonly validateField: typeof skippedValidateField;
-  readonly validateFields: typeof skippedValidateFields;
-  readonly hasShape: typeof skippedHasShape;
-  readonly is: typeof skippedIs;
-} = {
-  encode: skippedEncode,
-  encodeWithContext: skippedEncodeWithContext,
-  encodePartialWithContext: skippedEncodePartialWithContext,
-  decode: skippedDecode,
-  fromString: skippedFromString,
-  decodeWithContext: skippedDecodeWithContext,
-  decodePartialWithContext: skippedDecodePartialWithContext,
-  validateField: skippedValidateField,
-  validateFields: skippedValidateFields,
-  hasShape: skippedHasShape,
-  is: skippedIs
-};
+import * as Skipped from "./endec_option_values/skipped/index.js";
+export { Skipped };
 
 
 /** @endec({ untagged: true }) */
-export interface Untagged {
+interface Untagged {
     firstName: string;
 }
 
@@ -881,34 +812,11 @@ export function untaggedIs(obj: unknown): obj is Untagged {
     return untaggedHasShape(obj) && untaggedDecode(obj).success;
 }
 
-export const Untagged: {
-  readonly encode: typeof untaggedEncode;
-  readonly encodeWithContext: typeof untaggedEncodeWithContext;
-  readonly encodePartialWithContext: typeof untaggedEncodePartialWithContext;
-  readonly decode: typeof untaggedDecode;
-  readonly fromString: typeof untaggedFromString;
-  readonly decodeWithContext: typeof untaggedDecodeWithContext;
-  readonly decodePartialWithContext: typeof untaggedDecodePartialWithContext;
-  readonly validateField: typeof untaggedValidateField;
-  readonly validateFields: typeof untaggedValidateFields;
-  readonly hasShape: typeof untaggedHasShape;
-  readonly is: typeof untaggedIs;
-} = {
-  encode: untaggedEncode,
-  encodeWithContext: untaggedEncodeWithContext,
-  encodePartialWithContext: untaggedEncodePartialWithContext,
-  decode: untaggedDecode,
-  fromString: untaggedFromString,
-  decodeWithContext: untaggedDecodeWithContext,
-  decodePartialWithContext: untaggedDecodePartialWithContext,
-  validateField: untaggedValidateField,
-  validateFields: untaggedValidateFields,
-  hasShape: untaggedHasShape,
-  is: untaggedIs
-};
+import * as Untagged from "./endec_option_values/untagged/index.js";
+export { Untagged };
 
 
-export type Both = { kind: 'a' } | { kind: 'b' };
+type Both = { kind: 'a' } | { kind: 'b' };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function bothEncode(value: Both, keepMetadata?: boolean): string {
@@ -1039,26 +947,11 @@ export function bothIs(value: unknown): value is Both {
     return bothHasShape(value) && bothDecode(value).success;
 }
 
-export const Both: {
-  readonly encode: typeof bothEncode;
-  readonly encodeWithContext: typeof bothEncodeWithContext;
-  readonly decode: typeof bothDecode;
-  readonly fromString: typeof bothFromString;
-  readonly decodeWithContext: typeof bothDecodeWithContext;
-  readonly hasShape: typeof bothHasShape;
-  readonly is: typeof bothIs;
-} = {
-  encode: bothEncode,
-  encodeWithContext: bothEncodeWithContext,
-  decode: bothDecode,
-  fromString: bothFromString,
-  decodeWithContext: bothDecodeWithContext,
-  hasShape: bothHasShape,
-  is: bothIs
-};
+import * as Both from "./endec_option_values/both/index.js";
+export { Both };
 
 
-export type Content = { kind: 'a' } | { kind: 'b' };
+type Content = { kind: 'a' } | { kind: 'b' };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function contentEncode(value: Content, keepMetadata?: boolean): string {
@@ -1190,26 +1083,11 @@ export function contentIs(value: unknown): value is Content {
     return contentHasShape(value) && contentDecode(value).success;
 }
 
-export const Content: {
-  readonly encode: typeof contentEncode;
-  readonly encodeWithContext: typeof contentEncodeWithContext;
-  readonly decode: typeof contentDecode;
-  readonly fromString: typeof contentFromString;
-  readonly decodeWithContext: typeof contentDecodeWithContext;
-  readonly hasShape: typeof contentHasShape;
-  readonly is: typeof contentIs;
-} = {
-  encode: contentEncode,
-  encodeWithContext: contentEncodeWithContext,
-  decode: contentDecode,
-  fromString: contentFromString,
-  decodeWithContext: contentDecodeWithContext,
-  hasShape: contentHasShape,
-  is: contentIs
-};
+import * as Content from "./endec_option_values/content/index.js";
+export { Content };
 
 
-export type Same = Cased | Numbered;
+type Same = Cased | Numbered;
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export function sameEncode(value: Same, keepMetadata?: boolean): string {
@@ -1338,28 +1216,13 @@ export function sameIs(value: unknown): value is Same {
     return sameHasShape(value) && sameDecode(value).success;
 }
 
-export const Same: {
-  readonly encode: typeof sameEncode;
-  readonly encodeWithContext: typeof sameEncodeWithContext;
-  readonly decode: typeof sameDecode;
-  readonly fromString: typeof sameFromString;
-  readonly decodeWithContext: typeof sameDecodeWithContext;
-  readonly hasShape: typeof sameHasShape;
-  readonly is: typeof sameIs;
-} = {
-  encode: sameEncode,
-  encodeWithContext: sameEncodeWithContext,
-  decode: sameDecode,
-  fromString: sameFromString,
-  decodeWithContext: sameDecodeWithContext,
-  hasShape: sameHasShape,
-  is: sameIs
-};
+import * as Same from "./endec_option_values/same/index.js";
+export { Same };
 
 
 /** @endec({ renameAll: "snake_case" }) */
 /** @endec({ renameAll: "kebab-case" }) */
-export interface Twice {
+interface Twice {
     firstName: string;
 }
 
@@ -1528,31 +1391,8 @@ export function twiceIs(obj: unknown): obj is Twice {
     return twiceHasShape(obj) && twiceDecode(obj).success;
 }
 
-export const Twice: {
-  readonly encode: typeof twiceEncode;
-  readonly encodeWithContext: typeof twiceEncodeWithContext;
-  readonly encodePartialWithContext: typeof twiceEncodePartialWithContext;
-  readonly decode: typeof twiceDecode;
-  readonly fromString: typeof twiceFromString;
-  readonly decodeWithContext: typeof twiceDecodeWithContext;
-  readonly decodePartialWithContext: typeof twiceDecodePartialWithContext;
-  readonly validateField: typeof twiceValidateField;
-  readonly validateFields: typeof twiceValidateFields;
-  readonly hasShape: typeof twiceHasShape;
-  readonly is: typeof twiceIs;
-} = {
-  encode: twiceEncode,
-  encodeWithContext: twiceEncodeWithContext,
-  encodePartialWithContext: twiceEncodePartialWithContext,
-  decode: twiceDecode,
-  fromString: twiceFromString,
-  decodeWithContext: twiceDecodeWithContext,
-  decodePartialWithContext: twiceDecodePartialWithContext,
-  validateField: twiceValidateField,
-  validateFields: twiceValidateFields,
-  hasShape: twiceHasShape,
-  is: twiceIs
-};
+import * as Twice from "./endec_option_values/twice/index.js";
+export { Twice };
 
 
 /** @endec({ tag: "kind" }) */
@@ -1607,8 +1447,138 @@ export namespace Kind {
   export const is: typeof kindIs = kindIs;
 }
 
+## Module endec_option_values/cased/index.ts
+
+export type { Cased as Type } from "../../endec_option_values.js";
+export {
+  casedEncode as encode,
+  casedEncodeWithContext as encodeWithContext,
+  casedEncodePartialWithContext as encodePartialWithContext,
+  casedDecode as decode,
+  casedFromString as fromString,
+  casedDecodeWithContext as decodeWithContext,
+  casedDecodePartialWithContext as decodePartialWithContext,
+  casedValidateField as validateField,
+  casedValidateFields as validateFields,
+  casedHasShape as hasShape,
+  casedIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/numbered/index.ts
+
+export type { Numbered as Type } from "../../endec_option_values.js";
+export {
+  numberedEncode as encode,
+  numberedEncodeWithContext as encodeWithContext,
+  numberedEncodePartialWithContext as encodePartialWithContext,
+  numberedDecode as decode,
+  numberedFromString as fromString,
+  numberedDecodeWithContext as decodeWithContext,
+  numberedDecodePartialWithContext as decodePartialWithContext,
+  numberedValidateField as validateField,
+  numberedValidateFields as validateFields,
+  numberedHasShape as hasShape,
+  numberedIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/skipped/index.ts
+
+export type { Skipped as Type } from "../../endec_option_values.js";
+export {
+  skippedEncode as encode,
+  skippedEncodeWithContext as encodeWithContext,
+  skippedEncodePartialWithContext as encodePartialWithContext,
+  skippedDecode as decode,
+  skippedFromString as fromString,
+  skippedDecodeWithContext as decodeWithContext,
+  skippedDecodePartialWithContext as decodePartialWithContext,
+  skippedValidateField as validateField,
+  skippedValidateFields as validateFields,
+  skippedHasShape as hasShape,
+  skippedIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/untagged/index.ts
+
+export type { Untagged as Type } from "../../endec_option_values.js";
+export {
+  untaggedEncode as encode,
+  untaggedEncodeWithContext as encodeWithContext,
+  untaggedEncodePartialWithContext as encodePartialWithContext,
+  untaggedDecode as decode,
+  untaggedFromString as fromString,
+  untaggedDecodeWithContext as decodeWithContext,
+  untaggedDecodePartialWithContext as decodePartialWithContext,
+  untaggedValidateField as validateField,
+  untaggedValidateFields as validateFields,
+  untaggedHasShape as hasShape,
+  untaggedIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/both/index.ts
+
+export type { Both as Type } from "../../endec_option_values.js";
+export {
+  bothEncode as encode,
+  bothEncodeWithContext as encodeWithContext,
+  bothDecode as decode,
+  bothFromString as fromString,
+  bothDecodeWithContext as decodeWithContext,
+  bothHasShape as hasShape,
+  bothIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/content/index.ts
+
+export type { Content as Type } from "../../endec_option_values.js";
+export {
+  contentEncode as encode,
+  contentEncodeWithContext as encodeWithContext,
+  contentDecode as decode,
+  contentFromString as fromString,
+  contentDecodeWithContext as decodeWithContext,
+  contentHasShape as hasShape,
+  contentIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/same/index.ts
+
+export type { Same as Type } from "../../endec_option_values.js";
+export {
+  sameEncode as encode,
+  sameEncodeWithContext as encodeWithContext,
+  sameDecode as decode,
+  sameFromString as fromString,
+  sameDecodeWithContext as decodeWithContext,
+  sameHasShape as hasShape,
+  sameIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/twice/index.ts
+
+export type { Twice as Type } from "../../endec_option_values.js";
+export {
+  twiceEncode as encode,
+  twiceEncodeWithContext as encodeWithContext,
+  twiceEncodePartialWithContext as encodePartialWithContext,
+  twiceDecode as decode,
+  twiceFromString as fromString,
+  twiceDecodeWithContext as decodeWithContext,
+  twiceDecodePartialWithContext as decodePartialWithContext,
+  twiceValidateField as validateField,
+  twiceValidateFields as validateFields,
+  twiceHasShape as hasShape,
+  twiceIs as is
+} from "../../endec_option_values.js";
+
+## Module endec_option_values/index.ts
+
+export { Cased, Numbered, Skipped, Untagged, Both, Content, Same, Twice } from "../endec_option_values.js";
+
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 export interface Fields {
 	numbered: string;
 	worded?: string;
@@ -1624,7 +1594,7 @@ export interface Fields {
 	reversed: string;
 }
 /** @endec({ renameAll: "weird" }) */
-export interface Cased {
+interface Cased {
 	firstName: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1671,21 +1641,10 @@ export declare function casedValidateFields(partial: { readonly [K in keyof Case
 }>;
 export declare function casedHasShape(obj: unknown): boolean;
 export declare function casedIs(obj: unknown): obj is Cased;
-export declare const Cased: {
-	readonly encode: typeof casedEncode;
-	readonly encodeWithContext: typeof casedEncodeWithContext;
-	readonly encodePartialWithContext: typeof casedEncodePartialWithContext;
-	readonly decode: typeof casedDecode;
-	readonly fromString: typeof casedFromString;
-	readonly decodeWithContext: typeof casedDecodeWithContext;
-	readonly decodePartialWithContext: typeof casedDecodePartialWithContext;
-	readonly validateField: typeof casedValidateField;
-	readonly validateFields: typeof casedValidateFields;
-	readonly hasShape: typeof casedHasShape;
-	readonly is: typeof casedIs;
-};
+import * as Cased from "./endec_option_values/cased/index.js";
+export { Cased };
 /** @endec({ tag: 5, denyUnknownFields: "yes" }) */
-export interface Numbered {
+interface Numbered {
 	firstName: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1732,21 +1691,10 @@ export declare function numberedValidateFields(partial: { readonly [K in keyof N
 }>;
 export declare function numberedHasShape(obj: unknown): boolean;
 export declare function numberedIs(obj: unknown): obj is Numbered;
-export declare const Numbered: {
-	readonly encode: typeof numberedEncode;
-	readonly encodeWithContext: typeof numberedEncodeWithContext;
-	readonly encodePartialWithContext: typeof numberedEncodePartialWithContext;
-	readonly decode: typeof numberedDecode;
-	readonly fromString: typeof numberedFromString;
-	readonly decodeWithContext: typeof numberedDecodeWithContext;
-	readonly decodePartialWithContext: typeof numberedDecodePartialWithContext;
-	readonly validateField: typeof numberedValidateField;
-	readonly validateFields: typeof numberedValidateFields;
-	readonly hasShape: typeof numberedHasShape;
-	readonly is: typeof numberedIs;
-};
+import * as Numbered from "./endec_option_values/numbered/index.js";
+export { Numbered };
 /** @endec({ skip: true }) */
-export interface Skipped {
+interface Skipped {
 	firstName: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1793,21 +1741,10 @@ export declare function skippedValidateFields(partial: { readonly [K in keyof Sk
 }>;
 export declare function skippedHasShape(obj: unknown): boolean;
 export declare function skippedIs(obj: unknown): obj is Skipped;
-export declare const Skipped: {
-	readonly encode: typeof skippedEncode;
-	readonly encodeWithContext: typeof skippedEncodeWithContext;
-	readonly encodePartialWithContext: typeof skippedEncodePartialWithContext;
-	readonly decode: typeof skippedDecode;
-	readonly fromString: typeof skippedFromString;
-	readonly decodeWithContext: typeof skippedDecodeWithContext;
-	readonly decodePartialWithContext: typeof skippedDecodePartialWithContext;
-	readonly validateField: typeof skippedValidateField;
-	readonly validateFields: typeof skippedValidateFields;
-	readonly hasShape: typeof skippedHasShape;
-	readonly is: typeof skippedIs;
-};
+import * as Skipped from "./endec_option_values/skipped/index.js";
+export { Skipped };
 /** @endec({ untagged: true }) */
-export interface Untagged {
+interface Untagged {
 	firstName: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1854,20 +1791,9 @@ export declare function untaggedValidateFields(partial: { readonly [K in keyof U
 }>;
 export declare function untaggedHasShape(obj: unknown): boolean;
 export declare function untaggedIs(obj: unknown): obj is Untagged;
-export declare const Untagged: {
-	readonly encode: typeof untaggedEncode;
-	readonly encodeWithContext: typeof untaggedEncodeWithContext;
-	readonly encodePartialWithContext: typeof untaggedEncodePartialWithContext;
-	readonly decode: typeof untaggedDecode;
-	readonly fromString: typeof untaggedFromString;
-	readonly decodeWithContext: typeof untaggedDecodeWithContext;
-	readonly decodePartialWithContext: typeof untaggedDecodePartialWithContext;
-	readonly validateField: typeof untaggedValidateField;
-	readonly validateFields: typeof untaggedValidateFields;
-	readonly hasShape: typeof untaggedHasShape;
-	readonly is: typeof untaggedIs;
-};
-export type Both = {
+import * as Untagged from "./endec_option_values/untagged/index.js";
+export { Untagged };
+type Both = {
 	kind: "a";
 } | {
 	kind: "b";
@@ -1902,16 +1828,9 @@ export declare function bothFromString(text: string, opts?: __mf_DecodeOptions):
 export declare function bothDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Both | __mf_PendingRef;
 export declare function bothHasShape(value: unknown): boolean;
 export declare function bothIs(value: unknown): value is Both;
-export declare const Both: {
-	readonly encode: typeof bothEncode;
-	readonly encodeWithContext: typeof bothEncodeWithContext;
-	readonly decode: typeof bothDecode;
-	readonly fromString: typeof bothFromString;
-	readonly decodeWithContext: typeof bothDecodeWithContext;
-	readonly hasShape: typeof bothHasShape;
-	readonly is: typeof bothIs;
-};
-export type Content = {
+import * as Both from "./endec_option_values/both/index.js";
+export { Both };
+type Content = {
 	kind: "a";
 } | {
 	kind: "b";
@@ -1946,16 +1865,9 @@ export declare function contentFromString(text: string, opts?: __mf_DecodeOption
 export declare function contentDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Content | __mf_PendingRef;
 export declare function contentHasShape(value: unknown): boolean;
 export declare function contentIs(value: unknown): value is Content;
-export declare const Content: {
-	readonly encode: typeof contentEncode;
-	readonly encodeWithContext: typeof contentEncodeWithContext;
-	readonly decode: typeof contentDecode;
-	readonly fromString: typeof contentFromString;
-	readonly decodeWithContext: typeof contentDecodeWithContext;
-	readonly hasShape: typeof contentHasShape;
-	readonly is: typeof contentIs;
-};
-export type Same = Cased | Numbered;
+import * as Content from "./endec_option_values/content/index.js";
+export { Content };
+type Same = Cased | Numbered;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function sameEncode(value: Same, keepMetadata?: boolean): string;
 /** Encodes with an existing context for nested/cyclic object graphs. @param value - The value to encode @param ctx - The encoding context  */
@@ -1986,18 +1898,11 @@ export declare function sameFromString(text: string, opts?: __mf_DecodeOptions):
 export declare function sameDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Same | __mf_PendingRef;
 export declare function sameHasShape(value: unknown): boolean;
 export declare function sameIs(value: unknown): value is Same;
-export declare const Same: {
-	readonly encode: typeof sameEncode;
-	readonly encodeWithContext: typeof sameEncodeWithContext;
-	readonly decode: typeof sameDecode;
-	readonly fromString: typeof sameFromString;
-	readonly decodeWithContext: typeof sameDecodeWithContext;
-	readonly hasShape: typeof sameHasShape;
-	readonly is: typeof sameIs;
-};
+import * as Same from "./endec_option_values/same/index.js";
+export { Same };
 /** @endec({ renameAll: "snake_case" }) */
 /** @endec({ renameAll: "kebab-case" }) */
-export interface Twice {
+interface Twice {
 	firstName: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -2044,19 +1949,8 @@ export declare function twiceValidateFields(partial: { readonly [K in keyof Twic
 }>;
 export declare function twiceHasShape(obj: unknown): boolean;
 export declare function twiceIs(obj: unknown): obj is Twice;
-export declare const Twice: {
-	readonly encode: typeof twiceEncode;
-	readonly encodeWithContext: typeof twiceEncodeWithContext;
-	readonly encodePartialWithContext: typeof twiceEncodePartialWithContext;
-	readonly decode: typeof twiceDecode;
-	readonly fromString: typeof twiceFromString;
-	readonly decodeWithContext: typeof twiceDecodeWithContext;
-	readonly decodePartialWithContext: typeof twiceDecodePartialWithContext;
-	readonly validateField: typeof twiceValidateField;
-	readonly validateFields: typeof twiceValidateFields;
-	readonly hasShape: typeof twiceHasShape;
-	readonly is: typeof twiceIs;
-};
+import * as Twice from "./endec_option_values/twice/index.js";
+export { Twice };
 /** @endec({ tag: "kind" }) */
 export declare enum Kind {
 	/** @endec({ rename: "first" }) */
@@ -2125,52 +2019,60 @@ original 602..626 -> expanded 1250..1274
 original 691..714 -> expanded 1274..1297
 original 774..801 -> expanded 1297..1324
 original 858..884 -> expanded 1324..1350
-original 914..1002 -> expanded 1350..1438
-original 1002..1004 -> expanded 10343..10345
-original 1034..1139 -> expanded 10345..10450
-original 1139..1141 -> expanded 19577..19579
-original 1171..1253 -> expanded 19579..19661
-original 1253..1255 -> expanded 28714..28716
-original 1285..1372 -> expanded 28716..28803
-original 1372..1374 -> expanded 37930..37932
-original 1451..1501 -> expanded 37932..37982
-original 1501..1503 -> expanded 44470..44472
-original 1569..1622 -> expanded 44472..44525
-original 1622..1624 -> expanded 51175..51177
-original 1696..1733 -> expanded 51177..51214
-original 1733..1735 -> expanded 57640..57642
-original 1765..1901 -> expanded 57642..57778
-original 1901..1903 -> expanded 66691..66693
-original 1933..2036 -> expanded 66693..66796
-original 2036..2037 -> expanded 68734..68735
+original 914..953 -> expanded 1350..1389
+original 960..1002 -> expanded 1389..1431
+original 1002..1004 -> expanded 9405..9407
+original 1034..1087 -> expanded 9407..9460
+original 1094..1139 -> expanded 9460..9505
+original 1139..1141 -> expanded 17641..17643
+original 1171..1202 -> expanded 17643..17674
+original 1209..1253 -> expanded 17674..17718
+original 1253..1255 -> expanded 25800..25802
+original 1285..1320 -> expanded 25802..25837
+original 1327..1372 -> expanded 25837..25882
+original 1372..1374 -> expanded 34018..34020
+original 1451..1452 -> expanded 34020..34021
+original 1459..1501 -> expanded 34021..34063
+original 1501..1503 -> expanded 40084..40086
+original 1569..1570 -> expanded 40086..40087
+original 1577..1622 -> expanded 40087..40132
+original 1622..1624 -> expanded 46279..46281
+original 1696..1697 -> expanded 46281..46282
+original 1704..1733 -> expanded 46282..46311
+original 1733..1735 -> expanded 52270..52272
+original 1765..1852 -> expanded 52272..52359
+original 1859..1901 -> expanded 52359..52401
+original 1901..1903 -> expanded 60383..60385
+original 1933..2036 -> expanded 60385..60488
+original 2036..2037 -> expanded 62426..62427
 generated 0..1015 <- imports
-generated 1438..3542 <- Encode
-generated 3542..9330 <- Decode
-generated 9330..10343 <- __convenience_const
-generated 10450..12599 <- Encode
-generated 12599..18495 <- Decode
-generated 18495..19577 <- __convenience_const
-generated 19661..21795 <- Encode
-generated 21795..27655 <- Decode
-generated 27655..28714 <- __convenience_const
-generated 28803..30952 <- Encode
-generated 30952..36848 <- Decode
-generated 36848..37930 <- __convenience_const
-generated 37982..39969 <- Encode
-generated 39969..43924 <- Decode
-generated 43924..44470 <- __convenience_const
-generated 44525..46575 <- Encode
-generated 46575..50584 <- Decode
-generated 50584..51175 <- __convenience_const
-generated 51214..53223 <- Encode
-generated 53223..57094 <- Decode
-generated 57094..57640 <- __convenience_const
-generated 57778..59883 <- Encode
-generated 59883..65678 <- Decode
-generated 65678..66691 <- __convenience_const
-generated 66796..67194 <- Encode
-generated 67194..68311 <- Decode
-generated 68311..68734 <- __convenience_const
+generated 1431..3535 <- Encode
+generated 3535..9323 <- Decode
+generated 9323..9405 <- __module
+generated 9505..11654 <- Encode
+generated 11654..17550 <- Decode
+generated 17550..17641 <- __module
+generated 17718..19852 <- Encode
+generated 19852..25712 <- Decode
+generated 25712..25800 <- __module
+generated 25882..28031 <- Encode
+generated 28031..33927 <- Decode
+generated 33927..34018 <- __module
+generated 34063..36050 <- Encode
+generated 36050..40005 <- Decode
+generated 40005..40084 <- __module
+generated 40132..42182 <- Encode
+generated 42182..46191 <- Decode
+generated 46191..46279 <- __module
+generated 46311..48320 <- Encode
+generated 48320..52191 <- Decode
+generated 52191..52270 <- __module
+generated 52401..54506 <- Encode
+generated 54506..60301 <- Decode
+generated 60301..60383 <- __module
+generated 60488..60886 <- Encode
+generated 60886..62003 <- Decode
+generated 62003..62426 <- __convenience_const
 
 ## Metadata
 

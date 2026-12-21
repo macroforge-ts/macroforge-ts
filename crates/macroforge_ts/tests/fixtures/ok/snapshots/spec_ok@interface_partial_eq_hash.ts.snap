@@ -43,13 +43,16 @@ export function pointHashCode(value: Point): number {
     });
 }
 
-const Point: {
-  readonly equals: typeof pointEquals;
-  readonly hashCode: typeof pointHashCode;
-} = {
-  equals: pointEquals,
-  hashCode: pointHashCode
-};
+import * as Point from "./interface_partial_eq_hash/point/index.js";
+export type { Point as __mf_PointType };
+
+## Module interface_partial_eq_hash/point/index.ts
+
+export type { __mf_PointType as Type } from "../../interface_partial_eq_hash.js";
+export {
+  pointEquals as equals,
+  pointHashCode as hashCode
+} from "../../interface_partial_eq_hash.js";
 
 ## DTS
 
@@ -59,7 +62,8 @@ interface Point {
 }
 export declare function pointEquals(a: Point, b: Point): boolean;
 export declare function pointHashCode(value: Point): number;
-export {};
+import * as Point from "./interface_partial_eq_hash/point/index.js";
+export type { Point as __mf_PointType };
 
 ## Diagnostics
 
@@ -68,11 +72,11 @@ export {};
 ## Mapping
 
 original 31..81 -> expanded 114..164
-original 81..82 -> expanded 1111..1112
+original 81..82 -> expanded 1066..1067
 generated 0..114 <- imports
 generated 164..480 <- PartialEq
 generated 480..955 <- Hash
-generated 955..1111 <- __convenience_const
+generated 955..1066 <- __module
 
 ## Metadata
 

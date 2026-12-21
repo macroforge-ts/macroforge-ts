@@ -27,7 +27,7 @@ import type { Employee } from './employee.svelte';
 import type { User } from './user.svelte';
 
 
-export type Actor = /** @default */ User | Employee | Account;
+type Actor = /** @default */ User | Employee | Account;
 
 export function actorDefaultValue(): Actor {
     return userDefaultValue();
@@ -352,37 +352,39 @@ export function actorFromFormData(formData: FormData): Exit.Exit<Actor, Array<{ 
     return toExit(actorDecode(obj));
 }
 
-export const Actor: {
-  readonly defaultValue: typeof actorDefaultValue;
-  readonly encode: typeof actorEncode;
-  readonly encodeWithContext: typeof actorEncodeWithContext;
-  readonly decode: typeof actorDecode;
-  readonly fromString: typeof actorFromString;
-  readonly decodeWithContext: typeof actorDecodeWithContext;
-  readonly hasShape: typeof actorHasShape;
-  readonly is: typeof actorIs;
-  readonly createForm: typeof actorCreateForm;
-  readonly fromFormData: typeof actorFromFormData;
-} = {
-  defaultValue: actorDefaultValue,
-  encode: actorEncode,
-  encodeWithContext: actorEncodeWithContext,
-  decode: actorDecode,
-  fromString: actorFromString,
-  decodeWithContext: actorDecodeWithContext,
-  hasShape: actorHasShape,
-  is: actorIs,
-  createForm: actorCreateForm,
-  fromFormData: actorFromFormData
-};
+import * as Actor from "./actor.svelte/actor/index.js";
+export { Actor };
+
+## Module actor.svelte/actor/index.ts
+
+export type { Actor as Type } from "../../actor.svelte.js";
+export {
+  actorDefaultValue as defaultValue,
+  actorEncode as encode,
+  actorEncodeWithContext as encodeWithContext,
+  actorDecode as decode,
+  actorFromString as fromString,
+  actorDecodeWithContext as decodeWithContext,
+  actorHasShape as hasShape,
+  actorIs as is,
+  actorCreateForm as createForm,
+  actorFromFormData as fromFormData
+} from "../../actor.svelte.js";
+
+## Module actor.svelte/index.ts
+
+export { Actor } from "../actor.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Account } from "./account.svelte";
 import type { Employee } from "./employee.svelte";
 import type { User } from "./user.svelte";
-export type Actor = User | Employee | Account;
+type Actor = User | Employee | Account;
 export declare function actorDefaultValue(): Actor;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function actorEncode(value: Actor, keepMetadata?: boolean): string;
@@ -481,18 +483,8 @@ export declare function actorFromFormData(formData: FormData): Exit.Exit<Actor, 
 	field: string;
 	message: string;
 }>>;
-export declare const Actor: {
-	readonly defaultValue: typeof actorDefaultValue;
-	readonly encode: typeof actorEncode;
-	readonly encodeWithContext: typeof actorEncodeWithContext;
-	readonly decode: typeof actorDecode;
-	readonly fromString: typeof actorFromString;
-	readonly decodeWithContext: typeof actorDecodeWithContext;
-	readonly hasShape: typeof actorHasShape;
-	readonly is: typeof actorIs;
-	readonly createForm: typeof actorCreateForm;
-	readonly fromFormData: typeof actorFromFormData;
-};
+import * as Actor from "./actor.svelte/actor/index.js";
+export { Actor };
 
 ## Diagnostics
 
@@ -501,14 +493,15 @@ export declare const Actor: {
 ## Mapping
 
 original 0..202 -> expanded 1076..1278
-original 251..314 -> expanded 1278..1341
-original 314..315 -> expanded 16233..16234
+original 251..252 -> expanded 1278..1279
+original 259..314 -> expanded 1279..1334
+original 314..315 -> expanded 15490..15491
 generated 0..1076 <- imports
-generated 1341..1420 <- Default
-generated 1420..5131 <- Encode
-generated 5131..10741 <- Decode
-generated 10741..15422 <- Gigaform
-generated 15422..16233 <- __convenience_const
+generated 1334..1413 <- Default
+generated 1413..5124 <- Encode
+generated 5124..10734 <- Decode
+generated 10734..15415 <- Gigaform
+generated 15415..15490 <- __module
 
 ## Metadata
 

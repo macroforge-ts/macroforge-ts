@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type WeekOfMonth =
+type WeekOfMonth =
     | /** @default */ 'First'
     | 'Second'
     | 'Third'
@@ -279,34 +279,35 @@ export function weekOfMonthFromFormData(formData: FormData): Exit.Exit<WeekOfMon
     return toExit(weekOfMonthDecode(obj));
 }
 
-export const WeekOfMonth: {
-  readonly defaultValue: typeof weekOfMonthDefaultValue;
-  readonly encode: typeof weekOfMonthEncode;
-  readonly encodeWithContext: typeof weekOfMonthEncodeWithContext;
-  readonly decode: typeof weekOfMonthDecode;
-  readonly decodeWithContext: typeof weekOfMonthDecodeWithContext;
-  readonly hasShape: typeof weekOfMonthHasShape;
-  readonly is: typeof weekOfMonthIs;
-  readonly fromString: typeof weekOfMonthFromString;
-  readonly createForm: typeof weekOfMonthCreateForm;
-  readonly fromFormData: typeof weekOfMonthFromFormData;
-} = {
-  defaultValue: weekOfMonthDefaultValue,
-  encode: weekOfMonthEncode,
-  encodeWithContext: weekOfMonthEncodeWithContext,
-  decode: weekOfMonthDecode,
-  decodeWithContext: weekOfMonthDecodeWithContext,
-  hasShape: weekOfMonthHasShape,
-  is: weekOfMonthIs,
-  fromString: weekOfMonthFromString,
-  createForm: weekOfMonthCreateForm,
-  fromFormData: weekOfMonthFromFormData
-};
+import * as WeekOfMonth from "./week-of-month.svelte/week-of-month/index.js";
+export { WeekOfMonth };
+
+## Module week-of-month.svelte/week-of-month/index.ts
+
+export type { WeekOfMonth as Type } from "../../week-of-month.svelte.js";
+export {
+  weekOfMonthDefaultValue as defaultValue,
+  weekOfMonthEncode as encode,
+  weekOfMonthEncodeWithContext as encodeWithContext,
+  weekOfMonthDecode as decode,
+  weekOfMonthDecodeWithContext as decodeWithContext,
+  weekOfMonthHasShape as hasShape,
+  weekOfMonthIs as is,
+  weekOfMonthFromString as fromString,
+  weekOfMonthCreateForm as createForm,
+  weekOfMonthFromFormData as fromFormData
+} from "../../week-of-month.svelte.js";
+
+## Module week-of-month.svelte/index.ts
+
+export { WeekOfMonth } from "../week-of-month.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type WeekOfMonth = "First" | "Second" | "Third" | "Fourth" | "Last";
+type WeekOfMonth = "First" | "Second" | "Third" | "Fourth" | "Last";
 export declare function weekOfMonthDefaultValue(): WeekOfMonth;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function weekOfMonthEncode(value: WeekOfMonth, keepMetadata?: boolean): string;
@@ -429,18 +430,8 @@ export declare function weekOfMonthFromFormData(formData: FormData): Exit.Exit<W
 	field: string;
 	message: string;
 }>>;
-export declare const WeekOfMonth: {
-	readonly defaultValue: typeof weekOfMonthDefaultValue;
-	readonly encode: typeof weekOfMonthEncode;
-	readonly encodeWithContext: typeof weekOfMonthEncodeWithContext;
-	readonly decode: typeof weekOfMonthDecode;
-	readonly decodeWithContext: typeof weekOfMonthDecodeWithContext;
-	readonly hasShape: typeof weekOfMonthHasShape;
-	readonly is: typeof weekOfMonthIs;
-	readonly fromString: typeof weekOfMonthFromString;
-	readonly createForm: typeof weekOfMonthCreateForm;
-	readonly fromFormData: typeof weekOfMonthFromFormData;
-};
+import * as WeekOfMonth from "./week-of-month.svelte/week-of-month/index.js";
+export { WeekOfMonth };
 
 ## Diagnostics
 
@@ -449,14 +440,15 @@ export declare const WeekOfMonth: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..221 -> expanded 769..883
-original 221..222 -> expanded 11819..11820
+original 107..108 -> expanded 769..770
+original 115..221 -> expanded 770..876
+original 221..222 -> expanded 10978..10979
 generated 0..711 <- imports
-generated 883..963 <- Default
-generated 963..2273 <- Encode
-generated 2273..4627 <- Decode
-generated 4627..10882 <- Gigaform
-generated 10882..11819 <- __convenience_const
+generated 876..956 <- Default
+generated 956..2266 <- Encode
+generated 2266..4620 <- Decode
+generated 4620..10875 <- Gigaform
+generated 10875..10978 <- __module
 
 ## Metadata
 

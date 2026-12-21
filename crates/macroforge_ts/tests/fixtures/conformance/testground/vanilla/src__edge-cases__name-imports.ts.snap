@@ -40,7 +40,7 @@ import type { NameShown } from './name-exports';
 import type { point2D } from './name-shapes';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameImports {
+interface NameImports {
     origin: point2D;
     path: point2D[];
     byName: Map<string, point2D>;
@@ -402,44 +402,11 @@ export function nameImportsIs(obj: unknown): obj is NameImports {
     return nameImportsHasShape(obj) && nameImportsDecode(obj).success;
 }
 
-export const NameImports: {
-  readonly toString: typeof nameImportsToString;
-  readonly clone: typeof nameImportsClone;
-  readonly equals: typeof nameImportsEquals;
-  readonly hashCode: typeof nameImportsHashCode;
-  readonly defaultValue: typeof nameImportsDefaultValue;
-  readonly encode: typeof nameImportsEncode;
-  readonly encodeWithContext: typeof nameImportsEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameImportsEncodePartialWithContext;
-  readonly decode: typeof nameImportsDecode;
-  readonly fromString: typeof nameImportsFromString;
-  readonly decodeWithContext: typeof nameImportsDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameImportsDecodePartialWithContext;
-  readonly validateField: typeof nameImportsValidateField;
-  readonly validateFields: typeof nameImportsValidateFields;
-  readonly hasShape: typeof nameImportsHasShape;
-  readonly is: typeof nameImportsIs;
-} = {
-  toString: nameImportsToString,
-  clone: nameImportsClone,
-  equals: nameImportsEquals,
-  hashCode: nameImportsHashCode,
-  defaultValue: nameImportsDefaultValue,
-  encode: nameImportsEncode,
-  encodeWithContext: nameImportsEncodeWithContext,
-  encodePartialWithContext: nameImportsEncodePartialWithContext,
-  decode: nameImportsDecode,
-  fromString: nameImportsFromString,
-  decodeWithContext: nameImportsDecodeWithContext,
-  decodePartialWithContext: nameImportsDecodePartialWithContext,
-  validateField: nameImportsValidateField,
-  validateFields: nameImportsValidateFields,
-  hasShape: nameImportsHasShape,
-  is: nameImportsIs
-};
+import * as NameImports from "./name-imports/name-imports/index.js";
+export { NameImports };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameRenamed {
+interface NameRenamed {
     held: Item;
     listed: Item[];
     maybe: Item | null;
@@ -793,44 +760,11 @@ export function nameRenamedIs(obj: unknown): obj is NameRenamed {
     return nameRenamedHasShape(obj) && nameRenamedDecode(obj).success;
 }
 
-export const NameRenamed: {
-  readonly toString: typeof nameRenamedToString;
-  readonly clone: typeof nameRenamedClone;
-  readonly equals: typeof nameRenamedEquals;
-  readonly hashCode: typeof nameRenamedHashCode;
-  readonly defaultValue: typeof nameRenamedDefaultValue;
-  readonly encode: typeof nameRenamedEncode;
-  readonly encodeWithContext: typeof nameRenamedEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameRenamedEncodePartialWithContext;
-  readonly decode: typeof nameRenamedDecode;
-  readonly fromString: typeof nameRenamedFromString;
-  readonly decodeWithContext: typeof nameRenamedDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameRenamedDecodePartialWithContext;
-  readonly validateField: typeof nameRenamedValidateField;
-  readonly validateFields: typeof nameRenamedValidateFields;
-  readonly hasShape: typeof nameRenamedHasShape;
-  readonly is: typeof nameRenamedIs;
-} = {
-  toString: nameRenamedToString,
-  clone: nameRenamedClone,
-  equals: nameRenamedEquals,
-  hashCode: nameRenamedHashCode,
-  defaultValue: nameRenamedDefaultValue,
-  encode: nameRenamedEncode,
-  encodeWithContext: nameRenamedEncodeWithContext,
-  encodePartialWithContext: nameRenamedEncodePartialWithContext,
-  decode: nameRenamedDecode,
-  fromString: nameRenamedFromString,
-  decodeWithContext: nameRenamedDecodeWithContext,
-  decodePartialWithContext: nameRenamedDecodePartialWithContext,
-  validateField: nameRenamedValidateField,
-  validateFields: nameRenamedValidateFields,
-  hasShape: nameRenamedHasShape,
-  is: nameRenamedIs
-};
+import * as NameRenamed from "./name-imports/name-renamed/index.js";
+export { NameRenamed };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameExported {
+interface NameExported {
     chosen: Chosen;
     shown: NameShown;
     listed: NameShown[];
@@ -1184,44 +1118,11 @@ export function nameExportedIs(obj: unknown): obj is NameExported {
     return nameExportedHasShape(obj) && nameExportedDecode(obj).success;
 }
 
-export const NameExported: {
-  readonly toString: typeof nameExportedToString;
-  readonly clone: typeof nameExportedClone;
-  readonly equals: typeof nameExportedEquals;
-  readonly hashCode: typeof nameExportedHashCode;
-  readonly defaultValue: typeof nameExportedDefaultValue;
-  readonly encode: typeof nameExportedEncode;
-  readonly encodeWithContext: typeof nameExportedEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameExportedEncodePartialWithContext;
-  readonly decode: typeof nameExportedDecode;
-  readonly fromString: typeof nameExportedFromString;
-  readonly decodeWithContext: typeof nameExportedDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameExportedDecodePartialWithContext;
-  readonly validateField: typeof nameExportedValidateField;
-  readonly validateFields: typeof nameExportedValidateFields;
-  readonly hasShape: typeof nameExportedHasShape;
-  readonly is: typeof nameExportedIs;
-} = {
-  toString: nameExportedToString,
-  clone: nameExportedClone,
-  equals: nameExportedEquals,
-  hashCode: nameExportedHashCode,
-  defaultValue: nameExportedDefaultValue,
-  encode: nameExportedEncode,
-  encodeWithContext: nameExportedEncodeWithContext,
-  encodePartialWithContext: nameExportedEncodePartialWithContext,
-  decode: nameExportedDecode,
-  fromString: nameExportedFromString,
-  decodeWithContext: nameExportedDecodeWithContext,
-  decodePartialWithContext: nameExportedDecodePartialWithContext,
-  validateField: nameExportedValidateField,
-  validateFields: nameExportedValidateFields,
-  hasShape: nameExportedHasShape,
-  is: nameExportedIs
-};
+import * as NameExported from "./name-imports/name-exported/index.js";
+export { NameExported };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameBarrelled {
+interface NameBarrelled {
     model: NameBarrelModel;
     shown: NameBarrelShown;
     item: BarrelItem;
@@ -1571,44 +1472,11 @@ export function nameBarrelledIs(obj: unknown): obj is NameBarrelled {
     return nameBarrelledHasShape(obj) && nameBarrelledDecode(obj).success;
 }
 
-export const NameBarrelled: {
-  readonly toString: typeof nameBarrelledToString;
-  readonly clone: typeof nameBarrelledClone;
-  readonly equals: typeof nameBarrelledEquals;
-  readonly hashCode: typeof nameBarrelledHashCode;
-  readonly defaultValue: typeof nameBarrelledDefaultValue;
-  readonly encode: typeof nameBarrelledEncode;
-  readonly encodeWithContext: typeof nameBarrelledEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameBarrelledEncodePartialWithContext;
-  readonly decode: typeof nameBarrelledDecode;
-  readonly fromString: typeof nameBarrelledFromString;
-  readonly decodeWithContext: typeof nameBarrelledDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameBarrelledDecodePartialWithContext;
-  readonly validateField: typeof nameBarrelledValidateField;
-  readonly validateFields: typeof nameBarrelledValidateFields;
-  readonly hasShape: typeof nameBarrelledHasShape;
-  readonly is: typeof nameBarrelledIs;
-} = {
-  toString: nameBarrelledToString,
-  clone: nameBarrelledClone,
-  equals: nameBarrelledEquals,
-  hashCode: nameBarrelledHashCode,
-  defaultValue: nameBarrelledDefaultValue,
-  encode: nameBarrelledEncode,
-  encodeWithContext: nameBarrelledEncodeWithContext,
-  encodePartialWithContext: nameBarrelledEncodePartialWithContext,
-  decode: nameBarrelledDecode,
-  fromString: nameBarrelledFromString,
-  decodeWithContext: nameBarrelledDecodeWithContext,
-  decodePartialWithContext: nameBarrelledDecodePartialWithContext,
-  validateField: nameBarrelledValidateField,
-  validateFields: nameBarrelledValidateFields,
-  hasShape: nameBarrelledHasShape,
-  is: nameBarrelledIs
-};
+import * as NameBarrelled from "./name-imports/name-barrelled/index.js";
+export { NameBarrelled };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameHanded {
+interface NameHanded {
     handed: NameBarrelHanded;
     listed: NameBarrelHanded[];
 }
@@ -1882,44 +1750,127 @@ export function nameHandedIs(obj: unknown): obj is NameHanded {
     return nameHandedHasShape(obj) && nameHandedDecode(obj).success;
 }
 
-export const NameHanded: {
-  readonly toString: typeof nameHandedToString;
-  readonly clone: typeof nameHandedClone;
-  readonly equals: typeof nameHandedEquals;
-  readonly hashCode: typeof nameHandedHashCode;
-  readonly defaultValue: typeof nameHandedDefaultValue;
-  readonly encode: typeof nameHandedEncode;
-  readonly encodeWithContext: typeof nameHandedEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameHandedEncodePartialWithContext;
-  readonly decode: typeof nameHandedDecode;
-  readonly fromString: typeof nameHandedFromString;
-  readonly decodeWithContext: typeof nameHandedDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameHandedDecodePartialWithContext;
-  readonly validateField: typeof nameHandedValidateField;
-  readonly validateFields: typeof nameHandedValidateFields;
-  readonly hasShape: typeof nameHandedHasShape;
-  readonly is: typeof nameHandedIs;
-} = {
-  toString: nameHandedToString,
-  clone: nameHandedClone,
-  equals: nameHandedEquals,
-  hashCode: nameHandedHashCode,
-  defaultValue: nameHandedDefaultValue,
-  encode: nameHandedEncode,
-  encodeWithContext: nameHandedEncodeWithContext,
-  encodePartialWithContext: nameHandedEncodePartialWithContext,
-  decode: nameHandedDecode,
-  fromString: nameHandedFromString,
-  decodeWithContext: nameHandedDecodeWithContext,
-  decodePartialWithContext: nameHandedDecodePartialWithContext,
-  validateField: nameHandedValidateField,
-  validateFields: nameHandedValidateFields,
-  hasShape: nameHandedHasShape,
-  is: nameHandedIs
-};
+import * as NameHanded from "./name-imports/name-handed/index.js";
+export { NameHanded };
+
+## Module name-imports/name-imports/index.ts
+
+export type { NameImports as Type } from "../../name-imports.js";
+export {
+  nameImportsToString as toString,
+  nameImportsClone as clone,
+  nameImportsEquals as equals,
+  nameImportsHashCode as hashCode,
+  nameImportsDefaultValue as defaultValue,
+  nameImportsEncode as encode,
+  nameImportsEncodeWithContext as encodeWithContext,
+  nameImportsEncodePartialWithContext as encodePartialWithContext,
+  nameImportsDecode as decode,
+  nameImportsFromString as fromString,
+  nameImportsDecodeWithContext as decodeWithContext,
+  nameImportsDecodePartialWithContext as decodePartialWithContext,
+  nameImportsValidateField as validateField,
+  nameImportsValidateFields as validateFields,
+  nameImportsHasShape as hasShape,
+  nameImportsIs as is
+} from "../../name-imports.js";
+
+## Module name-imports/name-renamed/index.ts
+
+export type { NameRenamed as Type } from "../../name-imports.js";
+export {
+  nameRenamedToString as toString,
+  nameRenamedClone as clone,
+  nameRenamedEquals as equals,
+  nameRenamedHashCode as hashCode,
+  nameRenamedDefaultValue as defaultValue,
+  nameRenamedEncode as encode,
+  nameRenamedEncodeWithContext as encodeWithContext,
+  nameRenamedEncodePartialWithContext as encodePartialWithContext,
+  nameRenamedDecode as decode,
+  nameRenamedFromString as fromString,
+  nameRenamedDecodeWithContext as decodeWithContext,
+  nameRenamedDecodePartialWithContext as decodePartialWithContext,
+  nameRenamedValidateField as validateField,
+  nameRenamedValidateFields as validateFields,
+  nameRenamedHasShape as hasShape,
+  nameRenamedIs as is
+} from "../../name-imports.js";
+
+## Module name-imports/name-exported/index.ts
+
+export type { NameExported as Type } from "../../name-imports.js";
+export {
+  nameExportedToString as toString,
+  nameExportedClone as clone,
+  nameExportedEquals as equals,
+  nameExportedHashCode as hashCode,
+  nameExportedDefaultValue as defaultValue,
+  nameExportedEncode as encode,
+  nameExportedEncodeWithContext as encodeWithContext,
+  nameExportedEncodePartialWithContext as encodePartialWithContext,
+  nameExportedDecode as decode,
+  nameExportedFromString as fromString,
+  nameExportedDecodeWithContext as decodeWithContext,
+  nameExportedDecodePartialWithContext as decodePartialWithContext,
+  nameExportedValidateField as validateField,
+  nameExportedValidateFields as validateFields,
+  nameExportedHasShape as hasShape,
+  nameExportedIs as is
+} from "../../name-imports.js";
+
+## Module name-imports/name-barrelled/index.ts
+
+export type { NameBarrelled as Type } from "../../name-imports.js";
+export {
+  nameBarrelledToString as toString,
+  nameBarrelledClone as clone,
+  nameBarrelledEquals as equals,
+  nameBarrelledHashCode as hashCode,
+  nameBarrelledDefaultValue as defaultValue,
+  nameBarrelledEncode as encode,
+  nameBarrelledEncodeWithContext as encodeWithContext,
+  nameBarrelledEncodePartialWithContext as encodePartialWithContext,
+  nameBarrelledDecode as decode,
+  nameBarrelledFromString as fromString,
+  nameBarrelledDecodeWithContext as decodeWithContext,
+  nameBarrelledDecodePartialWithContext as decodePartialWithContext,
+  nameBarrelledValidateField as validateField,
+  nameBarrelledValidateFields as validateFields,
+  nameBarrelledHasShape as hasShape,
+  nameBarrelledIs as is
+} from "../../name-imports.js";
+
+## Module name-imports/name-handed/index.ts
+
+export type { NameHanded as Type } from "../../name-imports.js";
+export {
+  nameHandedToString as toString,
+  nameHandedClone as clone,
+  nameHandedEquals as equals,
+  nameHandedHashCode as hashCode,
+  nameHandedDefaultValue as defaultValue,
+  nameHandedEncode as encode,
+  nameHandedEncodeWithContext as encodeWithContext,
+  nameHandedEncodePartialWithContext as encodePartialWithContext,
+  nameHandedDecode as decode,
+  nameHandedFromString as fromString,
+  nameHandedDecodeWithContext as decodeWithContext,
+  nameHandedDecodePartialWithContext as decodePartialWithContext,
+  nameHandedValidateField as validateField,
+  nameHandedValidateFields as validateFields,
+  nameHandedHasShape as hasShape,
+  nameHandedIs as is
+} from "../../name-imports.js";
+
+## Module name-imports/index.ts
+
+export { NameImports, NameRenamed, NameExported, NameBarrelled, NameHanded } from "../name-imports.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Types held from another module under names that do not lead to their
 * functions by themselves: one named in lowercase, one imported under
@@ -1934,7 +1885,7 @@ import type Chosen from "./name-exports";
 import type { NameShown } from "./name-exports";
 import type { point2D } from "./name-shapes";
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameImports {
+interface NameImports {
 	origin: point2D;
 	path: point2D[];
 	byName: Map<string, point2D>;
@@ -1989,26 +1940,10 @@ export declare function nameImportsValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function nameImportsHasShape(obj: unknown): boolean;
 export declare function nameImportsIs(obj: unknown): obj is NameImports;
-export declare const NameImports: {
-	readonly toString: typeof nameImportsToString;
-	readonly clone: typeof nameImportsClone;
-	readonly equals: typeof nameImportsEquals;
-	readonly hashCode: typeof nameImportsHashCode;
-	readonly defaultValue: typeof nameImportsDefaultValue;
-	readonly encode: typeof nameImportsEncode;
-	readonly encodeWithContext: typeof nameImportsEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameImportsEncodePartialWithContext;
-	readonly decode: typeof nameImportsDecode;
-	readonly fromString: typeof nameImportsFromString;
-	readonly decodeWithContext: typeof nameImportsDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameImportsDecodePartialWithContext;
-	readonly validateField: typeof nameImportsValidateField;
-	readonly validateFields: typeof nameImportsValidateFields;
-	readonly hasShape: typeof nameImportsHasShape;
-	readonly is: typeof nameImportsIs;
-};
+import * as NameImports from "./name-imports/name-imports/index.js";
+export { NameImports };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameRenamed {
+interface NameRenamed {
 	held: Item;
 	listed: Item[];
 	maybe: Item | null;
@@ -2063,26 +1998,10 @@ export declare function nameRenamedValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function nameRenamedHasShape(obj: unknown): boolean;
 export declare function nameRenamedIs(obj: unknown): obj is NameRenamed;
-export declare const NameRenamed: {
-	readonly toString: typeof nameRenamedToString;
-	readonly clone: typeof nameRenamedClone;
-	readonly equals: typeof nameRenamedEquals;
-	readonly hashCode: typeof nameRenamedHashCode;
-	readonly defaultValue: typeof nameRenamedDefaultValue;
-	readonly encode: typeof nameRenamedEncode;
-	readonly encodeWithContext: typeof nameRenamedEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameRenamedEncodePartialWithContext;
-	readonly decode: typeof nameRenamedDecode;
-	readonly fromString: typeof nameRenamedFromString;
-	readonly decodeWithContext: typeof nameRenamedDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameRenamedDecodePartialWithContext;
-	readonly validateField: typeof nameRenamedValidateField;
-	readonly validateFields: typeof nameRenamedValidateFields;
-	readonly hasShape: typeof nameRenamedHasShape;
-	readonly is: typeof nameRenamedIs;
-};
+import * as NameRenamed from "./name-imports/name-renamed/index.js";
+export { NameRenamed };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameExported {
+interface NameExported {
 	chosen: Chosen;
 	shown: NameShown;
 	listed: NameShown[];
@@ -2137,26 +2056,10 @@ export declare function nameExportedValidateFields(partial: { readonly [K in key
 }>;
 export declare function nameExportedHasShape(obj: unknown): boolean;
 export declare function nameExportedIs(obj: unknown): obj is NameExported;
-export declare const NameExported: {
-	readonly toString: typeof nameExportedToString;
-	readonly clone: typeof nameExportedClone;
-	readonly equals: typeof nameExportedEquals;
-	readonly hashCode: typeof nameExportedHashCode;
-	readonly defaultValue: typeof nameExportedDefaultValue;
-	readonly encode: typeof nameExportedEncode;
-	readonly encodeWithContext: typeof nameExportedEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameExportedEncodePartialWithContext;
-	readonly decode: typeof nameExportedDecode;
-	readonly fromString: typeof nameExportedFromString;
-	readonly decodeWithContext: typeof nameExportedDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameExportedDecodePartialWithContext;
-	readonly validateField: typeof nameExportedValidateField;
-	readonly validateFields: typeof nameExportedValidateFields;
-	readonly hasShape: typeof nameExportedHasShape;
-	readonly is: typeof nameExportedIs;
-};
+import * as NameExported from "./name-imports/name-exported/index.js";
+export { NameExported };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameBarrelled {
+interface NameBarrelled {
 	model: NameBarrelModel;
 	shown: NameBarrelShown;
 	item: BarrelItem;
@@ -2211,26 +2114,10 @@ export declare function nameBarrelledValidateFields(partial: { readonly [K in ke
 }>;
 export declare function nameBarrelledHasShape(obj: unknown): boolean;
 export declare function nameBarrelledIs(obj: unknown): obj is NameBarrelled;
-export declare const NameBarrelled: {
-	readonly toString: typeof nameBarrelledToString;
-	readonly clone: typeof nameBarrelledClone;
-	readonly equals: typeof nameBarrelledEquals;
-	readonly hashCode: typeof nameBarrelledHashCode;
-	readonly defaultValue: typeof nameBarrelledDefaultValue;
-	readonly encode: typeof nameBarrelledEncode;
-	readonly encodeWithContext: typeof nameBarrelledEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameBarrelledEncodePartialWithContext;
-	readonly decode: typeof nameBarrelledDecode;
-	readonly fromString: typeof nameBarrelledFromString;
-	readonly decodeWithContext: typeof nameBarrelledDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameBarrelledDecodePartialWithContext;
-	readonly validateField: typeof nameBarrelledValidateField;
-	readonly validateFields: typeof nameBarrelledValidateFields;
-	readonly hasShape: typeof nameBarrelledHasShape;
-	readonly is: typeof nameBarrelledIs;
-};
+import * as NameBarrelled from "./name-imports/name-barrelled/index.js";
+export { NameBarrelled };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameHanded {
+interface NameHanded {
 	handed: NameBarrelHanded;
 	listed: NameBarrelHanded[];
 }
@@ -2283,24 +2170,8 @@ export declare function nameHandedValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function nameHandedHasShape(obj: unknown): boolean;
 export declare function nameHandedIs(obj: unknown): obj is NameHanded;
-export declare const NameHanded: {
-	readonly toString: typeof nameHandedToString;
-	readonly clone: typeof nameHandedClone;
-	readonly equals: typeof nameHandedEquals;
-	readonly hashCode: typeof nameHandedHashCode;
-	readonly defaultValue: typeof nameHandedDefaultValue;
-	readonly encode: typeof nameHandedEncode;
-	readonly encodeWithContext: typeof nameHandedEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameHandedEncodePartialWithContext;
-	readonly decode: typeof nameHandedDecode;
-	readonly fromString: typeof nameHandedFromString;
-	readonly decodeWithContext: typeof nameHandedDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameHandedDecodePartialWithContext;
-	readonly validateField: typeof nameHandedValidateField;
-	readonly validateFields: typeof nameHandedValidateFields;
-	readonly hasShape: typeof nameHandedHasShape;
-	readonly is: typeof nameHandedIs;
-};
+import * as NameHanded from "./name-imports/name-handed/index.js";
+export { NameHanded };
 
 ## Diagnostics
 
@@ -2308,53 +2179,58 @@ export declare const NameHanded: {
 
 ## Mapping
 
-original 0..921 -> expanded 3740..4661
-original 921..1111 -> expanded 23180..23370
-original 1111..1310 -> expanded 40873..41072
-original 1310..1520 -> expanded 58826..59036
-original 1520..1686 -> expanded 76582..76748
-original 1686..1687 -> expanded 90697..90698
+original 0..786 -> expanded 3740..4526
+original 793..921 -> expanded 4526..4654
+original 921..994 -> expanded 21710..21783
+original 1001..1111 -> expanded 21783..21893
+original 1111..1184 -> expanded 37933..38006
+original 1191..1310 -> expanded 38006..38125
+original 1310..1383 -> expanded 54386..54459
+original 1390..1520 -> expanded 54459..54589
+original 1520..1593 -> expanded 70612..70685
+original 1600..1686 -> expanded 70685..70771
+original 1686..1687 -> expanded 83287..83288
 generated 0..3740 <- imports
-generated 4661..5191 <- Debug
-generated 5191..5665 <- Clone
-generated 5665..6600 <- PartialEq
-generated 6600..7285 <- Hash
-generated 7285..7470 <- Default
-generated 7470..10716 <- Encode
-generated 10716..21623 <- Decode
-generated 21623..23180 <- __convenience_const
-generated 23370..23887 <- Debug
-generated 23887..24217 <- Clone
-generated 24217..24902 <- PartialEq
-generated 24902..25399 <- Hash
-generated 25399..25574 <- Default
-generated 25574..28733 <- Encode
-generated 28733..39316 <- Decode
-generated 39316..40873 <- __convenience_const
-generated 41072..41604 <- Debug
-generated 41604..41947 <- Clone
-generated 41947..42644 <- PartialEq
-generated 42644..43153 <- Hash
-generated 43153..43354 <- Default
-generated 43354..46547 <- Encode
-generated 46547..57236 <- Decode
-generated 57236..58826 <- __convenience_const
-generated 59036..59539 <- Debug
-generated 59539..59864 <- Clone
-generated 59864..60517 <- PartialEq
-generated 60517..61019 <- Hash
-generated 61019..61254 <- Default
-generated 61254..64440 <- Encode
-generated 64440..74959 <- Decode
-generated 74959..76582 <- __convenience_const
-generated 76748..77128 <- Debug
-generated 77128..77373 <- Clone
-generated 77373..77919 <- PartialEq
-generated 77919..78292 <- Hash
-generated 78292..78438 <- Default
-generated 78438..81069 <- Encode
-generated 81069..89173 <- Decode
-generated 89173..90697 <- __convenience_const
+generated 4654..5184 <- Debug
+generated 5184..5658 <- Clone
+generated 5658..6593 <- PartialEq
+generated 6593..7278 <- Hash
+generated 7278..7463 <- Default
+generated 7463..10709 <- Encode
+generated 10709..21616 <- Decode
+generated 21616..21710 <- __module
+generated 21893..22410 <- Debug
+generated 22410..22740 <- Clone
+generated 22740..23425 <- PartialEq
+generated 23425..23922 <- Hash
+generated 23922..24097 <- Default
+generated 24097..27256 <- Encode
+generated 27256..37839 <- Decode
+generated 37839..37933 <- __module
+generated 38125..38657 <- Debug
+generated 38657..39000 <- Clone
+generated 39000..39697 <- PartialEq
+generated 39697..40206 <- Hash
+generated 40206..40407 <- Default
+generated 40407..43600 <- Encode
+generated 43600..54289 <- Decode
+generated 54289..54386 <- __module
+generated 54589..55092 <- Debug
+generated 55092..55417 <- Clone
+generated 55417..56070 <- PartialEq
+generated 56070..56572 <- Hash
+generated 56572..56807 <- Default
+generated 56807..59993 <- Encode
+generated 59993..70512 <- Decode
+generated 70512..70612 <- __module
+generated 70771..71151 <- Debug
+generated 71151..71396 <- Clone
+generated 71396..71942 <- PartialEq
+generated 71942..72315 <- Hash
+generated 72315..72461 <- Default
+generated 72461..75092 <- Encode
+generated 75092..83196 <- Decode
+generated 83196..83287 <- __module
 
 ## Metadata
 

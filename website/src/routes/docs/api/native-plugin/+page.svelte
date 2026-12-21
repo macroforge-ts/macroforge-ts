@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import CodeBlock from '$lib/components/ui/CodeBlock.svelte';
 
 	let { data } = $props();
@@ -22,7 +23,7 @@
 
 <h2 id="constructor">Constructor</h2>
 
-<CodeBlock code={`const plugin = new NativePlugin();`} lang="typescript" />
+<CodeBlock code="const plugin = new NativePlugin();" lang="typescript" />
 
 <h2 id="methods">Methods</h2>
 
@@ -36,34 +37,29 @@
   options?: ProcessFileOptions
 ): ExpandResult`} lang="typescript" />
 
-<CodeBlock code={`interface ProcessFileOptions {
+<p>
+	<code>processFile</code> accepts the options for
+	<a href={resolve('/docs/api/expand-sync')}>expandSync()</a> plus a cache version.
+	Register the returned <code>generatedModules</code> alongside the expanded file so
+	the language server can resolve imports of derived helpers.
+</p>
+
+<CodeBlock code={`interface ProcessFileOptions extends ExpandOptions {
   // Cache key - if unchanged, returns cached result
   version?: string;
-
-  // Keep @derive decorators in output (default: false)
-  keepDecorators?: boolean;
-
-  // External decorator module packages to load
-  externalDecoratorModules?: Array<string>;
-
-  // Path to a previously loaded config file
-  configPath?: string;
-
-  // JSON string of project-wide type registry
-  typeRegistryJson?: string;
-
-  // JSON string of the project-wide declarative macro registry
-  declarativeRegistryJson?: string;
-
-  // "dev" | "prod" (default: "prod")
-  buildMode?: string;
 }`} lang="typescript" />
+
+<h3>expandSync()</h3>
+
+<p>Expand without reading or updating the plugin cache. The source comes first:</p>
+
+<CodeBlock code={`plugin.expandSync(code, "models.ts", {})`} lang="typescript" />
 
 <h3>getMapper()</h3>
 
-<p>Get the position mapper for a previously processed file:</p>
+<p>Get the position mapper for a cached file:</p>
 
-<CodeBlock code={`getMapper(filepath: string): PositionMapper | undefined`} lang="typescript" />
+<CodeBlock code="getMapper(filepath: string): PositionMapper | undefined" lang="typescript" />
 
 <h3>mapDiagnostics()</h3>
 
@@ -74,17 +70,11 @@
   diagnostics: JsDiagnostic[]
 ): JsDiagnostic[]`} lang="typescript" />
 
-<h3>log() / setLogFile()</h3>
-
-<p>Logging utilities for debugging:</p>
-
-<CodeBlock code={`log(message: string): void
-setLogFile(path: string): void`} lang="typescript" />
-
 <h2 id="caching">Caching Behavior</h2>
 
 <p>
-	The plugin caches expansion results by file path and version:
+	The plugin caches expansion results by file path and version. Change the version
+	when the source or any input to expansion changes. Omitting it bypasses the cache.
 </p>
 
 <CodeBlock code={`const plugin = new NativePlugin();
@@ -122,13 +112,6 @@ class MacroforgeLanguageService {
     return this.plugin.mapDiagnostics(uri, diagnostics);
   }
 }`} lang="typescript" />
-
-<h2 id="thread-safety">Thread Safety</h2>
-
-<p>
-	The <code>NativePlugin</code> class is thread-safe and can be used from multiple async contexts.
-	Each file is processed in an isolated thread with its own stack space.
-</p>
 
 <style>
 	.version-badge {

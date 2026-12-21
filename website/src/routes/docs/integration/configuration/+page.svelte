@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import CodeBlock from '$lib/components/ui/CodeBlock.svelte';
 	import Alert from '$lib/components/ui/Alert.svelte';
 </script>
@@ -31,8 +32,7 @@
 <p>Create a <code>macroforge.config.ts</code> file:</p>
 
 <CodeBlock code={`export default {
-  keepDecorators: false,
-  generateConvenienceConst: true,
+  modules: { style: 'type-under' },
 };`} lang="typescript" filename="macroforge.config.ts" />
 
 <h2 id="sharing">Sharing a Base Config</h2>
@@ -96,23 +96,46 @@ export default defineConfig({
 	When <code>false</code>, decorators are removed after expansion since they serve only as build-time directives. When <code>true</code>, decorators are kept in the output, which can be useful for debugging or when using runtime reflection.
 </p>
 
-<h3>generateConvenienceConst</h3>
-
-<table>
-	<tbody>
-		<tr>
-			<td>Type</td>
-			<td><code>boolean</code></td>
-		</tr>
-		<tr>
-			<td>Default</td>
-			<td><code>true</code></td>
-		</tr>
-	</tbody>
-</table>
+<h3>modules</h3>
 
 <p>
-	Whether to generate a convenience const for non-class types. When <code>true</code>, generates an <code>export const TypeName = &#123; ... &#125; as const;</code> that groups all generated functions for a type into a single namespace-like object. For example: <code>export const User = &#123; clone: userClone, encode: userEncode &#125; as const;</code>.
+	Derived interfaces and type aliases get ES modules. With <code>style: 'class-like'</code>
+	(the default), an import like <code>UserProfile</code> names both the type and its helpers.
+	With <code>style: 'type-under'</code>, annotate values with <code>UserProfile.Type</code>.
+	Both styles expose the original prefixed functions and the short names below.
+</p>
+
+<CodeBlock code={`import { UserProfile } from './models.js';
+const user: UserProfile.Type = UserProfile.defaultValue();
+const copy = UserProfile.clone(user);
+
+// Direct import of the generated module:
+import * as Profile from './models/user-profile/index.js';
+const another: Profile.Type = Profile.clone(copy);`} lang="typescript" />
+
+<p>
+	For <code>models.ts</code>, <code>folderCase: 'kebab-case'</code> (default) writes
+	<code>models/user-profile/index.ts</code>. Use <code>'PascalCase'</code> for
+	<code>models/UserProfile/index.ts</code>. A directory index re-exports the public groups.
+	For bundlers such as esbuild that retain every helper through a namespace re-export,
+	import the type module directly or use <code>userProfileClone</code>.
+	When calling <code>expandSync</code> yourself, emit each <code>generatedModules</code>
+	entry's <code>code</code> at its <code>path</code> relative to the expanded file's directory.
+</p>
+
+<p>
+	Set <code>modules: 'none'</code> to use only standalone functions such as
+	<code>userProfileClone(user)</code>. Macroforge skips companion files, directory indexes,
+	enum helper namespaces and local helper objects in Svelte scripts. Class methods are unaffected.
+</p>
+
+<CodeBlock code={`export default {
+  modules: 'none',
+};`} lang="typescript" filename="macroforge.config.ts" />
+
+<p>
+	<code>generateConvenienceConst</code> is deprecated. Replace <code>false</code> with
+	<code>modules: 'none'</code> or remove <code>true</code> to use the defaults.
 </p>
 
 <h3>foreignTypes</h3>
@@ -161,7 +184,7 @@ export default {
   <li><code>default</code>: Function <code>() => T</code> for default value generation.</li>
   <li><code>hasShape</code>: Function <code>(raw) => boolean</code>: whether raw input could be this type, so a union's decoder tells it from the other members.</li>
   <li><code>is</code>: Function <code>(value) => value is T</code>: whether a value is this type, so a union's encoder tells it from the other members.</li>
-  <li><code>clone</code>, <code>toString</code>, <code>equals</code>, <code>hashCode</code>, <code>partialCompare</code>, <code>compare</code>: what <code>Clone</code>, <code>Debug</code>, <code>PartialEq</code>, <code>Hash</code>, <code>PartialOrd</code> and <code>Ord</code> call on a field of this type. A derive that needs one the type does not configure fails to expand. See <a href="/docs/endec/foreign-types">Foreign Types</a>.</li>
+  <li><code>clone</code>, <code>toString</code>, <code>equals</code>, <code>hashCode</code>, <code>partialCompare</code>, <code>compare</code>: what <code>Clone</code>, <code>Debug</code>, <code>PartialEq</code>, <code>Hash</code>, <code>PartialOrd</code> and <code>Ord</code> call on a field of this type. A derive that needs one the type does not configure fails to expand. See <a href={resolve('/docs/endec/foreign-types')}>Foreign Types</a>.</li>
   <li><code>aliases</code>: Array of <code>&#123; name: string, from: string &#125;</code> objects for alternative type-package pairs.</li>
 </ul>
 
@@ -208,7 +231,7 @@ export default {
 
 <p>
 	Build flags consumed by the <code>@cfg</code> attribute macro. See
-	<a href="/docs/attributes">Attribute Macros</a> for the annotation syntax.
+	<a href={resolve('/docs/attributes')}>Attribute Macros</a> for the annotation syntax.
 </p>
 
 <CodeBlock code={`export default {
@@ -271,7 +294,7 @@ export default {
 
 <p>
 	Sandbox settings for <code>@buildtime</code> evaluation. See
-	<a href="/docs/buildtime">Buildtime Evaluation</a> for the API.
+	<a href={resolve('/docs/buildtime')}>Buildtime Evaluation</a> for the API.
 </p>
 
 <CodeBlock code={`export default {

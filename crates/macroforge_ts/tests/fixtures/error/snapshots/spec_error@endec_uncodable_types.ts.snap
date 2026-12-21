@@ -73,30 +73,7 @@ interface Patterned {
 
 ## DTS
 
-interface Holder {
-	callback: (value: number) => void;
-	mark: symbol;
-	keys: keyof Holder;
-	mode: Config["mode"];
-	flags: { [K in "a" | "b"]: boolean };
-	listeners: Array<() => void>;
-	describe(): string;
-	skipped: () => void;
-	carried: unknown;
-	version: `v-${Version}`;
-	pair: `${number}${number}`;
-	known: `v-${1 | 2}-${"a" | "b"}`;
-}
-type Handler = (value: number) => string;
-type Picked<T> = T extends string ? {
-	text: T;
-} : {
-	other: T;
-};
-interface Patterned {
-	id: `id-${Kind}`;
-	described(): string;
-}
+export {};
 
 ## Diagnostics
 

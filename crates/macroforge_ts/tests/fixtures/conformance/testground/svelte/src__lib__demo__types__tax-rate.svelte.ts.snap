@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface TaxRate {
+interface TaxRate {
     
     id: string;
     
@@ -873,42 +873,41 @@ export function taxRateFromFormData(formData: FormData): Exit.Exit<TaxRate, Arra
     return toExit(taxRateDecode(obj));
 }
 
-export const TaxRate: {
-  readonly defaultValue: typeof taxRateDefaultValue;
-  readonly encode: typeof taxRateEncode;
-  readonly encodeWithContext: typeof taxRateEncodeWithContext;
-  readonly encodePartialWithContext: typeof taxRateEncodePartialWithContext;
-  readonly decode: typeof taxRateDecode;
-  readonly fromString: typeof taxRateFromString;
-  readonly decodeWithContext: typeof taxRateDecodeWithContext;
-  readonly decodePartialWithContext: typeof taxRateDecodePartialWithContext;
-  readonly validateField: typeof taxRateValidateField;
-  readonly validateFields: typeof taxRateValidateFields;
-  readonly hasShape: typeof taxRateHasShape;
-  readonly is: typeof taxRateIs;
-  readonly createForm: typeof taxRateCreateForm;
-  readonly fromFormData: typeof taxRateFromFormData;
-} = {
-  defaultValue: taxRateDefaultValue,
-  encode: taxRateEncode,
-  encodeWithContext: taxRateEncodeWithContext,
-  encodePartialWithContext: taxRateEncodePartialWithContext,
-  decode: taxRateDecode,
-  fromString: taxRateFromString,
-  decodeWithContext: taxRateDecodeWithContext,
-  decodePartialWithContext: taxRateDecodePartialWithContext,
-  validateField: taxRateValidateField,
-  validateFields: taxRateValidateFields,
-  hasShape: taxRateHasShape,
-  is: taxRateIs,
-  createForm: taxRateCreateForm,
-  fromFormData: taxRateFromFormData
-};
+import * as TaxRate from "./tax-rate.svelte/tax-rate/index.js";
+export { TaxRate };
+
+## Module tax-rate.svelte/tax-rate/index.ts
+
+export type { TaxRate as Type } from "../../tax-rate.svelte.js";
+export {
+  taxRateDefaultValue as defaultValue,
+  taxRateEncode as encode,
+  taxRateEncodeWithContext as encodeWithContext,
+  taxRateEncodePartialWithContext as encodePartialWithContext,
+  taxRateDecode as decode,
+  taxRateFromString as fromString,
+  taxRateDecodeWithContext as decodeWithContext,
+  taxRateDecodePartialWithContext as decodePartialWithContext,
+  taxRateValidateField as validateField,
+  taxRateValidateFields as validateFields,
+  taxRateHasShape as hasShape,
+  taxRateIs as is,
+  taxRateCreateForm as createForm,
+  taxRateFromFormData as fromFormData
+} from "../../tax-rate.svelte.js";
+
+## Module tax-rate.svelte/index.ts
+
+export { TaxRate } from "../tax-rate.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface TaxRate {
+interface TaxRate {
 	id: string;
 	name: string;
 	taxAgency: string;
@@ -1028,22 +1027,8 @@ export declare function taxRateFromFormData(formData: FormData): Exit.Exit<TaxRa
 	field: string;
 	message: string;
 }>>;
-export declare const TaxRate: {
-	readonly defaultValue: typeof taxRateDefaultValue;
-	readonly encode: typeof taxRateEncode;
-	readonly encodeWithContext: typeof taxRateEncodeWithContext;
-	readonly encodePartialWithContext: typeof taxRateEncodePartialWithContext;
-	readonly decode: typeof taxRateDecode;
-	readonly fromString: typeof taxRateFromString;
-	readonly decodeWithContext: typeof taxRateDecodeWithContext;
-	readonly decodePartialWithContext: typeof taxRateDecodePartialWithContext;
-	readonly validateField: typeof taxRateValidateField;
-	readonly validateFields: typeof taxRateValidateFields;
-	readonly hasShape: typeof taxRateHasShape;
-	readonly is: typeof taxRateIs;
-	readonly createForm: typeof taxRateCreateForm;
-	readonly fromFormData: typeof taxRateFromFormData;
-};
+import * as TaxRate from "./tax-rate.svelte/tax-rate/index.js";
+export { TaxRate };
 
 ## Diagnostics
 
@@ -1052,31 +1037,32 @@ export declare const TaxRate: {
 ## Mapping
 
 original 0..58 -> expanded 916..974
-original 107..139 -> expanded 974..1006
-original 167..188 -> expanded 1006..1027
-original 229..234 -> expanded 1027..1032
-original 275..298 -> expanded 1032..1055
-original 345..350 -> expanded 1055..1060
-original 391..419 -> expanded 1060..1088
-original 469..491 -> expanded 1088..1110
-original 532..537 -> expanded 1110..1115
-original 578..601 -> expanded 1115..1138
-original 644..649 -> expanded 1138..1143
-original 690..715 -> expanded 1143..1168
-original 757..762 -> expanded 1168..1173
-original 803..827 -> expanded 1173..1197
-original 872..900 -> expanded 1197..1225
-original 952..957 -> expanded 1225..1230
-original 998..1028 -> expanded 1230..1260
-original 1056..1061 -> expanded 1260..1265
-original 1080..1128 -> expanded 1265..1313
-original 1128..1129 -> expanded 39025..39026
+original 107..108 -> expanded 974..975
+original 115..139 -> expanded 975..999
+original 167..188 -> expanded 999..1020
+original 229..234 -> expanded 1020..1025
+original 275..298 -> expanded 1025..1048
+original 345..350 -> expanded 1048..1053
+original 391..419 -> expanded 1053..1081
+original 469..491 -> expanded 1081..1103
+original 532..537 -> expanded 1103..1108
+original 578..601 -> expanded 1108..1131
+original 644..649 -> expanded 1131..1136
+original 690..715 -> expanded 1136..1161
+original 757..762 -> expanded 1161..1166
+original 803..827 -> expanded 1166..1190
+original 872..900 -> expanded 1190..1218
+original 952..957 -> expanded 1218..1223
+original 998..1028 -> expanded 1223..1253
+original 1056..1061 -> expanded 1253..1258
+original 1080..1128 -> expanded 1258..1306
+original 1128..1129 -> expanded 37782..37783
 generated 0..916 <- imports
-generated 1313..1594 <- Default
-generated 1594..5951 <- Encode
-generated 5951..24240 <- Decode
-generated 24240..37704 <- Gigaform
-generated 37704..39025 <- __convenience_const
+generated 1306..1587 <- Default
+generated 1587..5944 <- Encode
+generated 5944..24233 <- Decode
+generated 24233..37697 <- Gigaform
+generated 37697..37782 <- __module
 
 ## Metadata
 

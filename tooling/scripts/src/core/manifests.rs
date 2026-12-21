@@ -7,7 +7,40 @@ use anyhow::{Context, Result};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+
+#[derive(serde::Deserialize)]
+struct RootManifest {
+    workspace: WorkspaceTable,
+}
+
+#[derive(serde::Deserialize)]
+struct WorkspaceTable {
+    #[serde(default)]
+    exclude: Vec<String>,
+}
+
+/// Excluded crates resolve their dependencies against independent lockfiles.
+pub fn excluded_crates(root: &Path) -> Result<Vec<PathBuf>> {
+    let path = root.join("Cargo.toml");
+    let text =
+        fs::read_to_string(&path).with_context(|| format!("failed to read {}", path.display()))?;
+    let manifest: RootManifest =
+        toml::from_str(&text).with_context(|| format!("failed to parse {}", path.display()))?;
+    Ok(manifest
+        .workspace
+        .exclude
+        .iter()
+        .map(|path| root.join(path))
+        .collect())
+}
+
+/// Each Cargo project that needs its own pass, starting with the workspace.
+pub fn cargo_roots(root: &Path) -> Result<Vec<PathBuf>> {
+    let mut roots = vec![root.to_path_buf()];
+    roots.extend(excluded_crates(root)?);
+    Ok(roots)
+}
 
 /// The fields of a deno.json the publishing tools read.
 #[derive(serde::Deserialize)]

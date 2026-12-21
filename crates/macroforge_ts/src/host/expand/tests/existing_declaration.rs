@@ -1,28 +1,29 @@
-use super::super::helpers::has_existing_namespace_or_const;
+use crate::host::MacroExpander;
 
 #[test]
-fn a_longer_name_first_does_not_hide_the_declaration() {
-    let source = "export const FooBar = 1;\nexport const Foo = { a: 1 };\n";
-    assert!(has_existing_namespace_or_const(source, "Foo"));
-}
-
-#[test]
-fn namespaces_and_typed_consts_count() {
-    assert!(has_existing_namespace_or_const("namespace Foo {}", "Foo"));
-    assert!(has_existing_namespace_or_const(
-        "const Foo: Bar = x;",
-        "Foo"
-    ));
-    assert!(has_existing_namespace_or_const(
-        "export const\n  Foo = 1;",
-        "Foo"
-    ));
-}
-
-#[test]
-fn other_uses_of_the_name_do_not() {
-    assert!(!has_existing_namespace_or_const("interface Foo {}", "Foo"));
-    assert!(!has_existing_namespace_or_const("let x: Foo = y;", "Foo"));
-    assert!(!has_existing_namespace_or_const("myconst Foo = 1;", "Foo"));
-    assert!(!has_existing_namespace_or_const("const FooBar = 1;", "Foo"));
+fn only_top_level_value_bindings_prevent_a_generated_import() -> anyhow::Result<()> {
+    let expander = MacroExpander::new()?;
+    for (source, bound) in [
+        (
+            "export const FooBar = 1;\nexport const Foo = { a: 1 };",
+            true,
+        ),
+        ("export namespace Foo {}", true),
+        ("namespace Foo {}", true),
+        ("const Foo: number = 1;", true),
+        ("export const\n Foo = 1;", true),
+        ("let { Foo } = obj;", true),
+        ("function Foo() {}", true),
+        ("// const Foo = 1;", false),
+        ("function demo() { const Foo = 1; }", false),
+        ("let value: Foo; const FooBar = 1;", false),
+    ] {
+        let expansion = expander.expand_source(
+            &format!("/** @derive(Clone) */\nexport interface Foo {{ id: number }}\n{source}"),
+            "models.ts",
+        )?;
+        assert_eq!(expansion.generated_modules.is_empty(), bound, "{source}");
+        assert!(expansion.code.contains("function fooClone"));
+    }
+    Ok(())
 }

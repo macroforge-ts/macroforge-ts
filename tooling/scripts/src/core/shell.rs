@@ -186,7 +186,34 @@ impl<'a> Shell<'a> {
 // ============================================================================
 
 pub mod cargo {
-    use super::*;
+    use super::{Command, CommandResult, Context, Path, Result, Shell, Stdio};
+    use std::time::Duration;
+    use wait_timeout::ChildExt;
+
+    /// Use the repository policy even when the crate has its own Cargo.lock.
+    pub fn check_advisories(cwd: &Path, policy: &Path) -> Result<()> {
+        let mut child = Command::new("cargo")
+            .args(["deny", "--locked", "--all-features", "--config"])
+            .arg(policy)
+            .args(["check", "advisories"])
+            .current_dir(cwd)
+            .spawn()
+            .context("failed to start cargo deny")?;
+        let status = match child.wait_timeout(Duration::from_secs(600)) {
+            Ok(Some(status)) => status,
+            result => {
+                child.kill().context("failed to stop cargo deny")?;
+                child.wait().context("failed to reap cargo deny")?;
+                result.context("failed to wait for cargo deny")?;
+                anyhow::bail!("cargo deny timed out after 10 minutes");
+            }
+        };
+        anyhow::ensure!(
+            status.success(),
+            "cargo deny check advisories failed: {status}"
+        );
+        Ok(())
+    }
 
     /// Format every crate of the workspace (or crate) at `cwd`.
     pub fn fmt(cwd: &Path) -> Result<CommandResult> {
@@ -250,7 +277,6 @@ pub mod cargo {
             .run()
     }
 
-    /// Run cargo clippy with JSON output for diagnostics parsing
     /// Apply clippy's machine-applicable fixes to the workspace at `cwd`.
     pub fn clippy_fix_workspace(cwd: &Path) -> Result<CommandResult> {
         Shell::new("cargo")

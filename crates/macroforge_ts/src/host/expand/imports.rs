@@ -120,7 +120,13 @@ pub(super) fn external_type_function_import_patches(
         let exported_type = exported_names
             .get(base_type)
             .map_or(base_type, String::as_str);
-        let exported_camel = function_prefix(exported_type);
+        let exported_name = |suffix: &str| {
+            if exported_type == "*" {
+                function_prefix(suffix)
+            } else {
+                format!("{}{suffix}", function_prefix(exported_type))
+            }
+        };
 
         // Built-in suffixes from core macros (Default, Encode, Decode, etc.)
         // These are always camelCase value references (function calls).
@@ -148,22 +154,12 @@ pub(super) fn external_type_function_import_patches(
         // exports it, and whether it is a type.
         let mut candidates: Vec<(String, String, bool)> = SUFFIXES
             .iter()
-            .map(|suffix| {
-                (
-                    format!("{camel}{suffix}"),
-                    format!("{exported_camel}{suffix}"),
-                    false,
-                )
-            })
+            .map(|suffix| (format!("{camel}{suffix}"), exported_name(suffix), false))
             .collect();
 
         // Append camelCase suffixes registered by external macros via add_cross_module_suffix()
         for suffix in extra_suffixes {
-            candidates.push((
-                format!("{camel}{suffix}"),
-                format!("{exported_camel}{suffix}"),
-                false,
-            ));
+            candidates.push((format!("{camel}{suffix}"), exported_name(suffix), false));
         }
 
         // Append PascalCase type suffixes registered via add_cross_module_type_suffix()

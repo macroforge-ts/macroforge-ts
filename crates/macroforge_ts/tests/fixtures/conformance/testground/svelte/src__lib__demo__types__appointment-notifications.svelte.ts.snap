@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface AppointmentNotifications {
+interface AppointmentNotifications {
     
     personalScheduleChangeNotifications: string;
     
@@ -384,42 +384,41 @@ export function appointmentNotificationsFromFormData(formData: FormData): Exit.E
     return toExit(appointmentNotificationsDecode(obj));
 }
 
-export const AppointmentNotifications: {
-  readonly defaultValue: typeof appointmentNotificationsDefaultValue;
-  readonly encode: typeof appointmentNotificationsEncode;
-  readonly encodeWithContext: typeof appointmentNotificationsEncodeWithContext;
-  readonly encodePartialWithContext: typeof appointmentNotificationsEncodePartialWithContext;
-  readonly decode: typeof appointmentNotificationsDecode;
-  readonly fromString: typeof appointmentNotificationsFromString;
-  readonly decodeWithContext: typeof appointmentNotificationsDecodeWithContext;
-  readonly decodePartialWithContext: typeof appointmentNotificationsDecodePartialWithContext;
-  readonly validateField: typeof appointmentNotificationsValidateField;
-  readonly validateFields: typeof appointmentNotificationsValidateFields;
-  readonly hasShape: typeof appointmentNotificationsHasShape;
-  readonly is: typeof appointmentNotificationsIs;
-  readonly createForm: typeof appointmentNotificationsCreateForm;
-  readonly fromFormData: typeof appointmentNotificationsFromFormData;
-} = {
-  defaultValue: appointmentNotificationsDefaultValue,
-  encode: appointmentNotificationsEncode,
-  encodeWithContext: appointmentNotificationsEncodeWithContext,
-  encodePartialWithContext: appointmentNotificationsEncodePartialWithContext,
-  decode: appointmentNotificationsDecode,
-  fromString: appointmentNotificationsFromString,
-  decodeWithContext: appointmentNotificationsDecodeWithContext,
-  decodePartialWithContext: appointmentNotificationsDecodePartialWithContext,
-  validateField: appointmentNotificationsValidateField,
-  validateFields: appointmentNotificationsValidateFields,
-  hasShape: appointmentNotificationsHasShape,
-  is: appointmentNotificationsIs,
-  createForm: appointmentNotificationsCreateForm,
-  fromFormData: appointmentNotificationsFromFormData
-};
+import * as AppointmentNotifications from "./appointment-notifications.svelte/appointment-notifications/index.js";
+export { AppointmentNotifications };
+
+## Module appointment-notifications.svelte/appointment-notifications/index.ts
+
+export type { AppointmentNotifications as Type } from "../../appointment-notifications.svelte.js";
+export {
+  appointmentNotificationsDefaultValue as defaultValue,
+  appointmentNotificationsEncode as encode,
+  appointmentNotificationsEncodeWithContext as encodeWithContext,
+  appointmentNotificationsEncodePartialWithContext as encodePartialWithContext,
+  appointmentNotificationsDecode as decode,
+  appointmentNotificationsFromString as fromString,
+  appointmentNotificationsDecodeWithContext as decodeWithContext,
+  appointmentNotificationsDecodePartialWithContext as decodePartialWithContext,
+  appointmentNotificationsValidateField as validateField,
+  appointmentNotificationsValidateFields as validateFields,
+  appointmentNotificationsHasShape as hasShape,
+  appointmentNotificationsIs as is,
+  appointmentNotificationsCreateForm as createForm,
+  appointmentNotificationsFromFormData as fromFormData
+} from "../../appointment-notifications.svelte.js";
+
+## Module appointment-notifications.svelte/index.ts
+
+export { AppointmentNotifications } from "../appointment-notifications.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface AppointmentNotifications {
+interface AppointmentNotifications {
 	personalScheduleChangeNotifications: string;
 	allScheduleChangeNotifications: string;
 }
@@ -503,22 +502,8 @@ export declare function appointmentNotificationsFromFormData(formData: FormData)
 	field: string;
 	message: string;
 }>>;
-export declare const AppointmentNotifications: {
-	readonly defaultValue: typeof appointmentNotificationsDefaultValue;
-	readonly encode: typeof appointmentNotificationsEncode;
-	readonly encodeWithContext: typeof appointmentNotificationsEncodeWithContext;
-	readonly encodePartialWithContext: typeof appointmentNotificationsEncodePartialWithContext;
-	readonly decode: typeof appointmentNotificationsDecode;
-	readonly fromString: typeof appointmentNotificationsFromString;
-	readonly decodeWithContext: typeof appointmentNotificationsDecodeWithContext;
-	readonly decodePartialWithContext: typeof appointmentNotificationsDecodePartialWithContext;
-	readonly validateField: typeof appointmentNotificationsValidateField;
-	readonly validateFields: typeof appointmentNotificationsValidateFields;
-	readonly hasShape: typeof appointmentNotificationsHasShape;
-	readonly is: typeof appointmentNotificationsIs;
-	readonly createForm: typeof appointmentNotificationsCreateForm;
-	readonly fromFormData: typeof appointmentNotificationsFromFormData;
-};
+import * as AppointmentNotifications from "./appointment-notifications.svelte/appointment-notifications/index.js";
+export { AppointmentNotifications };
 
 ## Diagnostics
 
@@ -527,16 +512,17 @@ export declare const AppointmentNotifications: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..156 -> expanded 904..953
-original 197..251 -> expanded 953..1007
-original 292..338 -> expanded 1007..1053
-original 338..339 -> expanded 22997..22998
+original 107..108 -> expanded 904..905
+original 115..156 -> expanded 905..946
+original 197..251 -> expanded 946..1000
+original 292..338 -> expanded 1000..1046
+original 338..339 -> expanded 21329..21330
 generated 0..846 <- imports
-generated 1053..1252 <- Default
-generated 1252..4200 <- Encode
-generated 4200..15271 <- Decode
-generated 15271..21183 <- Gigaform
-generated 21183..22997 <- __convenience_const
+generated 1046..1245 <- Default
+generated 1245..4193 <- Encode
+generated 4193..15264 <- Decode
+generated 15264..21176 <- Gigaform
+generated 21176..21329 <- __module
 
 ## Metadata
 

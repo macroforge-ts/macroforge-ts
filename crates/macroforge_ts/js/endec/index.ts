@@ -1310,6 +1310,21 @@ function isJsonObject(member: unknown): member is Record<string, unknown> {
 }
 
 /**
+ * Whether `value` is a URL the WHATWG parser accepts, the `url` validator's
+ * check. Rejects `%` and space in special-scheme hosts (`http:`, `https:`,
+ * `ws:`, `wss:`, `ftp:`, `file:`) because Chromium's `URL` parser
+ * percent-encodes spaces instead of refusing them per WHATWG §3.2.
+ */
+export function isUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return !/^(?:https?|wss?|ftp|file):$/.test(url.protocol) || !/[% ]/.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Whether `value` is a multiple of `divisor`, the `multipleOf(n)` validator's
  * check. Decimal operands are compared exactly, so `0.3` is a multiple of
  * `0.1`; a value that is not finite is never a multiple. Matches Effect's

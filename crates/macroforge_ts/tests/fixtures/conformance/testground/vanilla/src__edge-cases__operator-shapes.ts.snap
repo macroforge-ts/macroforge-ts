@@ -26,7 +26,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { OperatorItem } from './operator-types';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface OperatorHolder {
+interface OperatorHolder {
     owner: OperatorItem['owner'];
     owners: OperatorItem['owners'];
     label: OperatorItem['label'];
@@ -369,44 +369,39 @@ export function operatorHolderIs(obj: unknown): obj is OperatorHolder {
     return operatorHolderHasShape(obj) && operatorHolderDecode(obj).success;
 }
 
-export const OperatorHolder: {
-  readonly toString: typeof operatorHolderToString;
-  readonly clone: typeof operatorHolderClone;
-  readonly equals: typeof operatorHolderEquals;
-  readonly hashCode: typeof operatorHolderHashCode;
-  readonly defaultValue: typeof operatorHolderDefaultValue;
-  readonly encode: typeof operatorHolderEncode;
-  readonly encodeWithContext: typeof operatorHolderEncodeWithContext;
-  readonly encodePartialWithContext: typeof operatorHolderEncodePartialWithContext;
-  readonly decode: typeof operatorHolderDecode;
-  readonly fromString: typeof operatorHolderFromString;
-  readonly decodeWithContext: typeof operatorHolderDecodeWithContext;
-  readonly decodePartialWithContext: typeof operatorHolderDecodePartialWithContext;
-  readonly validateField: typeof operatorHolderValidateField;
-  readonly validateFields: typeof operatorHolderValidateFields;
-  readonly hasShape: typeof operatorHolderHasShape;
-  readonly is: typeof operatorHolderIs;
-} = {
-  toString: operatorHolderToString,
-  clone: operatorHolderClone,
-  equals: operatorHolderEquals,
-  hashCode: operatorHolderHashCode,
-  defaultValue: operatorHolderDefaultValue,
-  encode: operatorHolderEncode,
-  encodeWithContext: operatorHolderEncodeWithContext,
-  encodePartialWithContext: operatorHolderEncodePartialWithContext,
-  decode: operatorHolderDecode,
-  fromString: operatorHolderFromString,
-  decodeWithContext: operatorHolderDecodeWithContext,
-  decodePartialWithContext: operatorHolderDecodePartialWithContext,
-  validateField: operatorHolderValidateField,
-  validateFields: operatorHolderValidateFields,
-  hasShape: operatorHolderHasShape,
-  is: operatorHolderIs
-};
+import * as OperatorHolder from "./operator-shapes/operator-holder/index.js";
+export { OperatorHolder };
+
+## Module operator-shapes/operator-holder/index.ts
+
+export type { OperatorHolder as Type } from "../../operator-shapes.js";
+export {
+  operatorHolderToString as toString,
+  operatorHolderClone as clone,
+  operatorHolderEquals as equals,
+  operatorHolderHashCode as hashCode,
+  operatorHolderDefaultValue as defaultValue,
+  operatorHolderEncode as encode,
+  operatorHolderEncodeWithContext as encodeWithContext,
+  operatorHolderEncodePartialWithContext as encodePartialWithContext,
+  operatorHolderDecode as decode,
+  operatorHolderFromString as fromString,
+  operatorHolderDecodeWithContext as decodeWithContext,
+  operatorHolderDecodePartialWithContext as decodePartialWithContext,
+  operatorHolderValidateField as validateField,
+  operatorHolderValidateFields as validateFields,
+  operatorHolderHasShape as hasShape,
+  operatorHolderIs as is
+} from "../../operator-shapes.js";
+
+## Module operator-shapes/index.ts
+
+export { OperatorHolder } from "../operator-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Fields typed by an operator over a type from another module: `keyof` it,
 * and an indexed access whose type that module names and this one does not
@@ -414,7 +409,7 @@ export const OperatorHolder: {
 */
 import type { OperatorItem } from "./operator-types";
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface OperatorHolder {
+interface OperatorHolder {
 	owner: OperatorItem["owner"];
 	owners: OperatorItem["owners"];
 	label: OperatorItem["label"];
@@ -470,24 +465,8 @@ export declare function operatorHolderValidateFields(partial: { readonly [K in k
 }>;
 export declare function operatorHolderHasShape(obj: unknown): boolean;
 export declare function operatorHolderIs(obj: unknown): obj is OperatorHolder;
-export declare const OperatorHolder: {
-	readonly toString: typeof operatorHolderToString;
-	readonly clone: typeof operatorHolderClone;
-	readonly equals: typeof operatorHolderEquals;
-	readonly hashCode: typeof operatorHolderHashCode;
-	readonly defaultValue: typeof operatorHolderDefaultValue;
-	readonly encode: typeof operatorHolderEncode;
-	readonly encodeWithContext: typeof operatorHolderEncodeWithContext;
-	readonly encodePartialWithContext: typeof operatorHolderEncodePartialWithContext;
-	readonly decode: typeof operatorHolderDecode;
-	readonly fromString: typeof operatorHolderFromString;
-	readonly decodeWithContext: typeof operatorHolderDecodeWithContext;
-	readonly decodePartialWithContext: typeof operatorHolderDecodePartialWithContext;
-	readonly validateField: typeof operatorHolderValidateField;
-	readonly validateFields: typeof operatorHolderValidateFields;
-	readonly hasShape: typeof operatorHolderHasShape;
-	readonly is: typeof operatorHolderIs;
-};
+import * as OperatorHolder from "./operator-shapes/operator-holder/index.js";
+export { OperatorHolder };
 
 ## Diagnostics
 
@@ -495,17 +474,18 @@ export declare const OperatorHolder: {
 
 ## Mapping
 
-original 0..502 -> expanded 1249..1751
-original 502..503 -> expanded 19072..19073
+original 0..298 -> expanded 1249..1547
+original 305..502 -> expanded 1547..1744
+original 502..503 -> expanded 17515..17516
 generated 0..1249 <- imports
-generated 1751..2293 <- Debug
-generated 2293..2651 <- Clone
-generated 2651..3167 <- PartialEq
-generated 3167..3663 <- Hash
-generated 3663..3881 <- Default
-generated 3881..7242 <- Encode
-generated 7242..17416 <- Decode
-generated 17416..19072 <- __convenience_const
+generated 1744..2286 <- Debug
+generated 2286..2644 <- Clone
+generated 2644..3160 <- PartialEq
+generated 3160..3656 <- Hash
+generated 3656..3874 <- Default
+generated 3874..7235 <- Encode
+generated 7235..17409 <- Decode
+generated 17409..17515 <- __module
 
 ## Metadata
 

@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Package {
+interface Package {
     
     id: string;
     
@@ -354,42 +354,41 @@ export function packageFromFormData(formData: FormData): Exit.Exit<Package, Arra
     return toExit(packageDecode(obj));
 }
 
-export const Package: {
-  readonly defaultValue: typeof packageDefaultValue;
-  readonly encode: typeof packageEncode;
-  readonly encodeWithContext: typeof packageEncodeWithContext;
-  readonly encodePartialWithContext: typeof packageEncodePartialWithContext;
-  readonly decode: typeof packageDecode;
-  readonly fromString: typeof packageFromString;
-  readonly decodeWithContext: typeof packageDecodeWithContext;
-  readonly decodePartialWithContext: typeof packageDecodePartialWithContext;
-  readonly validateField: typeof packageValidateField;
-  readonly validateFields: typeof packageValidateFields;
-  readonly hasShape: typeof packageHasShape;
-  readonly is: typeof packageIs;
-  readonly createForm: typeof packageCreateForm;
-  readonly fromFormData: typeof packageFromFormData;
-} = {
-  defaultValue: packageDefaultValue,
-  encode: packageEncode,
-  encodeWithContext: packageEncodeWithContext,
-  encodePartialWithContext: packageEncodePartialWithContext,
-  decode: packageDecode,
-  fromString: packageFromString,
-  decodeWithContext: packageDecodeWithContext,
-  decodePartialWithContext: packageDecodePartialWithContext,
-  validateField: packageValidateField,
-  validateFields: packageValidateFields,
-  hasShape: packageHasShape,
-  is: packageIs,
-  createForm: packageCreateForm,
-  fromFormData: packageFromFormData
-};
+import * as Package from "./package.svelte/package/index.js";
+export { Package };
+
+## Module package.svelte/package/index.ts
+
+export type { Package as Type } from "../../package.svelte.js";
+export {
+  packageDefaultValue as defaultValue,
+  packageEncode as encode,
+  packageEncodeWithContext as encodeWithContext,
+  packageEncodePartialWithContext as encodePartialWithContext,
+  packageDecode as decode,
+  packageFromString as fromString,
+  packageDecodeWithContext as decodeWithContext,
+  packageDecodePartialWithContext as decodePartialWithContext,
+  packageValidateField as validateField,
+  packageValidateFields as validateFields,
+  packageHasShape as hasShape,
+  packageIs as is,
+  packageCreateForm as createForm,
+  packageFromFormData as fromFormData
+} from "../../package.svelte.js";
+
+## Module package.svelte/index.ts
+
+export { Package } from "../package.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Package {
+interface Package {
 	id: string;
 	date: string;
 }
@@ -473,22 +472,8 @@ export declare function packageFromFormData(formData: FormData): Exit.Exit<Packa
 	field: string;
 	message: string;
 }>>;
-export declare const Package: {
-	readonly defaultValue: typeof packageDefaultValue;
-	readonly encode: typeof packageEncode;
-	readonly encodeWithContext: typeof packageEncodeWithContext;
-	readonly encodePartialWithContext: typeof packageEncodePartialWithContext;
-	readonly decode: typeof packageDecode;
-	readonly fromString: typeof packageFromString;
-	readonly decodeWithContext: typeof packageDecodeWithContext;
-	readonly decodePartialWithContext: typeof packageDecodePartialWithContext;
-	readonly validateField: typeof packageValidateField;
-	readonly validateFields: typeof packageValidateFields;
-	readonly hasShape: typeof packageHasShape;
-	readonly is: typeof packageIs;
-	readonly createForm: typeof packageCreateForm;
-	readonly fromFormData: typeof packageFromFormData;
-};
+import * as Package from "./package.svelte/package/index.js";
+export { Package };
 
 ## Diagnostics
 
@@ -497,16 +482,17 @@ export declare const Package: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..139 -> expanded 904..936
-original 167..188 -> expanded 936..957
-original 233..253 -> expanded 957..977
-original 253..254 -> expanded 15569..15570
+original 107..108 -> expanded 904..905
+original 115..139 -> expanded 905..929
+original 167..188 -> expanded 929..950
+original 233..253 -> expanded 950..970
+original 253..254 -> expanded 14324..14325
 generated 0..846 <- imports
-generated 977..1083 <- Default
-generated 1083..3540 <- Encode
-generated 3540..10017 <- Decode
-generated 10017..14248 <- Gigaform
-generated 14248..15569 <- __convenience_const
+generated 970..1076 <- Default
+generated 1076..3533 <- Encode
+generated 3533..10010 <- Decode
+generated 10010..14241 <- Gigaform
+generated 14241..14324 <- __module
 
 ## Metadata
 

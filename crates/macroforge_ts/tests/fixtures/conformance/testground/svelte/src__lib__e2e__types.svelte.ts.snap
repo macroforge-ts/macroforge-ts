@@ -50,7 +50,7 @@ import type { DateTime } from 'effect';
 // --- Leaf types ---
 
 
-export interface Address {
+interface Address {
     street: string;
     city: string;
     state: string;
@@ -307,34 +307,11 @@ export function addressIs(obj: unknown): obj is Address {
     return addressHasShape(obj) && addressDecode(obj).success;
 }
 
-export const Address: {
-  readonly encode: typeof addressEncode;
-  readonly encodeWithContext: typeof addressEncodeWithContext;
-  readonly encodePartialWithContext: typeof addressEncodePartialWithContext;
-  readonly decode: typeof addressDecode;
-  readonly fromString: typeof addressFromString;
-  readonly decodeWithContext: typeof addressDecodeWithContext;
-  readonly decodePartialWithContext: typeof addressDecodePartialWithContext;
-  readonly validateField: typeof addressValidateField;
-  readonly validateFields: typeof addressValidateFields;
-  readonly hasShape: typeof addressHasShape;
-  readonly is: typeof addressIs;
-} = {
-  encode: addressEncode,
-  encodeWithContext: addressEncodeWithContext,
-  encodePartialWithContext: addressEncodePartialWithContext,
-  decode: addressDecode,
-  fromString: addressFromString,
-  decodeWithContext: addressDecodeWithContext,
-  decodePartialWithContext: addressDecodePartialWithContext,
-  validateField: addressValidateField,
-  validateFields: addressValidateFields,
-  hasShape: addressHasShape,
-  is: addressIs
-};
+import * as Address from "./types.svelte/address/index.js";
+export { Address };
 
 
-export interface Skill {
+interface Skill {
     name: string;
     level: number;
     certifiedAt: Date;
@@ -556,34 +533,11 @@ export function skillIs(obj: unknown): obj is Skill {
     return skillHasShape(obj) && skillDecode(obj).success;
 }
 
-export const Skill: {
-  readonly encode: typeof skillEncode;
-  readonly encodeWithContext: typeof skillEncodeWithContext;
-  readonly encodePartialWithContext: typeof skillEncodePartialWithContext;
-  readonly decode: typeof skillDecode;
-  readonly fromString: typeof skillFromString;
-  readonly decodeWithContext: typeof skillDecodeWithContext;
-  readonly decodePartialWithContext: typeof skillDecodePartialWithContext;
-  readonly validateField: typeof skillValidateField;
-  readonly validateFields: typeof skillValidateFields;
-  readonly hasShape: typeof skillHasShape;
-  readonly is: typeof skillIs;
-} = {
-  encode: skillEncode,
-  encodeWithContext: skillEncodeWithContext,
-  encodePartialWithContext: skillEncodePartialWithContext,
-  decode: skillDecode,
-  fromString: skillFromString,
-  decodeWithContext: skillDecodeWithContext,
-  decodePartialWithContext: skillDecodePartialWithContext,
-  validateField: skillValidateField,
-  validateFields: skillValidateFields,
-  hasShape: skillHasShape,
-  is: skillIs
-};
+import * as Skill from "./types.svelte/skill/index.js";
+export { Skill };
 
 
-export interface Milestone {
+interface Milestone {
     title: string;
     dueDate: Date;
     completedAt: Date | null;
@@ -810,34 +764,11 @@ export function milestoneIs(obj: unknown): obj is Milestone {
     return milestoneHasShape(obj) && milestoneDecode(obj).success;
 }
 
-export const Milestone: {
-  readonly encode: typeof milestoneEncode;
-  readonly encodeWithContext: typeof milestoneEncodeWithContext;
-  readonly encodePartialWithContext: typeof milestoneEncodePartialWithContext;
-  readonly decode: typeof milestoneDecode;
-  readonly fromString: typeof milestoneFromString;
-  readonly decodeWithContext: typeof milestoneDecodeWithContext;
-  readonly decodePartialWithContext: typeof milestoneDecodePartialWithContext;
-  readonly validateField: typeof milestoneValidateField;
-  readonly validateFields: typeof milestoneValidateFields;
-  readonly hasShape: typeof milestoneHasShape;
-  readonly is: typeof milestoneIs;
-} = {
-  encode: milestoneEncode,
-  encodeWithContext: milestoneEncodeWithContext,
-  encodePartialWithContext: milestoneEncodePartialWithContext,
-  decode: milestoneDecode,
-  fromString: milestoneFromString,
-  decodeWithContext: milestoneDecodeWithContext,
-  decodePartialWithContext: milestoneDecodePartialWithContext,
-  validateField: milestoneValidateField,
-  validateFields: milestoneValidateFields,
-  hasShape: milestoneHasShape,
-  is: milestoneIs
-};
+import * as Milestone from "./types.svelte/milestone/index.js";
+export { Milestone };
 
 
-export interface MetadataValue {
+interface MetadataValue {
     value: string;
     updatedAt: Date;
 }
@@ -1040,34 +971,11 @@ export function metadataValueIs(obj: unknown): obj is MetadataValue {
     return metadataValueHasShape(obj) && metadataValueDecode(obj).success;
 }
 
-export const MetadataValue: {
-  readonly encode: typeof metadataValueEncode;
-  readonly encodeWithContext: typeof metadataValueEncodeWithContext;
-  readonly encodePartialWithContext: typeof metadataValueEncodePartialWithContext;
-  readonly decode: typeof metadataValueDecode;
-  readonly fromString: typeof metadataValueFromString;
-  readonly decodeWithContext: typeof metadataValueDecodeWithContext;
-  readonly decodePartialWithContext: typeof metadataValueDecodePartialWithContext;
-  readonly validateField: typeof metadataValueValidateField;
-  readonly validateFields: typeof metadataValueValidateFields;
-  readonly hasShape: typeof metadataValueHasShape;
-  readonly is: typeof metadataValueIs;
-} = {
-  encode: metadataValueEncode,
-  encodeWithContext: metadataValueEncodeWithContext,
-  encodePartialWithContext: metadataValueEncodePartialWithContext,
-  decode: metadataValueDecode,
-  fromString: metadataValueFromString,
-  decodeWithContext: metadataValueDecodeWithContext,
-  decodePartialWithContext: metadataValueDecodePartialWithContext,
-  validateField: metadataValueValidateField,
-  validateFields: metadataValueValidateFields,
-  hasShape: metadataValueHasShape,
-  is: metadataValueIs
-};
+import * as MetadataValue from "./types.svelte/metadata-value/index.js";
+export { MetadataValue };
 
 
-export interface Tag {
+interface Tag {
     label: string;
     color: string;
     createdAt: Date;
@@ -1289,34 +1197,11 @@ export function tagIs(obj: unknown): obj is Tag {
     return tagHasShape(obj) && tagDecode(obj).success;
 }
 
-export const Tag: {
-  readonly encode: typeof tagEncode;
-  readonly encodeWithContext: typeof tagEncodeWithContext;
-  readonly encodePartialWithContext: typeof tagEncodePartialWithContext;
-  readonly decode: typeof tagDecode;
-  readonly fromString: typeof tagFromString;
-  readonly decodeWithContext: typeof tagDecodeWithContext;
-  readonly decodePartialWithContext: typeof tagDecodePartialWithContext;
-  readonly validateField: typeof tagValidateField;
-  readonly validateFields: typeof tagValidateFields;
-  readonly hasShape: typeof tagHasShape;
-  readonly is: typeof tagIs;
-} = {
-  encode: tagEncode,
-  encodeWithContext: tagEncodeWithContext,
-  encodePartialWithContext: tagEncodePartialWithContext,
-  decode: tagDecode,
-  fromString: tagFromString,
-  decodeWithContext: tagDecodeWithContext,
-  decodePartialWithContext: tagDecodePartialWithContext,
-  validateField: tagValidateField,
-  validateFields: tagValidateFields,
-  hasShape: tagHasShape,
-  is: tagIs
-};
+import * as Tag from "./types.svelte/tag/index.js";
+export { Tag };
 
 
-export interface Feature {
+interface Feature {
     name: string;
     enabledAt: Date;
 }
@@ -1519,34 +1404,11 @@ export function featureIs(obj: unknown): obj is Feature {
     return featureHasShape(obj) && featureDecode(obj).success;
 }
 
-export const Feature: {
-  readonly encode: typeof featureEncode;
-  readonly encodeWithContext: typeof featureEncodeWithContext;
-  readonly encodePartialWithContext: typeof featureEncodePartialWithContext;
-  readonly decode: typeof featureDecode;
-  readonly fromString: typeof featureFromString;
-  readonly decodeWithContext: typeof featureDecodeWithContext;
-  readonly decodePartialWithContext: typeof featureDecodePartialWithContext;
-  readonly validateField: typeof featureValidateField;
-  readonly validateFields: typeof featureValidateFields;
-  readonly hasShape: typeof featureHasShape;
-  readonly is: typeof featureIs;
-} = {
-  encode: featureEncode,
-  encodeWithContext: featureEncodeWithContext,
-  encodePartialWithContext: featureEncodePartialWithContext,
-  decode: featureDecode,
-  fromString: featureFromString,
-  decodeWithContext: featureDecodeWithContext,
-  decodePartialWithContext: featureDecodePartialWithContext,
-  validateField: featureValidateField,
-  validateFields: featureValidateFields,
-  hasShape: featureHasShape,
-  is: featureIs
-};
+import * as Feature from "./types.svelte/feature/index.js";
+export { Feature };
 
 
-export interface Limit {
+interface Limit {
     max: number;
     resetAt: Date;
 }
@@ -1749,34 +1611,11 @@ export function limitIs(obj: unknown): obj is Limit {
     return limitHasShape(obj) && limitDecode(obj).success;
 }
 
-export const Limit: {
-  readonly encode: typeof limitEncode;
-  readonly encodeWithContext: typeof limitEncodeWithContext;
-  readonly encodePartialWithContext: typeof limitEncodePartialWithContext;
-  readonly decode: typeof limitDecode;
-  readonly fromString: typeof limitFromString;
-  readonly decodeWithContext: typeof limitDecodeWithContext;
-  readonly decodePartialWithContext: typeof limitDecodePartialWithContext;
-  readonly validateField: typeof limitValidateField;
-  readonly validateFields: typeof limitValidateFields;
-  readonly hasShape: typeof limitHasShape;
-  readonly is: typeof limitIs;
-} = {
-  encode: limitEncode,
-  encodeWithContext: limitEncodeWithContext,
-  encodePartialWithContext: limitEncodePartialWithContext,
-  decode: limitDecode,
-  fromString: limitFromString,
-  decodeWithContext: limitDecodeWithContext,
-  decodePartialWithContext: limitDecodePartialWithContext,
-  validateField: limitValidateField,
-  validateFields: limitValidateFields,
-  hasShape: limitHasShape,
-  is: limitIs
-};
+import * as Limit from "./types.svelte/limit/index.js";
+export { Limit };
 
 
-export interface Budget {
+interface Budget {
     amount: number;
     currency: string;
     approvedAt: Date;
@@ -1998,36 +1837,13 @@ export function budgetIs(obj: unknown): obj is Budget {
     return budgetHasShape(obj) && budgetDecode(obj).success;
 }
 
-export const Budget: {
-  readonly encode: typeof budgetEncode;
-  readonly encodeWithContext: typeof budgetEncodeWithContext;
-  readonly encodePartialWithContext: typeof budgetEncodePartialWithContext;
-  readonly decode: typeof budgetDecode;
-  readonly fromString: typeof budgetFromString;
-  readonly decodeWithContext: typeof budgetDecodeWithContext;
-  readonly decodePartialWithContext: typeof budgetDecodePartialWithContext;
-  readonly validateField: typeof budgetValidateField;
-  readonly validateFields: typeof budgetValidateFields;
-  readonly hasShape: typeof budgetHasShape;
-  readonly is: typeof budgetIs;
-} = {
-  encode: budgetEncode,
-  encodeWithContext: budgetEncodeWithContext,
-  encodePartialWithContext: budgetEncodePartialWithContext,
-  decode: budgetDecode,
-  fromString: budgetFromString,
-  decodeWithContext: budgetDecodeWithContext,
-  decodePartialWithContext: budgetDecodePartialWithContext,
-  validateField: budgetValidateField,
-  validateFields: budgetValidateFields,
-  hasShape: budgetHasShape,
-  is: budgetIs
-};
+import * as Budget from "./types.svelte/budget/index.js";
+export { Budget };
 
 // --- Mid-level types ---
 
 
-export interface Project {
+interface Project {
     id: string;
     name: string;
     milestones: Milestone[];
@@ -2317,34 +2133,11 @@ export function projectIs(obj: unknown): obj is Project {
     return projectHasShape(obj) && projectDecode(obj).success;
 }
 
-export const Project: {
-  readonly encode: typeof projectEncode;
-  readonly encodeWithContext: typeof projectEncodeWithContext;
-  readonly encodePartialWithContext: typeof projectEncodePartialWithContext;
-  readonly decode: typeof projectDecode;
-  readonly fromString: typeof projectFromString;
-  readonly decodeWithContext: typeof projectDecodeWithContext;
-  readonly decodePartialWithContext: typeof projectDecodePartialWithContext;
-  readonly validateField: typeof projectValidateField;
-  readonly validateFields: typeof projectValidateFields;
-  readonly hasShape: typeof projectHasShape;
-  readonly is: typeof projectIs;
-} = {
-  encode: projectEncode,
-  encodeWithContext: projectEncodeWithContext,
-  encodePartialWithContext: projectEncodePartialWithContext,
-  decode: projectDecode,
-  fromString: projectFromString,
-  decodeWithContext: projectDecodeWithContext,
-  decodePartialWithContext: projectDecodePartialWithContext,
-  validateField: projectValidateField,
-  validateFields: projectValidateFields,
-  hasShape: projectHasShape,
-  is: projectIs
-};
+import * as Project from "./types.svelte/project/index.js";
+export { Project };
 
 
-export interface Employee {
+interface Employee {
     id: string;
     name: string;
     email: string;
@@ -2710,34 +2503,11 @@ export function employeeIs(obj: unknown): obj is Employee {
     return employeeHasShape(obj) && employeeDecode(obj).success;
 }
 
-export const Employee: {
-  readonly encode: typeof employeeEncode;
-  readonly encodeWithContext: typeof employeeEncodeWithContext;
-  readonly encodePartialWithContext: typeof employeeEncodePartialWithContext;
-  readonly decode: typeof employeeDecode;
-  readonly fromString: typeof employeeFromString;
-  readonly decodeWithContext: typeof employeeDecodeWithContext;
-  readonly decodePartialWithContext: typeof employeeDecodePartialWithContext;
-  readonly validateField: typeof employeeValidateField;
-  readonly validateFields: typeof employeeValidateFields;
-  readonly hasShape: typeof employeeHasShape;
-  readonly is: typeof employeeIs;
-} = {
-  encode: employeeEncode,
-  encodeWithContext: employeeEncodeWithContext,
-  encodePartialWithContext: employeeEncodePartialWithContext,
-  decode: employeeDecode,
-  fromString: employeeFromString,
-  decodeWithContext: employeeDecodeWithContext,
-  decodePartialWithContext: employeeDecodePartialWithContext,
-  validateField: employeeValidateField,
-  validateFields: employeeValidateFields,
-  hasShape: employeeHasShape,
-  is: employeeIs
-};
+import * as Employee from "./types.svelte/employee/index.js";
+export { Employee };
 
 
-export interface OrgConfig {
+interface OrgConfig {
     features: Set<Feature>;
     limits: Map<string, Limit>;
 }
@@ -2967,36 +2737,13 @@ export function orgConfigIs(obj: unknown): obj is OrgConfig {
     return orgConfigHasShape(obj) && orgConfigDecode(obj).success;
 }
 
-export const OrgConfig: {
-  readonly encode: typeof orgConfigEncode;
-  readonly encodeWithContext: typeof orgConfigEncodeWithContext;
-  readonly encodePartialWithContext: typeof orgConfigEncodePartialWithContext;
-  readonly decode: typeof orgConfigDecode;
-  readonly fromString: typeof orgConfigFromString;
-  readonly decodeWithContext: typeof orgConfigDecodeWithContext;
-  readonly decodePartialWithContext: typeof orgConfigDecodePartialWithContext;
-  readonly validateField: typeof orgConfigValidateField;
-  readonly validateFields: typeof orgConfigValidateFields;
-  readonly hasShape: typeof orgConfigHasShape;
-  readonly is: typeof orgConfigIs;
-} = {
-  encode: orgConfigEncode,
-  encodeWithContext: orgConfigEncodeWithContext,
-  encodePartialWithContext: orgConfigEncodePartialWithContext,
-  decode: orgConfigDecode,
-  fromString: orgConfigFromString,
-  decodeWithContext: orgConfigDecodeWithContext,
-  decodePartialWithContext: orgConfigDecodePartialWithContext,
-  validateField: orgConfigValidateField,
-  validateFields: orgConfigValidateFields,
-  hasShape: orgConfigHasShape,
-  is: orgConfigIs
-};
+import * as OrgConfig from "./types.svelte/org-config/index.js";
+export { OrgConfig };
 
 // --- Top-level type ---
 
 
-export interface Department {
+interface Department {
     id: string;
     name: string;
     lead: Employee;
@@ -3318,34 +3065,11 @@ export function departmentIs(obj: unknown): obj is Department {
     return departmentHasShape(obj) && departmentDecode(obj).success;
 }
 
-export const Department: {
-  readonly encode: typeof departmentEncode;
-  readonly encodeWithContext: typeof departmentEncodeWithContext;
-  readonly encodePartialWithContext: typeof departmentEncodePartialWithContext;
-  readonly decode: typeof departmentDecode;
-  readonly fromString: typeof departmentFromString;
-  readonly decodeWithContext: typeof departmentDecodeWithContext;
-  readonly decodePartialWithContext: typeof departmentDecodePartialWithContext;
-  readonly validateField: typeof departmentValidateField;
-  readonly validateFields: typeof departmentValidateFields;
-  readonly hasShape: typeof departmentHasShape;
-  readonly is: typeof departmentIs;
-} = {
-  encode: departmentEncode,
-  encodeWithContext: departmentEncodeWithContext,
-  encodePartialWithContext: departmentEncodePartialWithContext,
-  decode: departmentDecode,
-  fromString: departmentFromString,
-  decodeWithContext: departmentDecodeWithContext,
-  decodePartialWithContext: departmentDecodePartialWithContext,
-  validateField: departmentValidateField,
-  validateFields: departmentValidateFields,
-  hasShape: departmentHasShape,
-  is: departmentIs
-};
+import * as Department from "./types.svelte/department/index.js";
+export { Department };
 
 
-export interface Organization {
+interface Organization {
     id: string;
     name: string;
     departments: Department[];
@@ -3668,36 +3392,13 @@ export function organizationIs(obj: unknown): obj is Organization {
     return organizationHasShape(obj) && organizationDecode(obj).success;
 }
 
-export const Organization: {
-  readonly encode: typeof organizationEncode;
-  readonly encodeWithContext: typeof organizationEncodeWithContext;
-  readonly encodePartialWithContext: typeof organizationEncodePartialWithContext;
-  readonly decode: typeof organizationDecode;
-  readonly fromString: typeof organizationFromString;
-  readonly decodeWithContext: typeof organizationDecodeWithContext;
-  readonly decodePartialWithContext: typeof organizationDecodePartialWithContext;
-  readonly validateField: typeof organizationValidateField;
-  readonly validateFields: typeof organizationValidateFields;
-  readonly hasShape: typeof organizationHasShape;
-  readonly is: typeof organizationIs;
-} = {
-  encode: organizationEncode,
-  encodeWithContext: organizationEncodeWithContext,
-  encodePartialWithContext: organizationEncodePartialWithContext,
-  decode: organizationDecode,
-  fromString: organizationFromString,
-  decodeWithContext: organizationDecodeWithContext,
-  decodePartialWithContext: organizationDecodePartialWithContext,
-  validateField: organizationValidateField,
-  validateFields: organizationValidateFields,
-  hasShape: organizationHasShape,
-  is: organizationIs
-};
+import * as Organization from "./types.svelte/organization/index.js";
+export { Organization };
 
 // --- Intersection types ---
 
 
-export interface AccountBase {
+interface AccountBase {
     id: string;
     name: string;
     balance: number;
@@ -3938,34 +3639,11 @@ export function accountBaseIs(obj: unknown): obj is AccountBase {
     return accountBaseHasShape(obj) && accountBaseDecode(obj).success;
 }
 
-export const AccountBase: {
-  readonly encode: typeof accountBaseEncode;
-  readonly encodeWithContext: typeof accountBaseEncodeWithContext;
-  readonly encodePartialWithContext: typeof accountBaseEncodePartialWithContext;
-  readonly decode: typeof accountBaseDecode;
-  readonly fromString: typeof accountBaseFromString;
-  readonly decodeWithContext: typeof accountBaseDecodeWithContext;
-  readonly decodePartialWithContext: typeof accountBaseDecodePartialWithContext;
-  readonly validateField: typeof accountBaseValidateField;
-  readonly validateFields: typeof accountBaseValidateFields;
-  readonly hasShape: typeof accountBaseHasShape;
-  readonly is: typeof accountBaseIs;
-} = {
-  encode: accountBaseEncode,
-  encodeWithContext: accountBaseEncodeWithContext,
-  encodePartialWithContext: accountBaseEncodePartialWithContext,
-  decode: accountBaseDecode,
-  fromString: accountBaseFromString,
-  decodeWithContext: accountBaseDecodeWithContext,
-  decodePartialWithContext: accountBaseDecodePartialWithContext,
-  validateField: accountBaseValidateField,
-  validateFields: accountBaseValidateFields,
-  hasShape: accountBaseHasShape,
-  is: accountBaseIs
-};
+import * as AccountBase from "./types.svelte/account-base/index.js";
+export { AccountBase };
 
 
-export type SavingsAccount =
+type SavingsAccount =
     & { variant: 'savings'; interestRate: number }
     & AccountBase;
 
@@ -4239,34 +3917,11 @@ export function savingsAccountIs(obj: unknown): obj is SavingsAccount {
     return savingsAccountHasShape(obj) && savingsAccountDecode(obj).success;
 }
 
-export const SavingsAccount: {
-  readonly encode: typeof savingsAccountEncode;
-  readonly encodeWithContext: typeof savingsAccountEncodeWithContext;
-  readonly encodePartialWithContext: typeof savingsAccountEncodePartialWithContext;
-  readonly decode: typeof savingsAccountDecode;
-  readonly fromString: typeof savingsAccountFromString;
-  readonly decodeWithContext: typeof savingsAccountDecodeWithContext;
-  readonly decodePartialWithContext: typeof savingsAccountDecodePartialWithContext;
-  readonly validateField: typeof savingsAccountValidateField;
-  readonly validateFields: typeof savingsAccountValidateFields;
-  readonly hasShape: typeof savingsAccountHasShape;
-  readonly is: typeof savingsAccountIs;
-} = {
-  encode: savingsAccountEncode,
-  encodeWithContext: savingsAccountEncodeWithContext,
-  encodePartialWithContext: savingsAccountEncodePartialWithContext,
-  decode: savingsAccountDecode,
-  fromString: savingsAccountFromString,
-  decodeWithContext: savingsAccountDecodeWithContext,
-  decodePartialWithContext: savingsAccountDecodePartialWithContext,
-  validateField: savingsAccountValidateField,
-  validateFields: savingsAccountValidateFields,
-  hasShape: savingsAccountHasShape,
-  is: savingsAccountIs
-};
+import * as SavingsAccount from "./types.svelte/savings-account/index.js";
+export { SavingsAccount };
 
 
-export type CheckingAccount =
+type CheckingAccount =
     & { variant: 'checking'; overdraftLimit: number }
     & AccountBase;
 
@@ -4540,36 +4195,13 @@ export function checkingAccountIs(obj: unknown): obj is CheckingAccount {
     return checkingAccountHasShape(obj) && checkingAccountDecode(obj).success;
 }
 
-export const CheckingAccount: {
-  readonly encode: typeof checkingAccountEncode;
-  readonly encodeWithContext: typeof checkingAccountEncodeWithContext;
-  readonly encodePartialWithContext: typeof checkingAccountEncodePartialWithContext;
-  readonly decode: typeof checkingAccountDecode;
-  readonly fromString: typeof checkingAccountFromString;
-  readonly decodeWithContext: typeof checkingAccountDecodeWithContext;
-  readonly decodePartialWithContext: typeof checkingAccountDecodePartialWithContext;
-  readonly validateField: typeof checkingAccountValidateField;
-  readonly validateFields: typeof checkingAccountValidateFields;
-  readonly hasShape: typeof checkingAccountHasShape;
-  readonly is: typeof checkingAccountIs;
-} = {
-  encode: checkingAccountEncode,
-  encodeWithContext: checkingAccountEncodeWithContext,
-  encodePartialWithContext: checkingAccountEncodePartialWithContext,
-  decode: checkingAccountDecode,
-  fromString: checkingAccountFromString,
-  decodeWithContext: checkingAccountDecodeWithContext,
-  decodePartialWithContext: checkingAccountDecodePartialWithContext,
-  validateField: checkingAccountValidateField,
-  validateFields: checkingAccountValidateFields,
-  hasShape: checkingAccountHasShape,
-  is: checkingAccountIs
-};
+import * as CheckingAccount from "./types.svelte/checking-account/index.js";
+export { CheckingAccount };
 
 // --- Union with a foreign member ---
 
 
-export interface Holiday {
+interface Holiday {
     name: string;
 }
 
@@ -4738,35 +4370,12 @@ export function holidayIs(obj: unknown): obj is Holiday {
     return holidayHasShape(obj) && holidayDecode(obj).success;
 }
 
-export const Holiday: {
-  readonly encode: typeof holidayEncode;
-  readonly encodeWithContext: typeof holidayEncodeWithContext;
-  readonly encodePartialWithContext: typeof holidayEncodePartialWithContext;
-  readonly decode: typeof holidayDecode;
-  readonly fromString: typeof holidayFromString;
-  readonly decodeWithContext: typeof holidayDecodeWithContext;
-  readonly decodePartialWithContext: typeof holidayDecodePartialWithContext;
-  readonly validateField: typeof holidayValidateField;
-  readonly validateFields: typeof holidayValidateFields;
-  readonly hasShape: typeof holidayHasShape;
-  readonly is: typeof holidayIs;
-} = {
-  encode: holidayEncode,
-  encodeWithContext: holidayEncodeWithContext,
-  encodePartialWithContext: holidayEncodePartialWithContext,
-  decode: holidayDecode,
-  fromString: holidayFromString,
-  decodeWithContext: holidayDecodeWithContext,
-  decodePartialWithContext: holidayDecodePartialWithContext,
-  validateField: holidayValidateField,
-  validateFields: holidayValidateFields,
-  hasShape: holidayHasShape,
-  is: holidayIs
-};
+import * as Holiday from "./types.svelte/holiday/index.js";
+export { Holiday };
 
 // An ISO timestamp, or a holiday sent as JSON text.
 
-export type Moment = DateTime.DateTime | Holiday;
+type Moment = DateTime.DateTime | Holiday;
 
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export function momentDecode(input: unknown, opts?: __mf_DecodeOptions): { success: true; value: Moment } | { success: false; errors: Array<{ field: string; message: string }> } {
@@ -4905,22 +4514,317 @@ export function momentIs(value: unknown): value is Moment {
     return momentHasShape(value) && momentDecode(value).success;
 }
 
-export const Moment: {
-  readonly decode: typeof momentDecode;
-  readonly fromString: typeof momentFromString;
-  readonly decodeWithContext: typeof momentDecodeWithContext;
-  readonly hasShape: typeof momentHasShape;
-  readonly is: typeof momentIs;
-} = {
-  decode: momentDecode,
-  fromString: momentFromString,
-  decodeWithContext: momentDecodeWithContext,
-  hasShape: momentHasShape,
-  is: momentIs
-};
+import * as Moment from "./types.svelte/moment/index.js";
+export { Moment };
+
+## Module types.svelte/address/index.ts
+
+export type { Address as Type } from "../../types.svelte.js";
+export {
+  addressEncode as encode,
+  addressEncodeWithContext as encodeWithContext,
+  addressEncodePartialWithContext as encodePartialWithContext,
+  addressDecode as decode,
+  addressFromString as fromString,
+  addressDecodeWithContext as decodeWithContext,
+  addressDecodePartialWithContext as decodePartialWithContext,
+  addressValidateField as validateField,
+  addressValidateFields as validateFields,
+  addressHasShape as hasShape,
+  addressIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/skill/index.ts
+
+export type { Skill as Type } from "../../types.svelte.js";
+export {
+  skillEncode as encode,
+  skillEncodeWithContext as encodeWithContext,
+  skillEncodePartialWithContext as encodePartialWithContext,
+  skillDecode as decode,
+  skillFromString as fromString,
+  skillDecodeWithContext as decodeWithContext,
+  skillDecodePartialWithContext as decodePartialWithContext,
+  skillValidateField as validateField,
+  skillValidateFields as validateFields,
+  skillHasShape as hasShape,
+  skillIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/milestone/index.ts
+
+export type { Milestone as Type } from "../../types.svelte.js";
+export {
+  milestoneEncode as encode,
+  milestoneEncodeWithContext as encodeWithContext,
+  milestoneEncodePartialWithContext as encodePartialWithContext,
+  milestoneDecode as decode,
+  milestoneFromString as fromString,
+  milestoneDecodeWithContext as decodeWithContext,
+  milestoneDecodePartialWithContext as decodePartialWithContext,
+  milestoneValidateField as validateField,
+  milestoneValidateFields as validateFields,
+  milestoneHasShape as hasShape,
+  milestoneIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/metadata-value/index.ts
+
+export type { MetadataValue as Type } from "../../types.svelte.js";
+export {
+  metadataValueEncode as encode,
+  metadataValueEncodeWithContext as encodeWithContext,
+  metadataValueEncodePartialWithContext as encodePartialWithContext,
+  metadataValueDecode as decode,
+  metadataValueFromString as fromString,
+  metadataValueDecodeWithContext as decodeWithContext,
+  metadataValueDecodePartialWithContext as decodePartialWithContext,
+  metadataValueValidateField as validateField,
+  metadataValueValidateFields as validateFields,
+  metadataValueHasShape as hasShape,
+  metadataValueIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/tag/index.ts
+
+export type { Tag as Type } from "../../types.svelte.js";
+export {
+  tagEncode as encode,
+  tagEncodeWithContext as encodeWithContext,
+  tagEncodePartialWithContext as encodePartialWithContext,
+  tagDecode as decode,
+  tagFromString as fromString,
+  tagDecodeWithContext as decodeWithContext,
+  tagDecodePartialWithContext as decodePartialWithContext,
+  tagValidateField as validateField,
+  tagValidateFields as validateFields,
+  tagHasShape as hasShape,
+  tagIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/feature/index.ts
+
+export type { Feature as Type } from "../../types.svelte.js";
+export {
+  featureEncode as encode,
+  featureEncodeWithContext as encodeWithContext,
+  featureEncodePartialWithContext as encodePartialWithContext,
+  featureDecode as decode,
+  featureFromString as fromString,
+  featureDecodeWithContext as decodeWithContext,
+  featureDecodePartialWithContext as decodePartialWithContext,
+  featureValidateField as validateField,
+  featureValidateFields as validateFields,
+  featureHasShape as hasShape,
+  featureIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/limit/index.ts
+
+export type { Limit as Type } from "../../types.svelte.js";
+export {
+  limitEncode as encode,
+  limitEncodeWithContext as encodeWithContext,
+  limitEncodePartialWithContext as encodePartialWithContext,
+  limitDecode as decode,
+  limitFromString as fromString,
+  limitDecodeWithContext as decodeWithContext,
+  limitDecodePartialWithContext as decodePartialWithContext,
+  limitValidateField as validateField,
+  limitValidateFields as validateFields,
+  limitHasShape as hasShape,
+  limitIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/budget/index.ts
+
+export type { Budget as Type } from "../../types.svelte.js";
+export {
+  budgetEncode as encode,
+  budgetEncodeWithContext as encodeWithContext,
+  budgetEncodePartialWithContext as encodePartialWithContext,
+  budgetDecode as decode,
+  budgetFromString as fromString,
+  budgetDecodeWithContext as decodeWithContext,
+  budgetDecodePartialWithContext as decodePartialWithContext,
+  budgetValidateField as validateField,
+  budgetValidateFields as validateFields,
+  budgetHasShape as hasShape,
+  budgetIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/project/index.ts
+
+export type { Project as Type } from "../../types.svelte.js";
+export {
+  projectEncode as encode,
+  projectEncodeWithContext as encodeWithContext,
+  projectEncodePartialWithContext as encodePartialWithContext,
+  projectDecode as decode,
+  projectFromString as fromString,
+  projectDecodeWithContext as decodeWithContext,
+  projectDecodePartialWithContext as decodePartialWithContext,
+  projectValidateField as validateField,
+  projectValidateFields as validateFields,
+  projectHasShape as hasShape,
+  projectIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/employee/index.ts
+
+export type { Employee as Type } from "../../types.svelte.js";
+export {
+  employeeEncode as encode,
+  employeeEncodeWithContext as encodeWithContext,
+  employeeEncodePartialWithContext as encodePartialWithContext,
+  employeeDecode as decode,
+  employeeFromString as fromString,
+  employeeDecodeWithContext as decodeWithContext,
+  employeeDecodePartialWithContext as decodePartialWithContext,
+  employeeValidateField as validateField,
+  employeeValidateFields as validateFields,
+  employeeHasShape as hasShape,
+  employeeIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/org-config/index.ts
+
+export type { OrgConfig as Type } from "../../types.svelte.js";
+export {
+  orgConfigEncode as encode,
+  orgConfigEncodeWithContext as encodeWithContext,
+  orgConfigEncodePartialWithContext as encodePartialWithContext,
+  orgConfigDecode as decode,
+  orgConfigFromString as fromString,
+  orgConfigDecodeWithContext as decodeWithContext,
+  orgConfigDecodePartialWithContext as decodePartialWithContext,
+  orgConfigValidateField as validateField,
+  orgConfigValidateFields as validateFields,
+  orgConfigHasShape as hasShape,
+  orgConfigIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/department/index.ts
+
+export type { Department as Type } from "../../types.svelte.js";
+export {
+  departmentEncode as encode,
+  departmentEncodeWithContext as encodeWithContext,
+  departmentEncodePartialWithContext as encodePartialWithContext,
+  departmentDecode as decode,
+  departmentFromString as fromString,
+  departmentDecodeWithContext as decodeWithContext,
+  departmentDecodePartialWithContext as decodePartialWithContext,
+  departmentValidateField as validateField,
+  departmentValidateFields as validateFields,
+  departmentHasShape as hasShape,
+  departmentIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/organization/index.ts
+
+export type { Organization as Type } from "../../types.svelte.js";
+export {
+  organizationEncode as encode,
+  organizationEncodeWithContext as encodeWithContext,
+  organizationEncodePartialWithContext as encodePartialWithContext,
+  organizationDecode as decode,
+  organizationFromString as fromString,
+  organizationDecodeWithContext as decodeWithContext,
+  organizationDecodePartialWithContext as decodePartialWithContext,
+  organizationValidateField as validateField,
+  organizationValidateFields as validateFields,
+  organizationHasShape as hasShape,
+  organizationIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/account-base/index.ts
+
+export type { AccountBase as Type } from "../../types.svelte.js";
+export {
+  accountBaseEncode as encode,
+  accountBaseEncodeWithContext as encodeWithContext,
+  accountBaseEncodePartialWithContext as encodePartialWithContext,
+  accountBaseDecode as decode,
+  accountBaseFromString as fromString,
+  accountBaseDecodeWithContext as decodeWithContext,
+  accountBaseDecodePartialWithContext as decodePartialWithContext,
+  accountBaseValidateField as validateField,
+  accountBaseValidateFields as validateFields,
+  accountBaseHasShape as hasShape,
+  accountBaseIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/savings-account/index.ts
+
+export type { SavingsAccount as Type } from "../../types.svelte.js";
+export {
+  savingsAccountEncode as encode,
+  savingsAccountEncodeWithContext as encodeWithContext,
+  savingsAccountEncodePartialWithContext as encodePartialWithContext,
+  savingsAccountDecode as decode,
+  savingsAccountFromString as fromString,
+  savingsAccountDecodeWithContext as decodeWithContext,
+  savingsAccountDecodePartialWithContext as decodePartialWithContext,
+  savingsAccountValidateField as validateField,
+  savingsAccountValidateFields as validateFields,
+  savingsAccountHasShape as hasShape,
+  savingsAccountIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/checking-account/index.ts
+
+export type { CheckingAccount as Type } from "../../types.svelte.js";
+export {
+  checkingAccountEncode as encode,
+  checkingAccountEncodeWithContext as encodeWithContext,
+  checkingAccountEncodePartialWithContext as encodePartialWithContext,
+  checkingAccountDecode as decode,
+  checkingAccountFromString as fromString,
+  checkingAccountDecodeWithContext as decodeWithContext,
+  checkingAccountDecodePartialWithContext as decodePartialWithContext,
+  checkingAccountValidateField as validateField,
+  checkingAccountValidateFields as validateFields,
+  checkingAccountHasShape as hasShape,
+  checkingAccountIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/holiday/index.ts
+
+export type { Holiday as Type } from "../../types.svelte.js";
+export {
+  holidayEncode as encode,
+  holidayEncodeWithContext as encodeWithContext,
+  holidayEncodePartialWithContext as encodePartialWithContext,
+  holidayDecode as decode,
+  holidayFromString as fromString,
+  holidayDecodeWithContext as decodeWithContext,
+  holidayDecodePartialWithContext as decodePartialWithContext,
+  holidayValidateField as validateField,
+  holidayValidateFields as validateFields,
+  holidayHasShape as hasShape,
+  holidayIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/moment/index.ts
+
+export type { Moment as Type } from "../../types.svelte.js";
+export {
+  momentDecode as decode,
+  momentFromString as fromString,
+  momentDecodeWithContext as decodeWithContext,
+  momentHasShape as hasShape,
+  momentIs as is
+} from "../../types.svelte.js";
+
+## Module types.svelte/index.ts
+
+export { Address, Skill, Milestone, MetadataValue, Tag, Feature, Limit, Budget, Project, Employee, OrgConfig, Department, Organization, AccountBase, SavingsAccount, CheckingAccount, Holiday, Moment } from "../types.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Hyper-complex nested type graph for decoding e2e testing.
 *
@@ -4951,7 +4855,7 @@ export const Moment: {
 *   └── foundedAt: Date
 */
 import type { DateTime } from "effect";
-export interface Address {
+interface Address {
 	street: string;
 	city: string;
 	state: string;
@@ -5002,20 +4906,9 @@ export declare function addressValidateFields(partial: { readonly [K in keyof Ad
 }>;
 export declare function addressHasShape(obj: unknown): boolean;
 export declare function addressIs(obj: unknown): obj is Address;
-export declare const Address: {
-	readonly encode: typeof addressEncode;
-	readonly encodeWithContext: typeof addressEncodeWithContext;
-	readonly encodePartialWithContext: typeof addressEncodePartialWithContext;
-	readonly decode: typeof addressDecode;
-	readonly fromString: typeof addressFromString;
-	readonly decodeWithContext: typeof addressDecodeWithContext;
-	readonly decodePartialWithContext: typeof addressDecodePartialWithContext;
-	readonly validateField: typeof addressValidateField;
-	readonly validateFields: typeof addressValidateFields;
-	readonly hasShape: typeof addressHasShape;
-	readonly is: typeof addressIs;
-};
-export interface Skill {
+import * as Address from "./types.svelte/address/index.js";
+export { Address };
+interface Skill {
 	name: string;
 	level: number;
 	certifiedAt: Date;
@@ -5064,20 +4957,9 @@ export declare function skillValidateFields(partial: { readonly [K in keyof Skil
 }>;
 export declare function skillHasShape(obj: unknown): boolean;
 export declare function skillIs(obj: unknown): obj is Skill;
-export declare const Skill: {
-	readonly encode: typeof skillEncode;
-	readonly encodeWithContext: typeof skillEncodeWithContext;
-	readonly encodePartialWithContext: typeof skillEncodePartialWithContext;
-	readonly decode: typeof skillDecode;
-	readonly fromString: typeof skillFromString;
-	readonly decodeWithContext: typeof skillDecodeWithContext;
-	readonly decodePartialWithContext: typeof skillDecodePartialWithContext;
-	readonly validateField: typeof skillValidateField;
-	readonly validateFields: typeof skillValidateFields;
-	readonly hasShape: typeof skillHasShape;
-	readonly is: typeof skillIs;
-};
-export interface Milestone {
+import * as Skill from "./types.svelte/skill/index.js";
+export { Skill };
+interface Milestone {
 	title: string;
 	dueDate: Date;
 	completedAt: Date | null;
@@ -5126,20 +5008,9 @@ export declare function milestoneValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function milestoneHasShape(obj: unknown): boolean;
 export declare function milestoneIs(obj: unknown): obj is Milestone;
-export declare const Milestone: {
-	readonly encode: typeof milestoneEncode;
-	readonly encodeWithContext: typeof milestoneEncodeWithContext;
-	readonly encodePartialWithContext: typeof milestoneEncodePartialWithContext;
-	readonly decode: typeof milestoneDecode;
-	readonly fromString: typeof milestoneFromString;
-	readonly decodeWithContext: typeof milestoneDecodeWithContext;
-	readonly decodePartialWithContext: typeof milestoneDecodePartialWithContext;
-	readonly validateField: typeof milestoneValidateField;
-	readonly validateFields: typeof milestoneValidateFields;
-	readonly hasShape: typeof milestoneHasShape;
-	readonly is: typeof milestoneIs;
-};
-export interface MetadataValue {
+import * as Milestone from "./types.svelte/milestone/index.js";
+export { Milestone };
+interface MetadataValue {
 	value: string;
 	updatedAt: Date;
 }
@@ -5187,20 +5058,9 @@ export declare function metadataValueValidateFields(partial: { readonly [K in ke
 }>;
 export declare function metadataValueHasShape(obj: unknown): boolean;
 export declare function metadataValueIs(obj: unknown): obj is MetadataValue;
-export declare const MetadataValue: {
-	readonly encode: typeof metadataValueEncode;
-	readonly encodeWithContext: typeof metadataValueEncodeWithContext;
-	readonly encodePartialWithContext: typeof metadataValueEncodePartialWithContext;
-	readonly decode: typeof metadataValueDecode;
-	readonly fromString: typeof metadataValueFromString;
-	readonly decodeWithContext: typeof metadataValueDecodeWithContext;
-	readonly decodePartialWithContext: typeof metadataValueDecodePartialWithContext;
-	readonly validateField: typeof metadataValueValidateField;
-	readonly validateFields: typeof metadataValueValidateFields;
-	readonly hasShape: typeof metadataValueHasShape;
-	readonly is: typeof metadataValueIs;
-};
-export interface Tag {
+import * as MetadataValue from "./types.svelte/metadata-value/index.js";
+export { MetadataValue };
+interface Tag {
 	label: string;
 	color: string;
 	createdAt: Date;
@@ -5249,20 +5109,9 @@ export declare function tagValidateFields(partial: { readonly [K in keyof Tag]?:
 }>;
 export declare function tagHasShape(obj: unknown): boolean;
 export declare function tagIs(obj: unknown): obj is Tag;
-export declare const Tag: {
-	readonly encode: typeof tagEncode;
-	readonly encodeWithContext: typeof tagEncodeWithContext;
-	readonly encodePartialWithContext: typeof tagEncodePartialWithContext;
-	readonly decode: typeof tagDecode;
-	readonly fromString: typeof tagFromString;
-	readonly decodeWithContext: typeof tagDecodeWithContext;
-	readonly decodePartialWithContext: typeof tagDecodePartialWithContext;
-	readonly validateField: typeof tagValidateField;
-	readonly validateFields: typeof tagValidateFields;
-	readonly hasShape: typeof tagHasShape;
-	readonly is: typeof tagIs;
-};
-export interface Feature {
+import * as Tag from "./types.svelte/tag/index.js";
+export { Tag };
+interface Feature {
 	name: string;
 	enabledAt: Date;
 }
@@ -5310,20 +5159,9 @@ export declare function featureValidateFields(partial: { readonly [K in keyof Fe
 }>;
 export declare function featureHasShape(obj: unknown): boolean;
 export declare function featureIs(obj: unknown): obj is Feature;
-export declare const Feature: {
-	readonly encode: typeof featureEncode;
-	readonly encodeWithContext: typeof featureEncodeWithContext;
-	readonly encodePartialWithContext: typeof featureEncodePartialWithContext;
-	readonly decode: typeof featureDecode;
-	readonly fromString: typeof featureFromString;
-	readonly decodeWithContext: typeof featureDecodeWithContext;
-	readonly decodePartialWithContext: typeof featureDecodePartialWithContext;
-	readonly validateField: typeof featureValidateField;
-	readonly validateFields: typeof featureValidateFields;
-	readonly hasShape: typeof featureHasShape;
-	readonly is: typeof featureIs;
-};
-export interface Limit {
+import * as Feature from "./types.svelte/feature/index.js";
+export { Feature };
+interface Limit {
 	max: number;
 	resetAt: Date;
 }
@@ -5371,20 +5209,9 @@ export declare function limitValidateFields(partial: { readonly [K in keyof Limi
 }>;
 export declare function limitHasShape(obj: unknown): boolean;
 export declare function limitIs(obj: unknown): obj is Limit;
-export declare const Limit: {
-	readonly encode: typeof limitEncode;
-	readonly encodeWithContext: typeof limitEncodeWithContext;
-	readonly encodePartialWithContext: typeof limitEncodePartialWithContext;
-	readonly decode: typeof limitDecode;
-	readonly fromString: typeof limitFromString;
-	readonly decodeWithContext: typeof limitDecodeWithContext;
-	readonly decodePartialWithContext: typeof limitDecodePartialWithContext;
-	readonly validateField: typeof limitValidateField;
-	readonly validateFields: typeof limitValidateFields;
-	readonly hasShape: typeof limitHasShape;
-	readonly is: typeof limitIs;
-};
-export interface Budget {
+import * as Limit from "./types.svelte/limit/index.js";
+export { Limit };
+interface Budget {
 	amount: number;
 	currency: string;
 	approvedAt: Date;
@@ -5433,20 +5260,9 @@ export declare function budgetValidateFields(partial: { readonly [K in keyof Bud
 }>;
 export declare function budgetHasShape(obj: unknown): boolean;
 export declare function budgetIs(obj: unknown): obj is Budget;
-export declare const Budget: {
-	readonly encode: typeof budgetEncode;
-	readonly encodeWithContext: typeof budgetEncodeWithContext;
-	readonly encodePartialWithContext: typeof budgetEncodePartialWithContext;
-	readonly decode: typeof budgetDecode;
-	readonly fromString: typeof budgetFromString;
-	readonly decodeWithContext: typeof budgetDecodeWithContext;
-	readonly decodePartialWithContext: typeof budgetDecodePartialWithContext;
-	readonly validateField: typeof budgetValidateField;
-	readonly validateFields: typeof budgetValidateFields;
-	readonly hasShape: typeof budgetHasShape;
-	readonly is: typeof budgetIs;
-};
-export interface Project {
+import * as Budget from "./types.svelte/budget/index.js";
+export { Budget };
+interface Project {
 	id: string;
 	name: string;
 	milestones: Milestone[];
@@ -5497,20 +5313,9 @@ export declare function projectValidateFields(partial: { readonly [K in keyof Pr
 }>;
 export declare function projectHasShape(obj: unknown): boolean;
 export declare function projectIs(obj: unknown): obj is Project;
-export declare const Project: {
-	readonly encode: typeof projectEncode;
-	readonly encodeWithContext: typeof projectEncodeWithContext;
-	readonly encodePartialWithContext: typeof projectEncodePartialWithContext;
-	readonly decode: typeof projectDecode;
-	readonly fromString: typeof projectFromString;
-	readonly decodeWithContext: typeof projectDecodeWithContext;
-	readonly decodePartialWithContext: typeof projectDecodePartialWithContext;
-	readonly validateField: typeof projectValidateField;
-	readonly validateFields: typeof projectValidateFields;
-	readonly hasShape: typeof projectHasShape;
-	readonly is: typeof projectIs;
-};
-export interface Employee {
+import * as Project from "./types.svelte/project/index.js";
+export { Project };
+interface Employee {
 	id: string;
 	name: string;
 	email: string;
@@ -5564,20 +5369,9 @@ export declare function employeeValidateFields(partial: { readonly [K in keyof E
 }>;
 export declare function employeeHasShape(obj: unknown): boolean;
 export declare function employeeIs(obj: unknown): obj is Employee;
-export declare const Employee: {
-	readonly encode: typeof employeeEncode;
-	readonly encodeWithContext: typeof employeeEncodeWithContext;
-	readonly encodePartialWithContext: typeof employeeEncodePartialWithContext;
-	readonly decode: typeof employeeDecode;
-	readonly fromString: typeof employeeFromString;
-	readonly decodeWithContext: typeof employeeDecodeWithContext;
-	readonly decodePartialWithContext: typeof employeeDecodePartialWithContext;
-	readonly validateField: typeof employeeValidateField;
-	readonly validateFields: typeof employeeValidateFields;
-	readonly hasShape: typeof employeeHasShape;
-	readonly is: typeof employeeIs;
-};
-export interface OrgConfig {
+import * as Employee from "./types.svelte/employee/index.js";
+export { Employee };
+interface OrgConfig {
 	features: Set<Feature>;
 	limits: Map<string, Limit>;
 }
@@ -5625,20 +5419,9 @@ export declare function orgConfigValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function orgConfigHasShape(obj: unknown): boolean;
 export declare function orgConfigIs(obj: unknown): obj is OrgConfig;
-export declare const OrgConfig: {
-	readonly encode: typeof orgConfigEncode;
-	readonly encodeWithContext: typeof orgConfigEncodeWithContext;
-	readonly encodePartialWithContext: typeof orgConfigEncodePartialWithContext;
-	readonly decode: typeof orgConfigDecode;
-	readonly fromString: typeof orgConfigFromString;
-	readonly decodeWithContext: typeof orgConfigDecodeWithContext;
-	readonly decodePartialWithContext: typeof orgConfigDecodePartialWithContext;
-	readonly validateField: typeof orgConfigValidateField;
-	readonly validateFields: typeof orgConfigValidateFields;
-	readonly hasShape: typeof orgConfigHasShape;
-	readonly is: typeof orgConfigIs;
-};
-export interface Department {
+import * as OrgConfig from "./types.svelte/org-config/index.js";
+export { OrgConfig };
+interface Department {
 	id: string;
 	name: string;
 	lead: Employee;
@@ -5690,20 +5473,9 @@ export declare function departmentValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function departmentHasShape(obj: unknown): boolean;
 export declare function departmentIs(obj: unknown): obj is Department;
-export declare const Department: {
-	readonly encode: typeof departmentEncode;
-	readonly encodeWithContext: typeof departmentEncodeWithContext;
-	readonly encodePartialWithContext: typeof departmentEncodePartialWithContext;
-	readonly decode: typeof departmentDecode;
-	readonly fromString: typeof departmentFromString;
-	readonly decodeWithContext: typeof departmentDecodeWithContext;
-	readonly decodePartialWithContext: typeof departmentDecodePartialWithContext;
-	readonly validateField: typeof departmentValidateField;
-	readonly validateFields: typeof departmentValidateFields;
-	readonly hasShape: typeof departmentHasShape;
-	readonly is: typeof departmentIs;
-};
-export interface Organization {
+import * as Department from "./types.svelte/department/index.js";
+export { Department };
+interface Organization {
 	id: string;
 	name: string;
 	departments: Department[];
@@ -5755,20 +5527,9 @@ export declare function organizationValidateFields(partial: { readonly [K in key
 }>;
 export declare function organizationHasShape(obj: unknown): boolean;
 export declare function organizationIs(obj: unknown): obj is Organization;
-export declare const Organization: {
-	readonly encode: typeof organizationEncode;
-	readonly encodeWithContext: typeof organizationEncodeWithContext;
-	readonly encodePartialWithContext: typeof organizationEncodePartialWithContext;
-	readonly decode: typeof organizationDecode;
-	readonly fromString: typeof organizationFromString;
-	readonly decodeWithContext: typeof organizationDecodeWithContext;
-	readonly decodePartialWithContext: typeof organizationDecodePartialWithContext;
-	readonly validateField: typeof organizationValidateField;
-	readonly validateFields: typeof organizationValidateFields;
-	readonly hasShape: typeof organizationHasShape;
-	readonly is: typeof organizationIs;
-};
-export interface AccountBase {
+import * as Organization from "./types.svelte/organization/index.js";
+export { Organization };
+interface AccountBase {
 	id: string;
 	name: string;
 	balance: number;
@@ -5818,20 +5579,9 @@ export declare function accountBaseValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function accountBaseHasShape(obj: unknown): boolean;
 export declare function accountBaseIs(obj: unknown): obj is AccountBase;
-export declare const AccountBase: {
-	readonly encode: typeof accountBaseEncode;
-	readonly encodeWithContext: typeof accountBaseEncodeWithContext;
-	readonly encodePartialWithContext: typeof accountBaseEncodePartialWithContext;
-	readonly decode: typeof accountBaseDecode;
-	readonly fromString: typeof accountBaseFromString;
-	readonly decodeWithContext: typeof accountBaseDecodeWithContext;
-	readonly decodePartialWithContext: typeof accountBaseDecodePartialWithContext;
-	readonly validateField: typeof accountBaseValidateField;
-	readonly validateFields: typeof accountBaseValidateFields;
-	readonly hasShape: typeof accountBaseHasShape;
-	readonly is: typeof accountBaseIs;
-};
-export type SavingsAccount = {
+import * as AccountBase from "./types.svelte/account-base/index.js";
+export { AccountBase };
+type SavingsAccount = {
 	variant: "savings";
 	interestRate: number;
 } & AccountBase;
@@ -5879,20 +5629,9 @@ export declare function savingsAccountValidateFields(partial: { readonly [K in k
 }>;
 export declare function savingsAccountHasShape(obj: unknown): boolean;
 export declare function savingsAccountIs(obj: unknown): obj is SavingsAccount;
-export declare const SavingsAccount: {
-	readonly encode: typeof savingsAccountEncode;
-	readonly encodeWithContext: typeof savingsAccountEncodeWithContext;
-	readonly encodePartialWithContext: typeof savingsAccountEncodePartialWithContext;
-	readonly decode: typeof savingsAccountDecode;
-	readonly fromString: typeof savingsAccountFromString;
-	readonly decodeWithContext: typeof savingsAccountDecodeWithContext;
-	readonly decodePartialWithContext: typeof savingsAccountDecodePartialWithContext;
-	readonly validateField: typeof savingsAccountValidateField;
-	readonly validateFields: typeof savingsAccountValidateFields;
-	readonly hasShape: typeof savingsAccountHasShape;
-	readonly is: typeof savingsAccountIs;
-};
-export type CheckingAccount = {
+import * as SavingsAccount from "./types.svelte/savings-account/index.js";
+export { SavingsAccount };
+type CheckingAccount = {
 	variant: "checking";
 	overdraftLimit: number;
 } & AccountBase;
@@ -5940,20 +5679,9 @@ export declare function checkingAccountValidateFields(partial: { readonly [K in 
 }>;
 export declare function checkingAccountHasShape(obj: unknown): boolean;
 export declare function checkingAccountIs(obj: unknown): obj is CheckingAccount;
-export declare const CheckingAccount: {
-	readonly encode: typeof checkingAccountEncode;
-	readonly encodeWithContext: typeof checkingAccountEncodeWithContext;
-	readonly encodePartialWithContext: typeof checkingAccountEncodePartialWithContext;
-	readonly decode: typeof checkingAccountDecode;
-	readonly fromString: typeof checkingAccountFromString;
-	readonly decodeWithContext: typeof checkingAccountDecodeWithContext;
-	readonly decodePartialWithContext: typeof checkingAccountDecodePartialWithContext;
-	readonly validateField: typeof checkingAccountValidateField;
-	readonly validateFields: typeof checkingAccountValidateFields;
-	readonly hasShape: typeof checkingAccountHasShape;
-	readonly is: typeof checkingAccountIs;
-};
-export interface Holiday {
+import * as CheckingAccount from "./types.svelte/checking-account/index.js";
+export { CheckingAccount };
+interface Holiday {
 	name: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -6000,20 +5728,9 @@ export declare function holidayValidateFields(partial: { readonly [K in keyof Ho
 }>;
 export declare function holidayHasShape(obj: unknown): boolean;
 export declare function holidayIs(obj: unknown): obj is Holiday;
-export declare const Holiday: {
-	readonly encode: typeof holidayEncode;
-	readonly encodeWithContext: typeof holidayEncodeWithContext;
-	readonly encodePartialWithContext: typeof holidayEncodePartialWithContext;
-	readonly decode: typeof holidayDecode;
-	readonly fromString: typeof holidayFromString;
-	readonly decodeWithContext: typeof holidayDecodeWithContext;
-	readonly decodePartialWithContext: typeof holidayDecodePartialWithContext;
-	readonly validateField: typeof holidayValidateField;
-	readonly validateFields: typeof holidayValidateFields;
-	readonly hasShape: typeof holidayHasShape;
-	readonly is: typeof holidayIs;
-};
-export type Moment = DateTime.DateTime | Holiday;
+import * as Holiday from "./types.svelte/holiday/index.js";
+export { Holiday };
+type Moment = DateTime.DateTime | Holiday;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function momentDecode(input: unknown, opts?: __mf_DecodeOptions): {
 	success: true;
@@ -6040,13 +5757,8 @@ export declare function momentFromString(text: string, opts?: __mf_DecodeOptions
 export declare function momentDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Moment | __mf_PendingRef;
 export declare function momentHasShape(value: unknown): boolean;
 export declare function momentIs(value: unknown): value is Moment;
-export declare const Moment: {
-	readonly decode: typeof momentDecode;
-	readonly fromString: typeof momentFromString;
-	readonly decodeWithContext: typeof momentDecodeWithContext;
-	readonly hasShape: typeof momentHasShape;
-	readonly is: typeof momentIs;
-};
+import * as Moment from "./types.svelte/moment/index.js";
+export { Moment };
 
 ## Diagnostics
 
@@ -6055,96 +5767,114 @@ export declare const Moment: {
 ## Mapping
 
 original 0..1354 -> expanded 910..2264
-original 1384..1508 -> expanded 2264..2388
-original 1508..1510 -> expanded 14927..14929
-original 1540..1627 -> expanded 14929..15016
-original 1627..1629 -> expanded 26175..26177
-original 1659..1758 -> expanded 26177..26276
-original 1758..1760 -> expanded 38118..38120
-original 1790..1865 -> expanded 38120..38195
-original 1865..1867 -> expanded 49067..49069
-original 1897..1981 -> expanded 49069..49153
-original 1981..1983 -> expanded 60093..60095
-original 2013..2081 -> expanded 60095..60163
-original 2081..2083 -> expanded 70565..70567
-original 2113..2176 -> expanded 70567..70630
-original 2176..2178 -> expanded 80859..80861
-original 2208..2300 -> expanded 80861..80953
-original 2300..2330 -> expanded 92267..92297
-original 2360..2515 -> expanded 92297..92452
-original 2515..2517 -> expanded 107281..107283
-original 2547..2752 -> expanded 107283..107488
-original 2752..2754 -> expanded 125749..125751
-original 2784..2875 -> expanded 125751..125842
-original 2875..2904 -> expanded 137959..137988
-original 2934..3088 -> expanded 137988..138142
-original 3088..3090 -> expanded 154157..154159
-original 3120..3280 -> expanded 154159..154319
-original 3280..3313 -> expanded 170753..170786
-original 3343..3452 -> expanded 170786..170895
-original 3452..3454 -> expanded 183274..183276
-original 3484..3583 -> expanded 183276..183375
-original 3583..3585 -> expanded 197876..197878
-original 3615..3718 -> expanded 197878..197981
-original 3718..3760 -> expanded 212607..212649
-original 3790..3837 -> expanded 212649..212696
-original 3837..3892 -> expanded 221649..221704
-original 3914..3964 -> expanded 221704..221754
-original 3964..3965 -> expanded 227453..227454
+original 1384..1385 -> expanded 2264..2265
+original 1392..1508 -> expanded 2265..2381
+original 1508..1510 -> expanded 13942..13944
+original 1540..1541 -> expanded 13944..13945
+original 1548..1627 -> expanded 13945..14024
+original 1627..1629 -> expanded 24245..24247
+original 1659..1660 -> expanded 24247..24248
+original 1667..1758 -> expanded 24248..24339
+original 1758..1760 -> expanded 35163..35165
+original 1790..1791 -> expanded 35165..35166
+original 1798..1865 -> expanded 35166..35233
+original 1865..1867 -> expanded 45008..45010
+original 1897..1898 -> expanded 45010..45011
+original 1905..1981 -> expanded 45011..45087
+original 1981..1983 -> expanded 55129..55131
+original 2013..2014 -> expanded 55131..55132
+original 2021..2081 -> expanded 55132..55192
+original 2081..2083 -> expanded 64616..64618
+original 2113..2114 -> expanded 64618..64619
+original 2121..2176 -> expanded 64619..64674
+original 2176..2178 -> expanded 73965..73967
+original 2208..2209 -> expanded 73967..73968
+original 2216..2300 -> expanded 73968..74052
+original 2300..2330 -> expanded 84408..84438
+original 2360..2361 -> expanded 84438..84439
+original 2368..2515 -> expanded 84439..84586
+original 2515..2517 -> expanded 98437..98439
+original 2547..2548 -> expanded 98439..98440
+original 2555..2752 -> expanded 98440..98637
+original 2752..2754 -> expanded 115900..115902
+original 2784..2785 -> expanded 115902..115903
+original 2792..2875 -> expanded 115903..115986
+original 2875..2904 -> expanded 127086..127115
+original 2934..2935 -> expanded 127115..127116
+original 2942..3088 -> expanded 127116..127262
+original 3088..3090 -> expanded 142239..142241
+original 3120..3121 -> expanded 142241..142242
+original 3128..3280 -> expanded 142242..142394
+original 3280..3313 -> expanded 157750..157783
+original 3343..3344 -> expanded 157783..157784
+original 3351..3452 -> expanded 157784..157885
+original 3452..3454 -> expanded 169207..169209
+original 3484..3485 -> expanded 169209..169210
+original 3492..3583 -> expanded 169210..169301
+original 3583..3585 -> expanded 182685..182687
+original 3615..3616 -> expanded 182687..182688
+original 3623..3718 -> expanded 182688..182783
+original 3718..3760 -> expanded 196272..196314
+original 3790..3791 -> expanded 196314..196315
+original 3798..3837 -> expanded 196315..196354
+original 3837..3892 -> expanded 204329..204384
+original 3914..3915 -> expanded 204384..204385
+original 3922..3964 -> expanded 204385..204427
+original 3964..3965 -> expanded 209800..209801
 generated 0..910 <- imports
-generated 2388..5545 <- Encode
-generated 5545..13868 <- Decode
-generated 13868..14927 <- __convenience_const
-generated 15016..17721 <- Encode
-generated 17721..25162 <- Decode
-generated 25162..26175 <- __convenience_const
-generated 26276..29103 <- Encode
-generated 29103..37013 <- Decode
-generated 37013..38118 <- __convenience_const
-generated 38195..40788 <- Encode
-generated 40788..47870 <- Decode
-generated 47870..49067 <- __convenience_const
-generated 49153..51824 <- Encode
-generated 51824..59126 <- Decode
-generated 59126..60093 <- __convenience_const
-generated 60163..62662 <- Encode
-generated 62662..69506 <- Decode
-generated 69506..70565 <- __convenience_const
-generated 70630..73087 <- Encode
-generated 73087..79846 <- Decode
-generated 79846..80859 <- __convenience_const
-generated 80953..83689 <- Encode
-generated 83689..91231 <- Decode
-generated 91231..92267 <- __convenience_const
-generated 92452..95824 <- Encode
-generated 95824..106222 <- Decode
-generated 106222..107281 <- __convenience_const
-generated 107488..111607 <- Encode
-generated 111607..124667 <- Decode
-generated 124667..125749 <- __convenience_const
-generated 125842..128528 <- Encode
-generated 128528..136854 <- Decode
-generated 136854..137959 <- __convenience_const
-generated 138142..141721 <- Encode
-generated 141721..153029 <- Decode
-generated 153029..154157 <- __convenience_const
-generated 154319..157962 <- Encode
-generated 157962..169579 <- Decode
-generated 169579..170753 <- __convenience_const
-generated 170895..173906 <- Encode
-generated 173906..182123 <- Decode
-generated 182123..183274 <- __convenience_const
-generated 183375..186923 <- Encode
-generated 186923..196656 <- Decode
-generated 196656..197876 <- __convenience_const
-generated 197981..201552 <- Encode
-generated 201552..211364 <- Decode
-generated 211364..212607 <- __convenience_const
-generated 212696..214810 <- Encode
-generated 214810..220590 <- Decode
-generated 220590..221649 <- __convenience_const
-generated 221754..227049 <- Decode
-generated 227049..227453 <- __convenience_const
+generated 2381..5538 <- Encode
+generated 5538..13861 <- Decode
+generated 13861..13942 <- __module
+generated 14024..16729 <- Encode
+generated 16729..24170 <- Decode
+generated 24170..24245 <- __module
+generated 24339..27166 <- Encode
+generated 27166..35076 <- Decode
+generated 35076..35163 <- __module
+generated 35233..37826 <- Encode
+generated 37826..44908 <- Decode
+generated 44908..45008 <- __module
+generated 45087..47758 <- Encode
+generated 47758..55060 <- Decode
+generated 55060..55129 <- __module
+generated 55192..57691 <- Encode
+generated 57691..64535 <- Decode
+generated 64535..64616 <- __module
+generated 64674..67131 <- Encode
+generated 67131..73890 <- Decode
+generated 73890..73965 <- __module
+generated 74052..76788 <- Encode
+generated 76788..84330 <- Decode
+generated 84330..84408 <- __module
+generated 84586..87958 <- Encode
+generated 87958..98356 <- Decode
+generated 98356..98437 <- __module
+generated 98637..102756 <- Encode
+generated 102756..115816 <- Decode
+generated 115816..115900 <- __module
+generated 115986..118672 <- Encode
+generated 118672..126998 <- Decode
+generated 126998..127086 <- __module
+generated 127262..130841 <- Encode
+generated 130841..142149 <- Decode
+generated 142149..142239 <- __module
+generated 142394..146037 <- Encode
+generated 146037..157654 <- Decode
+generated 157654..157750 <- __module
+generated 157885..160896 <- Encode
+generated 160896..169113 <- Decode
+generated 169113..169207 <- __module
+generated 169301..172849 <- Encode
+generated 172849..182582 <- Decode
+generated 182582..182685 <- __module
+generated 182783..186354 <- Encode
+generated 186354..196166 <- Decode
+generated 196166..196272 <- __module
+generated 196354..198468 <- Encode
+generated 198468..204248 <- Decode
+generated 204248..204329 <- __module
+generated 204427..209722 <- Decode
+generated 209722..209800 <- __module
 
 ## Metadata
 

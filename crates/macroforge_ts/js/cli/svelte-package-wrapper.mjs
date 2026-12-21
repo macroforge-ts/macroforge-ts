@@ -28,7 +28,7 @@
  * Environment:
  *   MACROFORGE_PACKAGE_INPUT     absolute input directory
  *   MACROFORGE_PACKAGE_EXPANDED  absolute expanded tree
- *   MACROFORGE_PACKAGE_ENTRIES   JSON array of expanded paths, relative to input
+ *   MACROFORGE_PACKAGE_ENTRIES   JSON of expanded paths and their companion files
  *
  * Also supports `--macroforge-resolve-config`, which reports the options the
  * packager would run with and exits. `input` and `extensions` come from
@@ -38,7 +38,7 @@
 import { createRequire, registerHooks } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { loadProjectTypeScript } from './wrapper-common.mjs';
+import { generatedFiles, loadProjectTypeScript } from './wrapper-common.mjs';
 
 const cwdRequire = createRequire(process.cwd() + '/package.json');
 const fsReal = cwdRequire('fs');
@@ -97,12 +97,22 @@ const expandedDir = process.env.MACROFORGE_PACKAGE_EXPANDED;
 
 /** Paths (relative to the input dir) that have an expanded artifact. */
 const entries = new Set();
+const generated = generatedFiles(ts.sys);
+const declarationPath = (file) => file.replace(/\.([cm]?ts)$/, '.d.$1');
 if (process.env.MACROFORGE_PACKAGE_ENTRIES) {
     try {
         const listed = JSON.parse(
             fsReal.readFileSync(process.env.MACROFORGE_PACKAGE_ENTRIES, 'utf8')
         );
-        for (const entry of listed) entries.add(entry);
+        for (const entry of listed.entries) entries.add(entry);
+        for (const [rel, modules] of Object.entries(listed.generatedModules)) {
+            generated.register(path.resolve(inputDir, rel), modules);
+        }
+        for (const file of generated.files.keys()) {
+            if (fsReal.existsSync(declarationPath(file))) {
+                throw new Error(`Generated declaration conflicts with ${declarationPath(file)}`);
+            }
+        }
     } catch (e) {
         console.error(`[macroforge] error: could not read the expanded file list: ${e.message}`);
         process.exit(1);
@@ -176,6 +186,32 @@ globalThis.__macroforgeManifest = function (filePath) {
 // the package being written right now contains its raw source. Failing here is
 // what keeps that from being discovered by whoever installs the published library.
 process.on('exit', () => {
+    // The packager walks the real source tree. Emit the virtual re-export
+    // modules into its staging tree before the CLI publishes it.
+    if (!process.exitCode) {
+        const output = argv[argv.indexOf('--output') + 1];
+        for (const [file, { owner, code }] of generated.files) {
+            const rel = relativeToInput(file);
+            if (!rel) throw new Error(`Invalid generated module path: ${file}`);
+            const target = path.join(output, rel);
+            fsReal.mkdirSync(path.dirname(target), { recursive: true });
+            // Only .ts owners are transpiled. In particular, an uncompiled
+            // .cts file must never get an ESM re-export written as .cjs.
+            if (owner.endsWith('.ts')) {
+                const runtime = ts.transpileModule(code, {
+                    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ESNext }
+                });
+                fsReal.writeFileSync(target.replace(/\.ts$/, '.js'), runtime.outputText, { flag: 'wx' });
+            } else {
+                fsReal.writeFileSync(target, code, { flag: 'wx' });
+            }
+            // svelte2tsx emits declarations for imports reached from an
+            // owner, but an unreferenced directory index is outside its graph.
+            if (!argv.includes('--no-types') && !fsReal.existsSync(declarationPath(target))) {
+                fsReal.writeFileSync(declarationPath(target), code, { flag: 'wx' });
+            }
+        }
+    }
     const missed = [...entries].filter((rel) => !served.has(rel));
     if (missed.length === 0) return;
 

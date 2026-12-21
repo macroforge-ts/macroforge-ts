@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type RecurrenceEnd = /** @default(0) */ number | string;
+type RecurrenceEnd = /** @default(0) */ number | string;
 
 export function recurrenceEndDefaultValue(): RecurrenceEnd {
     return 0;
@@ -257,34 +257,36 @@ export function recurrenceEndFromFormData(formData: FormData): Exit.Exit<Recurre
     return toExit(recurrenceEndDecode(obj));
 }
 
-export const RecurrenceEnd: {
-  readonly defaultValue: typeof recurrenceEndDefaultValue;
-  readonly encode: typeof recurrenceEndEncode;
-  readonly encodeWithContext: typeof recurrenceEndEncodeWithContext;
-  readonly decode: typeof recurrenceEndDecode;
-  readonly fromString: typeof recurrenceEndFromString;
-  readonly decodeWithContext: typeof recurrenceEndDecodeWithContext;
-  readonly hasShape: typeof recurrenceEndHasShape;
-  readonly is: typeof recurrenceEndIs;
-  readonly createForm: typeof recurrenceEndCreateForm;
-  readonly fromFormData: typeof recurrenceEndFromFormData;
-} = {
-  defaultValue: recurrenceEndDefaultValue,
-  encode: recurrenceEndEncode,
-  encodeWithContext: recurrenceEndEncodeWithContext,
-  decode: recurrenceEndDecode,
-  fromString: recurrenceEndFromString,
-  decodeWithContext: recurrenceEndDecodeWithContext,
-  hasShape: recurrenceEndHasShape,
-  is: recurrenceEndIs,
-  createForm: recurrenceEndCreateForm,
-  fromFormData: recurrenceEndFromFormData
-};
+import * as RecurrenceEnd from "./recurrence-end.svelte/recurrence-end/index.js";
+export { RecurrenceEnd };
+
+## Module recurrence-end.svelte/recurrence-end/index.ts
+
+export type { RecurrenceEnd as Type } from "../../recurrence-end.svelte.js";
+export {
+  recurrenceEndDefaultValue as defaultValue,
+  recurrenceEndEncode as encode,
+  recurrenceEndEncodeWithContext as encodeWithContext,
+  recurrenceEndDecode as decode,
+  recurrenceEndFromString as fromString,
+  recurrenceEndDecodeWithContext as decodeWithContext,
+  recurrenceEndHasShape as hasShape,
+  recurrenceEndIs as is,
+  recurrenceEndCreateForm as createForm,
+  recurrenceEndFromFormData as fromFormData
+} from "../../recurrence-end.svelte.js";
+
+## Module recurrence-end.svelte/index.ts
+
+export { RecurrenceEnd } from "../recurrence-end.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type RecurrenceEnd = number | string;
+type RecurrenceEnd = number | string;
 export declare function recurrenceEndDefaultValue(): RecurrenceEnd;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function recurrenceEndEncode(value: RecurrenceEnd, keepMetadata?: boolean): string;
@@ -371,18 +373,8 @@ export declare function recurrenceEndFromFormData(formData: FormData): Exit.Exit
 	field: string;
 	message: string;
 }>>;
-export declare const RecurrenceEnd: {
-	readonly defaultValue: typeof recurrenceEndDefaultValue;
-	readonly encode: typeof recurrenceEndEncode;
-	readonly encodeWithContext: typeof recurrenceEndEncodeWithContext;
-	readonly decode: typeof recurrenceEndDecode;
-	readonly fromString: typeof recurrenceEndFromString;
-	readonly decodeWithContext: typeof recurrenceEndDecodeWithContext;
-	readonly hasShape: typeof recurrenceEndHasShape;
-	readonly is: typeof recurrenceEndIs;
-	readonly createForm: typeof recurrenceEndCreateForm;
-	readonly fromFormData: typeof recurrenceEndFromFormData;
-};
+import * as RecurrenceEnd from "./recurrence-end.svelte/recurrence-end/index.js";
+export { RecurrenceEnd };
 
 ## Diagnostics
 
@@ -391,14 +383,15 @@ export declare const RecurrenceEnd: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..171 -> expanded 769..833
-original 171..172 -> expanded 10775..10776
+original 107..108 -> expanded 769..770
+original 115..171 -> expanded 770..826
+original 171..172 -> expanded 9898..9899
 generated 0..711 <- imports
-generated 833..911 <- Default
-generated 911..2231 <- Encode
-generated 2231..5387 <- Decode
-generated 5387..9796 <- Gigaform
-generated 9796..10775 <- __convenience_const
+generated 826..904 <- Default
+generated 904..2224 <- Encode
+generated 2224..5380 <- Decode
+generated 5380..9789 <- Gigaform
+generated 9789..9898 <- __module
 
 ## Metadata
 

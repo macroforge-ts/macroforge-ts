@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { Employee } from './employee.svelte';
 
 
-export interface Route {
+interface Route {
     id: string;
     techs: Array<string | Employee> | null;
     active: boolean;
@@ -901,43 +901,42 @@ export function routeFromFormData(formData: FormData): Exit.Exit<Route, Array<{ 
     return toExit(routeDecode(obj));
 }
 
-export const Route: {
-  readonly defaultValue: typeof routeDefaultValue;
-  readonly encode: typeof routeEncode;
-  readonly encodeWithContext: typeof routeEncodeWithContext;
-  readonly encodePartialWithContext: typeof routeEncodePartialWithContext;
-  readonly decode: typeof routeDecode;
-  readonly fromString: typeof routeFromString;
-  readonly decodeWithContext: typeof routeDecodeWithContext;
-  readonly decodePartialWithContext: typeof routeDecodePartialWithContext;
-  readonly validateField: typeof routeValidateField;
-  readonly validateFields: typeof routeValidateFields;
-  readonly hasShape: typeof routeHasShape;
-  readonly is: typeof routeIs;
-  readonly createForm: typeof routeCreateForm;
-  readonly fromFormData: typeof routeFromFormData;
-} = {
-  defaultValue: routeDefaultValue,
-  encode: routeEncode,
-  encodeWithContext: routeEncodeWithContext,
-  encodePartialWithContext: routeEncodePartialWithContext,
-  decode: routeDecode,
-  fromString: routeFromString,
-  decodeWithContext: routeDecodeWithContext,
-  decodePartialWithContext: routeDecodePartialWithContext,
-  validateField: routeValidateField,
-  validateFields: routeValidateFields,
-  hasShape: routeHasShape,
-  is: routeIs,
-  createForm: routeCreateForm,
-  fromFormData: routeFromFormData
-};
+import * as Route from "./route.svelte/route/index.js";
+export { Route };
+
+## Module route.svelte/route/index.ts
+
+export type { Route as Type } from "../../route.svelte.js";
+export {
+  routeDefaultValue as defaultValue,
+  routeEncode as encode,
+  routeEncodeWithContext as encodeWithContext,
+  routeEncodePartialWithContext as encodePartialWithContext,
+  routeDecode as decode,
+  routeFromString as fromString,
+  routeDecodeWithContext as decodeWithContext,
+  routeDecodePartialWithContext as decodePartialWithContext,
+  routeValidateField as validateField,
+  routeValidateFields as validateFields,
+  routeHasShape as hasShape,
+  routeIs as is,
+  routeCreateForm as createForm,
+  routeFromFormData as fromFormData
+} from "../../route.svelte.js";
+
+## Module route.svelte/index.ts
+
+export { Route } from "../route.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Employee } from "./employee.svelte";
-export interface Route {
+interface Route {
 	id: string;
 	techs: Array<string | Employee> | null;
 	active: boolean;
@@ -1057,22 +1056,8 @@ export declare function routeFromFormData(formData: FormData): Exit.Exit<Route, 
 	field: string;
 	message: string;
 }>>;
-export declare const Route: {
-	readonly defaultValue: typeof routeDefaultValue;
-	readonly encode: typeof routeEncode;
-	readonly encodeWithContext: typeof routeEncodeWithContext;
-	readonly encodePartialWithContext: typeof routeEncodePartialWithContext;
-	readonly decode: typeof routeDecode;
-	readonly fromString: typeof routeFromString;
-	readonly decodeWithContext: typeof routeDecodeWithContext;
-	readonly decodePartialWithContext: typeof routeDecodePartialWithContext;
-	readonly validateField: typeof routeValidateField;
-	readonly validateFields: typeof routeValidateFields;
-	readonly hasShape: typeof routeHasShape;
-	readonly is: typeof routeIs;
-	readonly createForm: typeof routeCreateForm;
-	readonly fromFormData: typeof routeFromFormData;
-};
+import * as Route from "./route.svelte/route/index.js";
+export { Route };
 
 ## Diagnostics
 
@@ -1081,17 +1066,18 @@ export declare const Route: {
 ## Mapping
 
 original 0..110 -> expanded 1026..1136
-original 159..270 -> expanded 1136..1247
-original 311..334 -> expanded 1247..1270
-original 375..399 -> expanded 1270..1294
-original 440..601 -> expanded 1294..1455
-original 601..602 -> expanded 40037..40038
+original 159..160 -> expanded 1136..1137
+original 167..270 -> expanded 1137..1240
+original 311..334 -> expanded 1240..1263
+original 375..399 -> expanded 1263..1287
+original 440..601 -> expanded 1287..1448
+original 601..602 -> expanded 38842..38843
 generated 0..1026 <- imports
-generated 1455..1763 <- Default
-generated 1763..6467 <- Encode
-generated 6467..23290 <- Decode
-generated 23290..38774 <- Gigaform
-generated 38774..40037 <- __convenience_const
+generated 1448..1756 <- Default
+generated 1756..6460 <- Encode
+generated 6460..23283 <- Decode
+generated 23283..38767 <- Gigaform
+generated 38767..38842 <- __module
 
 ## Metadata
 

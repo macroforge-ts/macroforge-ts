@@ -229,6 +229,9 @@ function declarationEmitterFor(ts, projectRoot, compilerOptions) {
             readFile,
             fileExists: (fileName) =>
                 overrides.has(path.resolve(fileName)) || baseHost.fileExists(fileName),
+            directoryExists: (dir) =>
+                baseHost.directoryExists?.(dir) ||
+                [...overrides.keys()].some((key) => key.startsWith(path.resolve(dir) + path.sep)),
             getSourceFile: (fileName, languageVersion) => {
                 const text = readFile(fileName);
                 if (text === undefined) return undefined;
@@ -252,10 +255,11 @@ function declarationEmitterFor(ts, projectRoot, compilerOptions) {
  * @param {string} code - The macro-expanded TypeScript source code
  * @param {string} fileName - The original file path
  * @param {string} projectRoot - The project root directory
+ * @param {import('@macroforge/shared').GeneratedModule[]} modules
  * @returns {string | undefined}
  * @internal
  */
-function emitDeclarationsFromCode(code, fileName, projectRoot) {
+function emitDeclarationsFromCode(code, fileName, projectRoot, modules = []) {
     ensureTypeScript();
     if (!tsModule) {
         return undefined;
@@ -282,6 +286,9 @@ function emitDeclarationsFromCode(code, fileName, projectRoot) {
     };
 
     emitter.overrides.set(normalizedFileName, code);
+    for (const file of modules) {
+        emitter.overrides.set(path.resolve(path.dirname(fileName), file.path), file.code);
+    }
     /** @type {import('typescript').EmitResult} */
     let emitResult;
     try {
@@ -292,9 +299,14 @@ function emitDeclarationsFromCode(code, fileName, projectRoot) {
             emitter.previousProgram
         );
         emitter.previousProgram = program;
-        emitResult = program.emit(undefined, writeFile, undefined, true);
+        emitResult = program.emit(
+            program.getSourceFile(normalizedFileName),
+            writeFile,
+            undefined,
+            true
+        );
     } finally {
-        emitter.overrides.delete(normalizedFileName);
+        emitter.overrides.clear();
     }
 
     // Log diagnostics if emission was skipped due to errors
@@ -361,12 +373,11 @@ function warnMisplacedRegistry(name, file) {
 /**
  * Creates a Vite plugin for Macroforge build-time macro expansion.
  *
- * Configuration is loaded from `macroforge.config.js` (or .ts/.mjs/.cjs).
+ * The `configResolved` hook looks for `macroforge.config.js` (or .ts/.mjs/.cjs)
+ * starting at Vite's project root. It reports the path if the import fails.
  * Vite-specific options can be set under the `vite` key in the config file.
  *
  * @return {Promise<import('vite').Plugin>}
- * @throws {Error} If a config file is found but cannot be imported (e.g. it
- *   has a syntax error); the underlying import error message is included.
  *
  * @example
  * ```typescript
@@ -410,15 +421,8 @@ export async function macroforge() {
      */
     let declarativeRegistryId;
 
-    // Load config upfront (the engine parses foreign types)
-    const macroConfig = loadMacroConfig(process.cwd(), engine.loadConfig);
-
-    if (macroConfig.hasForeignTypes) {
-        console.log(
-            '[@macroforge/vite-plugin] Loaded config with foreign types from:',
-            macroConfig.configPath
-        );
-    }
+    /** @type {ReturnType<typeof loadMacroConfig>} */
+    let macroConfig;
 
     // Vite options resolved from config (with defaults)
     /** @type {boolean} */
@@ -432,10 +436,9 @@ export async function macroforge() {
     /** @type {boolean} */
     let devCacheEnabled = true;
 
-    // Load vite-specific options from the config file
-    if (macroConfig.configPath) {
+    async function loadViteOptions(configPath) {
         try {
-            const configModule = await import(macroConfig.configPath);
+            const configModule = await import(configPath);
             const userConfig = configModule.default || configModule;
             const viteConfig = userConfig.vite;
 
@@ -458,7 +461,7 @@ export async function macroforge() {
             }
         } catch (error) {
             throw new Error(
-                `[@macroforge/vite-plugin] Failed to load config from ${macroConfig.configPath}: ${error.message}`
+                `[@macroforge/vite-plugin] Failed to load config from ${configPath}: ${error.message}`
             );
         }
     }
@@ -466,12 +469,111 @@ export async function macroforge() {
     /** @type {string} */
     let projectRoot;
 
+    // Give companions real absolute TypeScript ids so Vite's normal TS
+    // transform and relative resolution apply to their re-exports.
+    const companions = new Map();
+    const byOwner = new Map();
+
+    // On a cold start there is no in-memory record of the last build.
+    // Only remove declarations bearing this source's ownership marker.
+    function previousDeclarations(owner, marker) {
+        const directory = typesPathFor(owner).replace(/\.d\.[cm]?ts$/, '');
+        if (!fs.lstatSync(directory, { throwIfNoEntry: false })?.isDirectory()) return [];
+        const index = 'index' + typesPathFor(owner).slice(directory.length);
+        const children = fs.readdirSync(directory, { withFileTypes: true })
+            .filter((entry) => entry.isDirectory())
+            .map((entry) => path.join(directory, entry.name));
+        return [directory, ...children].map((dir) => path.join(dir, index)).filter((file) =>
+            fs.lstatSync(file, { throwIfNoEntry: false })?.isFile() &&
+            fs.readFileSync(file, 'utf8').startsWith(marker)
+        );
+    }
+
+    function registerModules(owner, modules = []) {
+        const marker = `// Generated by Macroforge for ${
+            JSON.stringify(path.basename(owner))
+        }. Do not edit.`;
+        const stale = new Set(generateTypes ? previousDeclarations(owner, marker) : []);
+        const next = new Map();
+        for (const file of modules) {
+            const id = path.resolve(path.dirname(owner), containedPath(file.path));
+            if (fs.existsSync(id) || (companions.has(id) && companions.get(id).owner !== owner)) {
+                throw new Error(`Generated module conflicts with another file: ${id}`);
+            }
+            if (generateTypes) {
+                const target = typesPathFor(id);
+                if (fs.existsSync(target) && !fs.readFileSync(target, 'utf8').startsWith(marker)) {
+                    throw new Error(`Generated declaration conflicts with another file: ${target}`);
+                }
+                stale.delete(target);
+            }
+            next.set(id, file.code);
+        }
+        for (const file of stale) {
+            fs.unlinkSync(file);
+            const dir = path.dirname(file);
+            if (!fs.readdirSync(dir).length) fs.rmdirSync(dir);
+        }
+        for (const [id, code] of next) {
+            companions.set(id, { owner, code });
+            if (generateTypes) writeTypeDefinitions(id, `${marker}\n${code}`);
+        }
+        for (const id of byOwner.get(owner) ?? []) {
+            if (!next.has(id)) companions.delete(id);
+        }
+        if (next.size) byOwner.set(owner, new Set(next.keys()));
+        else byOwner.delete(owner);
+    }
+
+    async function resolveCompanion(context, source, importer) {
+        if (!importer || !source.startsWith('.') || importer.startsWith('\0')) return null;
+        if (source.includes('?') || source.includes('#') || importer.includes('/node_modules/')) {
+            return null;
+        }
+        const absolute = path.resolve(path.dirname(importer), source);
+        const explicit = /[/\\]index\.[cm]?[jt]s$/.test(absolute);
+        // Never intercept ./models (the source itself), or its .js import.
+        if (
+            !explicit && (path.extname(absolute) ||
+                TYPESCRIPT_EXTENSIONS.some((ext) => fs.existsSync(absolute + ext)))
+        ) return null;
+        const index = explicit
+            ? absolute.replace(/\.(m|c)?js$/, '.$1ts')
+            : path.join(absolute, 'index.ts');
+        if (companions.has(index)) return index;
+        if (fs.existsSync(absolute) || fs.existsSync(index)) return null;
+        // A direct import may be the first reference to its defining file.
+        // In serve mode this.load only loads the raw source. Run our
+        // transform to populate the same cache the owner will use later.
+        const dir = path.dirname(index);
+        for (const stem of [path.dirname(dir), dir]) {
+            for (const ext of TYPESCRIPT_EXTENSIONS) {
+                const owner = stem + ext;
+                if (
+                    owner === importer || byOwner.has(owner) ||
+                    !fs.statSync(owner, { throwIfNoEntry: false })?.isFile()
+                ) continue;
+                const text = fs.readFileSync(owner, 'utf8');
+                if (!engine.hasMacroAnnotations(text, owner)) continue;
+                if (isDevMode) await plugin.transform.call(context, text, owner);
+                else await context.load({ id: owner });
+                if (companions.has(index)) return index;
+            }
+        }
+        return null;
+    }
+
     // --- Dev cache state ---
     /** @type {boolean} */
     let isDevMode = false;
     /** @type {string | undefined} */
     let cacheDir;
-    /** @type {{ version: string, configHash: string, externalMacroHash: string, engineHashes: Record<string, string>, builtinOnly?: boolean, entries: Record<string, { sourceHash: string, hasMacros: boolean }> } | null} */
+    /**
+     * @typedef {import('@macroforge/shared').GeneratedModule[]} GeneratedModules
+     * @typedef {{ sourceHash: string, hasMacros: boolean, generatedModules?: GeneratedModules, buildtimeDeps?: ReturnType<typeof snapshotBuildtimeDep>[] }} CacheEntry
+     * @typedef {{ version: string, configHash: string, externalMacroHash: string, engineHashes: Record<string, string>, builtinOnly?: boolean, entries: Record<string, CacheEntry> }} CacheManifest
+     */
+    /** @type {CacheManifest | null} */
     let cacheManifest = null;
     /**
      * The engine binary's and the external macro packages' hashes, computed
@@ -718,7 +820,7 @@ export async function macroforge() {
     /**
      * Loads and validates the cache manifest from disk.
      * Returns null if the cache is stale (version or config mismatch).
-     * @returns {{ version: string, configHash: string, externalMacroHash: string, engineHashes: Record<string, string>, builtinOnly?: boolean, entries: Record<string, { sourceHash: string, hasMacros: boolean }> } | null}
+     * @returns {CacheManifest | null}
      */
     function loadCacheManifest() {
         const manifestPath = path.join(cacheDir, 'manifest.json');
@@ -877,7 +979,7 @@ export async function macroforge() {
      * Reads a cached expansion result for a source file.
      * @param {string} id - Absolute file path
      * @param {string} code - Current source code content
-     * @returns {{ code: string, hasMacros: boolean } | null}
+     * @returns {{ code: string, hasMacros: boolean, generatedModules?: GeneratedModules } | null}
      */
     function readCacheEntry(id, code) {
         if (!cacheManifest || !cacheDir) return null;
@@ -906,7 +1008,11 @@ export async function macroforge() {
         const cachePath = cachePathFor(relPath);
         try {
             const expandedCode = fs.readFileSync(cachePath, 'utf-8');
-            return { code: expandedCode, hasMacros: true };
+            return {
+                code: expandedCode,
+                hasMacros: true,
+                generatedModules: entry.generatedModules
+            };
         } catch {
             return null;
         }
@@ -923,13 +1029,15 @@ export async function macroforge() {
      *   pre-pass read during evaluation. Each is snapshotted with its
      *   mtime + content hash so subsequent builds can invalidate the
      *   cache entry when any of them changes.
+     * @param {GeneratedModules} [generatedModules]
      */
     function writeCacheEntry(
         id,
         sourceCode,
         expandedCode,
         hasMacros,
-        buildtimeDeps
+        buildtimeDeps,
+        generatedModules = []
     ) {
         if (!cacheDir) return;
 
@@ -959,6 +1067,7 @@ export async function macroforge() {
             const entry = {
                 sourceHash: contentHash(sourceCode),
                 hasMacros,
+                generatedModules,
                 buildtimeDeps: depSnapshots
             };
             // An entry the manifest already holds leaves it clean.
@@ -1050,8 +1159,8 @@ export async function macroforge() {
      * @param {string} id - The absolute path of the source file
      * @param {string} expandedCode - The file's macro-expanded source
      */
-    function generateTypeDefinitions(id, expandedCode) {
-        const emitted = emitDeclarationsFromCode(expandedCode, id, projectRoot);
+    function generateTypeDefinitions(id, expandedCode, modules = []) {
+        const emitted = emitDeclarationsFromCode(expandedCode, id, projectRoot, modules);
         if (emitted) {
             writeTypeDefinitions(id, emitted);
         }
@@ -1216,6 +1325,7 @@ export async function macroforge() {
     function reloadRegistries(server) {
         if (registriesFingerprint() === loadedRegistries) return;
         loadRegistries();
+        for (const owner of byOwner.keys()) registerModules(owner);
         if (cacheManifest) {
             for (const [relPath, entry] of Object.entries(cacheManifest.entries)) {
                 if (entry.hasMacros) delete cacheManifest.entries[relPath];
@@ -1235,9 +1345,11 @@ export async function macroforge() {
         /**
          * @param {{ root: string, command: string }} config
          */
-        configResolved(config) {
+        async configResolved(config) {
             projectRoot = config.root;
             isDevMode = config.command === 'serve';
+            macroConfig = loadMacroConfig(projectRoot, engine.loadConfig);
+            if (macroConfig.configPath) await loadViteOptions(macroConfig.configPath);
 
             if (isDevMode && devCacheEnabled) {
                 engineHash = null;
@@ -1289,6 +1401,22 @@ export async function macroforge() {
             };
             server.watcher.on('add', onRegistryWritten);
             server.watcher.on('change', onRegistryWritten);
+            server.watcher.on('unlink', (file) => {
+                if (byOwner.has(file)) registerModules(file);
+            });
+        },
+
+        async handleHotUpdate({ file, modules, server, read }) {
+            const ids = byOwner.get(file);
+            if (!ids) return;
+            const affected = new Set(modules);
+            for (const id of ids) {
+                const mod = server.moduleGraph.getModuleById(id);
+                if (mod) affected.add(mod);
+            }
+            const source = await read();
+            await plugin.transform.call(this, source, file);
+            return [...affected];
         },
 
         /**
@@ -1301,6 +1429,8 @@ export async function macroforge() {
          * @param {object} options
          */
         async resolveId(source, importer, options) {
+            const companion = await resolveCompanion(this, source, importer);
+            if (companion) return companion;
             if (!source.endsWith('.svelte') || !importer) return null;
 
             // Let other plugins (SvelteKit, etc.) try to resolve it first
@@ -1320,11 +1450,19 @@ export async function macroforge() {
             return resolvedTs || null;
         },
 
+        load(id) {
+            const file = companions.get(id);
+            if (!file) return null;
+            this.addWatchFile(file.owner);
+            return file.code;
+        },
+
         /**
          * @param {string} code
          * @param {string} id
          */
         async transform(code, id) {
+            if (companions.has(id)) return null;
             // Only transform TypeScript files: a declaration file among them, so
             // a derive in one reports the error that refuses it.
             if (!TYPESCRIPT_EXTENSIONS.some((extension) => id.endsWith(extension))) {
@@ -1347,9 +1485,11 @@ export async function macroforge() {
                     const cached = readCacheEntry(id, code);
                     // An empty expansion is no result at all.
                     if (cached && !cached.code) {
+                        registerModules(id);
                         return null;
                     }
                     if (cached) {
+                        registerModules(id, cached.generatedModules);
                         let cachedCode = cached.code;
 
                         cachedCode = cachedCode.replace(
@@ -1369,7 +1509,7 @@ export async function macroforge() {
                             if (!cached.hasMacros) {
                                 removeTypeDefinitions(id);
                             } else if (!fs.existsSync(typesPathFor(id))) {
-                                generateTypeDefinitions(id, cachedCode);
+                                generateTypeDefinitions(id, cachedCode, cached.generatedModules);
                             }
                         }
 
@@ -1381,6 +1521,7 @@ export async function macroforge() {
                 // A file with nothing to expand is left as it is, without
                 // crossing into the engine.
                 if (!engine.hasMacroAnnotations(code, id)) {
+                    registerModules(id);
                     if (code && isDevMode && devCacheEnabled) {
                         writeCacheEntry(id, code, code, false, []);
                     }
@@ -1430,6 +1571,7 @@ export async function macroforge() {
                 }
 
                 if (result && result.code) {
+                    registerModules(id, result.generatedModules);
                     // Check if macros were actually expanded. A file counts as
                     // "has macros" if derive macros emitted generated regions OR
                     // if the buildtime pre-pass rewrote the source (detected by
@@ -1447,7 +1589,8 @@ export async function macroforge() {
                             code,
                             result.code,
                             hasMacros,
-                            result.buildtimeDependencies
+                            result.buildtimeDependencies,
+                            result.generatedModules
                         );
                     }
 
@@ -1470,7 +1613,7 @@ export async function macroforge() {
                     // tsc derives every other file's types from its source.
                     if (generateTypes) {
                         if (hasMacros) {
-                            generateTypeDefinitions(id, result.code);
+                            generateTypeDefinitions(id, result.code, result.generatedModules);
                         } else {
                             removeTypeDefinitions(id);
                         }

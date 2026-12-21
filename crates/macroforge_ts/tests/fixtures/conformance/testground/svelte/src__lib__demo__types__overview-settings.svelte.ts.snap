@@ -27,7 +27,7 @@ import type { OverviewDisplay } from './overview-display.svelte';
 import type { RowHeight } from './row-height.svelte';
 
 
-export interface OverviewSettings {
+interface OverviewSettings {
     
     rowHeight: RowHeight;
     
@@ -580,45 +580,44 @@ export function overviewSettingsFromFormData(formData: FormData): Exit.Exit<Over
     return toExit(overviewSettingsDecode(obj));
 }
 
-export const OverviewSettings: {
-  readonly defaultValue: typeof overviewSettingsDefaultValue;
-  readonly encode: typeof overviewSettingsEncode;
-  readonly encodeWithContext: typeof overviewSettingsEncodeWithContext;
-  readonly encodePartialWithContext: typeof overviewSettingsEncodePartialWithContext;
-  readonly decode: typeof overviewSettingsDecode;
-  readonly fromString: typeof overviewSettingsFromString;
-  readonly decodeWithContext: typeof overviewSettingsDecodeWithContext;
-  readonly decodePartialWithContext: typeof overviewSettingsDecodePartialWithContext;
-  readonly validateField: typeof overviewSettingsValidateField;
-  readonly validateFields: typeof overviewSettingsValidateFields;
-  readonly hasShape: typeof overviewSettingsHasShape;
-  readonly is: typeof overviewSettingsIs;
-  readonly createForm: typeof overviewSettingsCreateForm;
-  readonly fromFormData: typeof overviewSettingsFromFormData;
-} = {
-  defaultValue: overviewSettingsDefaultValue,
-  encode: overviewSettingsEncode,
-  encodeWithContext: overviewSettingsEncodeWithContext,
-  encodePartialWithContext: overviewSettingsEncodePartialWithContext,
-  decode: overviewSettingsDecode,
-  fromString: overviewSettingsFromString,
-  decodeWithContext: overviewSettingsDecodeWithContext,
-  decodePartialWithContext: overviewSettingsDecodePartialWithContext,
-  validateField: overviewSettingsValidateField,
-  validateFields: overviewSettingsValidateFields,
-  hasShape: overviewSettingsHasShape,
-  is: overviewSettingsIs,
-  createForm: overviewSettingsCreateForm,
-  fromFormData: overviewSettingsFromFormData
-};
+import * as OverviewSettings from "./overview-settings.svelte/overview-settings/index.js";
+export { OverviewSettings };
+
+## Module overview-settings.svelte/overview-settings/index.ts
+
+export type { OverviewSettings as Type } from "../../overview-settings.svelte.js";
+export {
+  overviewSettingsDefaultValue as defaultValue,
+  overviewSettingsEncode as encode,
+  overviewSettingsEncodeWithContext as encodeWithContext,
+  overviewSettingsEncodePartialWithContext as encodePartialWithContext,
+  overviewSettingsDecode as decode,
+  overviewSettingsFromString as fromString,
+  overviewSettingsDecodeWithContext as decodeWithContext,
+  overviewSettingsDecodePartialWithContext as decodePartialWithContext,
+  overviewSettingsValidateField as validateField,
+  overviewSettingsValidateFields as validateFields,
+  overviewSettingsHasShape as hasShape,
+  overviewSettingsIs as is,
+  overviewSettingsCreateForm as createForm,
+  overviewSettingsFromFormData as fromFormData
+} from "../../overview-settings.svelte.js";
+
+## Module overview-settings.svelte/index.ts
+
+export { OverviewSettings } from "../overview-settings.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { ColumnConfig } from "./column-config.svelte";
 import type { OverviewDisplay } from "./overview-display.svelte";
 import type { RowHeight } from "./row-height.svelte";
-export interface OverviewSettings {
+interface OverviewSettings {
 	rowHeight: RowHeight;
 	cardOrRow: OverviewDisplay;
 	perPage: number;
@@ -710,22 +709,8 @@ export declare function overviewSettingsFromFormData(formData: FormData): Exit.E
 	field: string;
 	message: string;
 }>>;
-export declare const OverviewSettings: {
-	readonly defaultValue: typeof overviewSettingsDefaultValue;
-	readonly encode: typeof overviewSettingsEncode;
-	readonly encodeWithContext: typeof overviewSettingsEncodeWithContext;
-	readonly encodePartialWithContext: typeof overviewSettingsEncodePartialWithContext;
-	readonly decode: typeof overviewSettingsDecode;
-	readonly fromString: typeof overviewSettingsFromString;
-	readonly decodeWithContext: typeof overviewSettingsDecodeWithContext;
-	readonly decodePartialWithContext: typeof overviewSettingsDecodePartialWithContext;
-	readonly validateField: typeof overviewSettingsValidateField;
-	readonly validateFields: typeof overviewSettingsValidateFields;
-	readonly hasShape: typeof overviewSettingsHasShape;
-	readonly is: typeof overviewSettingsIs;
-	readonly createForm: typeof overviewSettingsCreateForm;
-	readonly fromFormData: typeof overviewSettingsFromFormData;
-};
+import * as OverviewSettings from "./overview-settings.svelte/overview-settings/index.js";
+export { OverviewSettings };
 
 ## Diagnostics
 
@@ -734,16 +719,17 @@ export declare const OverviewSettings: {
 ## Mapping
 
 original 0..239 -> expanded 1210..1449
-original 288..329 -> expanded 1449..1490
-original 354..385 -> expanded 1490..1521
-original 409..504 -> expanded 1521..1616
-original 504..505 -> expanded 27442..27443
+original 288..289 -> expanded 1449..1450
+original 296..329 -> expanded 1450..1483
+original 354..385 -> expanded 1483..1514
+original 409..504 -> expanded 1514..1609
+original 504..505 -> expanded 25974..25975
 generated 0..1210 <- imports
-generated 1616..1810 <- Default
-generated 1810..5079 <- Encode
-generated 5079..15502 <- Decode
-generated 15502..25860 <- Gigaform
-generated 25860..27442 <- __convenience_const
+generated 1609..1803 <- Default
+generated 1803..5072 <- Encode
+generated 5072..15495 <- Decode
+generated 15495..25853 <- Gigaform
+generated 25853..25974 <- __module
 
 ## Metadata
 

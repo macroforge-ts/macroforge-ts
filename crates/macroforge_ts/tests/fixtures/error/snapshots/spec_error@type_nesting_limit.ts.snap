@@ -36,7 +36,7 @@ export interface TooDeep {
 export type TooNested = Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<number>>>>>>>>>>>>>>>>>;
 
 
-export interface AtTheLimit {
+interface AtTheLimit {
     value: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: { held: number } } } } } } } } } } } } } } } };
 }
 
@@ -231,45 +231,43 @@ export function atTheLimitIs(obj: unknown): obj is AtTheLimit {
     return atTheLimitHasShape(obj) && atTheLimitDecode(obj).success;
 }
 
-export const AtTheLimit: {
-  readonly clone: typeof atTheLimitClone;
-  readonly equals: typeof atTheLimitEquals;
-  readonly encode: typeof atTheLimitEncode;
-  readonly encodeWithContext: typeof atTheLimitEncodeWithContext;
-  readonly encodePartialWithContext: typeof atTheLimitEncodePartialWithContext;
-  readonly decode: typeof atTheLimitDecode;
-  readonly fromString: typeof atTheLimitFromString;
-  readonly decodeWithContext: typeof atTheLimitDecodeWithContext;
-  readonly decodePartialWithContext: typeof atTheLimitDecodePartialWithContext;
-  readonly validateField: typeof atTheLimitValidateField;
-  readonly validateFields: typeof atTheLimitValidateFields;
-  readonly hasShape: typeof atTheLimitHasShape;
-  readonly is: typeof atTheLimitIs;
-} = {
-  clone: atTheLimitClone,
-  equals: atTheLimitEquals,
-  encode: atTheLimitEncode,
-  encodeWithContext: atTheLimitEncodeWithContext,
-  encodePartialWithContext: atTheLimitEncodePartialWithContext,
-  decode: atTheLimitDecode,
-  fromString: atTheLimitFromString,
-  decodeWithContext: atTheLimitDecodeWithContext,
-  decodePartialWithContext: atTheLimitDecodePartialWithContext,
-  validateField: atTheLimitValidateField,
-  validateFields: atTheLimitValidateFields,
-  hasShape: atTheLimitHasShape,
-  is: atTheLimitIs
-};
+import * as AtTheLimit from "./type_nesting_limit/at-the-limit/index.js";
+export { AtTheLimit };
+
+## Module type_nesting_limit/at-the-limit/index.ts
+
+export type { AtTheLimit as Type } from "../../type_nesting_limit.js";
+export {
+  atTheLimitClone as clone,
+  atTheLimitEquals as equals,
+  atTheLimitEncode as encode,
+  atTheLimitEncodeWithContext as encodeWithContext,
+  atTheLimitEncodePartialWithContext as encodePartialWithContext,
+  atTheLimitDecode as decode,
+  atTheLimitFromString as fromString,
+  atTheLimitDecodeWithContext as decodeWithContext,
+  atTheLimitDecodePartialWithContext as decodePartialWithContext,
+  atTheLimitValidateField as validateField,
+  atTheLimitValidateFields as validateFields,
+  atTheLimitHasShape as hasShape,
+  atTheLimitIs as is
+} from "../../type_nesting_limit.js";
+
+## Module type_nesting_limit/index.ts
+
+export { AtTheLimit } from "../type_nesting_limit.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** @derive(Clone, PartialEq, Encode, Decode) */
 export interface TooDeep {
 	value: number[][][][][][][][][][][][][][][][][];
 }
 /** @derive(Clone, PartialEq, Encode, Decode) */
 export type TooNested = Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<Array<number>>>>>>>>>>>>>>>>>;
-export interface AtTheLimit {
+interface AtTheLimit {
 	value: {
 		held: {
 			held: {
@@ -350,21 +348,8 @@ export declare function atTheLimitValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function atTheLimitHasShape(obj: unknown): boolean;
 export declare function atTheLimitIs(obj: unknown): obj is AtTheLimit;
-export declare const AtTheLimit: {
-	readonly clone: typeof atTheLimitClone;
-	readonly equals: typeof atTheLimitEquals;
-	readonly encode: typeof atTheLimitEncode;
-	readonly encodeWithContext: typeof atTheLimitEncodeWithContext;
-	readonly encodePartialWithContext: typeof atTheLimitEncodePartialWithContext;
-	readonly decode: typeof atTheLimitDecode;
-	readonly fromString: typeof atTheLimitFromString;
-	readonly decodeWithContext: typeof atTheLimitDecodeWithContext;
-	readonly decodePartialWithContext: typeof atTheLimitDecodePartialWithContext;
-	readonly validateField: typeof atTheLimitValidateField;
-	readonly validateFields: typeof atTheLimitValidateFields;
-	readonly hasShape: typeof atTheLimitHasShape;
-	readonly is: typeof atTheLimitIs;
-};
+import * as AtTheLimit from "./type_nesting_limit/at-the-limit/index.js";
+export { AtTheLimit };
 
 ## Diagnostics
 
@@ -376,14 +361,15 @@ Error [137..178]: type 'TooNested' nests 17 levels deep, and a built-in derive r
 ## Mapping
 
 original 0..333 -> expanded 951..1284
-original 381..592 -> expanded 1284..1495
-original 592..593 -> expanded 14710..14711
+original 381..382 -> expanded 1284..1285
+original 389..592 -> expanded 1285..1488
+original 592..593 -> expanded 13533..13534
 generated 0..951 <- imports
-generated 1495..1664 <- Clone
-generated 1664..1877 <- PartialEq
-generated 1877..4040 <- Encode
-generated 4040..13442 <- Decode
-generated 13442..14710 <- __convenience_const
+generated 1488..1657 <- Clone
+generated 1657..1870 <- PartialEq
+generated 1870..4033 <- Encode
+generated 4033..13435 <- Decode
+generated 13435..13533 <- __module
 
 ## Metadata
 

@@ -107,6 +107,8 @@ namespace Status {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
 declare enum Status {
 	Active = "active",
 	Inactive = "inactive"

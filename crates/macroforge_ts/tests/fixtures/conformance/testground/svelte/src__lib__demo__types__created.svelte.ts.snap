@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface Created {
+interface Created {
     initialData: string | null;
 }
 
@@ -291,42 +291,41 @@ export function createdFromFormData(formData: FormData): Exit.Exit<Created, Arra
     return toExit(createdDecode(obj));
 }
 
-export const Created: {
-  readonly defaultValue: typeof createdDefaultValue;
-  readonly encode: typeof createdEncode;
-  readonly encodeWithContext: typeof createdEncodeWithContext;
-  readonly encodePartialWithContext: typeof createdEncodePartialWithContext;
-  readonly decode: typeof createdDecode;
-  readonly fromString: typeof createdFromString;
-  readonly decodeWithContext: typeof createdDecodeWithContext;
-  readonly decodePartialWithContext: typeof createdDecodePartialWithContext;
-  readonly validateField: typeof createdValidateField;
-  readonly validateFields: typeof createdValidateFields;
-  readonly hasShape: typeof createdHasShape;
-  readonly is: typeof createdIs;
-  readonly createForm: typeof createdCreateForm;
-  readonly fromFormData: typeof createdFromFormData;
-} = {
-  defaultValue: createdDefaultValue,
-  encode: createdEncode,
-  encodeWithContext: createdEncodeWithContext,
-  encodePartialWithContext: createdEncodePartialWithContext,
-  decode: createdDecode,
-  fromString: createdFromString,
-  decodeWithContext: createdDecodeWithContext,
-  decodePartialWithContext: createdDecodePartialWithContext,
-  validateField: createdValidateField,
-  validateFields: createdValidateFields,
-  hasShape: createdHasShape,
-  is: createdIs,
-  createForm: createdCreateForm,
-  fromFormData: createdFromFormData
-};
+import * as Created from "./created.svelte/created/index.js";
+export { Created };
+
+## Module created.svelte/created/index.ts
+
+export type { Created as Type } from "../../created.svelte.js";
+export {
+  createdDefaultValue as defaultValue,
+  createdEncode as encode,
+  createdEncodeWithContext as encodeWithContext,
+  createdEncodePartialWithContext as encodePartialWithContext,
+  createdDecode as decode,
+  createdFromString as fromString,
+  createdDecodeWithContext as decodeWithContext,
+  createdDecodePartialWithContext as decodePartialWithContext,
+  createdValidateField as validateField,
+  createdValidateFields as validateFields,
+  createdHasShape as hasShape,
+  createdIs as is,
+  createdCreateForm as createForm,
+  createdFromFormData as fromFormData
+} from "../../created.svelte.js";
+
+## Module created.svelte/index.ts
+
+export { Created } from "../created.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface Created {
+interface Created {
 	initialData: string | null;
 }
 export declare function createdDefaultValue(): Created;
@@ -406,22 +405,8 @@ export declare function createdFromFormData(formData: FormData): Exit.Exit<Creat
 	field: string;
 	message: string;
 }>>;
-export declare const Created: {
-	readonly defaultValue: typeof createdDefaultValue;
-	readonly encode: typeof createdEncode;
-	readonly encodeWithContext: typeof createdEncodeWithContext;
-	readonly encodePartialWithContext: typeof createdEncodePartialWithContext;
-	readonly decode: typeof createdDecode;
-	readonly fromString: typeof createdFromString;
-	readonly decodeWithContext: typeof createdDecodeWithContext;
-	readonly decodePartialWithContext: typeof createdDecodePartialWithContext;
-	readonly validateField: typeof createdValidateField;
-	readonly validateFields: typeof createdValidateFields;
-	readonly hasShape: typeof createdHasShape;
-	readonly is: typeof createdIs;
-	readonly createForm: typeof createdCreateForm;
-	readonly fromFormData: typeof createdFromFormData;
-};
+import * as Created from "./created.svelte/created/index.js";
+export { Created };
 
 ## Diagnostics
 
@@ -430,14 +415,15 @@ export declare const Created: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..168 -> expanded 904..965
-original 168..169 -> expanded 13795..13796
+original 107..108 -> expanded 904..905
+original 115..168 -> expanded 905..958
+original 168..169 -> expanded 12550..12551
 generated 0..846 <- imports
-generated 965..1064 <- Default
-generated 1064..3206 <- Encode
-generated 3206..9085 <- Decode
-generated 9085..12474 <- Gigaform
-generated 12474..13795 <- __convenience_const
+generated 958..1057 <- Default
+generated 1057..3199 <- Encode
+generated 3199..9078 <- Decode
+generated 9078..12467 <- Gigaform
+generated 12467..12550 <- __module
 
 ## Metadata
 

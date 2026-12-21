@@ -15,7 +15,7 @@ true
 import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, encodeSelection as __mf_encodeSelection, encodedAs as __mf_encodedAs, encodedReference as __mf_encodedReference, EncodeContext as __mf_EncodeContext, fieldRequirement as __mf_fieldRequirement, decodedText as __mf_decodedText, ownMembers as __mf_ownMembers, holdsAll as __mf_holdsAll, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 
-export interface Order {
+interface Order {
     id: string;
     quantity: number;
 }
@@ -222,37 +222,36 @@ export function orderIs(obj: unknown): obj is Order {
     return orderHasShape(obj) && orderDecode(obj).success;
 }
 
-export const Order: {
-  readonly defaultValue: typeof orderDefaultValue;
-  readonly encode: typeof orderEncode;
-  readonly encodeWithContext: typeof orderEncodeWithContext;
-  readonly encodePartialWithContext: typeof orderEncodePartialWithContext;
-  readonly decode: typeof orderDecode;
-  readonly fromString: typeof orderFromString;
-  readonly decodeWithContext: typeof orderDecodeWithContext;
-  readonly decodePartialWithContext: typeof orderDecodePartialWithContext;
-  readonly validateField: typeof orderValidateField;
-  readonly validateFields: typeof orderValidateFields;
-  readonly hasShape: typeof orderHasShape;
-  readonly is: typeof orderIs;
-} = {
-  defaultValue: orderDefaultValue,
-  encode: orderEncode,
-  encodeWithContext: orderEncodeWithContext,
-  encodePartialWithContext: orderEncodePartialWithContext,
-  decode: orderDecode,
-  fromString: orderFromString,
-  decodeWithContext: orderDecodeWithContext,
-  decodePartialWithContext: orderDecodePartialWithContext,
-  validateField: orderValidateField,
-  validateFields: orderValidateFields,
-  hasShape: orderHasShape,
-  is: orderIs
-};
+import * as Order from "./order.svelte/order/index.js";
+export { Order };
+
+## Module order.svelte/order/index.ts
+
+export type { Order as Type } from "../../order.svelte.js";
+export {
+  orderDefaultValue as defaultValue,
+  orderEncode as encode,
+  orderEncodeWithContext as encodeWithContext,
+  orderEncodePartialWithContext as encodePartialWithContext,
+  orderDecode as decode,
+  orderFromString as fromString,
+  orderDecodeWithContext as decodeWithContext,
+  orderDecodePartialWithContext as decodePartialWithContext,
+  orderValidateField as validateField,
+  orderValidateFields as validateFields,
+  orderHasShape as hasShape,
+  orderIs as is
+} from "../../order.svelte.js";
+
+## Module order.svelte/index.ts
+
+export { Order } from "../order.svelte.js";
 
 ## DTS
 
-export interface Order {
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+interface Order {
 	id: string;
 	quantity: number;
 }
@@ -301,20 +300,8 @@ export declare function orderValidateFields(partial: { readonly [K in keyof Orde
 }>;
 export declare function orderHasShape(obj: unknown): boolean;
 export declare function orderIs(obj: unknown): obj is Order;
-export declare const Order: {
-	readonly defaultValue: typeof orderDefaultValue;
-	readonly encode: typeof orderEncode;
-	readonly encodeWithContext: typeof orderEncodeWithContext;
-	readonly encodePartialWithContext: typeof orderEncodePartialWithContext;
-	readonly decode: typeof orderDecode;
-	readonly fromString: typeof orderFromString;
-	readonly decodeWithContext: typeof orderDecodeWithContext;
-	readonly decodePartialWithContext: typeof orderDecodePartialWithContext;
-	readonly validateField: typeof orderValidateField;
-	readonly validateFields: typeof orderValidateFields;
-	readonly hasShape: typeof orderHasShape;
-	readonly is: typeof orderIs;
-};
+import * as Order from "./order.svelte/order/index.js";
+export { Order };
 
 ## Diagnostics
 
@@ -322,13 +309,14 @@ export declare const Order: {
 
 ## Mapping
 
-original 39..104 -> expanded 687..752
-original 104..105 -> expanded 10912..10913
+original 39..40 -> expanded 687..688
+original 47..104 -> expanded 688..745
+original 104..105 -> expanded 9881..9882
 generated 0..687 <- imports
-generated 752..857 <- Default
-generated 857..3300 <- Encode
-generated 3300..9813 <- Decode
-generated 9813..10912 <- __convenience_const
+generated 745..850 <- Default
+generated 850..3293 <- Encode
+generated 3293..9806 <- Decode
+generated 9806..9881 <- __module
 
 ## Metadata
 

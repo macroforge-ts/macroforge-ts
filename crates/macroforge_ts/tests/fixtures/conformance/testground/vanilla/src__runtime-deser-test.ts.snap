@@ -15,7 +15,7 @@ true
 import { decodedText as __mf_decodedText, ownMembers as __mf_ownMembers, fieldRequirement as __mf_fieldRequirement, holdsAll as __mf_holdsAll, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** @derive(Decode) */
-export interface Inner {
+interface Inner {
     name: string;
     createdAt: Date;
     score: number;
@@ -182,28 +182,11 @@ export function innerIs(obj: unknown): obj is Inner {
     return innerHasShape(obj) && innerDecode(obj).success;
 }
 
-export const Inner: {
-  readonly decode: typeof innerDecode;
-  readonly fromString: typeof innerFromString;
-  readonly decodeWithContext: typeof innerDecodeWithContext;
-  readonly decodePartialWithContext: typeof innerDecodePartialWithContext;
-  readonly validateField: typeof innerValidateField;
-  readonly validateFields: typeof innerValidateFields;
-  readonly hasShape: typeof innerHasShape;
-  readonly is: typeof innerIs;
-} = {
-  decode: innerDecode,
-  fromString: innerFromString,
-  decodeWithContext: innerDecodeWithContext,
-  decodePartialWithContext: innerDecodePartialWithContext,
-  validateField: innerValidateField,
-  validateFields: innerValidateFields,
-  hasShape: innerHasShape,
-  is: innerIs
-};
+import * as Inner from "./runtime-deser-test/inner/index.js";
+export { Inner };
 
 /** @derive(Decode) */
-export interface Container {
+interface Container {
     items: Inner[];
 }
 
@@ -352,25 +335,8 @@ export function containerIs(obj: unknown): obj is Container {
     return containerHasShape(obj) && containerDecode(obj).success;
 }
 
-export const Container: {
-  readonly decode: typeof containerDecode;
-  readonly fromString: typeof containerFromString;
-  readonly decodeWithContext: typeof containerDecodeWithContext;
-  readonly decodePartialWithContext: typeof containerDecodePartialWithContext;
-  readonly validateField: typeof containerValidateField;
-  readonly validateFields: typeof containerValidateFields;
-  readonly hasShape: typeof containerHasShape;
-  readonly is: typeof containerIs;
-} = {
-  decode: containerDecode,
-  fromString: containerFromString,
-  decodeWithContext: containerDecodeWithContext,
-  decodePartialWithContext: containerDecodePartialWithContext,
-  validateField: containerValidateField,
-  validateFields: containerValidateFields,
-  hasShape: containerHasShape,
-  is: containerIs
-};
+import * as Container from "./runtime-deser-test/container/index.js";
+export { Container };
 
 export function testNormal() {
     return Container.decode({
@@ -440,10 +406,44 @@ export function testRecursiveActual(): RecursiveDeserResult {
     };
 }
 
+## Module runtime-deser-test/inner/index.ts
+
+export type { Inner as Type } from "../../runtime-deser-test.js";
+export {
+  innerDecode as decode,
+  innerFromString as fromString,
+  innerDecodeWithContext as decodeWithContext,
+  innerDecodePartialWithContext as decodePartialWithContext,
+  innerValidateField as validateField,
+  innerValidateFields as validateFields,
+  innerHasShape as hasShape,
+  innerIs as is
+} from "../../runtime-deser-test.js";
+
+## Module runtime-deser-test/container/index.ts
+
+export type { Container as Type } from "../../runtime-deser-test.js";
+export {
+  containerDecode as decode,
+  containerFromString as fromString,
+  containerDecodeWithContext as decodeWithContext,
+  containerDecodePartialWithContext as decodePartialWithContext,
+  containerValidateField as validateField,
+  containerValidateFields as validateFields,
+  containerHasShape as hasShape,
+  containerIs as is
+} from "../../runtime-deser-test.js";
+
+## Module runtime-deser-test/index.ts
+
+export { Inner, Container } from "../runtime-deser-test.js";
+
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** @derive(Decode) */
-export interface Inner {
+interface Inner {
 	name: string;
 	createdAt: Date;
 	score: number;
@@ -486,18 +486,10 @@ export declare function innerValidateFields(partial: { readonly [K in keyof Inne
 }>;
 export declare function innerHasShape(obj: unknown): boolean;
 export declare function innerIs(obj: unknown): obj is Inner;
-export declare const Inner: {
-	readonly decode: typeof innerDecode;
-	readonly fromString: typeof innerFromString;
-	readonly decodeWithContext: typeof innerDecodeWithContext;
-	readonly decodePartialWithContext: typeof innerDecodePartialWithContext;
-	readonly validateField: typeof innerValidateField;
-	readonly validateFields: typeof innerValidateFields;
-	readonly hasShape: typeof innerHasShape;
-	readonly is: typeof innerIs;
-};
+import * as Inner from "./runtime-deser-test/inner/index.js";
+export { Inner };
 /** @derive(Decode) */
-export interface Container {
+interface Container {
 	items: Inner[];
 }
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
@@ -538,16 +530,8 @@ export declare function containerValidateFields(partial: { readonly [K in keyof 
 }>;
 export declare function containerHasShape(obj: unknown): boolean;
 export declare function containerIs(obj: unknown): obj is Container;
-export declare const Container: {
-	readonly decode: typeof containerDecode;
-	readonly fromString: typeof containerFromString;
-	readonly decodeWithContext: typeof containerDecodeWithContext;
-	readonly decodePartialWithContext: typeof containerDecodePartialWithContext;
-	readonly validateField: typeof containerValidateField;
-	readonly validateFields: typeof containerValidateFields;
-	readonly hasShape: typeof containerHasShape;
-	readonly is: typeof containerIs;
-};
+import * as Container from "./runtime-deser-test/container/index.js";
+export { Container };
 export declare function testNormal();
 export declare function testMissingFields();
 export declare function testNullElement();
@@ -567,7 +551,6 @@ export type RecursiveDeserResult = {
 	secondDateISO: string | undefined;
 };
 export declare function testRecursiveActual(): RecursiveDeserResult;
-export {};
 
 ## Diagnostics
 
@@ -575,14 +558,16 @@ export {};
 
 ## Mapping
 
-original 0..107 -> expanded 474..581
-original 107..182 -> expanded 8697..8772
-original 182..2159 -> expanded 16058..18035
+original 0..23 -> expanded 474..497
+original 30..107 -> expanded 497..574
+original 107..132 -> expanded 8060..8085
+original 139..182 -> expanded 8085..8128
+original 182..2159 -> expanded 14728..16705
 generated 0..474 <- imports
-generated 581..7986 <- Decode
-generated 7986..8697 <- __convenience_const
-generated 8772..15279 <- Decode
-generated 15279..16058 <- __convenience_const
+generated 574..7979 <- Decode
+generated 7979..8060 <- __module
+generated 8128..14635 <- Decode
+generated 14635..14728 <- __module
 
 ## Metadata
 

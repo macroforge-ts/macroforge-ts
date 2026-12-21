@@ -50,6 +50,15 @@ function readCacheFile(relPath) {
     return fs.readFileSync(cachePath, 'utf8');
 }
 
+function cachedModule(source, modulePath) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(cacheDir, 'manifest.json'), 'utf8'));
+    const file = manifest.entries[source].generatedModules.find((entry) =>
+        entry.path === modulePath
+    );
+    assert(file, `Missing ${modulePath} in the cache for ${source}`);
+    return file.code;
+}
+
 // ============================================================================
 // Cache-Based Tests
 // ============================================================================
@@ -78,9 +87,10 @@ interface User {
         assert(existsSync(cachePath), 'Cache file should exist');
 
         const content = readCacheFile('simple.ts');
+        assert(content.includes('export function userToString('));
+        assert(content.includes('import * as User from "./simple/user/index.js"'));
         assert(
-            content.includes('toString'),
-            'Should generate toString method'
+            cachedModule('simple.ts', 'simple/user/index.ts').includes('userToString as toString')
         );
         assert(
             !content.includes('@derive'),
@@ -112,11 +122,10 @@ interface Config {
             `CLI should succeed. stderr: ${result.stderr}`
         );
 
-        const content = readCacheFile('multi-macro.ts');
-
-        assert(content.includes('toString'), 'Should have Debug (toString)');
-        assert(content.includes('clone'), 'Should have Clone');
-        assert(content.includes('DefaultValue'), 'Should have Default');
+        const content = cachedModule('multi-macro.ts', 'multi-macro/config/index.ts');
+        assert(content.includes('configToString as toString'));
+        assert(content.includes('configClone as clone'));
+        assert(content.includes('configDefaultValue as defaultValue'));
     } finally {
         cleanupTmpDir();
     }
@@ -777,7 +786,14 @@ Deno.test('CLI expand: a source that ends its lines with CRLF gets generated cod
         const result = runCli(['expand', inputFile, '--out', outputFile, '--types-out', typesFile]);
 
         assertEquals(result.success, true, `CLI should succeed. stderr: ${result.stderr}`);
-        for (const file of [outputFile, typesFile]) {
+        for (
+            const file of [
+                outputFile,
+                typesFile,
+                path.join(tmpDir, 'crlf.out/item/index.ts'),
+                path.join(tmpDir, 'crlf.out/item/index.d.ts')
+            ]
+        ) {
             const written = fs.readFileSync(file, 'utf8');
             assert(written.includes('\r\n'), `${file} keeps the CRLF line endings`);
             assert(

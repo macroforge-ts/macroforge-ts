@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type OverviewDisplay = /** @default */ 'Card' | 'Table';
+type OverviewDisplay = /** @default */ 'Card' | 'Table';
 
 export function overviewDisplayDefaultValue(): OverviewDisplay {
     return "Card";
@@ -217,34 +217,35 @@ export function overviewDisplayFromFormData(formData: FormData): Exit.Exit<Overv
     return toExit(overviewDisplayDecode(obj));
 }
 
-export const OverviewDisplay: {
-  readonly defaultValue: typeof overviewDisplayDefaultValue;
-  readonly encode: typeof overviewDisplayEncode;
-  readonly encodeWithContext: typeof overviewDisplayEncodeWithContext;
-  readonly decode: typeof overviewDisplayDecode;
-  readonly decodeWithContext: typeof overviewDisplayDecodeWithContext;
-  readonly hasShape: typeof overviewDisplayHasShape;
-  readonly is: typeof overviewDisplayIs;
-  readonly fromString: typeof overviewDisplayFromString;
-  readonly createForm: typeof overviewDisplayCreateForm;
-  readonly fromFormData: typeof overviewDisplayFromFormData;
-} = {
-  defaultValue: overviewDisplayDefaultValue,
-  encode: overviewDisplayEncode,
-  encodeWithContext: overviewDisplayEncodeWithContext,
-  decode: overviewDisplayDecode,
-  decodeWithContext: overviewDisplayDecodeWithContext,
-  hasShape: overviewDisplayHasShape,
-  is: overviewDisplayIs,
-  fromString: overviewDisplayFromString,
-  createForm: overviewDisplayCreateForm,
-  fromFormData: overviewDisplayFromFormData
-};
+import * as OverviewDisplay from "./overview-display.svelte/overview-display/index.js";
+export { OverviewDisplay };
+
+## Module overview-display.svelte/overview-display/index.ts
+
+export type { OverviewDisplay as Type } from "../../overview-display.svelte.js";
+export {
+  overviewDisplayDefaultValue as defaultValue,
+  overviewDisplayEncode as encode,
+  overviewDisplayEncodeWithContext as encodeWithContext,
+  overviewDisplayDecode as decode,
+  overviewDisplayDecodeWithContext as decodeWithContext,
+  overviewDisplayHasShape as hasShape,
+  overviewDisplayIs as is,
+  overviewDisplayFromString as fromString,
+  overviewDisplayCreateForm as createForm,
+  overviewDisplayFromFormData as fromFormData
+} from "../../overview-display.svelte.js";
+
+## Module overview-display.svelte/index.ts
+
+export { OverviewDisplay } from "../overview-display.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type OverviewDisplay = "Card" | "Table";
+type OverviewDisplay = "Card" | "Table";
 export declare function overviewDisplayDefaultValue(): OverviewDisplay;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function overviewDisplayEncode(value: OverviewDisplay, keepMetadata?: boolean): string;
@@ -331,18 +332,8 @@ export declare function overviewDisplayFromFormData(formData: FormData): Exit.Ex
 	field: string;
 	message: string;
 }>>;
-export declare const OverviewDisplay: {
-	readonly defaultValue: typeof overviewDisplayDefaultValue;
-	readonly encode: typeof overviewDisplayEncode;
-	readonly encodeWithContext: typeof overviewDisplayEncodeWithContext;
-	readonly decode: typeof overviewDisplayDecode;
-	readonly decodeWithContext: typeof overviewDisplayDecodeWithContext;
-	readonly hasShape: typeof overviewDisplayHasShape;
-	readonly is: typeof overviewDisplayIs;
-	readonly fromString: typeof overviewDisplayFromString;
-	readonly createForm: typeof overviewDisplayCreateForm;
-	readonly fromFormData: typeof overviewDisplayFromFormData;
-};
+import * as OverviewDisplay from "./overview-display.svelte/overview-display/index.js";
+export { OverviewDisplay };
 
 ## Diagnostics
 
@@ -351,14 +342,15 @@ export declare const OverviewDisplay: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..171 -> expanded 769..833
-original 171..172 -> expanded 9930..9931
+original 107..108 -> expanded 769..770
+original 115..171 -> expanded 770..826
+original 171..172 -> expanded 9019..9020
 generated 0..711 <- imports
-generated 833..920 <- Default
-generated 920..2250 <- Encode
-generated 2250..4402 <- Decode
-generated 4402..8909 <- Gigaform
-generated 8909..9930 <- __convenience_const
+generated 826..913 <- Default
+generated 913..2243 <- Encode
+generated 2243..4395 <- Decode
+generated 4395..8902 <- Gigaform
+generated 8902..9019 <- __module
 
 ## Metadata
 

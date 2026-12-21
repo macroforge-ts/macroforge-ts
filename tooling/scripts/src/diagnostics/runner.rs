@@ -2,7 +2,7 @@
 
 use super::aggregator::DiagnosticAggregator;
 use super::{clippy, deno_lint, svelte, tsc};
-use crate::core::shell;
+use crate::core::{manifests, shell};
 use anyhow::{Context, Result};
 use std::path::Path;
 
@@ -129,9 +129,7 @@ impl DiagnosticsRunner {
             shell::deno::deno_fmt(&self.root, &[]).context("deno fmt failed")?;
         }
 
-        let mut rust_roots = vec![self.root.clone()];
-        rust_roots.extend(clippy::excluded_crates(&self.root)?);
-        for rust_root in &rust_roots {
+        for rust_root in &manifests::cargo_roots(&self.root)? {
             let result = if check {
                 shell::cargo::fmt_check(rust_root)
             } else {

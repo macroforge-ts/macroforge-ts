@@ -199,31 +199,8 @@ export function itemIs(obj: unknown): obj is Item {
     return itemHasShape(obj) && itemDecode(obj).success;
 }
 
-const Item: {
-  readonly encode: typeof itemEncode;
-  readonly encodeWithContext: typeof itemEncodeWithContext;
-  readonly encodePartialWithContext: typeof itemEncodePartialWithContext;
-  readonly decode: typeof itemDecode;
-  readonly fromString: typeof itemFromString;
-  readonly decodeWithContext: typeof itemDecodeWithContext;
-  readonly decodePartialWithContext: typeof itemDecodePartialWithContext;
-  readonly validateField: typeof itemValidateField;
-  readonly validateFields: typeof itemValidateFields;
-  readonly hasShape: typeof itemHasShape;
-  readonly is: typeof itemIs;
-} = {
-  encode: itemEncode,
-  encodeWithContext: itemEncodeWithContext,
-  encodePartialWithContext: itemEncodePartialWithContext,
-  decode: itemDecode,
-  fromString: itemFromString,
-  decodeWithContext: itemDecodeWithContext,
-  decodePartialWithContext: itemDecodePartialWithContext,
-  validateField: itemValidateField,
-  validateFields: itemValidateFields,
-  hasShape: itemHasShape,
-  is: itemIs
-};
+import * as Item from "./endec_nested_collections/item/index.js";
+export type { Item as __mf_ItemType };
 
 
 interface Nested {
@@ -626,34 +603,47 @@ export function nestedIs(obj: unknown): obj is Nested {
     return nestedHasShape(obj) && nestedDecode(obj).success;
 }
 
-const Nested: {
-  readonly encode: typeof nestedEncode;
-  readonly encodeWithContext: typeof nestedEncodeWithContext;
-  readonly encodePartialWithContext: typeof nestedEncodePartialWithContext;
-  readonly decode: typeof nestedDecode;
-  readonly fromString: typeof nestedFromString;
-  readonly decodeWithContext: typeof nestedDecodeWithContext;
-  readonly decodePartialWithContext: typeof nestedDecodePartialWithContext;
-  readonly validateField: typeof nestedValidateField;
-  readonly validateFields: typeof nestedValidateFields;
-  readonly hasShape: typeof nestedHasShape;
-  readonly is: typeof nestedIs;
-} = {
-  encode: nestedEncode,
-  encodeWithContext: nestedEncodeWithContext,
-  encodePartialWithContext: nestedEncodePartialWithContext,
-  decode: nestedDecode,
-  fromString: nestedFromString,
-  decodeWithContext: nestedDecodeWithContext,
-  decodePartialWithContext: nestedDecodePartialWithContext,
-  validateField: nestedValidateField,
-  validateFields: nestedValidateFields,
-  hasShape: nestedHasShape,
-  is: nestedIs
-};
+import * as Nested from "./endec_nested_collections/nested/index.js";
+export type { Nested as __mf_NestedType };
+
+## Module endec_nested_collections/item/index.ts
+
+export type { __mf_ItemType as Type } from "../../endec_nested_collections.js";
+export {
+  itemEncode as encode,
+  itemEncodeWithContext as encodeWithContext,
+  itemEncodePartialWithContext as encodePartialWithContext,
+  itemDecode as decode,
+  itemFromString as fromString,
+  itemDecodeWithContext as decodeWithContext,
+  itemDecodePartialWithContext as decodePartialWithContext,
+  itemValidateField as validateField,
+  itemValidateFields as validateFields,
+  itemHasShape as hasShape,
+  itemIs as is
+} from "../../endec_nested_collections.js";
+
+## Module endec_nested_collections/nested/index.ts
+
+export type { __mf_NestedType as Type } from "../../endec_nested_collections.js";
+export {
+  nestedEncode as encode,
+  nestedEncodeWithContext as encodeWithContext,
+  nestedEncodePartialWithContext as encodePartialWithContext,
+  nestedDecode as decode,
+  nestedFromString as fromString,
+  nestedDecodeWithContext as decodeWithContext,
+  nestedDecodePartialWithContext as decodePartialWithContext,
+  nestedValidateField as validateField,
+  nestedValidateFields as validateFields,
+  nestedHasShape as hasShape,
+  nestedIs as is
+} from "../../endec_nested_collections.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 interface Item {
 	id: string;
 }
@@ -701,6 +691,8 @@ export declare function itemValidateFields(partial: { readonly [K in keyof Item]
 }>;
 export declare function itemHasShape(obj: unknown): boolean;
 export declare function itemIs(obj: unknown): obj is Item;
+import * as Item from "./endec_nested_collections/item/index.js";
+export type { Item as __mf_ItemType };
 interface Nested {
 	grid: Date[][];
 	setsByName: Map<string, Set<Item>>;
@@ -757,7 +749,8 @@ export declare function nestedValidateFields(partial: { readonly [K in keyof Nes
 }>;
 export declare function nestedHasShape(obj: unknown): boolean;
 export declare function nestedIs(obj: unknown): obj is Nested;
-export {};
+import * as Nested from "./endec_nested_collections/nested/index.js";
+export type { Nested as __mf_NestedType };
 
 ## Diagnostics
 
@@ -766,16 +759,16 @@ export {};
 ## Mapping
 
 original 30..65 -> expanded 990..1025
-original 65..67 -> expanded 9709..9711
-original 97..358 -> expanded 9711..9972
-original 358..359 -> expanded 31120..31121
+original 65..67 -> expanded 8832..8834
+original 97..358 -> expanded 8834..9095
+original 358..359 -> expanded 29328..29329
 generated 0..990 <- imports
 generated 1025..3086 <- Encode
 generated 3086..8726 <- Decode
-generated 8726..9709 <- __convenience_const
-generated 9972..14236 <- Encode
-generated 14236..30091 <- Decode
-generated 30091..31120 <- __convenience_const
+generated 8726..8832 <- __module
+generated 9095..13359 <- Encode
+generated 13359..29214 <- Decode
+generated 29214..29328 <- __module
 
 ## Metadata
 

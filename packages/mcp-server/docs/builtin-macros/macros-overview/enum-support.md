@@ -1,7 +1,7 @@
 ## Enum Support
 
-All built-in macros work with enums. For enums, methods are generated as functions in a namespace
-with the same name:
+All built-in macros work with enums. By default, a namespace with the enum's name also exposes the
+standalone functions by their short names:
 
 TypeScript
 
@@ -17,7 +17,6 @@ enum Status {
 // export function statusToString(value: Status): string { ... }
 // export function statusClone(value: Status): Status { ... }
 // export function statusEquals(a: Status, b: Status): boolean { ... }
-// export function statusHashCode(value: Status): number { ... }
 // export function statusEncode(value: Status): string { ... }
 // export function statusDecode(input: unknown): Status { ... }
 

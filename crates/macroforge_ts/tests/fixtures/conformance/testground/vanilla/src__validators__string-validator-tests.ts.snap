@@ -12,7 +12,7 @@ true
 
 ## Output
 
-import { holdsAll as __mf_holdsAll, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement } from "@macroforge/core/endec";
+import { holdsAll as __mf_holdsAll, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, isUrl as __mf_isUrl } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
  * String validator test classes for comprehensive decoder validation testing.
@@ -328,7 +328,7 @@ static decodeWithContext(value: unknown, ctx: __mf_DecodeContext, __fields?: __m
             errors.push({ field: "url", message: __raw_url == null ? "UrlValidator.url is required" : "expected string" });
         } else {
             if (__raw_url == null) { errors.push({ field: "url", message: "UrlValidator.url is required" }); } else {
-                if (!URL.canParse(__raw_url)) { errors.push({ field: "url", message: "UrlValidator.url must be a valid URL" }); }
+                if (!__mf_isUrl(__raw_url)) { errors.push({ field: "url", message: "UrlValidator.url must be a valid URL" }); }
             }
             instance.url = __raw_url;
         }
@@ -346,7 +346,7 @@ static validateField<K extends keyof UrlValidator>(field: K, value: unknown): Ar
     if (field === "url") {
         const __val = value as string;
         if (__val == null) { errors.push({ field: "url", message: "UrlValidator.url is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "url", message: "UrlValidator.url must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "url", message: "UrlValidator.url must be a valid URL" }); }
         }
     }
     return errors;
@@ -357,7 +357,7 @@ static validateFields(partial: { readonly [K in keyof UrlValidator]?: unknown })
     if ("url" in partial && partial.url !== undefined) {
         const __val = partial.url as string;
         if (__val == null) { errors.push({ field: "url", message: "UrlValidator.url is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "url", message: "UrlValidator.url must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "url", message: "UrlValidator.url must be a valid URL" }); }
         }
     }
     return errors;
@@ -3370,6 +3370,8 @@ export function includesValidatorIs(value: unknown): value is IncludesValidator 
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * String validator test classes for comprehensive decoder validation testing.
 * Each class tests a single validator for isolation.
@@ -4639,76 +4641,76 @@ export declare function includesValidatorIs(value: unknown): value is IncludesVa
 
 ## Mapping
 
-original 0..276 -> expanded 441..717
-original 276..277 -> expanded 7501..7502
-original 277..405 -> expanded 9794..9922
-original 405..406 -> expanded 16501..16502
-original 406..536 -> expanded 18758..18888
-original 536..537 -> expanded 25638..25639
-original 537..693 -> expanded 27913..28069
-original 693..694 -> expanded 35083..35084
-original 694..848 -> expanded 37448..37602
-original 848..849 -> expanded 44576..44577
-original 849..1003 -> expanded 46941..47095
-original 1003..1004 -> expanded 54016..54017
-original 1004..1190 -> expanded 56327..56513
-original 1190..1191 -> expanded 63715..63716
-original 1191..1346 -> expanded 66116..66271
-original 1346..1347 -> expanded 73056..73057
-original 1347..1495 -> expanded 75385..75533
-original 1495..1496 -> expanded 82440..82441
-original 1496..1640 -> expanded 84787..84931
-original 1640..1641 -> expanded 91784..91785
-original 1641..1789 -> expanded 94113..94261
-original 1789..1790 -> expanded 101127..101128
-original 1790..1938 -> expanded 103492..103640
-original 1938..1939 -> expanded 110506..110507
-original 1939..2091 -> expanded 112871..113023
-original 2091..2092 -> expanded 119963..119964
-original 2092..2252 -> expanded 122364..122524
-original 2252..2253 -> expanded 129610..129611
-original 2253..2420 -> expanded 132047..132214
-original 2420..2421 -> expanded 139280..139281
-original 2421..2578 -> expanded 141663..141820
-original 2578..2579 -> expanded 148757..148758
-original 2579..2733 -> expanded 151104..151258
-original 2733..2734 -> expanded 158205..158206
-original 2734..2735 -> expanded 160552..160553
-generated 0..441 <- imports
-generated 717..7501 <- Decode
-generated 7502..9794 <- Decode
-generated 9922..16501 <- Decode
-generated 16502..18758 <- Decode
-generated 18888..25638 <- Decode
-generated 25639..27913 <- Decode
-generated 28069..35083 <- Decode
-generated 35084..37448 <- Decode
-generated 37602..44576 <- Decode
-generated 44577..46941 <- Decode
-generated 47095..54016 <- Decode
-generated 54017..56327 <- Decode
-generated 56513..63715 <- Decode
-generated 63716..66116 <- Decode
-generated 66271..73056 <- Decode
-generated 73057..75385 <- Decode
-generated 75533..82440 <- Decode
-generated 82441..84787 <- Decode
-generated 84931..91784 <- Decode
-generated 91785..94113 <- Decode
-generated 94261..101127 <- Decode
-generated 101128..103492 <- Decode
-generated 103640..110506 <- Decode
-generated 110507..112871 <- Decode
-generated 113023..119963 <- Decode
-generated 119964..122364 <- Decode
-generated 122524..129610 <- Decode
-generated 129611..132047 <- Decode
-generated 132214..139280 <- Decode
-generated 139281..141663 <- Decode
-generated 141820..148757 <- Decode
-generated 148758..151104 <- Decode
-generated 151258..158205 <- Decode
-generated 158206..160552 <- Decode
+original 0..276 -> expanded 462..738
+original 276..277 -> expanded 7522..7523
+original 277..405 -> expanded 9815..9943
+original 405..406 -> expanded 16516..16517
+original 406..536 -> expanded 18773..18903
+original 536..537 -> expanded 25653..25654
+original 537..693 -> expanded 27928..28084
+original 693..694 -> expanded 35098..35099
+original 694..848 -> expanded 37463..37617
+original 848..849 -> expanded 44591..44592
+original 849..1003 -> expanded 46956..47110
+original 1003..1004 -> expanded 54031..54032
+original 1004..1190 -> expanded 56342..56528
+original 1190..1191 -> expanded 63730..63731
+original 1191..1346 -> expanded 66131..66286
+original 1346..1347 -> expanded 73071..73072
+original 1347..1495 -> expanded 75400..75548
+original 1495..1496 -> expanded 82455..82456
+original 1496..1640 -> expanded 84802..84946
+original 1640..1641 -> expanded 91799..91800
+original 1641..1789 -> expanded 94128..94276
+original 1789..1790 -> expanded 101142..101143
+original 1790..1938 -> expanded 103507..103655
+original 1938..1939 -> expanded 110521..110522
+original 1939..2091 -> expanded 112886..113038
+original 2091..2092 -> expanded 119978..119979
+original 2092..2252 -> expanded 122379..122539
+original 2252..2253 -> expanded 129625..129626
+original 2253..2420 -> expanded 132062..132229
+original 2420..2421 -> expanded 139295..139296
+original 2421..2578 -> expanded 141678..141835
+original 2578..2579 -> expanded 148772..148773
+original 2579..2733 -> expanded 151119..151273
+original 2733..2734 -> expanded 158220..158221
+original 2734..2735 -> expanded 160567..160568
+generated 0..462 <- imports
+generated 738..7522 <- Decode
+generated 7523..9815 <- Decode
+generated 9943..16516 <- Decode
+generated 16517..18773 <- Decode
+generated 18903..25653 <- Decode
+generated 25654..27928 <- Decode
+generated 28084..35098 <- Decode
+generated 35099..37463 <- Decode
+generated 37617..44591 <- Decode
+generated 44592..46956 <- Decode
+generated 47110..54031 <- Decode
+generated 54032..56342 <- Decode
+generated 56528..63730 <- Decode
+generated 63731..66131 <- Decode
+generated 66286..73071 <- Decode
+generated 73072..75400 <- Decode
+generated 75548..82455 <- Decode
+generated 82456..84802 <- Decode
+generated 84946..91799 <- Decode
+generated 91800..94128 <- Decode
+generated 94276..101142 <- Decode
+generated 101143..103507 <- Decode
+generated 103655..110521 <- Decode
+generated 110522..112886 <- Decode
+generated 113038..119978 <- Decode
+generated 119979..122379 <- Decode
+generated 122539..129625 <- Decode
+generated 129626..132062 <- Decode
+generated 132229..139295 <- Decode
+generated 139296..141678 <- Decode
+generated 141835..148772 <- Decode
+generated 148773..151119 <- Decode
+generated 151273..158220 <- Decode
+generated 158221..160567 <- Decode
 
 ## Metadata
 

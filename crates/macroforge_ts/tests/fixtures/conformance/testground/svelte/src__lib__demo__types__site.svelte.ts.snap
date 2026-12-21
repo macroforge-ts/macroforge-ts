@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { Coordinates } from './coordinates.svelte';
 
 
-export interface Site {
+interface Site {
     id: string;
     
     addressLine1: string;
@@ -959,43 +959,42 @@ export function siteFromFormData(formData: FormData): Exit.Exit<Site, Array<{ fi
     return toExit(siteDecode(obj));
 }
 
-export const Site: {
-  readonly defaultValue: typeof siteDefaultValue;
-  readonly encode: typeof siteEncode;
-  readonly encodeWithContext: typeof siteEncodeWithContext;
-  readonly encodePartialWithContext: typeof siteEncodePartialWithContext;
-  readonly decode: typeof siteDecode;
-  readonly fromString: typeof siteFromString;
-  readonly decodeWithContext: typeof siteDecodeWithContext;
-  readonly decodePartialWithContext: typeof siteDecodePartialWithContext;
-  readonly validateField: typeof siteValidateField;
-  readonly validateFields: typeof siteValidateFields;
-  readonly hasShape: typeof siteHasShape;
-  readonly is: typeof siteIs;
-  readonly createForm: typeof siteCreateForm;
-  readonly fromFormData: typeof siteFromFormData;
-} = {
-  defaultValue: siteDefaultValue,
-  encode: siteEncode,
-  encodeWithContext: siteEncodeWithContext,
-  encodePartialWithContext: siteEncodePartialWithContext,
-  decode: siteDecode,
-  fromString: siteFromString,
-  decodeWithContext: siteDecodeWithContext,
-  decodePartialWithContext: siteDecodePartialWithContext,
-  validateField: siteValidateField,
-  validateFields: siteValidateFields,
-  hasShape: siteHasShape,
-  is: siteIs,
-  createForm: siteCreateForm,
-  fromFormData: siteFromFormData
-};
+import * as Site from "./site.svelte/site/index.js";
+export { Site };
+
+## Module site.svelte/site/index.ts
+
+export type { Site as Type } from "../../site.svelte.js";
+export {
+  siteDefaultValue as defaultValue,
+  siteEncode as encode,
+  siteEncodeWithContext as encodeWithContext,
+  siteEncodePartialWithContext as encodePartialWithContext,
+  siteDecode as decode,
+  siteFromString as fromString,
+  siteDecodeWithContext as decodeWithContext,
+  siteDecodePartialWithContext as decodePartialWithContext,
+  siteValidateField as validateField,
+  siteValidateFields as validateFields,
+  siteHasShape as hasShape,
+  siteIs as is,
+  siteCreateForm as createForm,
+  siteFromFormData as fromFormData
+} from "../../site.svelte.js";
+
+## Module site.svelte/index.ts
+
+export { Site } from "../site.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Coordinates } from "./coordinates.svelte";
-export interface Site {
+interface Site {
 	id: string;
 	addressLine1: string;
 	addressLine2: string | null;
@@ -1119,22 +1118,8 @@ export declare function siteFromFormData(formData: FormData): Exit.Exit<Site, Ar
 	field: string;
 	message: string;
 }>>;
-export declare const Site: {
-	readonly defaultValue: typeof siteDefaultValue;
-	readonly encode: typeof siteEncode;
-	readonly encodeWithContext: typeof siteEncodeWithContext;
-	readonly encodePartialWithContext: typeof siteEncodePartialWithContext;
-	readonly decode: typeof siteDecode;
-	readonly fromString: typeof siteFromString;
-	readonly decodeWithContext: typeof siteDecodeWithContext;
-	readonly decodePartialWithContext: typeof siteDecodePartialWithContext;
-	readonly validateField: typeof siteValidateField;
-	readonly validateFields: typeof siteValidateFields;
-	readonly hasShape: typeof siteHasShape;
-	readonly is: typeof siteIs;
-	readonly createForm: typeof siteCreateForm;
-	readonly fromFormData: typeof siteFromFormData;
-};
+import * as Site from "./site.svelte/site/index.js";
+export { Site };
 
 ## Diagnostics
 
@@ -1143,19 +1128,20 @@ export declare const Site: {
 ## Mapping
 
 original 0..116 -> expanded 970..1086
-original 165..210 -> expanded 1086..1131
-original 251..353 -> expanded 1131..1233
-original 394..511 -> expanded 1233..1350
-original 552..595 -> expanded 1350..1393
-original 636..662 -> expanded 1393..1419
-original 703..796 -> expanded 1419..1512
-original 796..797 -> expanded 46100..46101
+original 165..166 -> expanded 1086..1087
+original 173..210 -> expanded 1087..1124
+original 251..353 -> expanded 1124..1226
+original 394..511 -> expanded 1226..1343
+original 552..595 -> expanded 1343..1386
+original 636..662 -> expanded 1386..1412
+original 703..796 -> expanded 1412..1505
+original 796..797 -> expanded 44930..44931
 generated 0..970 <- imports
-generated 1512..1946 <- Default
-generated 1946..7116 <- Encode
-generated 7116..26934 <- Decode
-generated 26934..44866 <- Gigaform
-generated 44866..46100 <- __convenience_const
+generated 1505..1939 <- Default
+generated 1939..7109 <- Encode
+generated 7109..26927 <- Decode
+generated 26927..44859 <- Gigaform
+generated 44859..44930 <- __module
 
 ## Metadata
 

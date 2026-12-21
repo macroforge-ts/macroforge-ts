@@ -12,6 +12,7 @@ categories.workspace = true
 readme = "README.md"
 
 [dependencies]
+convert_case = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 

@@ -22,7 +22,7 @@ declare const __mf_newtype_1: unique symbol;
 declare const __mf_newtype_3: unique symbol;
 declare const __mf_newtype_2: unique symbol;
 
-export type Id<T> = string & { readonly [__mf_newtype_1]: true };
+type Id<T> = string & { readonly [__mf_newtype_1]: true };
 
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
 export function idEncode<T>(value: Id<T>, keepMetadata?: boolean): string;
@@ -96,32 +96,36 @@ export function idFromString<T>(text: string, opts?: __mf_DecodeOptions): { succ
     return __mf_decodedText(text, (value) => idDecode<T>(value, opts));
 }
 
-export const Id: {
-  readonly encode: typeof idEncode;
-  readonly encodeWithContext: typeof idEncodeWithContext;
-  readonly decode: typeof idDecode;
-  readonly decodeWithContext: typeof idDecodeWithContext;
-  readonly hasShape: typeof idHasShape;
-  readonly is: typeof idIs;
-  readonly fromString: typeof idFromString;
-} = {
-  encode: idEncode,
-  encodeWithContext: idEncodeWithContext,
-  decode: idDecode,
-  decodeWithContext: idDecodeWithContext,
-  hasShape: idHasShape,
-  is: idIs,
-  fromString: idFromString
-};
+import * as Id from "./newtype_generic_nested/id/index.js";
+export { Id };
 
 export type Deep = number & { readonly [__mf_newtype_3]: true } & { readonly [__mf_newtype_2]: true };
 
+## Module newtype_generic_nested/id/index.ts
+
+export type { Id as Type } from "../../newtype_generic_nested.js";
+export {
+  idEncode as encode,
+  idEncodeWithContext as encodeWithContext,
+  idDecode as decode,
+  idDecodeWithContext as decodeWithContext,
+  idHasShape as hasShape,
+  idIs as is,
+  idFromString as fromString
+} from "../../newtype_generic_nested.js";
+
+## Module newtype_generic_nested/index.ts
+
+export { Id } from "../newtype_generic_nested.js";
+
 ## DTS
 
+import type { Encoder as __mf_Encoder, Decoder as __mf_Decoder, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 declare const __mf_newtype_3: unique symbol;
 declare const __mf_newtype_2: unique symbol;
-export type Id<T> = string & {
+type Id<T> = string & {
 	readonly [__mf_newtype_1]: true;
 };
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - Accepted for signature parity; primitives carry no metadata @returns JSON string representation  */
@@ -154,21 +158,13 @@ export declare function idFromString<T>(text: string, opts?: __mf_DecodeOptions)
 		message: string;
 	}>;
 };
-export declare const Id: {
-	readonly encode: typeof idEncode;
-	readonly encodeWithContext: typeof idEncodeWithContext;
-	readonly decode: typeof idDecode;
-	readonly decodeWithContext: typeof idDecodeWithContext;
-	readonly hasShape: typeof idHasShape;
-	readonly is: typeof idIs;
-	readonly fromString: typeof idFromString;
-};
+import * as Id from "./newtype_generic_nested/id/index.js";
+export { Id };
 export type Deep = number & {
 	readonly [__mf_newtype_3]: true;
 } & {
 	readonly [__mf_newtype_2]: true;
 };
-export {};
 
 ## Diagnostics
 
@@ -176,19 +172,20 @@ export {};
 
 ## Mapping
 
-original 30..51 -> expanded 482..503
-original 67..68 -> expanded 547..548
-original 68..89 -> expanded 4041..4062
-original 115..117 -> expanded 4144..4146
+original 30..31 -> expanded 482..483
+original 38..51 -> expanded 483..496
+original 67..68 -> expanded 540..541
+original 68..89 -> expanded 3594..3615
+original 115..117 -> expanded 3697..3699
 generated 0..347 <- imports
 generated 347..392 <- $Newtype
 generated 392..437 <- $Newtype
 generated 437..482 <- $Newtype
-generated 503..547 <- $Newtype
-generated 548..1277 <- Encode
-generated 1277..3525 <- Decode
-generated 3525..4041 <- __convenience_const
-generated 4062..4144 <- $Newtype
+generated 496..540 <- $Newtype
+generated 541..1270 <- Encode
+generated 1270..3518 <- Decode
+generated 3518..3594 <- __module
+generated 3615..3697 <- $Newtype
 
 ## Metadata
 

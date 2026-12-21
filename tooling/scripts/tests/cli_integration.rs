@@ -4,7 +4,9 @@
 //! Some commands may fail gracefully when run outside the project root - this is expected.
 
 use assert_cmd::Command;
-use predicates::prelude::*;
+use predicates::prelude::{PredicateBooleanExt, predicate};
+use std::fs;
+use std::time::Duration;
 
 /// Helper to create a command for the mf binary
 fn mf_cmd() -> Command {
@@ -88,6 +90,28 @@ fn test_verify_help() {
         .stdout(predicate::str::contains("verify"))
         .stdout(predicate::str::contains("--skip-build"))
         .stdout(predicate::str::contains("--skip-docs"));
+}
+
+#[test]
+fn verify_stops_before_building_when_cargo_deny_rejects_the_policy() -> std::io::Result<()> {
+    let project = tempfile::tempdir()?;
+    fs::write(project.path().join("Cargo.toml"), "[workspace]\n")?;
+    fs::write(
+        project.path().join("deny.toml"),
+        "[advisories]\nyanked = 'invalid-policy'\n",
+    )?;
+
+    for args in [vec!["verify"], vec!["verify", "--check"]] {
+        mf_cmd()
+            .env("MACROFORGE_ROOT", project.path())
+            .args(args)
+            .timeout(Duration::from_secs(30))
+            .assert()
+            .failure()
+            .stderr(predicate::str::contains("invalid-policy"))
+            .stdout(predicate::str::contains("[2/").not());
+    }
+    project.close()
 }
 
 #[test]

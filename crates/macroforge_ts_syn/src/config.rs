@@ -523,6 +523,60 @@ pub(crate) fn default_true() -> bool {
     true
 }
 
+/// How a derived type is exposed by its original module.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ModuleStyle {
+    /// A single import names both the type and the ESM namespace.
+    #[default]
+    ClassLike,
+    /// The namespace exports the type as `Type`.
+    TypeUnder,
+}
+
+/// Spelling of generated type directories.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum FolderCase {
+    #[default]
+    #[serde(rename = "kebab-case")]
+    KebabCase,
+    PascalCase,
+}
+
+impl FolderCase {
+    /// Folder shared by the module emitter and direct import resolution.
+    pub fn directory(self, name: &str) -> String {
+        use convert_case::{Case, Casing};
+        name.to_case(match self {
+            Self::KebabCase => Case::Kebab,
+            Self::PascalCase => Case::Pascal,
+        })
+    }
+}
+
+/// Group derived helpers by type, or emit standalone functions only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum ModulesConfig {
+    #[serde(rename = "none")]
+    None,
+    #[serde(untagged)]
+    Enabled(ModuleOptions),
+}
+
+impl Default for ModulesConfig {
+    fn default() -> Self {
+        Self::Enabled(ModuleOptions::default())
+    }
+}
+
+/// Layout of generated ES modules for derived interfaces and type aliases.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
+pub struct ModuleOptions {
+    pub style: ModuleStyle,
+    pub folder_case: FolderCase,
+}
+
 /// Configuration for the macro host system.
 ///
 /// This struct represents the contents of a `macroforge.config.js` file.
@@ -537,12 +591,13 @@ pub struct MacroforgeConfig {
     #[serde(default)]
     pub keep_decorators: bool,
 
-    /// Whether to generate a convenience const for non-class types.
-    ///
-    /// When `true` (default), generates an `export const TypeName = { ... } as const;`
-    /// that groups all generated functions for a type into a single namespace-like object.
+    /// Deprecated grouping switch. False preserves the standalone-only API.
     #[serde(default = "default_generate_convenience_const")]
     pub generate_convenience_const: bool,
+
+    /// Set `modules: 'none'` to emit only standalone functions for non-class types.
+    #[serde(default)]
+    pub modules: ModulesConfig,
 
     /// Foreign type configurations.
     ///
@@ -581,6 +636,7 @@ impl Default for MacroforgeConfig {
         Self {
             keep_decorators: false,
             generate_convenience_const: true,
+            modules: ModulesConfig::default(),
             foreign_types: Vec::new(),
             cfg: CfgFlags::default(),
             deprecated: DeprecatedConfig::default(),

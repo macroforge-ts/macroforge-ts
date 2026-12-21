@@ -25,7 +25,7 @@ declare const __mf_newtype_1: unique symbol;
 import { DateTime } from 'effect';
 
 
-export type Stamped<T> = /** @default */ DateTime.DateTime | T;
+type Stamped<T> = /** @default */ DateTime.DateTime | T;
 
 export function stampedDefaultValue<T>(): Stamped<T> {
     return __foreign__dateTimeDateTimeDefault();
@@ -145,28 +145,11 @@ export function stampedIs<T>(value: unknown, __isT: (value: unknown) => value is
     return stampedHasShape(value) && stampedDecode(value, undefined, __mf_guardedDecoder(__isT, "T")).success;
 }
 
-export const Stamped: {
-  readonly defaultValue: typeof stampedDefaultValue;
-  readonly encode: typeof stampedEncode;
-  readonly encodeWithContext: typeof stampedEncodeWithContext;
-  readonly decode: typeof stampedDecode;
-  readonly fromString: typeof stampedFromString;
-  readonly decodeWithContext: typeof stampedDecodeWithContext;
-  readonly hasShape: typeof stampedHasShape;
-  readonly is: typeof stampedIs;
-} = {
-  defaultValue: stampedDefaultValue,
-  encode: stampedEncode,
-  encodeWithContext: stampedEncodeWithContext,
-  decode: stampedDecode,
-  fromString: stampedFromString,
-  decodeWithContext: stampedDecodeWithContext,
-  hasShape: stampedHasShape,
-  is: stampedIs
-};
+import * as Stamped from "./stamp/stamped/index.js";
+export { Stamped };
 
 
-export type Slug = string & { readonly [__mf_newtype_1]: true };
+type Slug = string & { readonly [__mf_newtype_1]: true };
 
 export function slugDefaultValue(): Slug {
     return "untitled" as Slug;
@@ -247,28 +230,45 @@ export function slugFromString(text: string, opts?: __mf_DecodeOptions): { succe
     return __mf_decodedText(text, (value) => slugDecode(value, opts));
 }
 
-export const Slug: {
-  readonly defaultValue: typeof slugDefaultValue;
-  readonly encode: typeof slugEncode;
-  readonly encodeWithContext: typeof slugEncodeWithContext;
-  readonly decode: typeof slugDecode;
-  readonly decodeWithContext: typeof slugDecodeWithContext;
-  readonly hasShape: typeof slugHasShape;
-  readonly is: typeof slugIs;
-  readonly fromString: typeof slugFromString;
-} = {
-  defaultValue: slugDefaultValue,
-  encode: slugEncode,
-  encodeWithContext: slugEncodeWithContext,
-  decode: slugDecode,
-  decodeWithContext: slugDecodeWithContext,
-  hasShape: slugHasShape,
-  is: slugIs,
-  fromString: slugFromString
-};
+import * as Slug from "./stamp/slug/index.js";
+export { Slug };
+
+## Module stamp/stamped/index.ts
+
+export type { Stamped as Type } from "../../stamp.js";
+export {
+  stampedDefaultValue as defaultValue,
+  stampedEncode as encode,
+  stampedEncodeWithContext as encodeWithContext,
+  stampedDecode as decode,
+  stampedFromString as fromString,
+  stampedDecodeWithContext as decodeWithContext,
+  stampedHasShape as hasShape,
+  stampedIs as is
+} from "../../stamp.js";
+
+## Module stamp/slug/index.ts
+
+export type { Slug as Type } from "../../stamp.js";
+export {
+  slugDefaultValue as defaultValue,
+  slugEncode as encode,
+  slugEncodeWithContext as encodeWithContext,
+  slugDecode as decode,
+  slugDecodeWithContext as decodeWithContext,
+  slugHasShape as hasShape,
+  slugIs as is,
+  slugFromString as fromString
+} from "../../stamp.js";
+
+## Module stamp/index.ts
+
+export { Stamped, Slug } from "../stamp.js";
 
 ## DTS
 
+import type { Encoder as __mf_Encoder, Decoder as __mf_Decoder, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 /**
 * A generic alias over a foreign type, declared apart from the types that use
@@ -276,7 +276,7 @@ declare const __mf_newtype_1: unique symbol;
 * that imports nothing from `effect` itself.
 */
 import { DateTime } from "effect";
-export type Stamped<T> = DateTime.DateTime | T;
+type Stamped<T> = DateTime.DateTime | T;
 export declare function stampedDefaultValue<T>(): Stamped<T>;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function stampedEncode<T>(value: Stamped<T>, keepMetadata?: boolean, __encodeT?: __mf_Encoder<T>): string;
@@ -308,17 +308,9 @@ export declare function stampedFromString<T>(text: string, opts?: __mf_DecodeOpt
 export declare function stampedDecodeWithContext<T>(value: unknown, ctx: __mf_DecodeContext, __decodeT?: __mf_Decoder<T>): Stamped<T> | __mf_PendingRef;
 export declare function stampedHasShape(_value: unknown): boolean;
 export declare function stampedIs<T>(value: unknown, __isT: (value: unknown) => value is T): value is Stamped<T>;
-export declare const Stamped: {
-	readonly defaultValue: typeof stampedDefaultValue;
-	readonly encode: typeof stampedEncode;
-	readonly encodeWithContext: typeof stampedEncodeWithContext;
-	readonly decode: typeof stampedDecode;
-	readonly fromString: typeof stampedFromString;
-	readonly decodeWithContext: typeof stampedDecodeWithContext;
-	readonly hasShape: typeof stampedHasShape;
-	readonly is: typeof stampedIs;
-};
-export type Slug = string & {
+import * as Stamped from "./stamp/stamped/index.js";
+export { Stamped };
+type Slug = string & {
 	readonly [__mf_newtype_1]: true;
 };
 export declare function slugDefaultValue(): Slug;
@@ -352,17 +344,8 @@ export declare function slugFromString(text: string, opts?: __mf_DecodeOptions):
 		message: string;
 	}>;
 };
-export declare const Slug: {
-	readonly defaultValue: typeof slugDefaultValue;
-	readonly encode: typeof slugEncode;
-	readonly encodeWithContext: typeof slugEncodeWithContext;
-	readonly decode: typeof slugDecode;
-	readonly decodeWithContext: typeof slugDecodeWithContext;
-	readonly hasShape: typeof slugHasShape;
-	readonly is: typeof slugIs;
-	readonly fromString: typeof slugFromString;
-};
-export {};
+import * as Slug from "./stamp/slug/index.js";
+export { Slug };
 
 ## Diagnostics
 
@@ -371,22 +354,24 @@ export {};
 ## Mapping
 
 original 0..251 -> expanded 932..1183
-original 290..354 -> expanded 1183..1247
-original 354..356 -> expanded 7230..7232
-original 447..467 -> expanded 7232..7252
-original 483..484 -> expanded 7296..7297
-original 484..485 -> expanded 11107..11108
+original 290..291 -> expanded 1183..1184
+original 298..354 -> expanded 1184..1240
+original 354..356 -> expanded 6616..6618
+original 447..448 -> expanded 6618..6619
+original 455..467 -> expanded 6619..6631
+original 483..484 -> expanded 6675..6676
+original 484..485 -> expanded 9921..9922
 generated 0..887 <- imports
 generated 887..932 <- $Newtype
-generated 1247..1354 <- Default
-generated 1354..3083 <- Encode
-generated 3083..6549 <- Decode
-generated 6549..7230 <- __convenience_const
-generated 7252..7296 <- $Newtype
-generated 7297..7374 <- Default
-generated 7374..8066 <- Encode
-generated 8066..10477 <- Decode
-generated 10477..11107 <- __convenience_const
+generated 1240..1347 <- Default
+generated 1347..3076 <- Encode
+generated 3076..6542 <- Decode
+generated 6542..6616 <- __module
+generated 6631..6675 <- $Newtype
+generated 6676..6753 <- Default
+generated 6753..7445 <- Encode
+generated 7445..9856 <- Decode
+generated 9856..9921 <- __module
 
 ## Metadata
 

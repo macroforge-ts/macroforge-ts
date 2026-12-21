@@ -13,7 +13,6 @@ use crate::cli::commands::verify::build_packages;
 use crate::core::config::Config;
 use crate::core::manifests;
 use crate::core::shell;
-use crate::diagnostics::clippy;
 use crate::utils::format;
 use anyhow::{Context, Result};
 use colored::Colorize;
@@ -36,11 +35,8 @@ pub fn run(args: BumpArgs) -> Result<()> {
     }
     manifests::set_crate_version(&config.root, &version)?;
     manifests::update_zed_extensions(&config.root, &version)?;
-    shell::cargo::sync_lock(&config.root).context("failed to update Cargo.lock")?;
-    // Crates excluded from the workspace keep their own lock, which records the
-    // engine crates they depend on by path.
-    for crate_dir in clippy::excluded_crates(&config.root)? {
-        shell::cargo::sync_lock(&crate_dir)
+    for crate_dir in &manifests::cargo_roots(&config.root)? {
+        shell::cargo::sync_lock(crate_dir)
             .with_context(|| format!("failed to update {}/Cargo.lock", crate_dir.display()))?;
     }
     // The Deno lock records each workspace package at its version.

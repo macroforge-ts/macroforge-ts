@@ -23,7 +23,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface NameLocals {
+interface NameLocals {
     value: string;
     ctx: string;
     result: string;
@@ -795,48 +795,11 @@ export function nameLocalsIs(obj: unknown): obj is NameLocals {
     return nameLocalsHasShape(obj) && nameLocalsDecode(obj).success;
 }
 
-export const NameLocals: {
-  readonly toString: typeof nameLocalsToString;
-  readonly clone: typeof nameLocalsClone;
-  readonly equals: typeof nameLocalsEquals;
-  readonly hashCode: typeof nameLocalsHashCode;
-  readonly partialCompare: typeof nameLocalsPartialCompare;
-  readonly compare: typeof nameLocalsCompare;
-  readonly defaultValue: typeof nameLocalsDefaultValue;
-  readonly encode: typeof nameLocalsEncode;
-  readonly encodeWithContext: typeof nameLocalsEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameLocalsEncodePartialWithContext;
-  readonly decode: typeof nameLocalsDecode;
-  readonly fromString: typeof nameLocalsFromString;
-  readonly decodeWithContext: typeof nameLocalsDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameLocalsDecodePartialWithContext;
-  readonly validateField: typeof nameLocalsValidateField;
-  readonly validateFields: typeof nameLocalsValidateFields;
-  readonly hasShape: typeof nameLocalsHasShape;
-  readonly is: typeof nameLocalsIs;
-} = {
-  toString: nameLocalsToString,
-  clone: nameLocalsClone,
-  equals: nameLocalsEquals,
-  hashCode: nameLocalsHashCode,
-  partialCompare: nameLocalsPartialCompare,
-  compare: nameLocalsCompare,
-  defaultValue: nameLocalsDefaultValue,
-  encode: nameLocalsEncode,
-  encodeWithContext: nameLocalsEncodeWithContext,
-  encodePartialWithContext: nameLocalsEncodePartialWithContext,
-  decode: nameLocalsDecode,
-  fromString: nameLocalsFromString,
-  decodeWithContext: nameLocalsDecodeWithContext,
-  decodePartialWithContext: nameLocalsDecodePartialWithContext,
-  validateField: nameLocalsValidateField,
-  validateFields: nameLocalsValidateFields,
-  hasShape: nameLocalsHasShape,
-  is: nameLocalsIs
-};
+import * as NameLocals from "./name-shapes/name-locals/index.js";
+export { NameLocals };
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface NameQuoted {
+interface NameQuoted {
     'kebab-key': string;
     'with space': number;
     'dotted.key': boolean;
@@ -1366,45 +1329,8 @@ export function nameQuotedIs(obj: unknown): obj is NameQuoted {
     return nameQuotedHasShape(obj) && nameQuotedDecode(obj).success;
 }
 
-export const NameQuoted: {
-  readonly toString: typeof nameQuotedToString;
-  readonly clone: typeof nameQuotedClone;
-  readonly equals: typeof nameQuotedEquals;
-  readonly hashCode: typeof nameQuotedHashCode;
-  readonly partialCompare: typeof nameQuotedPartialCompare;
-  readonly compare: typeof nameQuotedCompare;
-  readonly defaultValue: typeof nameQuotedDefaultValue;
-  readonly encode: typeof nameQuotedEncode;
-  readonly encodeWithContext: typeof nameQuotedEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameQuotedEncodePartialWithContext;
-  readonly decode: typeof nameQuotedDecode;
-  readonly fromString: typeof nameQuotedFromString;
-  readonly decodeWithContext: typeof nameQuotedDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameQuotedDecodePartialWithContext;
-  readonly validateField: typeof nameQuotedValidateField;
-  readonly validateFields: typeof nameQuotedValidateFields;
-  readonly hasShape: typeof nameQuotedHasShape;
-  readonly is: typeof nameQuotedIs;
-} = {
-  toString: nameQuotedToString,
-  clone: nameQuotedClone,
-  equals: nameQuotedEquals,
-  hashCode: nameQuotedHashCode,
-  partialCompare: nameQuotedPartialCompare,
-  compare: nameQuotedCompare,
-  defaultValue: nameQuotedDefaultValue,
-  encode: nameQuotedEncode,
-  encodeWithContext: nameQuotedEncodeWithContext,
-  encodePartialWithContext: nameQuotedEncodePartialWithContext,
-  decode: nameQuotedDecode,
-  fromString: nameQuotedFromString,
-  decodeWithContext: nameQuotedDecodeWithContext,
-  decodePartialWithContext: nameQuotedDecodePartialWithContext,
-  validateField: nameQuotedValidateField,
-  validateFields: nameQuotedValidateFields,
-  hasShape: nameQuotedHasShape,
-  is: nameQuotedIs
-};
+import * as NameQuoted from "./name-shapes/name-quoted/index.js";
+export { NameQuoted };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export class NameQuotedClass {
@@ -1756,7 +1682,7 @@ export function nameQuotedClassIs(value: unknown): value is NameQuotedClass {
 }
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface HTTPResponse {
+interface HTTPResponse {
     statusCode: number;
 }
 
@@ -1972,48 +1898,11 @@ export function httpResponseIs(obj: unknown): obj is HTTPResponse {
     return httpResponseHasShape(obj) && httpResponseDecode(obj).success;
 }
 
-export const HTTPResponse: {
-  readonly toString: typeof httpResponseToString;
-  readonly clone: typeof httpResponseClone;
-  readonly equals: typeof httpResponseEquals;
-  readonly hashCode: typeof httpResponseHashCode;
-  readonly partialCompare: typeof httpResponsePartialCompare;
-  readonly compare: typeof httpResponseCompare;
-  readonly defaultValue: typeof httpResponseDefaultValue;
-  readonly encode: typeof httpResponseEncode;
-  readonly encodeWithContext: typeof httpResponseEncodeWithContext;
-  readonly encodePartialWithContext: typeof httpResponseEncodePartialWithContext;
-  readonly decode: typeof httpResponseDecode;
-  readonly fromString: typeof httpResponseFromString;
-  readonly decodeWithContext: typeof httpResponseDecodeWithContext;
-  readonly decodePartialWithContext: typeof httpResponseDecodePartialWithContext;
-  readonly validateField: typeof httpResponseValidateField;
-  readonly validateFields: typeof httpResponseValidateFields;
-  readonly hasShape: typeof httpResponseHasShape;
-  readonly is: typeof httpResponseIs;
-} = {
-  toString: httpResponseToString,
-  clone: httpResponseClone,
-  equals: httpResponseEquals,
-  hashCode: httpResponseHashCode,
-  partialCompare: httpResponsePartialCompare,
-  compare: httpResponseCompare,
-  defaultValue: httpResponseDefaultValue,
-  encode: httpResponseEncode,
-  encodeWithContext: httpResponseEncodeWithContext,
-  encodePartialWithContext: httpResponseEncodePartialWithContext,
-  decode: httpResponseDecode,
-  fromString: httpResponseFromString,
-  decodeWithContext: httpResponseDecodeWithContext,
-  decodePartialWithContext: httpResponseDecodePartialWithContext,
-  validateField: httpResponseValidateField,
-  validateFields: httpResponseValidateFields,
-  hasShape: httpResponseHasShape,
-  is: httpResponseIs
-};
+import * as HTTPResponse from "./name-shapes/http-response/index.js";
+export { HTTPResponse };
 
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface point2D {
+interface point2D {
     x: number;
     y: number;
 }
@@ -2283,48 +2172,11 @@ export function point2DIs(obj: unknown): obj is point2D {
     return point2DHasShape(obj) && point2DDecode(obj).success;
 }
 
-export const point2D: {
-  readonly toString: typeof point2DToString;
-  readonly clone: typeof point2DClone;
-  readonly equals: typeof point2DEquals;
-  readonly hashCode: typeof point2DHashCode;
-  readonly partialCompare: typeof point2DPartialCompare;
-  readonly compare: typeof point2DCompare;
-  readonly defaultValue: typeof point2DDefaultValue;
-  readonly encode: typeof point2DEncode;
-  readonly encodeWithContext: typeof point2DEncodeWithContext;
-  readonly encodePartialWithContext: typeof point2DEncodePartialWithContext;
-  readonly decode: typeof point2DDecode;
-  readonly fromString: typeof point2DFromString;
-  readonly decodeWithContext: typeof point2DDecodeWithContext;
-  readonly decodePartialWithContext: typeof point2DDecodePartialWithContext;
-  readonly validateField: typeof point2DValidateField;
-  readonly validateFields: typeof point2DValidateFields;
-  readonly hasShape: typeof point2DHasShape;
-  readonly is: typeof point2DIs;
-} = {
-  toString: point2DToString,
-  clone: point2DClone,
-  equals: point2DEquals,
-  hashCode: point2DHashCode,
-  partialCompare: point2DPartialCompare,
-  compare: point2DCompare,
-  defaultValue: point2DDefaultValue,
-  encode: point2DEncode,
-  encodeWithContext: point2DEncodeWithContext,
-  encodePartialWithContext: point2DEncodePartialWithContext,
-  decode: point2DDecode,
-  fromString: point2DFromString,
-  decodeWithContext: point2DDecodeWithContext,
-  decodePartialWithContext: point2DDecodePartialWithContext,
-  validateField: point2DValidateField,
-  validateFields: point2DValidateFields,
-  hasShape: point2DHasShape,
-  is: point2DIs
-};
+import * as point2D from "./name-shapes/point-2-d/index.js";
+export { point2D };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameHolder {
+interface NameHolder {
     response: HTTPResponse;
     responses: HTTPResponse[];
     point: point2D;
@@ -2682,44 +2534,11 @@ export function nameHolderIs(obj: unknown): obj is NameHolder {
     return nameHolderHasShape(obj) && nameHolderDecode(obj).success;
 }
 
-export const NameHolder: {
-  readonly toString: typeof nameHolderToString;
-  readonly clone: typeof nameHolderClone;
-  readonly equals: typeof nameHolderEquals;
-  readonly hashCode: typeof nameHolderHashCode;
-  readonly defaultValue: typeof nameHolderDefaultValue;
-  readonly encode: typeof nameHolderEncode;
-  readonly encodeWithContext: typeof nameHolderEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameHolderEncodePartialWithContext;
-  readonly decode: typeof nameHolderDecode;
-  readonly fromString: typeof nameHolderFromString;
-  readonly decodeWithContext: typeof nameHolderDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameHolderDecodePartialWithContext;
-  readonly validateField: typeof nameHolderValidateField;
-  readonly validateFields: typeof nameHolderValidateFields;
-  readonly hasShape: typeof nameHolderHasShape;
-  readonly is: typeof nameHolderIs;
-} = {
-  toString: nameHolderToString,
-  clone: nameHolderClone,
-  equals: nameHolderEquals,
-  hashCode: nameHolderHashCode,
-  defaultValue: nameHolderDefaultValue,
-  encode: nameHolderEncode,
-  encodeWithContext: nameHolderEncodeWithContext,
-  encodePartialWithContext: nameHolderEncodePartialWithContext,
-  decode: nameHolderDecode,
-  fromString: nameHolderFromString,
-  decodeWithContext: nameHolderDecodeWithContext,
-  decodePartialWithContext: nameHolderDecodePartialWithContext,
-  validateField: nameHolderValidateField,
-  validateFields: nameHolderValidateFields,
-  hasShape: nameHolderHasShape,
-  is: nameHolderIs
-};
+import * as NameHolder from "./name-shapes/name-holder/index.js";
+export { NameHolder };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface NameParams<K, Key, T, Value> {
+interface NameParams<K, Key, T, Value> {
     key: K;
     other: Key;
     held: T;
@@ -3057,39 +2876,8 @@ export function nameParamsIs<K, Key, T, Value>(obj: unknown, __isK: (value: unkn
     return nameParamsHasShape(obj) && nameParamsDecode(obj, undefined, __mf_guardedDecoder(__isK, "K"), __mf_guardedDecoder(__isKey, "Key"), __mf_guardedDecoder(__isT, "T"), __mf_guardedDecoder(__isValue, "Value")).success;
 }
 
-export const NameParams: {
-  readonly toString: typeof nameParamsToString;
-  readonly clone: typeof nameParamsClone;
-  readonly equals: typeof nameParamsEquals;
-  readonly hashCode: typeof nameParamsHashCode;
-  readonly encode: typeof nameParamsEncode;
-  readonly encodeWithContext: typeof nameParamsEncodeWithContext;
-  readonly encodePartialWithContext: typeof nameParamsEncodePartialWithContext;
-  readonly decode: typeof nameParamsDecode;
-  readonly fromString: typeof nameParamsFromString;
-  readonly decodeWithContext: typeof nameParamsDecodeWithContext;
-  readonly decodePartialWithContext: typeof nameParamsDecodePartialWithContext;
-  readonly validateField: typeof nameParamsValidateField;
-  readonly validateFields: typeof nameParamsValidateFields;
-  readonly hasShape: typeof nameParamsHasShape;
-  readonly is: typeof nameParamsIs;
-} = {
-  toString: nameParamsToString,
-  clone: nameParamsClone,
-  equals: nameParamsEquals,
-  hashCode: nameParamsHashCode,
-  encode: nameParamsEncode,
-  encodeWithContext: nameParamsEncodeWithContext,
-  encodePartialWithContext: nameParamsEncodePartialWithContext,
-  decode: nameParamsDecode,
-  fromString: nameParamsFromString,
-  decodeWithContext: nameParamsDecodeWithContext,
-  decodePartialWithContext: nameParamsDecodePartialWithContext,
-  validateField: nameParamsValidateField,
-  validateFields: nameParamsValidateFields,
-  hasShape: nameParamsHasShape,
-  is: nameParamsIs
-};
+import * as NameParams from "./name-shapes/name-params/index.js";
+export { NameParams };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 export class NameParamsClass<K, Key, T> {
@@ -3479,7 +3267,7 @@ export function nameParamsClassIs<K, Key, T>(value: unknown, __isK: (value: unkn
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NamePrototype {
+interface NamePrototype {
     constructor: string;
     toString: string;
     valueOf: number;
@@ -3817,44 +3605,178 @@ export function namePrototypeIs(obj: unknown): obj is NamePrototype {
     return namePrototypeHasShape(obj) && namePrototypeDecode(obj).success;
 }
 
-export const NamePrototype: {
-  readonly toString: typeof namePrototypeToString;
-  readonly clone: typeof namePrototypeClone;
-  readonly equals: typeof namePrototypeEquals;
-  readonly hashCode: typeof namePrototypeHashCode;
-  readonly defaultValue: typeof namePrototypeDefaultValue;
-  readonly encode: typeof namePrototypeEncode;
-  readonly encodeWithContext: typeof namePrototypeEncodeWithContext;
-  readonly encodePartialWithContext: typeof namePrototypeEncodePartialWithContext;
-  readonly decode: typeof namePrototypeDecode;
-  readonly fromString: typeof namePrototypeFromString;
-  readonly decodeWithContext: typeof namePrototypeDecodeWithContext;
-  readonly decodePartialWithContext: typeof namePrototypeDecodePartialWithContext;
-  readonly validateField: typeof namePrototypeValidateField;
-  readonly validateFields: typeof namePrototypeValidateFields;
-  readonly hasShape: typeof namePrototypeHasShape;
-  readonly is: typeof namePrototypeIs;
-} = {
-  toString: namePrototypeToString,
-  clone: namePrototypeClone,
-  equals: namePrototypeEquals,
-  hashCode: namePrototypeHashCode,
-  defaultValue: namePrototypeDefaultValue,
-  encode: namePrototypeEncode,
-  encodeWithContext: namePrototypeEncodeWithContext,
-  encodePartialWithContext: namePrototypeEncodePartialWithContext,
-  decode: namePrototypeDecode,
-  fromString: namePrototypeFromString,
-  decodeWithContext: namePrototypeDecodeWithContext,
-  decodePartialWithContext: namePrototypeDecodePartialWithContext,
-  validateField: namePrototypeValidateField,
-  validateFields: namePrototypeValidateFields,
-  hasShape: namePrototypeHasShape,
-  is: namePrototypeIs
-};
+import * as NamePrototype from "./name-shapes/name-prototype/index.js";
+export { NamePrototype };
+
+## Module name-shapes/name-locals/index.ts
+
+export type { NameLocals as Type } from "../../name-shapes.js";
+export {
+  nameLocalsToString as toString,
+  nameLocalsClone as clone,
+  nameLocalsEquals as equals,
+  nameLocalsHashCode as hashCode,
+  nameLocalsPartialCompare as partialCompare,
+  nameLocalsCompare as compare,
+  nameLocalsDefaultValue as defaultValue,
+  nameLocalsEncode as encode,
+  nameLocalsEncodeWithContext as encodeWithContext,
+  nameLocalsEncodePartialWithContext as encodePartialWithContext,
+  nameLocalsDecode as decode,
+  nameLocalsFromString as fromString,
+  nameLocalsDecodeWithContext as decodeWithContext,
+  nameLocalsDecodePartialWithContext as decodePartialWithContext,
+  nameLocalsValidateField as validateField,
+  nameLocalsValidateFields as validateFields,
+  nameLocalsHasShape as hasShape,
+  nameLocalsIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/name-quoted/index.ts
+
+export type { NameQuoted as Type } from "../../name-shapes.js";
+export {
+  nameQuotedToString as toString,
+  nameQuotedClone as clone,
+  nameQuotedEquals as equals,
+  nameQuotedHashCode as hashCode,
+  nameQuotedPartialCompare as partialCompare,
+  nameQuotedCompare as compare,
+  nameQuotedDefaultValue as defaultValue,
+  nameQuotedEncode as encode,
+  nameQuotedEncodeWithContext as encodeWithContext,
+  nameQuotedEncodePartialWithContext as encodePartialWithContext,
+  nameQuotedDecode as decode,
+  nameQuotedFromString as fromString,
+  nameQuotedDecodeWithContext as decodeWithContext,
+  nameQuotedDecodePartialWithContext as decodePartialWithContext,
+  nameQuotedValidateField as validateField,
+  nameQuotedValidateFields as validateFields,
+  nameQuotedHasShape as hasShape,
+  nameQuotedIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/http-response/index.ts
+
+export type { HTTPResponse as Type } from "../../name-shapes.js";
+export {
+  httpResponseToString as toString,
+  httpResponseClone as clone,
+  httpResponseEquals as equals,
+  httpResponseHashCode as hashCode,
+  httpResponsePartialCompare as partialCompare,
+  httpResponseCompare as compare,
+  httpResponseDefaultValue as defaultValue,
+  httpResponseEncode as encode,
+  httpResponseEncodeWithContext as encodeWithContext,
+  httpResponseEncodePartialWithContext as encodePartialWithContext,
+  httpResponseDecode as decode,
+  httpResponseFromString as fromString,
+  httpResponseDecodeWithContext as decodeWithContext,
+  httpResponseDecodePartialWithContext as decodePartialWithContext,
+  httpResponseValidateField as validateField,
+  httpResponseValidateFields as validateFields,
+  httpResponseHasShape as hasShape,
+  httpResponseIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/point-2-d/index.ts
+
+export type { point2D as Type } from "../../name-shapes.js";
+export {
+  point2DToString as toString,
+  point2DClone as clone,
+  point2DEquals as equals,
+  point2DHashCode as hashCode,
+  point2DPartialCompare as partialCompare,
+  point2DCompare as compare,
+  point2DDefaultValue as defaultValue,
+  point2DEncode as encode,
+  point2DEncodeWithContext as encodeWithContext,
+  point2DEncodePartialWithContext as encodePartialWithContext,
+  point2DDecode as decode,
+  point2DFromString as fromString,
+  point2DDecodeWithContext as decodeWithContext,
+  point2DDecodePartialWithContext as decodePartialWithContext,
+  point2DValidateField as validateField,
+  point2DValidateFields as validateFields,
+  point2DHasShape as hasShape,
+  point2DIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/name-holder/index.ts
+
+export type { NameHolder as Type } from "../../name-shapes.js";
+export {
+  nameHolderToString as toString,
+  nameHolderClone as clone,
+  nameHolderEquals as equals,
+  nameHolderHashCode as hashCode,
+  nameHolderDefaultValue as defaultValue,
+  nameHolderEncode as encode,
+  nameHolderEncodeWithContext as encodeWithContext,
+  nameHolderEncodePartialWithContext as encodePartialWithContext,
+  nameHolderDecode as decode,
+  nameHolderFromString as fromString,
+  nameHolderDecodeWithContext as decodeWithContext,
+  nameHolderDecodePartialWithContext as decodePartialWithContext,
+  nameHolderValidateField as validateField,
+  nameHolderValidateFields as validateFields,
+  nameHolderHasShape as hasShape,
+  nameHolderIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/name-params/index.ts
+
+export type { NameParams as Type } from "../../name-shapes.js";
+export {
+  nameParamsToString as toString,
+  nameParamsClone as clone,
+  nameParamsEquals as equals,
+  nameParamsHashCode as hashCode,
+  nameParamsEncode as encode,
+  nameParamsEncodeWithContext as encodeWithContext,
+  nameParamsEncodePartialWithContext as encodePartialWithContext,
+  nameParamsDecode as decode,
+  nameParamsFromString as fromString,
+  nameParamsDecodeWithContext as decodeWithContext,
+  nameParamsDecodePartialWithContext as decodePartialWithContext,
+  nameParamsValidateField as validateField,
+  nameParamsValidateFields as validateFields,
+  nameParamsHasShape as hasShape,
+  nameParamsIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/name-prototype/index.ts
+
+export type { NamePrototype as Type } from "../../name-shapes.js";
+export {
+  namePrototypeToString as toString,
+  namePrototypeClone as clone,
+  namePrototypeEquals as equals,
+  namePrototypeHashCode as hashCode,
+  namePrototypeDefaultValue as defaultValue,
+  namePrototypeEncode as encode,
+  namePrototypeEncodeWithContext as encodeWithContext,
+  namePrototypeEncodePartialWithContext as encodePartialWithContext,
+  namePrototypeDecode as decode,
+  namePrototypeFromString as fromString,
+  namePrototypeDecodeWithContext as decodeWithContext,
+  namePrototypeDecodePartialWithContext as decodePartialWithContext,
+  namePrototypeValidateField as validateField,
+  namePrototypeValidateFields as validateFields,
+  namePrototypeHasShape as hasShape,
+  namePrototypeIs as is
+} from "../../name-shapes.js";
+
+## Module name-shapes/index.ts
+
+export { NameLocals, NameQuoted, HTTPResponse, point2D, NameHolder, NameParams, NamePrototype } from "../name-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions, Encoder as __mf_Encoder, Decoder as __mf_Decoder } from "@macroforge/core/endec";
 /**
 * Names that can collide with what a derive generates or that need quoting:
 * fields named like the generated functions' own locals, keys that are not
@@ -3862,7 +3784,7 @@ export const NamePrototype: {
 * type parameters named like the ones generated signatures declare.
 */
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface NameLocals {
+interface NameLocals {
 	value: string;
 	ctx: string;
 	result: string;
@@ -3933,28 +3855,10 @@ export declare function nameLocalsValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function nameLocalsHasShape(obj: unknown): boolean;
 export declare function nameLocalsIs(obj: unknown): obj is NameLocals;
-export declare const NameLocals: {
-	readonly toString: typeof nameLocalsToString;
-	readonly clone: typeof nameLocalsClone;
-	readonly equals: typeof nameLocalsEquals;
-	readonly hashCode: typeof nameLocalsHashCode;
-	readonly partialCompare: typeof nameLocalsPartialCompare;
-	readonly compare: typeof nameLocalsCompare;
-	readonly defaultValue: typeof nameLocalsDefaultValue;
-	readonly encode: typeof nameLocalsEncode;
-	readonly encodeWithContext: typeof nameLocalsEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameLocalsEncodePartialWithContext;
-	readonly decode: typeof nameLocalsDecode;
-	readonly fromString: typeof nameLocalsFromString;
-	readonly decodeWithContext: typeof nameLocalsDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameLocalsDecodePartialWithContext;
-	readonly validateField: typeof nameLocalsValidateField;
-	readonly validateFields: typeof nameLocalsValidateFields;
-	readonly hasShape: typeof nameLocalsHasShape;
-	readonly is: typeof nameLocalsIs;
-};
+import * as NameLocals from "./name-shapes/name-locals/index.js";
+export { NameLocals };
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface NameQuoted {
+interface NameQuoted {
 	"kebab-key": string;
 	"with space": number;
 	"dotted.key": boolean;
@@ -4019,26 +3923,8 @@ export declare function nameQuotedValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function nameQuotedHasShape(obj: unknown): boolean;
 export declare function nameQuotedIs(obj: unknown): obj is NameQuoted;
-export declare const NameQuoted: {
-	readonly toString: typeof nameQuotedToString;
-	readonly clone: typeof nameQuotedClone;
-	readonly equals: typeof nameQuotedEquals;
-	readonly hashCode: typeof nameQuotedHashCode;
-	readonly partialCompare: typeof nameQuotedPartialCompare;
-	readonly compare: typeof nameQuotedCompare;
-	readonly defaultValue: typeof nameQuotedDefaultValue;
-	readonly encode: typeof nameQuotedEncode;
-	readonly encodeWithContext: typeof nameQuotedEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameQuotedEncodePartialWithContext;
-	readonly decode: typeof nameQuotedDecode;
-	readonly fromString: typeof nameQuotedFromString;
-	readonly decodeWithContext: typeof nameQuotedDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameQuotedDecodePartialWithContext;
-	readonly validateField: typeof nameQuotedValidateField;
-	readonly validateFields: typeof nameQuotedValidateFields;
-	readonly hasShape: typeof nameQuotedHasShape;
-	readonly is: typeof nameQuotedIs;
-};
+import * as NameQuoted from "./name-shapes/name-quoted/index.js";
+export { NameQuoted };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
 export declare class NameQuotedClass {
 	#private;
@@ -4140,7 +4026,7 @@ export declare function nameQuotedClassDecodePartialWithContext(value: unknown, 
 /** Type guard: checks if a value can be successfully decoded. @param value - The value to check @returns True if the value can be decoded to this type  */
 export declare function nameQuotedClassIs(value: unknown): value is NameQuotedClass;
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface HTTPResponse {
+interface HTTPResponse {
 	statusCode: number;
 }
 export declare function httpResponseToString(value: HTTPResponse): string;
@@ -4194,28 +4080,10 @@ export declare function httpResponseValidateFields(partial: { readonly [K in key
 }>;
 export declare function httpResponseHasShape(obj: unknown): boolean;
 export declare function httpResponseIs(obj: unknown): obj is HTTPResponse;
-export declare const HTTPResponse: {
-	readonly toString: typeof httpResponseToString;
-	readonly clone: typeof httpResponseClone;
-	readonly equals: typeof httpResponseEquals;
-	readonly hashCode: typeof httpResponseHashCode;
-	readonly partialCompare: typeof httpResponsePartialCompare;
-	readonly compare: typeof httpResponseCompare;
-	readonly defaultValue: typeof httpResponseDefaultValue;
-	readonly encode: typeof httpResponseEncode;
-	readonly encodeWithContext: typeof httpResponseEncodeWithContext;
-	readonly encodePartialWithContext: typeof httpResponseEncodePartialWithContext;
-	readonly decode: typeof httpResponseDecode;
-	readonly fromString: typeof httpResponseFromString;
-	readonly decodeWithContext: typeof httpResponseDecodeWithContext;
-	readonly decodePartialWithContext: typeof httpResponseDecodePartialWithContext;
-	readonly validateField: typeof httpResponseValidateField;
-	readonly validateFields: typeof httpResponseValidateFields;
-	readonly hasShape: typeof httpResponseHasShape;
-	readonly is: typeof httpResponseIs;
-};
+import * as HTTPResponse from "./name-shapes/http-response/index.js";
+export { HTTPResponse };
 /** @derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Encode, Decode) */
-export interface point2D {
+interface point2D {
 	x: number;
 	y: number;
 }
@@ -4270,28 +4138,10 @@ export declare function point2DValidateFields(partial: { readonly [K in keyof po
 }>;
 export declare function point2DHasShape(obj: unknown): boolean;
 export declare function point2DIs(obj: unknown): obj is point2D;
-export declare const point2D: {
-	readonly toString: typeof point2DToString;
-	readonly clone: typeof point2DClone;
-	readonly equals: typeof point2DEquals;
-	readonly hashCode: typeof point2DHashCode;
-	readonly partialCompare: typeof point2DPartialCompare;
-	readonly compare: typeof point2DCompare;
-	readonly defaultValue: typeof point2DDefaultValue;
-	readonly encode: typeof point2DEncode;
-	readonly encodeWithContext: typeof point2DEncodeWithContext;
-	readonly encodePartialWithContext: typeof point2DEncodePartialWithContext;
-	readonly decode: typeof point2DDecode;
-	readonly fromString: typeof point2DFromString;
-	readonly decodeWithContext: typeof point2DDecodeWithContext;
-	readonly decodePartialWithContext: typeof point2DDecodePartialWithContext;
-	readonly validateField: typeof point2DValidateField;
-	readonly validateFields: typeof point2DValidateFields;
-	readonly hasShape: typeof point2DHasShape;
-	readonly is: typeof point2DIs;
-};
+import * as point2D from "./name-shapes/point-2-d/index.js";
+export { point2D };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NameHolder {
+interface NameHolder {
 	response: HTTPResponse;
 	responses: HTTPResponse[];
 	point: point2D;
@@ -4346,26 +4196,10 @@ export declare function nameHolderValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function nameHolderHasShape(obj: unknown): boolean;
 export declare function nameHolderIs(obj: unknown): obj is NameHolder;
-export declare const NameHolder: {
-	readonly toString: typeof nameHolderToString;
-	readonly clone: typeof nameHolderClone;
-	readonly equals: typeof nameHolderEquals;
-	readonly hashCode: typeof nameHolderHashCode;
-	readonly defaultValue: typeof nameHolderDefaultValue;
-	readonly encode: typeof nameHolderEncode;
-	readonly encodeWithContext: typeof nameHolderEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameHolderEncodePartialWithContext;
-	readonly decode: typeof nameHolderDecode;
-	readonly fromString: typeof nameHolderFromString;
-	readonly decodeWithContext: typeof nameHolderDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameHolderDecodePartialWithContext;
-	readonly validateField: typeof nameHolderValidateField;
-	readonly validateFields: typeof nameHolderValidateFields;
-	readonly hasShape: typeof nameHolderHasShape;
-	readonly is: typeof nameHolderIs;
-};
+import * as NameHolder from "./name-shapes/name-holder/index.js";
+export { NameHolder };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface NameParams<
+interface NameParams<
 	K,
 	Key,
 	T,
@@ -4500,23 +4334,8 @@ export declare function nameParamsIs<
 	T,
 	Value
 >(obj: unknown, __isK: (value: unknown) => value is K, __isKey: (value: unknown) => value is Key, __isT: (value: unknown) => value is T, __isValue: (value: unknown) => value is Value): obj is NameParams<K, Key, T, Value>;
-export declare const NameParams: {
-	readonly toString: typeof nameParamsToString;
-	readonly clone: typeof nameParamsClone;
-	readonly equals: typeof nameParamsEquals;
-	readonly hashCode: typeof nameParamsHashCode;
-	readonly encode: typeof nameParamsEncode;
-	readonly encodeWithContext: typeof nameParamsEncodeWithContext;
-	readonly encodePartialWithContext: typeof nameParamsEncodePartialWithContext;
-	readonly decode: typeof nameParamsDecode;
-	readonly fromString: typeof nameParamsFromString;
-	readonly decodeWithContext: typeof nameParamsDecodeWithContext;
-	readonly decodePartialWithContext: typeof nameParamsDecodePartialWithContext;
-	readonly validateField: typeof nameParamsValidateField;
-	readonly validateFields: typeof nameParamsValidateFields;
-	readonly hasShape: typeof nameParamsHasShape;
-	readonly is: typeof nameParamsIs;
-};
+import * as NameParams from "./name-shapes/name-params/index.js";
+export { NameParams };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 export declare class NameParamsClass<
 	K,
@@ -4725,7 +4544,7 @@ export declare function nameParamsClassIs<
 	T
 >(value: unknown, __isK: (value: unknown) => value is K, __isKey: (value: unknown) => value is Key, __isT: (value: unknown) => value is T): value is NameParamsClass<K, Key, T>;
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface NamePrototype {
+interface NamePrototype {
 	constructor: string;
 	toString: string;
 	valueOf: number;
@@ -4782,24 +4601,8 @@ export declare function namePrototypeValidateFields(partial: { readonly [K in ke
 }>;
 export declare function namePrototypeHasShape(obj: unknown): boolean;
 export declare function namePrototypeIs(obj: unknown): obj is NamePrototype;
-export declare const NamePrototype: {
-	readonly toString: typeof namePrototypeToString;
-	readonly clone: typeof namePrototypeClone;
-	readonly equals: typeof namePrototypeEquals;
-	readonly hashCode: typeof namePrototypeHashCode;
-	readonly defaultValue: typeof namePrototypeDefaultValue;
-	readonly encode: typeof namePrototypeEncode;
-	readonly encodeWithContext: typeof namePrototypeEncodeWithContext;
-	readonly encodePartialWithContext: typeof namePrototypeEncodePartialWithContext;
-	readonly decode: typeof namePrototypeDecode;
-	readonly fromString: typeof namePrototypeFromString;
-	readonly decodeWithContext: typeof namePrototypeDecodeWithContext;
-	readonly decodePartialWithContext: typeof namePrototypeDecodePartialWithContext;
-	readonly validateField: typeof namePrototypeValidateField;
-	readonly validateFields: typeof namePrototypeValidateFields;
-	readonly hasShape: typeof namePrototypeHasShape;
-	readonly is: typeof namePrototypeIs;
-};
+import * as NamePrototype from "./name-shapes/name-prototype/index.js";
+export { NamePrototype };
 
 ## Diagnostics
 
@@ -4807,110 +4610,117 @@ export declare const NamePrototype: {
 
 ## Mapping
 
-original 0..765 -> expanded 1336..2101
-original 765..1152 -> expanded 39599..39986
-original 1152..1335 -> expanded 66947..67130
-original 1335..1336 -> expanded 79058..79059
-original 1336..1487 -> expanded 83389..83540
-original 1487..1639 -> expanded 95539..95691
-original 1639..1856 -> expanded 108552..108769
-original 1856..2031 -> expanded 127104..127279
-original 2031..2213 -> expanded 147139..147321
-original 2213..2214 -> expanded 163179..163180
-original 2214..2456 -> expanded 168854..169096
-original 2456..2457 -> expanded 186442..186443
+original 0..402 -> expanded 1336..1738
+original 409..765 -> expanded 1738..2094
+original 765..859 -> expanded 37978..38072
+original 866..1152 -> expanded 38072..38358
+original 1152..1335 -> expanded 63705..63888
+original 1335..1336 -> expanded 75816..75817
+original 1336..1430 -> expanded 80147..80241
+original 1437..1487 -> expanded 80241..80291
+original 1487..1581 -> expanded 90608..90702
+original 1588..1639 -> expanded 90702..90753
+original 1639..1712 -> expanded 102103..102176
+original 1719..1856 -> expanded 102176..102313
+original 1856..1920 -> expanded 119214..119278
+original 1927..2031 -> expanded 119278..119382
+original 2031..2213 -> expanded 137904..138086
+original 2213..2214 -> expanded 153944..153945
+original 2214..2287 -> expanded 159619..159692
+original 2294..2456 -> expanded 159692..159854
+original 2456..2457 -> expanded 175676..175677
 generated 0..1336 <- imports
-generated 2101..3198 <- Debug
-generated 3198..3685 <- Clone
-generated 3685..5132 <- PartialEq
-generated 5132..7767 <- Hash
-generated 7767..10882 <- PartialOrd
-generated 10882..13759 <- Ord
-generated 13759..14161 <- Default
-generated 14161..20271 <- Encode
-generated 20271..37895 <- Decode
-generated 37895..39599 <- __convenience_const
-generated 39986..40856 <- Debug
-generated 40856..41312 <- Clone
-generated 41312..42203 <- PartialEq
-generated 42203..43849 <- Hash
-generated 43849..45330 <- PartialOrd
-generated 45330..46777 <- Ord
-generated 46777..47123 <- Default
-generated 47123..52055 <- Encode
-generated 52055..65243 <- Decode
-generated 65243..66947 <- __convenience_const
-generated 67130..67534 <- Debug
-generated 67534..67764 <- Clone
-generated 67764..68217 <- PartialEq
-generated 68217..68828 <- Hash
-generated 68828..69116 <- Default
-generated 69116..71337 <- Encode
-generated 71337..71674 <- Encode
-generated 71674..79058 <- Decode
-generated 79059..79180 <- Debug
-generated 79180..79304 <- Clone
-generated 79304..79437 <- PartialEq
-generated 79437..79558 <- Hash
-generated 79558..79669 <- Default
-generated 79669..81079 <- Encode
-generated 81079..83389 <- Decode
-generated 83540..83820 <- Debug
-generated 83820..83985 <- Clone
-generated 83985..84260 <- PartialEq
-generated 84260..84615 <- Hash
-generated 84615..84984 <- PartialOrd
-generated 84984..85339 <- Ord
-generated 85339..85444 <- Default
-generated 85444..87657 <- Encode
-generated 87657..93761 <- Decode
-generated 93761..95539 <- __convenience_const
-generated 95691..95979 <- Debug
-generated 95979..96120 <- Clone
-generated 96120..96442 <- PartialEq
-generated 96442..96921 <- Hash
-generated 96921..97431 <- PartialOrd
-generated 97431..97927 <- Ord
-generated 97927..98027 <- Default
-generated 98027..100468 <- Encode
-generated 100468..106959 <- Decode
-generated 106959..108552 <- __convenience_const
-generated 108769..109274 <- Debug
-generated 109274..109732 <- Clone
-generated 109732..110639 <- PartialEq
-generated 110639..111313 <- Hash
-generated 111313..111525 <- Default
-generated 111525..114764 <- Encode
-generated 114764..125580 <- Decode
-generated 125580..127104 <- __convenience_const
-generated 127279..127778 <- Debug
-generated 127778..128171 <- Clone
-generated 128171..128879 <- PartialEq
-generated 128879..129404 <- Hash
-generated 129404..133528 <- Encode
-generated 133528..145711 <- Decode
-generated 145711..147139 <- __convenience_const
-generated 147321..147768 <- Debug
-generated 147768..148100 <- Clone
-generated 148100..148801 <- PartialEq
-generated 148801..149268 <- Hash
-generated 149268..152155 <- Encode
-generated 152155..152640 <- Encode
-generated 152640..163179 <- Decode
-generated 163180..163334 <- Debug
-generated 163334..163502 <- Clone
-generated 163502..163679 <- PartialEq
-generated 163679..163833 <- Hash
-generated 163833..165720 <- Encode
-generated 165720..168854 <- Decode
-generated 169096..169654 <- Debug
-generated 169654..169959 <- Clone
-generated 169959..170555 <- PartialEq
-generated 170555..171514 <- Hash
-generated 171514..171733 <- Default
-generated 171733..175288 <- Encode
-generated 175288..184819 <- Decode
-generated 184819..186442 <- __convenience_const
+generated 2094..3191 <- Debug
+generated 3191..3678 <- Clone
+generated 3678..5125 <- PartialEq
+generated 5125..7760 <- Hash
+generated 7760..10875 <- PartialOrd
+generated 10875..13752 <- Ord
+generated 13752..14154 <- Default
+generated 14154..20264 <- Encode
+generated 20264..37888 <- Decode
+generated 37888..37978 <- __module
+generated 38358..39228 <- Debug
+generated 39228..39684 <- Clone
+generated 39684..40575 <- PartialEq
+generated 40575..42221 <- Hash
+generated 42221..43702 <- PartialOrd
+generated 43702..45149 <- Ord
+generated 45149..45495 <- Default
+generated 45495..50427 <- Encode
+generated 50427..63615 <- Decode
+generated 63615..63705 <- __module
+generated 63888..64292 <- Debug
+generated 64292..64522 <- Clone
+generated 64522..64975 <- PartialEq
+generated 64975..65586 <- Hash
+generated 65586..65874 <- Default
+generated 65874..68095 <- Encode
+generated 68095..68432 <- Encode
+generated 68432..75816 <- Decode
+generated 75817..75938 <- Debug
+generated 75938..76062 <- Clone
+generated 76062..76195 <- PartialEq
+generated 76195..76316 <- Hash
+generated 76316..76427 <- Default
+generated 76427..77837 <- Encode
+generated 77837..80147 <- Decode
+generated 80291..80571 <- Debug
+generated 80571..80736 <- Clone
+generated 80736..81011 <- PartialEq
+generated 81011..81366 <- Hash
+generated 81366..81735 <- PartialOrd
+generated 81735..82090 <- Ord
+generated 82090..82195 <- Default
+generated 82195..84408 <- Encode
+generated 84408..90512 <- Decode
+generated 90512..90608 <- __module
+generated 90753..91041 <- Debug
+generated 91041..91182 <- Clone
+generated 91182..91504 <- PartialEq
+generated 91504..91983 <- Hash
+generated 91983..92493 <- PartialOrd
+generated 92493..92989 <- Ord
+generated 92989..93089 <- Default
+generated 93089..95530 <- Encode
+generated 95530..102021 <- Decode
+generated 102021..102103 <- __module
+generated 102313..102818 <- Debug
+generated 102818..103276 <- Clone
+generated 103276..104183 <- PartialEq
+generated 104183..104857 <- Hash
+generated 104857..105069 <- Default
+generated 105069..108308 <- Encode
+generated 108308..119124 <- Decode
+generated 119124..119214 <- __module
+generated 119382..119881 <- Debug
+generated 119881..120274 <- Clone
+generated 120274..120982 <- PartialEq
+generated 120982..121507 <- Hash
+generated 121507..125631 <- Encode
+generated 125631..137814 <- Decode
+generated 137814..137904 <- __module
+generated 138086..138533 <- Debug
+generated 138533..138865 <- Clone
+generated 138865..139566 <- PartialEq
+generated 139566..140033 <- Hash
+generated 140033..142920 <- Encode
+generated 142920..143405 <- Encode
+generated 143405..153944 <- Decode
+generated 153945..154099 <- Debug
+generated 154099..154267 <- Clone
+generated 154267..154444 <- PartialEq
+generated 154444..154598 <- Hash
+generated 154598..156485 <- Encode
+generated 156485..159619 <- Decode
+generated 159854..160412 <- Debug
+generated 160412..160717 <- Clone
+generated 160717..161313 <- PartialEq
+generated 161313..162272 <- Hash
+generated 162272..162491 <- Default
+generated 162491..166046 <- Encode
+generated 166046..175577 <- Decode
+generated 175577..175676 <- __module
 
 ## Metadata
 

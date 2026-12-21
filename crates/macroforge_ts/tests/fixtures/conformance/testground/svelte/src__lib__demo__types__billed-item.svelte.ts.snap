@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { Item } from './item.svelte';
 
 
-export interface BilledItem {
+interface BilledItem {
     
     
     item: Item;
@@ -502,43 +502,42 @@ export function billedItemFromFormData(formData: FormData): Exit.Exit<BilledItem
     return toExit(billedItemDecode(obj));
 }
 
-export const BilledItem: {
-  readonly defaultValue: typeof billedItemDefaultValue;
-  readonly encode: typeof billedItemEncode;
-  readonly encodeWithContext: typeof billedItemEncodeWithContext;
-  readonly encodePartialWithContext: typeof billedItemEncodePartialWithContext;
-  readonly decode: typeof billedItemDecode;
-  readonly fromString: typeof billedItemFromString;
-  readonly decodeWithContext: typeof billedItemDecodeWithContext;
-  readonly decodePartialWithContext: typeof billedItemDecodePartialWithContext;
-  readonly validateField: typeof billedItemValidateField;
-  readonly validateFields: typeof billedItemValidateFields;
-  readonly hasShape: typeof billedItemHasShape;
-  readonly is: typeof billedItemIs;
-  readonly createForm: typeof billedItemCreateForm;
-  readonly fromFormData: typeof billedItemFromFormData;
-} = {
-  defaultValue: billedItemDefaultValue,
-  encode: billedItemEncode,
-  encodeWithContext: billedItemEncodeWithContext,
-  encodePartialWithContext: billedItemEncodePartialWithContext,
-  decode: billedItemDecode,
-  fromString: billedItemFromString,
-  decodeWithContext: billedItemDecodeWithContext,
-  decodePartialWithContext: billedItemDecodePartialWithContext,
-  validateField: billedItemValidateField,
-  validateFields: billedItemValidateFields,
-  hasShape: billedItemHasShape,
-  is: billedItemIs,
-  createForm: billedItemCreateForm,
-  fromFormData: billedItemFromFormData
-};
+import * as BilledItem from "./billed-item.svelte/billed-item/index.js";
+export { BilledItem };
+
+## Module billed-item.svelte/billed-item/index.ts
+
+export type { BilledItem as Type } from "../../billed-item.svelte.js";
+export {
+  billedItemDefaultValue as defaultValue,
+  billedItemEncode as encode,
+  billedItemEncodeWithContext as encodeWithContext,
+  billedItemEncodePartialWithContext as encodePartialWithContext,
+  billedItemDecode as decode,
+  billedItemFromString as fromString,
+  billedItemDecodeWithContext as decodeWithContext,
+  billedItemDecodePartialWithContext as decodePartialWithContext,
+  billedItemValidateField as validateField,
+  billedItemValidateFields as validateFields,
+  billedItemHasShape as hasShape,
+  billedItemIs as is,
+  billedItemCreateForm as createForm,
+  billedItemFromFormData as fromFormData
+} from "../../billed-item.svelte.js";
+
+## Module billed-item.svelte/index.ts
+
+export { BilledItem } from "../billed-item.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Item } from "./item.svelte";
-export interface BilledItem {
+interface BilledItem {
 	item: Item;
 	quantity: number;
 	taxed: boolean;
@@ -630,22 +629,8 @@ export declare function billedItemFromFormData(formData: FormData): Exit.Exit<Bi
 	field: string;
 	message: string;
 }>>;
-export declare const BilledItem: {
-	readonly defaultValue: typeof billedItemDefaultValue;
-	readonly encode: typeof billedItemEncode;
-	readonly encodeWithContext: typeof billedItemEncodeWithContext;
-	readonly encodePartialWithContext: typeof billedItemEncodePartialWithContext;
-	readonly decode: typeof billedItemDecode;
-	readonly fromString: typeof billedItemFromString;
-	readonly decodeWithContext: typeof billedItemDecodeWithContext;
-	readonly decodePartialWithContext: typeof billedItemDecodePartialWithContext;
-	readonly validateField: typeof billedItemValidateField;
-	readonly validateFields: typeof billedItemValidateFields;
-	readonly hasShape: typeof billedItemHasShape;
-	readonly is: typeof billedItemIs;
-	readonly createForm: typeof billedItemCreateForm;
-	readonly fromFormData: typeof billedItemFromFormData;
-};
+import * as BilledItem from "./billed-item.svelte/billed-item/index.js";
+export { BilledItem };
 
 ## Diagnostics
 
@@ -654,19 +639,20 @@ export declare const BilledItem: {
 ## Mapping
 
 original 0..102 -> expanded 924..1026
-original 151..186 -> expanded 1026..1061
-original 297..302 -> expanded 1061..1066
-original 321..342 -> expanded 1066..1087
-original 406..433 -> expanded 1087..1114
-original 477..502 -> expanded 1114..1139
-original 547..570 -> expanded 1139..1162
-original 570..571 -> expanded 21953..21954
+original 151..152 -> expanded 1026..1027
+original 159..186 -> expanded 1027..1054
+original 297..302 -> expanded 1054..1059
+original 321..342 -> expanded 1059..1080
+original 406..433 -> expanded 1080..1107
+original 477..502 -> expanded 1107..1132
+original 547..570 -> expanded 1132..1155
+original 570..571 -> expanded 20635..20636
 generated 0..924 <- imports
-generated 1162..1324 <- Default
-generated 1324..4337 <- Encode
-generated 4337..12855 <- Decode
-generated 12855..20545 <- Gigaform
-generated 20545..21953 <- __convenience_const
+generated 1155..1317 <- Default
+generated 1317..4330 <- Encode
+generated 4330..12848 <- Decode
+generated 12848..20538 <- Gigaform
+generated 20538..20635 <- __module
 
 ## Metadata
 

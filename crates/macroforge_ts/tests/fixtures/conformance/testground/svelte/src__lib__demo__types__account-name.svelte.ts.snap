@@ -25,7 +25,7 @@ import type { CompanyName } from './company-name.svelte';
 import type { PersonName } from './person-name.svelte';
 
 
-export type AccountName = /** @default */ CompanyName | PersonName;
+type AccountName = /** @default */ CompanyName | PersonName;
 
 export function accountNameDefaultValue(): AccountName {
     return companyNameDefaultValue();
@@ -319,36 +319,38 @@ export function accountNameFromFormData(formData: FormData): Exit.Exit<AccountNa
     return toExit(accountNameDecode(obj));
 }
 
-export const AccountName: {
-  readonly defaultValue: typeof accountNameDefaultValue;
-  readonly encode: typeof accountNameEncode;
-  readonly encodeWithContext: typeof accountNameEncodeWithContext;
-  readonly decode: typeof accountNameDecode;
-  readonly fromString: typeof accountNameFromString;
-  readonly decodeWithContext: typeof accountNameDecodeWithContext;
-  readonly hasShape: typeof accountNameHasShape;
-  readonly is: typeof accountNameIs;
-  readonly createForm: typeof accountNameCreateForm;
-  readonly fromFormData: typeof accountNameFromFormData;
-} = {
-  defaultValue: accountNameDefaultValue,
-  encode: accountNameEncode,
-  encodeWithContext: accountNameEncodeWithContext,
-  decode: accountNameDecode,
-  fromString: accountNameFromString,
-  decodeWithContext: accountNameDecodeWithContext,
-  hasShape: accountNameHasShape,
-  is: accountNameIs,
-  createForm: accountNameCreateForm,
-  fromFormData: accountNameFromFormData
-};
+import * as AccountName from "./account-name.svelte/account-name/index.js";
+export { AccountName };
+
+## Module account-name.svelte/account-name/index.ts
+
+export type { AccountName as Type } from "../../account-name.svelte.js";
+export {
+  accountNameDefaultValue as defaultValue,
+  accountNameEncode as encode,
+  accountNameEncodeWithContext as encodeWithContext,
+  accountNameDecode as decode,
+  accountNameFromString as fromString,
+  accountNameDecodeWithContext as decodeWithContext,
+  accountNameHasShape as hasShape,
+  accountNameIs as is,
+  accountNameCreateForm as createForm,
+  accountNameFromFormData as fromFormData
+} from "../../account-name.svelte.js";
+
+## Module account-name.svelte/index.ts
+
+export { AccountName } from "../account-name.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { CompanyName } from "./company-name.svelte";
 import type { PersonName } from "./person-name.svelte";
-export type AccountName = CompanyName | PersonName;
+type AccountName = CompanyName | PersonName;
 export declare function accountNameDefaultValue(): AccountName;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function accountNameEncode(value: AccountName, keepMetadata?: boolean): string;
@@ -435,18 +437,8 @@ export declare function accountNameFromFormData(formData: FormData): Exit.Exit<A
 	field: string;
 	message: string;
 }>>;
-export declare const AccountName: {
-	readonly defaultValue: typeof accountNameDefaultValue;
-	readonly encode: typeof accountNameEncode;
-	readonly encodeWithContext: typeof accountNameEncodeWithContext;
-	readonly decode: typeof accountNameDecode;
-	readonly fromString: typeof accountNameFromString;
-	readonly decodeWithContext: typeof accountNameDecodeWithContext;
-	readonly hasShape: typeof accountNameHasShape;
-	readonly is: typeof accountNameIs;
-	readonly createForm: typeof accountNameCreateForm;
-	readonly fromFormData: typeof accountNameFromFormData;
-};
+import * as AccountName from "./account-name.svelte/account-name/index.js";
+export { AccountName };
 
 ## Diagnostics
 
@@ -455,14 +447,15 @@ export declare const AccountName: {
 ## Mapping
 
 original 0..173 -> expanded 998..1171
-original 355..423 -> expanded 1171..1239
-original 423..424 -> expanded 14253..14254
+original 355..356 -> expanded 1171..1172
+original 363..423 -> expanded 1172..1232
+original 423..424 -> expanded 13410..13411
 generated 0..998 <- imports
-generated 1239..1337 <- Default
-generated 1337..3508 <- Encode
-generated 3508..8763 <- Decode
-generated 8763..13316 <- Gigaform
-generated 13316..14253 <- __convenience_const
+generated 1232..1330 <- Default
+generated 1330..3501 <- Encode
+generated 3501..8756 <- Decode
+generated 8756..13309 <- Gigaform
+generated 13309..13410 <- __module
 
 ## Metadata
 

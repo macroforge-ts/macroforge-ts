@@ -29,6 +29,8 @@ import { dirname, resolve } from 'path';
 import { URI } from 'vscode-uri';
 import { surroundWithIgnoreComments } from './features/utils.ts';
 import { configLoader } from '../../lib/documents/configLoader.ts';
+import { hasMacroAnnotations } from '@macroforge/core';
+import type { GeneratedModule } from '@macroforge/shared';
 import { augmentWithMacroforge, type MacroDiagnostic } from './macroforgeAugmenter.ts';
 
 /**
@@ -65,6 +67,7 @@ export interface DocumentSnapshot extends ts.IScriptSnapshot, DocumentMapper {
      * regions.
      */
     macroDiagnostics: MacroDiagnostic[];
+    generatedModules?: GeneratedModule[];
     positionAt(offset: number): Position;
     offsetAt(position: Position): number;
     /**
@@ -359,6 +362,12 @@ export class SvelteDocumentSnapshot implements DocumentSnapshot {
      * mappings for positions in generated regions are lost (see class doc).
      */
     private applyMacroforgeAugmentation() {
+        // svelte2tsx generates dollar calls even for scripts with no macros.
+        if (
+            ![this.scriptInfo, this.moduleScriptInfo].some((script) =>
+                script && hasMacroAnnotations(script.content, this.filePath)
+            )
+        ) return;
         const augmented = augmentWithMacroforge(this.filePath, this.text);
 
         if (augmented.code) {
@@ -510,6 +519,7 @@ export class SvelteDocumentSnapshot implements DocumentSnapshot {
  * If it's a SvelteKit file (e.g. +page.ts), types will be auto-added if not explicitly typed.
  */
 export class JSOrTSDocumentSnapshot extends IdentityMapper implements DocumentSnapshot {
+    generatedModules?: GeneratedModule[];
     scriptKind: ts.ScriptKind;
     scriptInfo = null;
     originalText: string;
@@ -718,6 +728,7 @@ export class JSOrTSDocumentSnapshot extends IdentityMapper implements DocumentSn
             this.text = augmented.code;
         }
         this.macroDiagnostics = augmented.diagnostics;
+        this.generatedModules = augmented.generatedModules;
     }
 
     private createSource() {

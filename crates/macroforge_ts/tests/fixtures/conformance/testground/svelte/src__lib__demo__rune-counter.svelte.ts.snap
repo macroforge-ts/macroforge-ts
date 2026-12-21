@@ -145,6 +145,8 @@ export function runeCounterEncodePartialWithContext(value: Partial<RuneCounter>,
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 /**
 * A class whose fields are runes. The derives that only read an instance
 * work over it, and read through the runes like any other code does.

@@ -398,8 +398,7 @@ impl PositionMapper {
         self.inner.generated_by(pos)
     }
 
-    /// The original span of an expanded span, or `null` when it lies in
-    /// generated code.
+    /// The original span, or `undefined` if either endpoint has no source position.
     #[wasm_bindgen(js_name = "mapSpanToOriginal")]
     pub fn map_span_to_original(&self, start: u32, length: u32) -> Result<JsValue, JsValue> {
         serde_wasm_bindgen::to_value(&self.inner.map_span_to_original(start, length))

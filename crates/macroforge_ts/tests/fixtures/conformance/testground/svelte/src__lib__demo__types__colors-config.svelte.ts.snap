@@ -29,7 +29,7 @@ import type { Gradient } from './gradient.svelte';
 import type { Ordinal } from './ordinal.svelte';
 
 
-export type ColorsConfig =
+type ColorsConfig =
     | Cardinal
     | Ordinal
     | Custom
@@ -389,38 +389,40 @@ export function colorsConfigFromFormData(formData: FormData): Exit.Exit<ColorsCo
     return toExit(colorsConfigDecode(obj));
 }
 
-export const ColorsConfig: {
-  readonly defaultValue: typeof colorsConfigDefaultValue;
-  readonly encode: typeof colorsConfigEncode;
-  readonly encodeWithContext: typeof colorsConfigEncodeWithContext;
-  readonly decode: typeof colorsConfigDecode;
-  readonly fromString: typeof colorsConfigFromString;
-  readonly decodeWithContext: typeof colorsConfigDecodeWithContext;
-  readonly hasShape: typeof colorsConfigHasShape;
-  readonly is: typeof colorsConfigIs;
-  readonly createForm: typeof colorsConfigCreateForm;
-  readonly fromFormData: typeof colorsConfigFromFormData;
-} = {
-  defaultValue: colorsConfigDefaultValue,
-  encode: colorsConfigEncode,
-  encodeWithContext: colorsConfigEncodeWithContext,
-  decode: colorsConfigDecode,
-  fromString: colorsConfigFromString,
-  decodeWithContext: colorsConfigDecodeWithContext,
-  hasShape: colorsConfigHasShape,
-  is: colorsConfigIs,
-  createForm: colorsConfigCreateForm,
-  fromFormData: colorsConfigFromFormData
-};
+import * as ColorsConfig from "./colors-config.svelte/colors-config/index.js";
+export { ColorsConfig };
+
+## Module colors-config.svelte/colors-config/index.ts
+
+export type { ColorsConfig as Type } from "../../colors-config.svelte.js";
+export {
+  colorsConfigDefaultValue as defaultValue,
+  colorsConfigEncode as encode,
+  colorsConfigEncodeWithContext as encodeWithContext,
+  colorsConfigDecode as decode,
+  colorsConfigFromString as fromString,
+  colorsConfigDecodeWithContext as decodeWithContext,
+  colorsConfigHasShape as hasShape,
+  colorsConfigIs as is,
+  colorsConfigCreateForm as createForm,
+  colorsConfigFromFormData as fromFormData
+} from "../../colors-config.svelte.js";
+
+## Module colors-config.svelte/index.ts
+
+export { ColorsConfig } from "../colors-config.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Cardinal } from "./cardinal.svelte";
 import type { Custom } from "./custom.svelte";
 import type { Gradient } from "./gradient.svelte";
 import type { Ordinal } from "./ordinal.svelte";
-export type ColorsConfig = Cardinal | Ordinal | Custom | Gradient;
+type ColorsConfig = Cardinal | Ordinal | Custom | Gradient;
 export declare function colorsConfigDefaultValue(): ColorsConfig;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function colorsConfigEncode(value: ColorsConfig, keepMetadata?: boolean): string;
@@ -531,18 +533,8 @@ export declare function colorsConfigFromFormData(formData: FormData): Exit.Exit<
 	field: string;
 	message: string;
 }>>;
-export declare const ColorsConfig: {
-	readonly defaultValue: typeof colorsConfigDefaultValue;
-	readonly encode: typeof colorsConfigEncode;
-	readonly encodeWithContext: typeof colorsConfigEncodeWithContext;
-	readonly decode: typeof colorsConfigDecode;
-	readonly fromString: typeof colorsConfigFromString;
-	readonly decodeWithContext: typeof colorsConfigDecodeWithContext;
-	readonly hasShape: typeof colorsConfigHasShape;
-	readonly is: typeof colorsConfigIs;
-	readonly createForm: typeof colorsConfigCreateForm;
-	readonly fromFormData: typeof colorsConfigFromFormData;
-};
+import * as ColorsConfig from "./colors-config.svelte/colors-config/index.js";
+export { ColorsConfig };
 
 ## Diagnostics
 
@@ -551,14 +543,15 @@ export declare const ColorsConfig: {
 ## Mapping
 
 original 0..257 -> expanded 1216..1473
-original 306..407 -> expanded 1473..1574
-original 407..408 -> expanded 18061..18062
+original 306..307 -> expanded 1473..1474
+original 314..407 -> expanded 1474..1567
+original 407..408 -> expanded 17201..17202
 generated 0..1216 <- imports
-generated 1574..1671 <- Default
-generated 1671..4781 <- Encode
-generated 4781..11257 <- Decode
-generated 11257..17103 <- Gigaform
-generated 17103..18061 <- __convenience_const
+generated 1567..1664 <- Default
+generated 1664..4774 <- Encode
+generated 4774..11250 <- Decode
+generated 11250..17096 <- Gigaform
+generated 17096..17201 <- __module
 
 ## Metadata
 

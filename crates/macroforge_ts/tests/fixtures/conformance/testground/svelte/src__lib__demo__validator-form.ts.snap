@@ -12,7 +12,7 @@ true
 
 ## Output
 
-import { holdsAll as __mf_holdsAll, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, decodeString as __mf_decodeString, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
+import { holdsAll as __mf_holdsAll, isUrl as __mf_isUrl, ownMembers as __mf_ownMembers, decodedText as __mf_decodedText, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef, fieldRequirement as __mf_fieldRequirement, decodeString as __mf_decodeString, decodeArray as __mf_decodeArray } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
  * Validator form model for E2E testing in Svelte.
@@ -211,7 +211,7 @@ static decodeWithContext(value: unknown, ctx: __mf_DecodeContext, __fields?: __m
                     errors.push({ field: "website", message: __raw_website == null ? "UserRegistrationForm.website is required" : "expected string" });
                 } else {
                     if (__raw_website == null) { errors.push({ field: "website", message: "UserRegistrationForm.website is required" }); } else {
-                        if (!URL.canParse(__raw_website)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
+                        if (!__mf_isUrl(__raw_website)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
                     }
                     instance.website = __raw_website;
                 }
@@ -262,7 +262,7 @@ static validateField<K extends keyof UserRegistrationForm>(field: K, value: unkn
     if (field === "website") {
         const __val = value as string;
         if (__val == null) { errors.push({ field: "website", message: "UserRegistrationForm.website is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
         }
     }
     return errors;
@@ -302,7 +302,7 @@ static validateFields(partial: { readonly [K in keyof UserRegistrationForm]?: un
     if ("website" in partial && partial.website !== undefined) {
         const __val = partial.website as string;
         if (__val == null) { errors.push({ field: "website", message: "UserRegistrationForm.website is required" }); } else {
-            if (!URL.canParse(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
+            if (!__mf_isUrl(__val)) { errors.push({ field: "website", message: "UserRegistrationForm.website must be a valid URL" }); }
         }
     }
     return errors;
@@ -1051,6 +1051,8 @@ export function validateEvent(data: unknown): ValidationResult<EventForm> {
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * Validator form model for E2E testing in Svelte.
 * Tests string, number, array, and date validators with real form validation.
@@ -1317,37 +1319,37 @@ export declare function validateEvent(data: unknown): ValidationResult<EventForm
 
 ## Mapping
 
-original 0..204 -> expanded 509..713
-original 226..267 -> expanded 713..754
-original 305..330 -> expanded 754..779
-original 392..420 -> expanded 779..807
-original 529..557 -> expanded 807..835
-original 613..636 -> expanded 835..858
-original 672..694 -> expanded 858..880
-original 694..695 -> expanded 17470..17471
-original 695..697 -> expanded 19871..19873
-original 719..751 -> expanded 19873..19905
-original 810..834 -> expanded 19905..19929
-original 896..921 -> expanded 19929..19954
-original 972..1000 -> expanded 19954..19982
-original 1059..1090 -> expanded 19982..20013
-original 1127..1145 -> expanded 20013..20031
-original 1145..1146 -> expanded 35883..35884
-original 1146..1148 -> expanded 38122..38124
-original 1170..1200 -> expanded 38124..38154
-original 1252..1277 -> expanded 38154..38179
-original 1354..1381 -> expanded 38179..38206
-original 1423..1448 -> expanded 38206..38231
-original 1504..1531 -> expanded 38231..38258
-original 1531..1532 -> expanded 52151..52152
-original 1532..2731 -> expanded 54354..55553
-generated 0..509 <- imports
-generated 880..17470 <- Decode
-generated 17471..19871 <- Decode
-generated 20031..35883 <- Decode
-generated 35884..38122 <- Decode
-generated 38258..52151 <- Decode
-generated 52152..54354 <- Decode
+original 0..204 -> expanded 530..734
+original 226..267 -> expanded 734..775
+original 305..330 -> expanded 775..800
+original 392..420 -> expanded 800..828
+original 529..557 -> expanded 828..856
+original 613..636 -> expanded 856..879
+original 672..694 -> expanded 879..901
+original 694..695 -> expanded 17485..17486
+original 695..697 -> expanded 19886..19888
+original 719..751 -> expanded 19888..19920
+original 810..834 -> expanded 19920..19944
+original 896..921 -> expanded 19944..19969
+original 972..1000 -> expanded 19969..19997
+original 1059..1090 -> expanded 19997..20028
+original 1127..1145 -> expanded 20028..20046
+original 1145..1146 -> expanded 35898..35899
+original 1146..1148 -> expanded 38137..38139
+original 1170..1200 -> expanded 38139..38169
+original 1252..1277 -> expanded 38169..38194
+original 1354..1381 -> expanded 38194..38221
+original 1423..1448 -> expanded 38221..38246
+original 1504..1531 -> expanded 38246..38273
+original 1531..1532 -> expanded 52166..52167
+original 1532..2731 -> expanded 54369..55568
+generated 0..530 <- imports
+generated 901..17485 <- Decode
+generated 17486..19886 <- Decode
+generated 20046..35898 <- Decode
+generated 35899..38137 <- Decode
+generated 38273..52166 <- Decode
+generated 52167..54369 <- Decode
 
 ## Metadata
 

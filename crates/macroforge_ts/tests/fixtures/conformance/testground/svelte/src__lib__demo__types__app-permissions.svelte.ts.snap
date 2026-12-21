@@ -27,7 +27,7 @@ import type { Page } from './page.svelte';
 import type { Table } from './table.svelte';
 
 
-export interface AppPermissions {
+interface AppPermissions {
     applications: Array<Applications>;
     pages: Array<Page>;
     data: Array<Table>;
@@ -555,45 +555,44 @@ export function appPermissionsFromFormData(formData: FormData): Exit.Exit<AppPer
     return toExit(appPermissionsDecode(obj));
 }
 
-export const AppPermissions: {
-  readonly defaultValue: typeof appPermissionsDefaultValue;
-  readonly encode: typeof appPermissionsEncode;
-  readonly encodeWithContext: typeof appPermissionsEncodeWithContext;
-  readonly encodePartialWithContext: typeof appPermissionsEncodePartialWithContext;
-  readonly decode: typeof appPermissionsDecode;
-  readonly fromString: typeof appPermissionsFromString;
-  readonly decodeWithContext: typeof appPermissionsDecodeWithContext;
-  readonly decodePartialWithContext: typeof appPermissionsDecodePartialWithContext;
-  readonly validateField: typeof appPermissionsValidateField;
-  readonly validateFields: typeof appPermissionsValidateFields;
-  readonly hasShape: typeof appPermissionsHasShape;
-  readonly is: typeof appPermissionsIs;
-  readonly createForm: typeof appPermissionsCreateForm;
-  readonly fromFormData: typeof appPermissionsFromFormData;
-} = {
-  defaultValue: appPermissionsDefaultValue,
-  encode: appPermissionsEncode,
-  encodeWithContext: appPermissionsEncodeWithContext,
-  encodePartialWithContext: appPermissionsEncodePartialWithContext,
-  decode: appPermissionsDecode,
-  fromString: appPermissionsFromString,
-  decodeWithContext: appPermissionsDecodeWithContext,
-  decodePartialWithContext: appPermissionsDecodePartialWithContext,
-  validateField: appPermissionsValidateField,
-  validateFields: appPermissionsValidateFields,
-  hasShape: appPermissionsHasShape,
-  is: appPermissionsIs,
-  createForm: appPermissionsCreateForm,
-  fromFormData: appPermissionsFromFormData
-};
+import * as AppPermissions from "./app-permissions.svelte/app-permissions/index.js";
+export { AppPermissions };
+
+## Module app-permissions.svelte/app-permissions/index.ts
+
+export type { AppPermissions as Type } from "../../app-permissions.svelte.js";
+export {
+  appPermissionsDefaultValue as defaultValue,
+  appPermissionsEncode as encode,
+  appPermissionsEncodeWithContext as encodeWithContext,
+  appPermissionsEncodePartialWithContext as encodePartialWithContext,
+  appPermissionsDecode as decode,
+  appPermissionsFromString as fromString,
+  appPermissionsDecodeWithContext as decodeWithContext,
+  appPermissionsDecodePartialWithContext as decodePartialWithContext,
+  appPermissionsValidateField as validateField,
+  appPermissionsValidateFields as validateFields,
+  appPermissionsHasShape as hasShape,
+  appPermissionsIs as is,
+  appPermissionsCreateForm as createForm,
+  appPermissionsFromFormData as fromFormData
+} from "../../app-permissions.svelte.js";
+
+## Module app-permissions.svelte/index.ts
+
+export { AppPermissions } from "../app-permissions.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Applications } from "./applications.svelte";
 import type { Page } from "./page.svelte";
 import type { Table } from "./table.svelte";
-export interface AppPermissions {
+interface AppPermissions {
 	applications: Array<Applications>;
 	pages: Array<Page>;
 	data: Array<Table>;
@@ -681,22 +680,8 @@ export declare function appPermissionsFromFormData(formData: FormData): Exit.Exi
 	field: string;
 	message: string;
 }>>;
-export declare const AppPermissions: {
-	readonly defaultValue: typeof appPermissionsDefaultValue;
-	readonly encode: typeof appPermissionsEncode;
-	readonly encodeWithContext: typeof appPermissionsEncodeWithContext;
-	readonly encodePartialWithContext: typeof appPermissionsEncodePartialWithContext;
-	readonly decode: typeof appPermissionsDecode;
-	readonly fromString: typeof appPermissionsFromString;
-	readonly decodeWithContext: typeof appPermissionsDecodeWithContext;
-	readonly decodePartialWithContext: typeof appPermissionsDecodePartialWithContext;
-	readonly validateField: typeof appPermissionsValidateField;
-	readonly validateFields: typeof appPermissionsValidateFields;
-	readonly hasShape: typeof appPermissionsHasShape;
-	readonly is: typeof appPermissionsIs;
-	readonly createForm: typeof appPermissionsCreateForm;
-	readonly fromFormData: typeof appPermissionsFromFormData;
-};
+import * as AppPermissions from "./app-permissions.svelte/app-permissions/index.js";
+export { AppPermissions };
 
 ## Diagnostics
 
@@ -705,14 +690,15 @@ export declare const AppPermissions: {
 ## Mapping
 
 original 0..206 -> expanded 1162..1368
-original 255..378 -> expanded 1368..1491
-original 378..379 -> expanded 26266..26267
+original 255..256 -> expanded 1368..1369
+original 263..378 -> expanded 1369..1484
+original 378..379 -> expanded 24848..24849
 generated 0..1162 <- imports
-generated 1491..1640 <- Default
-generated 1640..4640 <- Encode
-generated 4640..14525 <- Decode
-generated 14525..24742 <- Gigaform
-generated 24742..26266 <- __convenience_const
+generated 1484..1633 <- Default
+generated 1633..4633 <- Encode
+generated 4633..14518 <- Decode
+generated 14518..24735 <- Gigaform
+generated 24735..24848 <- __module
 
 ## Metadata
 

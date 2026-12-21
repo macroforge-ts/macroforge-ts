@@ -204,26 +204,26 @@ export function taggingIs(value: unknown): value is Tagging {
     return taggingHasShape(value) && taggingDecode(value).success;
 }
 
-const Tagging: {
-  readonly encode: typeof taggingEncode;
-  readonly encodeWithContext: typeof taggingEncodeWithContext;
-  readonly decode: typeof taggingDecode;
-  readonly fromString: typeof taggingFromString;
-  readonly decodeWithContext: typeof taggingDecodeWithContext;
-  readonly hasShape: typeof taggingHasShape;
-  readonly is: typeof taggingIs;
-} = {
-  encode: taggingEncode,
-  encodeWithContext: taggingEncodeWithContext,
-  decode: taggingDecode,
-  fromString: taggingFromString,
-  decodeWithContext: taggingDecodeWithContext,
-  hasShape: taggingHasShape,
-  is: taggingIs
-};
+import * as Tagging from "./endec_reserved_keys/tagging/index.js";
+export type { Tagging as __mf_TaggingType };
+
+## Module endec_reserved_keys/tagging/index.ts
+
+export type { __mf_TaggingType as Type } from "../../endec_reserved_keys.js";
+export {
+  taggingEncode as encode,
+  taggingEncodeWithContext as encodeWithContext,
+  taggingDecode as decode,
+  taggingFromString as fromString,
+  taggingDecodeWithContext as decodeWithContext,
+  taggingHasShape as hasShape,
+  taggingIs as is
+} from "../../endec_reserved_keys.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 type Tagging = {
 	a: string;
 } | {
@@ -259,7 +259,8 @@ export declare function taggingFromString(text: string, opts?: __mf_DecodeOption
 export declare function taggingDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Tagging | __mf_PendingRef;
 export declare function taggingHasShape(value: unknown): boolean;
 export declare function taggingIs(value: unknown): value is Tagging;
-export {};
+import * as Tagging from "./endec_reserved_keys/tagging/index.js";
+export type { Tagging as __mf_TaggingType };
 
 ## Diagnostics
 
@@ -285,11 +286,11 @@ original 357..381 -> expanded 949..973
 original 411..437 -> expanded 973..999
 original 475..497 -> expanded 999..1021
 original 563..609 -> expanded 1021..1067
-original 609..610 -> expanded 7372..7373
+original 609..610 -> expanded 6901..6902
 generated 0..750 <- imports
 generated 1067..3055 <- Encode
 generated 3055..6788 <- Decode
-generated 6788..7372 <- __convenience_const
+generated 6788..6901 <- __module
 
 ## Metadata
 

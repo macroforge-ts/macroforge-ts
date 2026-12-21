@@ -512,6 +512,7 @@ pub fn run_watch(root: &Path, debounce_ms: u64) -> Result<()> {
                             manifest.entries.insert(
                                 rel_path.clone(),
                                 CacheEntry {
+                                    generated_modules: entry.generated_modules.clone(),
                                     source_hash,
                                     has_macros: entry.has_macros,
                                     normalized_hash: norm_hash,

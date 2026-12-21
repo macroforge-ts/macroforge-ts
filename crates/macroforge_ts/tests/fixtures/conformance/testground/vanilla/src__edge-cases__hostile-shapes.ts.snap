@@ -22,7 +22,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
  */
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface HostileItem {
+interface HostileItem {
     id: string;
     score: number;
 }
@@ -257,42 +257,11 @@ export function hostileItemIs(obj: unknown): obj is HostileItem {
     return hostileItemHasShape(obj) && hostileItemDecode(obj).success;
 }
 
-export const HostileItem: {
-  readonly toString: typeof hostileItemToString;
-  readonly clone: typeof hostileItemClone;
-  readonly equals: typeof hostileItemEquals;
-  readonly hashCode: typeof hostileItemHashCode;
-  readonly encode: typeof hostileItemEncode;
-  readonly encodeWithContext: typeof hostileItemEncodeWithContext;
-  readonly encodePartialWithContext: typeof hostileItemEncodePartialWithContext;
-  readonly decode: typeof hostileItemDecode;
-  readonly fromString: typeof hostileItemFromString;
-  readonly decodeWithContext: typeof hostileItemDecodeWithContext;
-  readonly decodePartialWithContext: typeof hostileItemDecodePartialWithContext;
-  readonly validateField: typeof hostileItemValidateField;
-  readonly validateFields: typeof hostileItemValidateFields;
-  readonly hasShape: typeof hostileItemHasShape;
-  readonly is: typeof hostileItemIs;
-} = {
-  toString: hostileItemToString,
-  clone: hostileItemClone,
-  equals: hostileItemEquals,
-  hashCode: hostileItemHashCode,
-  encode: hostileItemEncode,
-  encodeWithContext: hostileItemEncodeWithContext,
-  encodePartialWithContext: hostileItemEncodePartialWithContext,
-  decode: hostileItemDecode,
-  fromString: hostileItemFromString,
-  decodeWithContext: hostileItemDecodeWithContext,
-  decodePartialWithContext: hostileItemDecodePartialWithContext,
-  validateField: hostileItemValidateField,
-  validateFields: hostileItemValidateFields,
-  hasShape: hostileItemHasShape,
-  is: hostileItemIs
-};
+import * as HostileItem from "./hostile-shapes/hostile-item/index.js";
+export { HostileItem };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface HostileBag {
+interface HostileBag {
     name: string;
     item: HostileItem;
     items: HostileItem[];
@@ -892,39 +861,8 @@ export function hostileBagIs(obj: unknown): obj is HostileBag {
     return hostileBagHasShape(obj) && hostileBagDecode(obj).success;
 }
 
-export const HostileBag: {
-  readonly toString: typeof hostileBagToString;
-  readonly clone: typeof hostileBagClone;
-  readonly equals: typeof hostileBagEquals;
-  readonly hashCode: typeof hostileBagHashCode;
-  readonly encode: typeof hostileBagEncode;
-  readonly encodeWithContext: typeof hostileBagEncodeWithContext;
-  readonly encodePartialWithContext: typeof hostileBagEncodePartialWithContext;
-  readonly decode: typeof hostileBagDecode;
-  readonly fromString: typeof hostileBagFromString;
-  readonly decodeWithContext: typeof hostileBagDecodeWithContext;
-  readonly decodePartialWithContext: typeof hostileBagDecodePartialWithContext;
-  readonly validateField: typeof hostileBagValidateField;
-  readonly validateFields: typeof hostileBagValidateFields;
-  readonly hasShape: typeof hostileBagHasShape;
-  readonly is: typeof hostileBagIs;
-} = {
-  toString: hostileBagToString,
-  clone: hostileBagClone,
-  equals: hostileBagEquals,
-  hashCode: hostileBagHashCode,
-  encode: hostileBagEncode,
-  encodeWithContext: hostileBagEncodeWithContext,
-  encodePartialWithContext: hostileBagEncodePartialWithContext,
-  decode: hostileBagDecode,
-  fromString: hostileBagFromString,
-  decodeWithContext: hostileBagDecodeWithContext,
-  decodePartialWithContext: hostileBagDecodePartialWithContext,
-  validateField: hostileBagValidateField,
-  validateFields: hostileBagValidateFields,
-  hasShape: hostileBagHasShape,
-  is: hostileBagIs
-};
+import * as HostileBag from "./hostile-shapes/hostile-bag/index.js";
+export { HostileBag };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 export class HostileClass {
@@ -1244,7 +1182,7 @@ export function hostileClassIs(value: unknown): value is HostileClass {
 
 /** @derive(Encode, Decode) */
 /** @endec({ denyUnknownFields: true }) */
-export interface HostileStrict {
+interface HostileStrict {
     name: string;
 }
 
@@ -1419,41 +1357,83 @@ export function hostileStrictIs(obj: unknown): obj is HostileStrict {
     return hostileStrictHasShape(obj) && hostileStrictDecode(obj).success;
 }
 
-export const HostileStrict: {
-  readonly encode: typeof hostileStrictEncode;
-  readonly encodeWithContext: typeof hostileStrictEncodeWithContext;
-  readonly encodePartialWithContext: typeof hostileStrictEncodePartialWithContext;
-  readonly decode: typeof hostileStrictDecode;
-  readonly fromString: typeof hostileStrictFromString;
-  readonly decodeWithContext: typeof hostileStrictDecodeWithContext;
-  readonly decodePartialWithContext: typeof hostileStrictDecodePartialWithContext;
-  readonly validateField: typeof hostileStrictValidateField;
-  readonly validateFields: typeof hostileStrictValidateFields;
-  readonly hasShape: typeof hostileStrictHasShape;
-  readonly is: typeof hostileStrictIs;
-} = {
-  encode: hostileStrictEncode,
-  encodeWithContext: hostileStrictEncodeWithContext,
-  encodePartialWithContext: hostileStrictEncodePartialWithContext,
-  decode: hostileStrictDecode,
-  fromString: hostileStrictFromString,
-  decodeWithContext: hostileStrictDecodeWithContext,
-  decodePartialWithContext: hostileStrictDecodePartialWithContext,
-  validateField: hostileStrictValidateField,
-  validateFields: hostileStrictValidateFields,
-  hasShape: hostileStrictHasShape,
-  is: hostileStrictIs
-};
+import * as HostileStrict from "./hostile-shapes/hostile-strict/index.js";
+export { HostileStrict };
+
+## Module hostile-shapes/hostile-item/index.ts
+
+export type { HostileItem as Type } from "../../hostile-shapes.js";
+export {
+  hostileItemToString as toString,
+  hostileItemClone as clone,
+  hostileItemEquals as equals,
+  hostileItemHashCode as hashCode,
+  hostileItemEncode as encode,
+  hostileItemEncodeWithContext as encodeWithContext,
+  hostileItemEncodePartialWithContext as encodePartialWithContext,
+  hostileItemDecode as decode,
+  hostileItemFromString as fromString,
+  hostileItemDecodeWithContext as decodeWithContext,
+  hostileItemDecodePartialWithContext as decodePartialWithContext,
+  hostileItemValidateField as validateField,
+  hostileItemValidateFields as validateFields,
+  hostileItemHasShape as hasShape,
+  hostileItemIs as is
+} from "../../hostile-shapes.js";
+
+## Module hostile-shapes/hostile-bag/index.ts
+
+export type { HostileBag as Type } from "../../hostile-shapes.js";
+export {
+  hostileBagToString as toString,
+  hostileBagClone as clone,
+  hostileBagEquals as equals,
+  hostileBagHashCode as hashCode,
+  hostileBagEncode as encode,
+  hostileBagEncodeWithContext as encodeWithContext,
+  hostileBagEncodePartialWithContext as encodePartialWithContext,
+  hostileBagDecode as decode,
+  hostileBagFromString as fromString,
+  hostileBagDecodeWithContext as decodeWithContext,
+  hostileBagDecodePartialWithContext as decodePartialWithContext,
+  hostileBagValidateField as validateField,
+  hostileBagValidateFields as validateFields,
+  hostileBagHasShape as hasShape,
+  hostileBagIs as is
+} from "../../hostile-shapes.js";
+
+## Module hostile-shapes/hostile-strict/index.ts
+
+export type { HostileStrict as Type } from "../../hostile-shapes.js";
+export {
+  hostileStrictEncode as encode,
+  hostileStrictEncodeWithContext as encodeWithContext,
+  hostileStrictEncodePartialWithContext as encodePartialWithContext,
+  hostileStrictDecode as decode,
+  hostileStrictFromString as fromString,
+  hostileStrictDecodeWithContext as decodeWithContext,
+  hostileStrictDecodePartialWithContext as decodePartialWithContext,
+  hostileStrictValidateField as validateField,
+  hostileStrictValidateFields as validateFields,
+  hostileStrictHasShape as hasShape,
+  hostileStrictIs as is
+} from "../../hostile-shapes.js";
+
+## Module hostile-shapes/index.ts
+
+export { HostileItem, HostileBag, HostileStrict } from "../hostile-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Types decoded from input nobody vouches for: keys that reach a prototype,
 * values of the wrong kind, members that throw, references to nothing and
 * nesting deeper than the stack.
 */
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface HostileItem {
+interface HostileItem {
 	id: string;
 	score: number;
 }
@@ -1505,25 +1485,10 @@ export declare function hostileItemValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function hostileItemHasShape(obj: unknown): boolean;
 export declare function hostileItemIs(obj: unknown): obj is HostileItem;
-export declare const HostileItem: {
-	readonly toString: typeof hostileItemToString;
-	readonly clone: typeof hostileItemClone;
-	readonly equals: typeof hostileItemEquals;
-	readonly hashCode: typeof hostileItemHashCode;
-	readonly encode: typeof hostileItemEncode;
-	readonly encodeWithContext: typeof hostileItemEncodeWithContext;
-	readonly encodePartialWithContext: typeof hostileItemEncodePartialWithContext;
-	readonly decode: typeof hostileItemDecode;
-	readonly fromString: typeof hostileItemFromString;
-	readonly decodeWithContext: typeof hostileItemDecodeWithContext;
-	readonly decodePartialWithContext: typeof hostileItemDecodePartialWithContext;
-	readonly validateField: typeof hostileItemValidateField;
-	readonly validateFields: typeof hostileItemValidateFields;
-	readonly hasShape: typeof hostileItemHasShape;
-	readonly is: typeof hostileItemIs;
-};
+import * as HostileItem from "./hostile-shapes/hostile-item/index.js";
+export { HostileItem };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface HostileBag {
+interface HostileBag {
 	name: string;
 	item: HostileItem;
 	items: HostileItem[];
@@ -1585,23 +1550,8 @@ export declare function hostileBagValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function hostileBagHasShape(obj: unknown): boolean;
 export declare function hostileBagIs(obj: unknown): obj is HostileBag;
-export declare const HostileBag: {
-	readonly toString: typeof hostileBagToString;
-	readonly clone: typeof hostileBagClone;
-	readonly equals: typeof hostileBagEquals;
-	readonly hashCode: typeof hostileBagHashCode;
-	readonly encode: typeof hostileBagEncode;
-	readonly encodeWithContext: typeof hostileBagEncodeWithContext;
-	readonly encodePartialWithContext: typeof hostileBagEncodePartialWithContext;
-	readonly decode: typeof hostileBagDecode;
-	readonly fromString: typeof hostileBagFromString;
-	readonly decodeWithContext: typeof hostileBagDecodeWithContext;
-	readonly decodePartialWithContext: typeof hostileBagDecodePartialWithContext;
-	readonly validateField: typeof hostileBagValidateField;
-	readonly validateFields: typeof hostileBagValidateFields;
-	readonly hasShape: typeof hostileBagHasShape;
-	readonly is: typeof hostileBagIs;
-};
+import * as HostileBag from "./hostile-shapes/hostile-bag/index.js";
+export { HostileBag };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
 export declare class HostileClass {
 	#private;
@@ -1701,7 +1651,7 @@ export declare function hostileClassDecodePartialWithContext(value: unknown, ctx
 export declare function hostileClassIs(value: unknown): value is HostileClass;
 /** @derive(Encode, Decode) */
 /** @endec({ denyUnknownFields: true }) */
-export interface HostileStrict {
+interface HostileStrict {
 	name: string;
 }
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
@@ -1748,19 +1698,8 @@ export declare function hostileStrictValidateFields(partial: { readonly [K in ke
 }>;
 export declare function hostileStrictHasShape(obj: unknown): boolean;
 export declare function hostileStrictIs(obj: unknown): obj is HostileStrict;
-export declare const HostileStrict: {
-	readonly encode: typeof hostileStrictEncode;
-	readonly encodeWithContext: typeof hostileStrictEncodeWithContext;
-	readonly encodePartialWithContext: typeof hostileStrictEncodePartialWithContext;
-	readonly decode: typeof hostileStrictDecode;
-	readonly fromString: typeof hostileStrictFromString;
-	readonly decodeWithContext: typeof hostileStrictDecodeWithContext;
-	readonly decodePartialWithContext: typeof hostileStrictDecodePartialWithContext;
-	readonly validateField: typeof hostileStrictValidateField;
-	readonly validateFields: typeof hostileStrictValidateFields;
-	readonly hasShape: typeof hostileStrictHasShape;
-	readonly is: typeof hostileStrictIs;
-};
+import * as HostileStrict from "./hostile-shapes/hostile-strict/index.js";
+export { HostileStrict };
 
 ## Diagnostics
 
@@ -1768,43 +1707,46 @@ export declare const HostileStrict: {
 
 ## Mapping
 
-original 0..324 -> expanded 1264..1588
-original 324..728 -> expanded 13514..13918
-original 728..940 -> expanded 44601..44813
-original 940..941 -> expanded 54927..54928
-original 941..1069 -> expanded 59021..59149
-original 1069..1070 -> expanded 68774..68775
+original 0..257 -> expanded 1264..1521
+original 264..324 -> expanded 1521..1581
+original 324..388 -> expanded 12144..12208
+original 395..728 -> expanded 12208..12541
+original 728..940 -> expanded 41889..42101
+original 940..941 -> expanded 52215..52216
+original 941..1017 -> expanded 56309..56385
+original 1024..1069 -> expanded 56385..56430
+original 1069..1070 -> expanded 64960..64961
 generated 0..1264 <- imports
-generated 1588..1898 <- Debug
-generated 1898..2065 <- Clone
-generated 2065..2395 <- PartialEq
-generated 2395..2850 <- Hash
-generated 2850..5371 <- Encode
-generated 5371..12055 <- Decode
-generated 12055..13514 <- __convenience_const
-generated 13918..14892 <- Debug
-generated 14892..15480 <- Clone
-generated 15480..17052 <- PartialEq
-generated 17052..18595 <- Hash
-generated 18595..23751 <- Encode
-generated 23751..43173 <- Decode
-generated 43173..44601 <- __convenience_const
-generated 44813..45141 <- Debug
-generated 45141..45317 <- Clone
-generated 45317..45689 <- PartialEq
-generated 45689..46159 <- Hash
-generated 46159..48091 <- Encode
-generated 48091..48422 <- Encode
-generated 48422..54927 <- Decode
-generated 54928..55040 <- Debug
-generated 55040..55152 <- Clone
-generated 55152..55273 <- PartialEq
-generated 55273..55385 <- Hash
-generated 55385..56765 <- Encode
-generated 56765..59021 <- Decode
-generated 59149..61353 <- Encode
-generated 61353..67577 <- Decode
-generated 67577..68774 <- __convenience_const
+generated 1581..1891 <- Debug
+generated 1891..2058 <- Clone
+generated 2058..2388 <- PartialEq
+generated 2388..2843 <- Hash
+generated 2843..5364 <- Encode
+generated 5364..12048 <- Decode
+generated 12048..12144 <- __module
+generated 12541..13515 <- Debug
+generated 13515..14103 <- Clone
+generated 14103..15675 <- PartialEq
+generated 15675..17218 <- Hash
+generated 17218..22374 <- Encode
+generated 22374..41796 <- Decode
+generated 41796..41889 <- __module
+generated 42101..42429 <- Debug
+generated 42429..42605 <- Clone
+generated 42605..42977 <- PartialEq
+generated 42977..43447 <- Hash
+generated 43447..45379 <- Encode
+generated 45379..45710 <- Encode
+generated 45710..52215 <- Decode
+generated 52216..52328 <- Debug
+generated 52328..52440 <- Clone
+generated 52440..52561 <- PartialEq
+generated 52561..52673 <- Hash
+generated 52673..54053 <- Encode
+generated 54053..56309 <- Decode
+generated 56430..58634 <- Encode
+generated 58634..64858 <- Decode
+generated 64858..64960 <- __module
 
 ## Metadata
 

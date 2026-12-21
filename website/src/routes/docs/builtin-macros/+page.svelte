@@ -123,13 +123,13 @@ class User {
 
 <p>
 	All built-in macros work with interfaces. Interfaces have no class to attach statics to, so
-	they get standalone functions named <code>&lbrace;typeName&rbrace;&lbrace;Operation&rbrace;</code>
-	taking the value as the first parameter. When <code>generateConvenienceConst</code> is enabled
-	(the default), a grouping <code>const</code> is also emitted so you can call them by short name:
+	they get standalone functions such as <code>pointClone</code> that take the value as the first parameter.
+	A generated ES module also exposes the same functions
+	by short name. The default <code>class-like</code> style lets one import name both the type and the module:
 </p>
 
 <CodeBlock code={`/** @derive(Debug, Clone, PartialEq) */
-interface Point {
+export interface Point {
   x: number;
   y: number;
 }
@@ -138,15 +138,6 @@ interface Point {
 // export function pointToString(value: Point): string { ... }
 // export function pointClone(value: Point): Point { ... }
 // export function pointEquals(a: Point, b: Point): boolean { ... }
-// export function pointHashCode(value: Point): number { ... }
-
-// Plus a grouping const (generateConvenienceConst, on by default):
-// export const Point = {
-//   toString: pointToString,
-//   clone: pointClone,
-//   equals: pointEquals,
-//   hashCode: pointHashCode,
-// } as const;
 
 const point: Point = { x: 10, y: 20 };
 
@@ -154,14 +145,26 @@ console.log(pointToString(point));      // "Point { x: 10, y: 20 }"
 const copy = pointClone(point);         // { x: 10, y: 20 }
 console.log(pointEquals(point, copy));  // true
 
-// …or via the grouping const
+// …or via the generated module
 console.log(Point.toString(point));`} lang="typescript" />
+
+<p>
+	Set <code>modules: 'none'</code> in <code>macroforge.config.ts</code> to generate only
+	the standalone functions for interfaces, type aliases and enums. In the example above,
+	use <code>pointToString(point)</code> instead of <code>Point.toString(point)</code>.
+</p>
+
+<p>
+	In a Svelte component, the preprocessor keeps helpers local to the script because the script
+	has no import path of its own. Put a shared type in a <code>.ts</code> or
+	<code>.svelte.ts</code> module to import its generated helpers elsewhere.
+</p>
 
 <h2 id="enum-support">Enum Support</h2>
 
 <p>
-	All built-in macros work with enums. For enums, methods are generated as functions
-	in a namespace with the same name:
+	All built-in macros work with enums. By default, a namespace with the enum's name
+	also exposes the standalone functions by their short names:
 </p>
 
 <CodeBlock code={`/** @derive(Debug, Clone, PartialEq, Encode, Decode) */
@@ -175,7 +178,6 @@ enum Status {
 // export function statusToString(value: Status): string { ... }
 // export function statusClone(value: Status): Status { ... }
 // export function statusEquals(a: Status, b: Status): boolean { ... }
-// export function statusHashCode(value: Status): number { ... }
 // export function statusEncode(value: Status): string { ... }
 // export function statusDecode(input: unknown): Status { ... }
 
@@ -195,12 +197,13 @@ const parsed = statusDecode("active");                // Status.Active`} lang="t
 <h2 id="type-alias-support">Type Alias Support</h2>
 
 <p>
-	All built-in macros work with type aliases. Object type aliases get field-aware standalone
-	functions, plus the optional grouping <code>const</code>:
+	Object type aliases get field-aware standalone functions and the same ES module
+	as interfaces. For example, <code>Point.clone</code> and <code>pointClone</code>
+	refer to the same function:
 </p>
 
 <CodeBlock code={`/** @derive(Debug, Clone, PartialEq, Encode, Decode) */
-type Point = {
+export type Point = {
   x: number;
   y: number;
 };
@@ -209,25 +212,24 @@ type Point = {
 // export function pointToString(value: Point): string { ... }
 // export function pointClone(value: Point): Point { ... }
 // export function pointEquals(a: Point, b: Point): boolean { ... }
-// export function pointHashCode(value: Point): number { ... }
 // export function pointEncode(value: Point, keepMetadata?: boolean): string { ... }
 // export function pointDecode(input: unknown, opts?): { success: true; value: Point }
 //                                                        | { success: false; errors } { ... }
 
 const point: Point = { x: 10, y: 20 };
 console.log(pointToString(point));      // "Point { x: 10, y: 20 }"
-const copy = pointClone(point);         // { x: 10, y: 20 }
+const copy = Point.clone(point);        // { x: 10, y: 20 }
 console.log(pointEquals(point, copy));  // true`} lang="typescript" />
 
 <p>
-	Union type aliases also work, using JSON-based implementations:
+	A union of string literals compares by value:
 </p>
 
 <CodeBlock code={`/** @derive(Debug, PartialEq) */
 type ApiStatus = "loading" | "success" | "error";
 
 const status: ApiStatus = "success";
-console.log(ApiStatus.toString(status)); // "ApiStatus(\\"success\\")"
+console.log(ApiStatus.toString(status)); // "ApiStatus(success)"
 console.log(ApiStatus.equals("success", "success")); // true`} lang="typescript" />
 
 <h2 id="combining-macros">Combining Macros</h2>

@@ -16,6 +16,8 @@ use convert_case::{Case, Casing};
 /// `_hidden`: case tells nothing apart before them, and a name of nothing
 /// else would leave no prefix at all.
 pub fn function_prefix(type_name: &str) -> String {
+    // A grouped type and its namespace have the same standalone helpers.
+    let type_name = type_name.strip_suffix(".Type").unwrap_or(type_name);
     let named = type_name.trim_start_matches('_');
     let underscores = type_name.strip_suffix(named).unwrap_or_default();
     format!("{underscores}{}", named.to_case(Case::Camel))

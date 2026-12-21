@@ -73,18 +73,22 @@ function pointEncodeFields(value: Point, _ctx: __mf_EncodeContext, result: Recor
     }
 }
 
-const Point: {
-  readonly encode: typeof pointEncode;
-  readonly encodeWithContext: typeof pointEncodeWithContext;
-  readonly encodePartialWithContext: typeof pointEncodePartialWithContext;
-} = {
-  encode: pointEncode,
-  encodeWithContext: pointEncodeWithContext,
-  encodePartialWithContext: pointEncodePartialWithContext
-};
+import * as Point from "./interface_encode/point/index.js";
+export type { Point as __mf_PointType };
+
+## Module interface_encode/point/index.ts
+
+export type { __mf_PointType as Type } from "../../interface_encode.js";
+export {
+  pointEncode as encode,
+  pointEncodeWithContext as encodeWithContext,
+  pointEncodePartialWithContext as encodePartialWithContext
+} from "../../interface_encode.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 interface Point {
 	x: number;
 	y: number;
@@ -95,7 +99,8 @@ export declare function pointEncode(value: Point, keepMetadata?: boolean): strin
 export declare function pointEncodeWithContext(value: Point, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function pointEncodePartialWithContext(value: Partial<Point>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof Point>): Record<string, unknown>;
-export {};
+import * as Point from "./interface_encode/point/index.js";
+export type { Point as __mf_PointType };
 
 ## Diagnostics
 
@@ -104,10 +109,10 @@ export {};
 ## Mapping
 
 original 22..72 -> expanded 458..508
-original 72..73 -> expanded 3245..3246
+original 72..73 -> expanded 3021..3022
 generated 0..458 <- imports
 generated 508..2919 <- Encode
-generated 2919..3245 <- __convenience_const
+generated 2919..3021 <- __module
 
 ## Metadata
 

@@ -20,6 +20,7 @@ deno add jsr:@macroforge/deno-plugin
   named by id instead, so expanding many files sends each registry once.
 - **`expand`** - Expand a single in-memory TypeScript source string.
 - **`expandFile`** - Read a file from disk and expand it.
+- **`denoModules`** - Adjust compiled-module references for direct execution by Deno.
 
 ### Interfaces
 

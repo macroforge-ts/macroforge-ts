@@ -42,6 +42,45 @@ describe('service', () => {
         return { virtualSystem, lsDocumentContext, rootUris };
     }
 
+    it('resolves a direct derived module and its parent with the same type', async () => {
+        const dir = getRandomVirtualDirPath(testDir);
+        const { virtualSystem, lsDocumentContext, rootUris } = setup();
+        const main = path.join(dir, 'main.ts');
+        virtualSystem.writeFile(
+            path.join(dir, 'tsconfig.json'),
+            JSON.stringify({ files: ['main.ts'] })
+        );
+        virtualSystem.writeFile(
+            path.join(dir, 'models.ts'),
+            '/** @derive(Default) */\nexport interface UserProfile { count: number }'
+        );
+        virtualSystem.writeFile(
+            main,
+            `
+            import * as Direct from './models/user-profile/index.js';
+            import { UserProfile } from './models';
+            const value: Direct.Type = UserProfile.defaultValue();
+            const copy: UserProfile = Direct.defaultValue();
+            const invalid: string = copy.count;
+        `
+        );
+        const container = await getService(main, rootUris, lsDocumentContext);
+        const codes = () =>
+            container.getService().getSemanticDiagnostics(main).map((diagnostic) =>
+                diagnostic.code
+            );
+        assert.deepStrictEqual(codes(), [2322]);
+        const owner = path.join(dir, 'models.ts');
+        container.updateTsOrJsFile(owner, [{
+            text: 'export interface UserProfile { count: number }'
+        }]);
+        assert.ok(codes().includes(2307), 'the removed module no longer resolves');
+        container.updateTsOrJsFile(owner, [
+            { text: '/** @derive(Default) */\nexport interface UserProfile { count: string }' }
+        ]);
+        assert.deepStrictEqual(codes(), []);
+    });
+
     it('can find tsconfig and override with default config', async () => {
         const dirPath = getRandomVirtualDirPath(testDir);
         const { virtualSystem, lsDocumentContext, rootUris } = setup();

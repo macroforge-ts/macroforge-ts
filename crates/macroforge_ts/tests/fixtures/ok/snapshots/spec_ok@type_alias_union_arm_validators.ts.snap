@@ -115,19 +115,8 @@ export function contactIs(value: unknown): value is Contact {
     return contactHasShape(value) && contactDecode(value).success;
 }
 
-const Contact: {
-  readonly decode: typeof contactDecode;
-  readonly fromString: typeof contactFromString;
-  readonly decodeWithContext: typeof contactDecodeWithContext;
-  readonly hasShape: typeof contactHasShape;
-  readonly is: typeof contactIs;
-} = {
-  decode: contactDecode,
-  fromString: contactFromString,
-  decodeWithContext: contactDecodeWithContext,
-  hasShape: contactHasShape,
-  is: contactIs
-};
+import * as Contact from "./type_alias_union_arm_validators/contact/index.js";
+export type { Contact as __mf_ContactType };
 
 
 interface Phone {
@@ -264,25 +253,8 @@ export function phoneIs(obj: unknown): obj is Phone {
     return phoneHasShape(obj) && phoneDecode(obj).success;
 }
 
-const Phone: {
-  readonly decode: typeof phoneDecode;
-  readonly fromString: typeof phoneFromString;
-  readonly decodeWithContext: typeof phoneDecodeWithContext;
-  readonly decodePartialWithContext: typeof phoneDecodePartialWithContext;
-  readonly validateField: typeof phoneValidateField;
-  readonly validateFields: typeof phoneValidateFields;
-  readonly hasShape: typeof phoneHasShape;
-  readonly is: typeof phoneIs;
-} = {
-  decode: phoneDecode,
-  fromString: phoneFromString,
-  decodeWithContext: phoneDecodeWithContext,
-  decodePartialWithContext: phoneDecodePartialWithContext,
-  validateField: phoneValidateField,
-  validateFields: phoneValidateFields,
-  hasShape: phoneHasShape,
-  is: phoneIs
-};
+import * as Phone from "./type_alias_union_arm_validators/phone/index.js";
+export type { Phone as __mf_PhoneType };
 
 
 type Reachable =
@@ -417,22 +389,49 @@ export function reachableIs(value: unknown): value is Reachable {
     return reachableHasShape(value) && reachableDecode(value).success;
 }
 
-const Reachable: {
-  readonly decode: typeof reachableDecode;
-  readonly fromString: typeof reachableFromString;
-  readonly decodeWithContext: typeof reachableDecodeWithContext;
-  readonly hasShape: typeof reachableHasShape;
-  readonly is: typeof reachableIs;
-} = {
-  decode: reachableDecode,
-  fromString: reachableFromString,
-  decodeWithContext: reachableDecodeWithContext,
-  hasShape: reachableHasShape,
-  is: reachableIs
-};
+import * as Reachable from "./type_alias_union_arm_validators/reachable/index.js";
+export type { Reachable as __mf_ReachableType };
+
+## Module type_alias_union_arm_validators/contact/index.ts
+
+export type { __mf_ContactType as Type } from "../../type_alias_union_arm_validators.js";
+export {
+  contactDecode as decode,
+  contactFromString as fromString,
+  contactDecodeWithContext as decodeWithContext,
+  contactHasShape as hasShape,
+  contactIs as is
+} from "../../type_alias_union_arm_validators.js";
+
+## Module type_alias_union_arm_validators/phone/index.ts
+
+export type { __mf_PhoneType as Type } from "../../type_alias_union_arm_validators.js";
+export {
+  phoneDecode as decode,
+  phoneFromString as fromString,
+  phoneDecodeWithContext as decodeWithContext,
+  phoneDecodePartialWithContext as decodePartialWithContext,
+  phoneValidateField as validateField,
+  phoneValidateFields as validateFields,
+  phoneHasShape as hasShape,
+  phoneIs as is
+} from "../../type_alias_union_arm_validators.js";
+
+## Module type_alias_union_arm_validators/reachable/index.ts
+
+export type { __mf_ReachableType as Type } from "../../type_alias_union_arm_validators.js";
+export {
+  reachableDecode as decode,
+  reachableFromString as fromString,
+  reachableDecodeWithContext as decodeWithContext,
+  reachableHasShape as hasShape,
+  reachableIs as is
+} from "../../type_alias_union_arm_validators.js";
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 type Contact = string | number;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function contactDecode(input: unknown, opts?: __mf_DecodeOptions): {
@@ -460,6 +459,8 @@ export declare function contactFromString(text: string, opts?: __mf_DecodeOption
 export declare function contactDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Contact | __mf_PendingRef;
 export declare function contactHasShape(value: unknown): boolean;
 export declare function contactIs(value: unknown): value is Contact;
+import * as Contact from "./type_alias_union_arm_validators/contact/index.js";
+export type { Contact as __mf_ContactType };
 interface Phone {
 	digits: string;
 }
@@ -501,6 +502,8 @@ export declare function phoneValidateFields(partial: { readonly [K in keyof Phon
 }>;
 export declare function phoneHasShape(obj: unknown): boolean;
 export declare function phoneIs(obj: unknown): obj is Phone;
+import * as Phone from "./type_alias_union_arm_validators/phone/index.js";
+export type { Phone as __mf_PhoneType };
 type Reachable = string | Phone;
 /** Decodes a value to this type; JSON text decodes through `fromString`. @param input - The value to decode @param opts - Optional decoding options @returns Result containing the decoded value or validation errors  */
 export declare function reachableDecode(input: unknown, opts?: __mf_DecodeOptions): {
@@ -528,7 +531,8 @@ export declare function reachableFromString(text: string, opts?: __mf_DecodeOpti
 export declare function reachableDecodeWithContext(value: unknown, ctx: __mf_DecodeContext): Reachable | __mf_PendingRef;
 export declare function reachableHasShape(value: unknown): boolean;
 export declare function reachableIs(value: unknown): value is Reachable;
-export {};
+import * as Reachable from "./type_alias_union_arm_validators/reachable/index.js";
+export type { Reachable as __mf_ReachableType };
 
 ## Diagnostics
 
@@ -537,18 +541,18 @@ export {};
 ## Mapping
 
 original 22..75 -> expanded 464..517
-original 75..77 -> expanded 4203..4205
-original 99..137 -> expanded 4205..4243
-original 137..139 -> expanded 10687..10689
-original 161..239 -> expanded 10689..10767
-original 239..240 -> expanded 16114..16115
+original 75..77 -> expanded 3920..3922
+original 99..137 -> expanded 3922..3960
+original 137..139 -> expanded 9817..9819
+original 161..239 -> expanded 9819..9897
+original 239..240 -> expanded 14947..14948
 generated 0..464 <- imports
 generated 517..3795 <- Decode
-generated 3795..4203 <- __convenience_const
-generated 4243..9983 <- Decode
-generated 9983..10687 <- __convenience_const
-generated 10767..15684 <- Decode
-generated 15684..16114 <- __convenience_const
+generated 3795..3920 <- __module
+generated 3960..9700 <- Decode
+generated 9700..9817 <- __module
+generated 9897..14814 <- Decode
+generated 14814..14947 <- __module
 
 ## Metadata
 

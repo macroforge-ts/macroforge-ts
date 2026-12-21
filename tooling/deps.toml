@@ -13,7 +13,7 @@ vite-plugin = ["core", "shared"]
 typescript-plugin = ["core", "shared"]
 svelte-language-server = ["core", "shared", "typescript-plugin"]
 svelte-preprocessor = ["core", "shared"]
-mcp-server = ["core"]
+mcp-server = ["core", "shared"]
 deno-plugin = ["core", "shared"]
 
 [other]

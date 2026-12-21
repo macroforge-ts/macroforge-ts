@@ -31,11 +31,15 @@ export function userDataClone(value: UserData): UserData {
 }));
 }
 
-const UserData: {
-  readonly clone: typeof userDataClone;
-} = {
-  clone: userDataClone
-};
+import * as UserData from "./interface_clone/user-data/index.js";
+export type { UserData as __mf_UserDataType };
+
+## Module interface_clone/user-data/index.ts
+
+export type { __mf_UserDataType as Type } from "../../interface_clone.js";
+export {
+  userDataClone as clone
+} from "../../interface_clone.js";
 
 ## DTS
 
@@ -44,7 +48,8 @@ interface UserData {
 	age: number;
 }
 export declare function userDataClone(value: UserData): UserData;
-export {};
+import * as UserData from "./interface_clone/user-data/index.js";
+export type { UserData as __mf_UserDataType };
 
 ## Diagnostics
 
@@ -53,10 +58,10 @@ export {};
 ## Mapping
 
 original 21..79 -> expanded 77..135
-original 79..80 -> expanded 381..382
+original 79..80 -> expanded 404..405
 generated 0..77 <- imports
 generated 135..290 <- Clone
-generated 290..381 <- __convenience_const
+generated 290..404 <- __module
 
 ## Metadata
 

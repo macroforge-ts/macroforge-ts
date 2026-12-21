@@ -31,7 +31,7 @@ import type { Route } from './route.svelte';
 import type { Settings } from './settings.svelte';
 
 
-export interface Employee {
+interface Employee {
     id: string;
     imageUrl: string | null;
     
@@ -1422,47 +1422,46 @@ export function employeeFromFormData(formData: FormData): Exit.Exit<Employee, Ar
     return toExit(employeeDecode(obj));
 }
 
-export const Employee: {
-  readonly defaultValue: typeof employeeDefaultValue;
-  readonly encode: typeof employeeEncode;
-  readonly encodeWithContext: typeof employeeEncodeWithContext;
-  readonly encodePartialWithContext: typeof employeeEncodePartialWithContext;
-  readonly decode: typeof employeeDecode;
-  readonly fromString: typeof employeeFromString;
-  readonly decodeWithContext: typeof employeeDecodeWithContext;
-  readonly decodePartialWithContext: typeof employeeDecodePartialWithContext;
-  readonly validateField: typeof employeeValidateField;
-  readonly validateFields: typeof employeeValidateFields;
-  readonly hasShape: typeof employeeHasShape;
-  readonly is: typeof employeeIs;
-  readonly createForm: typeof employeeCreateForm;
-  readonly fromFormData: typeof employeeFromFormData;
-} = {
-  defaultValue: employeeDefaultValue,
-  encode: employeeEncode,
-  encodeWithContext: employeeEncodeWithContext,
-  encodePartialWithContext: employeeEncodePartialWithContext,
-  decode: employeeDecode,
-  fromString: employeeFromString,
-  decodeWithContext: employeeDecodeWithContext,
-  decodePartialWithContext: employeeDecodePartialWithContext,
-  validateField: employeeValidateField,
-  validateFields: employeeValidateFields,
-  hasShape: employeeHasShape,
-  is: employeeIs,
-  createForm: employeeCreateForm,
-  fromFormData: employeeFromFormData
-};
+import * as Employee from "./employee.svelte/employee/index.js";
+export { Employee };
+
+## Module employee.svelte/employee/index.ts
+
+export type { Employee as Type } from "../../employee.svelte.js";
+export {
+  employeeDefaultValue as defaultValue,
+  employeeEncode as encode,
+  employeeEncodeWithContext as encodeWithContext,
+  employeeEncodePartialWithContext as encodePartialWithContext,
+  employeeDecode as decode,
+  employeeFromString as fromString,
+  employeeDecodeWithContext as decodeWithContext,
+  employeeDecodePartialWithContext as decodePartialWithContext,
+  employeeValidateField as validateField,
+  employeeValidateFields as validateFields,
+  employeeHasShape as hasShape,
+  employeeIs as is,
+  employeeCreateForm as createForm,
+  employeeFromFormData as fromFormData
+} from "../../employee.svelte.js";
+
+## Module employee.svelte/index.ts
+
+export { Employee } from "../employee.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController, ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Email } from "./email.svelte";
 import type { JobTitle } from "./job-title.svelte";
 import type { PhoneNumber } from "./phone-number.svelte";
 import type { Route } from "./route.svelte";
 import type { Settings } from "./settings.svelte";
-export interface Employee {
+interface Employee {
 	id: string;
 	imageUrl: string | null;
 	name: string;
@@ -1610,22 +1609,8 @@ export declare function employeeFromFormData(formData: FormData): Exit.Exit<Empl
 	field: string;
 	message: string;
 }>>;
-export declare const Employee: {
-	readonly defaultValue: typeof employeeDefaultValue;
-	readonly encode: typeof employeeEncode;
-	readonly encodeWithContext: typeof employeeEncodeWithContext;
-	readonly encodePartialWithContext: typeof employeeEncodePartialWithContext;
-	readonly decode: typeof employeeDecode;
-	readonly fromString: typeof employeeFromString;
-	readonly decodeWithContext: typeof employeeDecodeWithContext;
-	readonly decodePartialWithContext: typeof employeeDecodePartialWithContext;
-	readonly validateField: typeof employeeValidateField;
-	readonly validateFields: typeof employeeValidateFields;
-	readonly hasShape: typeof employeeHasShape;
-	readonly is: typeof employeeIs;
-	readonly createForm: typeof employeeCreateForm;
-	readonly fromFormData: typeof employeeFromFormData;
-};
+import * as Employee from "./employee.svelte/employee/index.js";
+export { Employee };
 
 ## Diagnostics
 
@@ -1634,20 +1619,21 @@ export declare const Employee: {
 ## Mapping
 
 original 0..310 -> expanded 1420..1730
-original 359..437 -> expanded 1730..1808
-original 478..533 -> expanded 1808..1863
-original 574..597 -> expanded 1863..1886
-original 626..670 -> expanded 1886..1930
-original 711..737 -> expanded 1930..1956
-original 778..805 -> expanded 1956..1983
-original 824..1070 -> expanded 1983..2229
-original 1070..1071 -> expanded 62724..62725
+original 359..360 -> expanded 1730..1731
+original 367..437 -> expanded 1731..1801
+original 478..533 -> expanded 1801..1856
+original 574..597 -> expanded 1856..1879
+original 626..670 -> expanded 1879..1923
+original 711..737 -> expanded 1923..1949
+original 778..805 -> expanded 1949..1976
+original 824..1070 -> expanded 1976..2222
+original 1070..1071 -> expanded 61454..61455
 generated 0..1420 <- imports
-generated 2229..2749 <- Default
-generated 2749..9289 <- Encode
-generated 9289..34057 <- Decode
-generated 34057..61374 <- Gigaform
-generated 61374..62724 <- __convenience_const
+generated 2222..2742 <- Default
+generated 2742..9282 <- Encode
+generated 9282..34050 <- Decode
+generated 34050..61367 <- Gigaform
+generated 61367..61454 <- __module
 
 ## Metadata
 

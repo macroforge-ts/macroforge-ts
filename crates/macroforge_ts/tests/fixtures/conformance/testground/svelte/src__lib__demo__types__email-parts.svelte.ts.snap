@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface EmailParts {
+interface EmailParts {
     
     local: string;
     
@@ -449,42 +449,41 @@ export function emailPartsFromFormData(formData: FormData): Exit.Exit<EmailParts
     return toExit(emailPartsDecode(obj));
 }
 
-export const EmailParts: {
-  readonly defaultValue: typeof emailPartsDefaultValue;
-  readonly encode: typeof emailPartsEncode;
-  readonly encodeWithContext: typeof emailPartsEncodeWithContext;
-  readonly encodePartialWithContext: typeof emailPartsEncodePartialWithContext;
-  readonly decode: typeof emailPartsDecode;
-  readonly fromString: typeof emailPartsFromString;
-  readonly decodeWithContext: typeof emailPartsDecodeWithContext;
-  readonly decodePartialWithContext: typeof emailPartsDecodePartialWithContext;
-  readonly validateField: typeof emailPartsValidateField;
-  readonly validateFields: typeof emailPartsValidateFields;
-  readonly hasShape: typeof emailPartsHasShape;
-  readonly is: typeof emailPartsIs;
-  readonly createForm: typeof emailPartsCreateForm;
-  readonly fromFormData: typeof emailPartsFromFormData;
-} = {
-  defaultValue: emailPartsDefaultValue,
-  encode: emailPartsEncode,
-  encodeWithContext: emailPartsEncodeWithContext,
-  encodePartialWithContext: emailPartsEncodePartialWithContext,
-  decode: emailPartsDecode,
-  fromString: emailPartsFromString,
-  decodeWithContext: emailPartsDecodeWithContext,
-  decodePartialWithContext: emailPartsDecodePartialWithContext,
-  validateField: emailPartsValidateField,
-  validateFields: emailPartsValidateFields,
-  hasShape: emailPartsHasShape,
-  is: emailPartsIs,
-  createForm: emailPartsCreateForm,
-  fromFormData: emailPartsFromFormData
-};
+import * as EmailParts from "./email-parts.svelte/email-parts/index.js";
+export { EmailParts };
+
+## Module email-parts.svelte/email-parts/index.ts
+
+export type { EmailParts as Type } from "../../email-parts.svelte.js";
+export {
+  emailPartsDefaultValue as defaultValue,
+  emailPartsEncode as encode,
+  emailPartsEncodeWithContext as encodeWithContext,
+  emailPartsEncodePartialWithContext as encodePartialWithContext,
+  emailPartsDecode as decode,
+  emailPartsFromString as fromString,
+  emailPartsDecodeWithContext as decodeWithContext,
+  emailPartsDecodePartialWithContext as decodePartialWithContext,
+  emailPartsValidateField as validateField,
+  emailPartsValidateFields as validateFields,
+  emailPartsHasShape as hasShape,
+  emailPartsIs as is,
+  emailPartsCreateForm as createForm,
+  emailPartsFromFormData as fromFormData
+} from "../../email-parts.svelte.js";
+
+## Module email-parts.svelte/index.ts
+
+export { EmailParts } from "../email-parts.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface EmailParts {
+interface EmailParts {
 	local: string;
 	domainName: string;
 	topLevelDomain: string;
@@ -572,22 +571,8 @@ export declare function emailPartsFromFormData(formData: FormData): Exit.Exit<Em
 	field: string;
 	message: string;
 }>>;
-export declare const EmailParts: {
-	readonly defaultValue: typeof emailPartsDefaultValue;
-	readonly encode: typeof emailPartsEncode;
-	readonly encodeWithContext: typeof emailPartsEncodeWithContext;
-	readonly encodePartialWithContext: typeof emailPartsEncodePartialWithContext;
-	readonly decode: typeof emailPartsDecode;
-	readonly fromString: typeof emailPartsFromString;
-	readonly decodeWithContext: typeof emailPartsDecodeWithContext;
-	readonly decodePartialWithContext: typeof emailPartsDecodePartialWithContext;
-	readonly validateField: typeof emailPartsValidateField;
-	readonly validateFields: typeof emailPartsValidateFields;
-	readonly hasShape: typeof emailPartsHasShape;
-	readonly is: typeof emailPartsIs;
-	readonly createForm: typeof emailPartsCreateForm;
-	readonly fromFormData: typeof emailPartsFromFormData;
-};
+import * as EmailParts from "./email-parts.svelte/email-parts/index.js";
+export { EmailParts };
 
 ## Diagnostics
 
@@ -596,17 +581,18 @@ export declare const EmailParts: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..142 -> expanded 904..939
-original 183..207 -> expanded 939..963
-original 248..277 -> expanded 963..992
-original 318..348 -> expanded 992..1022
-original 348..349 -> expanded 21715..21716
+original 107..108 -> expanded 904..905
+original 115..142 -> expanded 905..932
+original 183..207 -> expanded 932..956
+original 248..277 -> expanded 956..985
+original 318..348 -> expanded 985..1015
+original 348..349 -> expanded 20397..20398
 generated 0..846 <- imports
-generated 1022..1171 <- Default
-generated 1171..3973 <- Encode
-generated 3973..14551 <- Decode
-generated 14551..20307 <- Gigaform
-generated 20307..21715 <- __convenience_const
+generated 1015..1164 <- Default
+generated 1164..3966 <- Encode
+generated 3966..14544 <- Decode
+generated 14544..20300 <- Gigaform
+generated 20300..20397 <- __module
 
 ## Metadata
 

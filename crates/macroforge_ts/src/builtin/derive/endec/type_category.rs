@@ -302,7 +302,7 @@ impl TypeCategory {
             // Encodable would produce garbled function names (e.g.,
             // "dateTime.utcEncodeWithContext") because to_case(Camel)
             // doesn't handle dots correctly.
-            if base.contains('.') {
+            if base.strip_suffix(".Type").unwrap_or(base).contains('.') {
                 return Self::Unknown;
             }
 

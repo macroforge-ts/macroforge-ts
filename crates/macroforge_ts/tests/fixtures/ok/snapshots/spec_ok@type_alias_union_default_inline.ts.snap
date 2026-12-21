@@ -14,25 +14,32 @@ true
 
 ## Output
 
-export type ActivityType = /** @default */ Created | Edited | Sent;
+type ActivityType = /** @default */ Created | Edited | Sent;
 
 export function activityTypeDefaultValue(): ActivityType {
     return createdDefaultValue();
 }
 
-export const ActivityType: {
-  readonly defaultValue: typeof activityTypeDefaultValue;
-} = {
-  defaultValue: activityTypeDefaultValue
-};
+import * as ActivityType from "./type_alias_union_default_inline/activity-type/index.js";
+export { ActivityType };
+
+## Module type_alias_union_default_inline/activity-type/index.ts
+
+export type { ActivityType as Type } from "../../type_alias_union_default_inline.js";
+export {
+  activityTypeDefaultValue as defaultValue
+} from "../../type_alias_union_default_inline.js";
+
+## Module type_alias_union_default_inline/index.ts
+
+export { ActivityType } from "../type_alias_union_default_inline.js";
 
 ## DTS
 
-export type ActivityType = Created | Edited | Sent;
+type ActivityType = Created | Edited | Sent;
 export declare function activityTypeDefaultValue(): ActivityType;
-export declare const ActivityType: {
-	readonly defaultValue: typeof activityTypeDefaultValue;
-};
+import * as ActivityType from "./type_alias_union_default_inline/activity-type/index.js";
+export { ActivityType };
 
 ## Diagnostics
 
@@ -40,10 +47,11 @@ export declare const ActivityType: {
 
 ## Mapping
 
-original 23..91 -> expanded 0..68
-original 91..92 -> expanded 302..303
-generated 68..164 <- Default
-generated 164..302 <- __convenience_const
+original 23..24 -> expanded 0..1
+original 31..91 -> expanded 1..61
+original 91..92 -> expanded 273..274
+generated 61..157 <- Default
+generated 157..273 <- __module
 
 ## Metadata
 

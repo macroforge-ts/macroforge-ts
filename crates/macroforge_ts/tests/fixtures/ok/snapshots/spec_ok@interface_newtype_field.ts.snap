@@ -103,23 +103,8 @@ export function metersFromString(text: string, opts?: __mf_DecodeOptions): { suc
     return __mf_decodedText(text, (value) => metersDecode(value, opts));
 }
 
-const Meters: {
-  readonly encode: typeof metersEncode;
-  readonly encodeWithContext: typeof metersEncodeWithContext;
-  readonly decode: typeof metersDecode;
-  readonly decodeWithContext: typeof metersDecodeWithContext;
-  readonly hasShape: typeof metersHasShape;
-  readonly is: typeof metersIs;
-  readonly fromString: typeof metersFromString;
-} = {
-  encode: metersEncode,
-  encodeWithContext: metersEncodeWithContext,
-  decode: metersDecode,
-  decodeWithContext: metersDecodeWithContext,
-  hasShape: metersHasShape,
-  is: metersIs,
-  fromString: metersFromString
-};
+import * as Meters from "./interface_newtype_field/meters/index.js";
+export type { Meters as __mf_MetersType };
 
 
 interface Run {
@@ -386,34 +371,43 @@ export function runIs(obj: unknown): obj is Run {
     return runHasShape(obj) && runDecode(obj).success;
 }
 
-const Run: {
-  readonly encode: typeof runEncode;
-  readonly encodeWithContext: typeof runEncodeWithContext;
-  readonly encodePartialWithContext: typeof runEncodePartialWithContext;
-  readonly decode: typeof runDecode;
-  readonly fromString: typeof runFromString;
-  readonly decodeWithContext: typeof runDecodeWithContext;
-  readonly decodePartialWithContext: typeof runDecodePartialWithContext;
-  readonly validateField: typeof runValidateField;
-  readonly validateFields: typeof runValidateFields;
-  readonly hasShape: typeof runHasShape;
-  readonly is: typeof runIs;
-} = {
-  encode: runEncode,
-  encodeWithContext: runEncodeWithContext,
-  encodePartialWithContext: runEncodePartialWithContext,
-  decode: runDecode,
-  fromString: runFromString,
-  decodeWithContext: runDecodeWithContext,
-  decodePartialWithContext: runDecodePartialWithContext,
-  validateField: runValidateField,
-  validateFields: runValidateFields,
-  hasShape: runHasShape,
-  is: runIs
-};
+import * as Run from "./interface_newtype_field/run/index.js";
+export type { Run as __mf_RunType };
+
+## Module interface_newtype_field/meters/index.ts
+
+export type { __mf_MetersType as Type } from "../../interface_newtype_field.js";
+export {
+  metersEncode as encode,
+  metersEncodeWithContext as encodeWithContext,
+  metersDecode as decode,
+  metersDecodeWithContext as decodeWithContext,
+  metersHasShape as hasShape,
+  metersIs as is,
+  metersFromString as fromString
+} from "../../interface_newtype_field.js";
+
+## Module interface_newtype_field/run/index.ts
+
+export type { __mf_RunType as Type } from "../../interface_newtype_field.js";
+export {
+  runEncode as encode,
+  runEncodeWithContext as encodeWithContext,
+  runEncodePartialWithContext as encodePartialWithContext,
+  runDecode as decode,
+  runFromString as fromString,
+  runDecodeWithContext as decodeWithContext,
+  runDecodePartialWithContext as decodePartialWithContext,
+  runValidateField as validateField,
+  runValidateFields as validateFields,
+  runHasShape as hasShape,
+  runIs as is
+} from "../../interface_newtype_field.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 type Meters = number & {
 	readonly [__mf_newtype_1]: true;
@@ -448,6 +442,8 @@ export declare function metersFromString(text: string, opts?: __mf_DecodeOptions
 		message: string;
 	}>;
 };
+import * as Meters from "./interface_newtype_field/meters/index.js";
+export type { Meters as __mf_MetersType };
 interface Run {
 	distance: Meters;
 	splits: Meters[];
@@ -497,7 +493,8 @@ export declare function runValidateFields(partial: { readonly [K in keyof Run]?:
 }>;
 export declare function runHasShape(obj: unknown): boolean;
 export declare function runIs(obj: unknown): obj is Run;
-export {};
+import * as Run from "./interface_newtype_field/run/index.js";
+export type { Run as __mf_RunType };
 
 ## Diagnostics
 
@@ -507,18 +504,18 @@ export {};
 
 original 57..72 -> expanded 765..780
 original 88..89 -> expanded 824..825
-original 89..91 -> expanded 4658..4660
-original 121..196 -> expanded 4660..4735
-original 196..197 -> expanded 17495..17496
+original 89..91 -> expanded 4202..4204
+original 121..196 -> expanded 4204..4279
+original 196..197 -> expanded 16180..16181
 generated 0..720 <- imports
 generated 720..765 <- $Newtype
 generated 780..824 <- $Newtype
 generated 825..1533 <- Encode
 generated 1533..4089 <- Decode
-generated 4089..4658 <- __convenience_const
-generated 4735..7503 <- Encode
-generated 7503..16535 <- Decode
-generated 16535..17495 <- __convenience_const
+generated 4089..4202 <- __module
+generated 4279..7047 <- Encode
+generated 7047..16079 <- Decode
+generated 16079..16180 <- __module
 
 ## Metadata
 

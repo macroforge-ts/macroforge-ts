@@ -220,6 +220,13 @@ fn format_expansion(
     } else {
         push_section(&mut out, "Output", expansion.code.trim());
     }
+    for module in &expansion.generated_modules {
+        push_section(
+            &mut out,
+            &format!("Module {}", module.path),
+            module.code.trim(),
+        );
+    }
     push_section(
         &mut out,
         "DTS",

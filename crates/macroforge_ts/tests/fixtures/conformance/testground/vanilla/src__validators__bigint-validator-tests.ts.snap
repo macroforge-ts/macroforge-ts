@@ -1838,6 +1838,8 @@ export function nonPositiveBigIntValidatorIs(value: unknown): value is NonPositi
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions, FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement } from "@macroforge/core/endec";
 /**
 * BigInt validator test classes for comprehensive decoder validation testing.
 */

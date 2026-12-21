@@ -1,6 +1,6 @@
 //! Verify a release
 //!
-//! Builds every package, gates on repo-wide diagnostics, runs the tests and
+//! Checks Rust advisories, builds every package, runs diagnostics and tests, and
 //! regenerates the documentation. It changes no versions; `mf bump` does.
 
 use crate::cli::args::VerifyArgs;
@@ -8,9 +8,8 @@ use crate::cli::commands::docs::{
     check_freshness, extract_api_docs, extract_mcp, generate_readmes,
 };
 use crate::core::config::Config;
-use crate::core::deps;
 use crate::core::repos::{Repo, RepoType};
-use crate::core::shell;
+use crate::core::{deps, manifests, shell};
 use crate::diagnostics::runner::{DiagnosticOptions, DiagnosticsRunner, Fixes};
 use anyhow::{Context, Result};
 use colored::Colorize;
@@ -19,6 +18,7 @@ use std::io::{self, Write};
 /// A step of the run. The flags decide which steps run, and only those are
 /// numbered and printed.
 enum Step {
+    Advisories,
     ExtractApiDocs,
     InstallDependencies,
     BuildPackages,
@@ -33,6 +33,7 @@ enum Step {
 impl Step {
     fn label(&self) -> &'static str {
         match self {
+            Step::Advisories => "Checking Rust dependency advisories",
             Step::ExtractApiDocs => "Extracting API documentation",
             Step::InstallDependencies => "Installing dependencies",
             Step::BuildPackages => "Building packages",
@@ -48,7 +49,7 @@ impl Step {
 
 /// The steps `args` enables, in order.
 fn plan(args: &VerifyArgs) -> Vec<Step> {
-    let mut steps = Vec::new();
+    let mut steps = vec![Step::Advisories];
     // With `check`, the final step compares the checked-in docs instead.
     if !args.skip_docs && !args.check {
         steps.push(Step::ExtractApiDocs);
@@ -178,6 +179,19 @@ pub fn run(args: VerifyArgs) -> Result<()> {
             step.label().bold()
         );
         match step {
+            Step::Advisories => {
+                let policy = config
+                    .root
+                    .join("deny.toml")
+                    .canonicalize()
+                    .context("failed to resolve the repository's deny.toml")?;
+                for root in &manifests::cargo_roots(&config.root)? {
+                    println!("  Checking {}", root.join("Cargo.lock").display());
+                    shell::cargo::check_advisories(root, &policy).with_context(|| {
+                        format!("failed to check {}/Cargo.lock", root.display())
+                    })?;
+                }
+            }
             Step::ExtractApiDocs => {
                 extract_api_docs(&config.root)?;
                 generate_readmes::generate(&config.root)?.write(&config.root)?;

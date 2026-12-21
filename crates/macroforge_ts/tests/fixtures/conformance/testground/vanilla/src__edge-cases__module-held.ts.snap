@@ -24,7 +24,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { KindedPoint } from './module-kinds.mjs';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KindedHolder {
+interface KindedHolder {
     point: KindedPoint;
     label: string;
 }
@@ -280,51 +280,46 @@ export function kindedHolderIs(obj: unknown): obj is KindedHolder {
     return kindedHolderHasShape(obj) && kindedHolderDecode(obj).success;
 }
 
-export const KindedHolder: {
-  readonly toString: typeof kindedHolderToString;
-  readonly clone: typeof kindedHolderClone;
-  readonly equals: typeof kindedHolderEquals;
-  readonly hashCode: typeof kindedHolderHashCode;
-  readonly defaultValue: typeof kindedHolderDefaultValue;
-  readonly encode: typeof kindedHolderEncode;
-  readonly encodeWithContext: typeof kindedHolderEncodeWithContext;
-  readonly encodePartialWithContext: typeof kindedHolderEncodePartialWithContext;
-  readonly decode: typeof kindedHolderDecode;
-  readonly fromString: typeof kindedHolderFromString;
-  readonly decodeWithContext: typeof kindedHolderDecodeWithContext;
-  readonly decodePartialWithContext: typeof kindedHolderDecodePartialWithContext;
-  readonly validateField: typeof kindedHolderValidateField;
-  readonly validateFields: typeof kindedHolderValidateFields;
-  readonly hasShape: typeof kindedHolderHasShape;
-  readonly is: typeof kindedHolderIs;
-} = {
-  toString: kindedHolderToString,
-  clone: kindedHolderClone,
-  equals: kindedHolderEquals,
-  hashCode: kindedHolderHashCode,
-  defaultValue: kindedHolderDefaultValue,
-  encode: kindedHolderEncode,
-  encodeWithContext: kindedHolderEncodeWithContext,
-  encodePartialWithContext: kindedHolderEncodePartialWithContext,
-  decode: kindedHolderDecode,
-  fromString: kindedHolderFromString,
-  decodeWithContext: kindedHolderDecodeWithContext,
-  decodePartialWithContext: kindedHolderDecodePartialWithContext,
-  validateField: kindedHolderValidateField,
-  validateFields: kindedHolderValidateFields,
-  hasShape: kindedHolderHasShape,
-  is: kindedHolderIs
-};
+import * as KindedHolder from "./module-held/kinded-holder/index.js";
+export { KindedHolder };
+
+## Module module-held/kinded-holder/index.ts
+
+export type { KindedHolder as Type } from "../../module-held.js";
+export {
+  kindedHolderToString as toString,
+  kindedHolderClone as clone,
+  kindedHolderEquals as equals,
+  kindedHolderHashCode as hashCode,
+  kindedHolderDefaultValue as defaultValue,
+  kindedHolderEncode as encode,
+  kindedHolderEncodeWithContext as encodeWithContext,
+  kindedHolderEncodePartialWithContext as encodePartialWithContext,
+  kindedHolderDecode as decode,
+  kindedHolderFromString as fromString,
+  kindedHolderDecodeWithContext as decodeWithContext,
+  kindedHolderDecodePartialWithContext as decodePartialWithContext,
+  kindedHolderValidateField as validateField,
+  kindedHolderValidateFields as validateFields,
+  kindedHolderHasShape as hasShape,
+  kindedHolderIs as is
+} from "../../module-held.js";
+
+## Module module-held/index.ts
+
+export { KindedHolder } from "../module-held.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * A type holding one an ECMAScript module declares: its derives call the
 * functions that module's derives generate, imported from it as `.mjs`.
 */
 import type { KindedPoint } from "./module-kinds.mjs";
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface KindedHolder {
+interface KindedHolder {
 	point: KindedPoint;
 	label: string;
 }
@@ -377,24 +372,8 @@ export declare function kindedHolderValidateFields(partial: { readonly [K in key
 }>;
 export declare function kindedHolderHasShape(obj: unknown): boolean;
 export declare function kindedHolderIs(obj: unknown): obj is KindedHolder;
-export declare const KindedHolder: {
-	readonly toString: typeof kindedHolderToString;
-	readonly clone: typeof kindedHolderClone;
-	readonly equals: typeof kindedHolderEquals;
-	readonly hashCode: typeof kindedHolderHashCode;
-	readonly defaultValue: typeof kindedHolderDefaultValue;
-	readonly encode: typeof kindedHolderEncode;
-	readonly encodeWithContext: typeof kindedHolderEncodeWithContext;
-	readonly encodePartialWithContext: typeof kindedHolderEncodePartialWithContext;
-	readonly decode: typeof kindedHolderDecode;
-	readonly fromString: typeof kindedHolderFromString;
-	readonly decodeWithContext: typeof kindedHolderDecodeWithContext;
-	readonly decodePartialWithContext: typeof kindedHolderDecodePartialWithContext;
-	readonly validateField: typeof kindedHolderValidateField;
-	readonly validateFields: typeof kindedHolderValidateFields;
-	readonly hasShape: typeof kindedHolderHasShape;
-	readonly is: typeof kindedHolderIs;
-};
+import * as KindedHolder from "./module-held/kinded-holder/index.js";
+export { KindedHolder };
 
 ## Diagnostics
 
@@ -402,17 +381,18 @@ export declare const KindedHolder: {
 
 ## Mapping
 
-original 0..359 -> expanded 1072..1431
-original 359..360 -> expanded 14249..14250
+original 0..283 -> expanded 1072..1355
+original 290..359 -> expanded 1355..1424
+original 359..360 -> expanded 12748..12749
 generated 0..1072 <- imports
-generated 1431..1763 <- Debug
-generated 1763..1958 <- Clone
-generated 1958..2267 <- PartialEq
-generated 2267..2619 <- Hash
-generated 2619..2762 <- Default
-generated 2762..5344 <- Encode
-generated 5344..12659 <- Decode
-generated 12659..14249 <- __convenience_const
+generated 1424..1756 <- Debug
+generated 1756..1951 <- Clone
+generated 1951..2260 <- PartialEq
+generated 2260..2612 <- Hash
+generated 2612..2755 <- Default
+generated 2755..5337 <- Encode
+generated 5337..12652 <- Decode
+generated 12652..12748 <- __module
 
 ## Metadata
 

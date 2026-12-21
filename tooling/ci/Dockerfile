@@ -10,7 +10,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # The binary moves out of ~/.pixi: jobs mount a cache volume there for the
-# global rustup install, which would hide it.
+# rustup toolchains, which would hide it.
 RUN curl -fsSL https://pixi.sh/install.sh | bash \
     && mv /root/.pixi/bin/pixi /usr/local/bin/pixi
 ENV PATH="/root/.pixi/bin:/root/.cargo/bin:${PATH}"

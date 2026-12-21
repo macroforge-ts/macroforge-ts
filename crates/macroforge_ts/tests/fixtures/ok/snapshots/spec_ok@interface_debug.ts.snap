@@ -30,11 +30,15 @@ export function statusToString(value: Status): string {
     });
 }
 
-const Status: {
-  readonly toString: typeof statusToString;
-} = {
-  toString: statusToString
-};
+import * as Status from "./interface_debug/status/index.js";
+export type { Status as __mf_StatusType };
+
+## Module interface_debug/status/index.ts
+
+export type { __mf_StatusType as Type } from "../../interface_debug.js";
+export {
+  statusToString as toString
+} from "../../interface_debug.js";
 
 ## DTS
 
@@ -42,7 +46,8 @@ interface Status {
 	active: boolean;
 }
 export declare function statusToString(value: Status): string;
-export {};
+import * as Status from "./interface_debug/status/index.js";
+export type { Status as __mf_StatusType };
 
 ## Diagnostics
 
@@ -51,10 +56,10 @@ export {};
 ## Mapping
 
 original 21..63 -> expanded 85..127
-original 63..64 -> expanded 478..479
+original 63..64 -> expanded 486..487
 generated 0..85 <- imports
 generated 127..381 <- Debug
-generated 381..478 <- __convenience_const
+generated 381..486 <- __module
 
 ## Metadata
 

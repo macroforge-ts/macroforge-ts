@@ -95,6 +95,7 @@ mod derive_targets;
 mod external_loader;
 mod helpers;
 pub mod imports;
+mod modules;
 mod registration;
 #[cfg(test)]
 mod tests;
@@ -129,9 +130,7 @@ pub(crate) use external_loader::ExternalMacroLoader;
 use external_loader::resolve_external_decorator_names;
 use helpers::{
     class_body_payload, derive_insert_pos, extract_function_names_from_patches,
-    find_macro_comment_span, generate_convenience_export, get_derive_target_end_span,
-    get_derive_target_name, get_derive_target_start_span, has_existing_namespace_or_const,
-    is_declaration_exported, split_by_markers,
+    find_macro_comment_span, get_derive_target_name, split_by_markers,
 };
 use imports::{check_builtin_import_warnings, external_type_function_import_patches};
 use registration::register_packages;
@@ -147,6 +146,8 @@ const DERIVE_MODULE_PATH: &str = "@macro/derive";
 pub struct MacroExpansion {
     /// The expanded source code after macro processing.
     pub code: String,
+    /// Companion modules to emit beside this file, with relative paths.
+    pub generated_modules: Vec<crate::GeneratedModule>,
     /// Diagnostics (errors, warnings, info) generated during expansion, with
     /// spans in the source as written.
     pub diagnostics: Vec<Diagnostic>,
@@ -524,6 +525,8 @@ impl MacroExpander {
     /// Set the project configuration the attribute (`@cfg`, `@deprecated`,
     /// `@mustUse`, `@nonExhaustive`) and `@buildtime` pre-passes read.
     pub fn set_project_config(&mut self, config: Arc<crate::host::MacroforgeConfig>) {
+        self.config.modules = config.modules;
+        self.config.generate_convenience_const = config.generate_convenience_const;
         self.project_config = config;
     }
 
@@ -1021,6 +1024,7 @@ impl MacroExpander {
         if items.is_empty() {
             return Ok(MacroExpansion {
                 code: source.to_string(),
+                generated_modules: Vec::new(),
                 diagnostics: prepass_diagnostics,
                 changed: changed_by_prepass,
                 type_output: None,
@@ -1044,7 +1048,9 @@ impl MacroExpander {
             imports: crate::host::import_registry::ImportRegistry::new(),
         };
 
-        let (collector, mut diagnostics) = self.collect_macro_patches(items, file_name, source);
+        let mut modules = modules::Modules::for_file(&parsed.program, file_name, &self.config);
+        let (collector, mut diagnostics) =
+            self.collect_macro_patches(items, file_name, source, modules.as_mut());
         map_diagnostic_spans(&mut diagnostics, prepass_mapping.as_ref());
         prepass_diagnostics.append(&mut diagnostics);
 
@@ -1057,18 +1063,22 @@ impl MacroExpander {
             items_clone,
         )?;
         result.changed |= changed_by_prepass;
+        if let Some(modules) = modules {
+            result.generated_modules = modules.finish(source);
+        }
         result.buildtime_dependencies = buildtime.dependencies;
         Ok(result)
     }
 
-    pub(crate) fn collect_macro_patches(
+    fn collect_macro_patches(
         &self,
         items: LoweredItems,
         file_name: &str,
         source: &str,
+        modules: Option<&mut modules::Modules>,
     ) -> (PatchCollector, Vec<Diagnostic>) {
         let mut diagnostics = Vec::new();
-        self.collect_macro_patches_inner(items, file_name, source, &mut diagnostics)
+        self.collect_macro_patches_inner(items, file_name, source, &mut diagnostics, modules)
     }
 
     fn collect_macro_patches_inner(
@@ -1077,6 +1087,7 @@ impl MacroExpander {
         file_name: &str,
         source: &str,
         diagnostics: &mut Vec<Diagnostic>,
+        mut modules: Option<&mut modules::Modules>,
     ) -> (PatchCollector, Vec<Diagnostic>) {
         let LoweredItems {
             classes,
@@ -1499,7 +1510,7 @@ impl MacroExpander {
                     }
                 };
 
-            // Capture patch count before macro processing for convenience const generation
+            // A type module only exposes helpers emitted by this target.
             let patches_start = collector.runtime_patches_count();
 
             // Every macro on the target sees the same fields resolved against
@@ -1653,6 +1664,8 @@ impl MacroExpander {
                         Some(crate::host::import_registry::with_foreign_types(|ft| {
                             crate::ts_syn::config::MacroforgeConfig {
                                 foreign_types: ft.to_vec(),
+                                modules: self.config.modules,
+                                generate_convenience_const: self.config.generate_convenience_const,
                                 ..Default::default()
                             }
                         }));
@@ -1706,13 +1719,14 @@ impl MacroExpander {
                         import_sources.extend(crate::host::import_registry::with_registry(
                             |registry| registry.borrowed_modules(),
                         ));
-                        // A default or a namespace import names no export.
+                        // A default import names no particular export. A
+                        // direct namespace import provides short helper names.
                         let mut exported_names: HashMap<String, String> =
                             crate::host::import_registry::with_registry(|registry| {
                                 registry.aliases()
                             })
                             .into_iter()
-                            .filter(|(_, exported)| !matches!(exported.as_str(), "default" | "*"))
+                            .filter(|(_, exported)| exported != "default")
                             .collect();
                         // A type the registry holds is the project's own,
                         // by whatever path the file imports it.
@@ -1720,6 +1734,13 @@ impl MacroExpander {
                         let mut project_types = std::collections::HashSet::new();
                         let imported: Vec<String> = import_sources.keys().cloned().collect();
                         for name in imported {
+                            if exported_names
+                                .get(&name)
+                                .is_some_and(|exported| exported == "*")
+                            {
+                                // The direct module exports the short names itself.
+                                continue;
+                            }
                             let Some(entry) =
                                 type_registry.resolve_in_file(&name, &ctx.file_name, &file_imports)
                             else {
@@ -1786,36 +1807,21 @@ impl MacroExpander {
                 crate::ts_syn::context_registry::clear_context();
             }
 
-            // Generate convenience const for non-class types (Prefix style)
-            // Skip if disabled in config or there's already a namespace or const with the same name
-            if let Some(type_name) = get_derive_target_name(&target.target_ir)
-                && self.config.generate_convenience_const
-                && !has_existing_namespace_or_const(source, type_name)
+            if let Some(modules) = modules.as_deref_mut()
+                && let Some(type_name) = get_derive_target_name(&target.target_ir)
+                && !modules.has_value(type_name)
             {
                 let new_patches = collector.runtime_patches_slice(patches_start);
                 let functions = extract_function_names_from_patches(new_patches, type_name);
 
                 if !functions.is_empty() {
-                    let start_pos = get_derive_target_start_span(&target.target_ir);
-                    let is_exported = is_declaration_exported(source, start_pos);
-                    let const_code = generate_convenience_export(
+                    modules.add(
                         &target.target_ir,
                         type_name,
                         &functions,
-                        is_exported,
+                        &mut collector,
+                        diagnostics,
                     );
-                    let end_pos = get_derive_target_end_span(&target.target_ir);
-
-                    let patch = Patch::Insert {
-                        at: SpanIR {
-                            start: end_pos,
-                            end: end_pos,
-                        },
-                        code: format!("\n\n{}", const_code),
-                        source_macro: Some("__convenience_const".to_string()),
-                    };
-                    collector.add_runtime_patches(vec![patch.clone()]);
-                    collector.add_type_patches(vec![patch]);
                 }
             }
         }
@@ -1992,6 +1998,8 @@ impl MacroExpander {
                         Some(crate::host::import_registry::with_foreign_types(|ft| {
                             crate::ts_syn::config::MacroforgeConfig {
                                 foreign_types: ft.to_vec(),
+                                modules: self.config.modules,
+                                generate_convenience_const: self.config.generate_convenience_const,
                                 ..Default::default()
                             }
                         }));
@@ -2146,9 +2154,20 @@ impl MacroExpander {
         } = items;
         let has_patches = collector.has_patches();
         let (runtime_result, typed_source) = collector.apply(source, None)?;
+        let import_block = crate::host::import_registry::with_registry(|registry| {
+            registry.emit_generated_imports()
+        });
+        let import_block = crate::host::patch_applicator::in_line_endings_of(source, &import_block);
+        let insert_imports = |text: &mut String| {
+            let at = crate::ts_syn::preamble_end(text);
+            text.insert_str(at, &import_block);
+            at
+        };
         // Every consumer reads the type output as a `.d.ts`.
         let (type_output, type_output_diagnostics) = match typed_source {
-            Some(typed_source) => {
+            Some(mut typed_source) => {
+                // Let isolated declarations retain the imports used by signatures.
+                insert_imports(&mut typed_source);
                 let surface = declarations::declaration_surface(&typed_source, file_name)?;
                 let written =
                     crate::host::patch_applicator::in_line_endings_of(source, &surface.code)
@@ -2159,15 +2178,7 @@ impl MacroExpander {
         };
 
         let mut code = runtime_result.code;
-
-        // Emit all generated imports from the registry (namespace + type-only)
-        let import_block =
-            crate::host::import_registry::with_registry(|r| r.emit_generated_imports());
-        let import_block = crate::host::patch_applicator::in_line_endings_of(source, &import_block);
-        // The imports go below what has to stay first in the file: a `#!`
-        // line, `"use client"`, a `/// <reference>`.
-        let imports_at = crate::ts_syn::preamble_end(&code);
-        code.insert_str(imports_at, &import_block);
+        let imports_at = insert_imports(&mut code);
 
         let source_mapping = prepass_mapping
             .map_or(runtime_result.mapping.clone(), |mapping| {
@@ -2187,6 +2198,7 @@ impl MacroExpander {
 
         let mut expansion = MacroExpansion {
             code,
+            generated_modules: Vec::new(),
             diagnostics: reported,
             changed: has_patches,
             type_output,

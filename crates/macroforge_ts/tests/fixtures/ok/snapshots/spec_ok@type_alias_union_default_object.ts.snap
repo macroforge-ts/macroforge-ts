@@ -25,7 +25,7 @@ true
 import { memberCoder as __mf_memberCoder, notTheMember as __mf_notTheMember, encodedMember as __mf_encodedMember, encodedAs as __mf_encodedAs, encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, EncodeContext as __mf_EncodeContext, derivedEncoder as __mf_derivedEncoder, decodeString as __mf_decodeString, decodeObject as __mf_decodeObject, decodeNumber as __mf_decodeNumber, decodeBoolean as __mf_decodeBoolean, decodedText as __mf_decodedText, member as __mf_member, decodedMember as __mf_decodedMember, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 
-export type PropValue =
+type PropValue =
     | /** @default */ { type: 'String'; value: string }
     | { type: 'Number'; value: number }
     | { type: 'Boolean'; value: boolean }
@@ -304,43 +304,39 @@ export function propValueExpressionIs(__v: unknown): __v is Extract<PropValue, {
     return __mf_member(__v, "type") === "Expression";
 }
 
-export const PropValue: {
-  readonly defaultValue: typeof propValueDefaultValue;
-  readonly encode: typeof propValueEncode;
-  readonly encodeWithContext: typeof propValueEncodeWithContext;
-  readonly decode: typeof propValueDecode;
-  readonly fromString: typeof propValueFromString;
-  readonly decodeWithContext: typeof propValueDecodeWithContext;
-  readonly hasShape: typeof propValueHasShape;
-  readonly is: typeof propValueIs;
-  readonly stringIs: typeof propValueStringIs;
-  readonly numberIs: typeof propValueNumberIs;
-  readonly booleanIs: typeof propValueBooleanIs;
-  readonly jsonIs: typeof propValueJsonIs;
-  readonly assetIs: typeof propValueAssetIs;
-  readonly pageIs: typeof propValuePageIs;
-  readonly expressionIs: typeof propValueExpressionIs;
-} = {
-  defaultValue: propValueDefaultValue,
-  encode: propValueEncode,
-  encodeWithContext: propValueEncodeWithContext,
-  decode: propValueDecode,
-  fromString: propValueFromString,
-  decodeWithContext: propValueDecodeWithContext,
-  hasShape: propValueHasShape,
-  is: propValueIs,
-  stringIs: propValueStringIs,
-  numberIs: propValueNumberIs,
-  booleanIs: propValueBooleanIs,
-  jsonIs: propValueJsonIs,
-  assetIs: propValueAssetIs,
-  pageIs: propValuePageIs,
-  expressionIs: propValueExpressionIs
-};
+import * as PropValue from "./type_alias_union_default_object/prop-value/index.js";
+export { PropValue };
+
+## Module type_alias_union_default_object/prop-value/index.ts
+
+export type { PropValue as Type } from "../../type_alias_union_default_object.js";
+export {
+  propValueDefaultValue as defaultValue,
+  propValueEncode as encode,
+  propValueEncodeWithContext as encodeWithContext,
+  propValueDecode as decode,
+  propValueFromString as fromString,
+  propValueDecodeWithContext as decodeWithContext,
+  propValueHasShape as hasShape,
+  propValueIs as is,
+  propValueStringIs as stringIs,
+  propValueNumberIs as numberIs,
+  propValueBooleanIs as booleanIs,
+  propValueJsonIs as jsonIs,
+  propValueAssetIs as assetIs,
+  propValuePageIs as pageIs,
+  propValueExpressionIs as expressionIs
+} from "../../type_alias_union_default_object.js";
+
+## Module type_alias_union_default_object/index.ts
+
+export { PropValue } from "../type_alias_union_default_object.js";
 
 ## DTS
 
-export type PropValue = {
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+type PropValue = {
 	type: "String";
 	value: string;
 } | {
@@ -414,23 +410,8 @@ export declare function propValuePageIs(__v: unknown): __v is Extract<PropValue,
 export declare function propValueExpressionIs(__v: unknown): __v is Extract<PropValue, {
 	type: "Expression";
 }>;
-export declare const PropValue: {
-	readonly defaultValue: typeof propValueDefaultValue;
-	readonly encode: typeof propValueEncode;
-	readonly encodeWithContext: typeof propValueEncodeWithContext;
-	readonly decode: typeof propValueDecode;
-	readonly fromString: typeof propValueFromString;
-	readonly decodeWithContext: typeof propValueDecodeWithContext;
-	readonly hasShape: typeof propValueHasShape;
-	readonly is: typeof propValueIs;
-	readonly stringIs: typeof propValueStringIs;
-	readonly numberIs: typeof propValueNumberIs;
-	readonly booleanIs: typeof propValueBooleanIs;
-	readonly jsonIs: typeof propValueJsonIs;
-	readonly assetIs: typeof propValueAssetIs;
-	readonly pageIs: typeof propValuePageIs;
-	readonly expressionIs: typeof propValueExpressionIs;
-};
+import * as PropValue from "./type_alias_union_default_object/prop-value/index.js";
+export { PropValue };
 
 ## Diagnostics
 
@@ -438,13 +419,14 @@ export declare const PropValue: {
 
 ## Mapping
 
-original 88..410 -> expanded 766..1088
-original 410..411 -> expanded 13543..13544
+original 88..89 -> expanded 766..767
+original 96..410 -> expanded 767..1081
+original 410..411 -> expanded 12382..12383
 generated 0..766 <- imports
-generated 1088..1190 <- Default
-generated 1190..6592 <- Encode
-generated 6592..12282 <- Decode
-generated 12282..13543 <- __convenience_const
+generated 1081..1183 <- Default
+generated 1183..6585 <- Encode
+generated 6585..12275 <- Decode
+generated 12275..12382 <- __module
 
 ## Metadata
 

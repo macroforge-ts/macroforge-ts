@@ -123,6 +123,22 @@ test('packaging: supported build chain emits expanded runtime into dist', async 
 
     // 1. Plain .ts type module ships its full generated runtime.
     const personName = await importDist('types/person-name.js');
+    const direct = await importDist('types/person-name/person-name/index.js');
+    const barrel = await importDist('types/person-name/index.js');
+    assert.equal(direct.defaultValue, personName.personNameDefaultValue);
+    assert.equal(personName.PersonName, barrel.PersonName);
+    assert.equal(personName.PersonName, direct);
+    assert.match(
+        readFileSync(path.join(libraryRoot, 'dist/types/person-name/index.d.ts'), 'utf8'),
+        /export \{ PersonName \} from "\.\.\/person-name\.js"/
+    );
+    assert.match(
+        readFileSync(
+            path.join(libraryRoot, 'dist/types/person-name/person-name/index.d.ts'),
+            'utf8'
+        ),
+        /PersonName as Type/
+    );
     assert.deepEqual(
         personName.personNameDefaultValue(),
         { firstName: '', lastName: '' },
@@ -160,6 +176,7 @@ test('packaging: supported build chain emits expanded runtime into dist', async 
 
     // 2. `.svelte.ts` type module also ships expanded (.svelte.ts -> .svelte.js).
     const order = await importDist('types/order.svelte.js');
+    assert.equal(order.Order, await importDist('types/order.svelte/order/index.js'));
     assert.equal(
         typeof order.orderDefaultValue,
         'function',
@@ -593,6 +610,7 @@ test('packaging: an added source is packaged and its removal is propagated', () 
         '/** @derive(Default) */\nexport interface Temporary {\n    id: string;\n}\n',
         () => {
             packageOk();
+            assert.ok(existsSync(path.join(distDir, 'types/temporary/temporary/index.js')));
             assert.ok(
                 existsSync(path.join(distDir, 'types/temporary.js')),
                 'a new source should be packaged'
@@ -606,6 +624,8 @@ test('packaging: an added source is packaged and its removal is propagated', () 
     );
 
     packageOk();
+    assert.ok(!existsSync(path.join(distDir, 'types/temporary/temporary/index.js')));
+    assert.ok(existsSync(path.join(distDir, 'types/person-name/person-name/index.js')));
     assert.ok(
         !existsSync(path.join(distDir, 'types/temporary.js')),
         'removing a source should remove it from the package'
@@ -644,6 +664,17 @@ test('packaging: a module the packager copies ships expanded', () => {
             const runtime = `${typeName[0].toLowerCase()}${typeName.slice(1)}DefaultValue`;
             assert.ok(text.includes(runtime), `${relPath} should ship its runtime:\n${text}`);
             assert.ok(!text.includes('@derive'), `${relPath} should ship expanded:\n${text}`);
+            const { dir, name, ext } = path.parse(shipped);
+            const companion = path.join(
+                dir,
+                name,
+                name,
+                ext === '.tsx' ? 'index.ts' : `index${ext}`
+            );
+            const group = readFileSync(companion, 'utf8');
+            assert.ok(group.includes(`${runtime} as defaultValue`), group);
+            assert.ok(group.includes(`${typeName} as Type`), group);
+            assert.ok(!existsSync(companion.replace(/ts$/, 'js')));
         }
     } finally {
         for (const relPath of Object.keys(sources)) {

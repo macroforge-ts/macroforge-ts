@@ -6,9 +6,8 @@
 //!
 //! ## Overview
 //!
-//! Macroforge processes TypeScript source files containing `@derive` decorators and expands them
-//! into concrete implementations. For example, a class decorated with `@derive(Debug, Clone)`
-//! will have `toString()` and `clone()` methods automatically generated.
+//! Macroforge expands `@derive` annotations in TypeScript. For example, `@derive(Debug, Clone)`
+//! on a class `User` generates `User.toString(value)` and `User.clone(value)`.
 //!
 //! ## Architecture
 //!
@@ -28,8 +27,21 @@
 //!
 //! ```javascript
 //! import { expandSync } from '@macroforge/core';
-//! const result = expandSync(code, filepath, { keepDecorators: false });
+//! const source = '/** @derive(Clone) */\nexport interface User { name: string }';
+//! const result = expandSync(source, 'models.ts');
+//! console.log('models.ts', result.code);
+//! for (const { path, code } of result.generatedModules) {
+//!     console.log(path, code);
+//! }
 //! ```
+//!
+//! When writing `result.code` to disk, write each `generatedModules` entry at its `path`
+//! relative to the output directory. Here `models.ts` imports `models/user/index.ts`,
+//! and `models/index.ts` re-exports `User`. The CLI handles these files with `--out`.
+//!
+//! By default, `User` names both the interface and its helpers. With `modules: { style: 'type-under' }`
+//! in `macroforge.config.ts`, use `User.Type` for the interface. Set `modules: 'none'` to emit
+//! only standalone helpers such as `userClone(value)` for interfaces and type aliases.
 //!
 //! ## Re-exports for Macro Authors
 //!
@@ -147,9 +159,9 @@ mod position_mapper;
 // Public re-exports (preserving the original public API)
 // ============================================================================
 pub use api_types::{
-    ExpandOptions, ExpandResult, GeneratedRegionResult, ImportSourceResult, JsDiagnostic,
-    LoadConfigResult, MacroDiagnostic, MappingSegmentResult, ProcessFileOptions, ScanOptions,
-    ScanResult, SourceMappingResult, SpanResult, SyntaxCheckResult,
+    ExpandOptions, ExpandResult, GeneratedModule, GeneratedRegionResult, ImportSourceResult,
+    JsDiagnostic, LoadConfigResult, MacroDiagnostic, MappingSegmentResult, ProcessFileOptions,
+    ScanOptions, ScanResult, SourceMappingResult, SpanResult, SyntaxCheckResult,
 };
 
 pub use position_mapper::NativePositionMapper;

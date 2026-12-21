@@ -73,18 +73,22 @@ function userEncodeFields(value: User, _ctx: __mf_EncodeContext, result: Record<
     }
 }
 
-const User: {
-  readonly encode: typeof userEncode;
-  readonly encodeWithContext: typeof userEncodeWithContext;
-  readonly encodePartialWithContext: typeof userEncodePartialWithContext;
-} = {
-  encode: userEncode,
-  encodeWithContext: userEncodeWithContext,
-  encodePartialWithContext: userEncodePartialWithContext
-};
+import * as User from "./type_alias_encode/user/index.js";
+export type { User as __mf_UserType };
+
+## Module type_alias_encode/user/index.ts
+
+export type { __mf_UserType as Type } from "../../type_alias_encode.js";
+export {
+  userEncode as encode,
+  userEncodeWithContext as encodeWithContext,
+  userEncodePartialWithContext as encodePartialWithContext
+} from "../../type_alias_encode.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection } from "@macroforge/core/endec";
 type User = {
 	name: string;
 	age: number;
@@ -95,7 +99,8 @@ export declare function userEncode(value: User, keepMetadata?: boolean): string;
 export declare function userEncodeWithContext(value: User, ctx: __mf_EncodeContext): Record<string, unknown>;
 /** Encodes the fields a partial value has, with an existing context. A value encoded this way is written out wherever it is held: no reference stands for it. @param value - The value to encode @param ctx - The encoding context @param fields - The fields a `Pick` or `Omit` keeps: every field when left out  */
 export declare function userEncodePartialWithContext(value: Partial<User>, ctx: __mf_EncodeContext, fields?: __mf_FieldSelection<keyof User>): Record<string, unknown>;
-export {};
+import * as User from "./type_alias_encode/user/index.js";
+export type { User as __mf_UserType };
 
 ## Diagnostics
 
@@ -104,10 +109,10 @@ export {};
 ## Mapping
 
 original 22..74 -> expanded 458..510
-original 74..75 -> expanded 3245..3246
+original 74..75 -> expanded 3025..3026
 generated 0..458 <- imports
 generated 510..2926 <- Encode
-generated 2926..3245 <- __convenience_const
+generated 2926..3025 <- __module
 
 ## Metadata
 

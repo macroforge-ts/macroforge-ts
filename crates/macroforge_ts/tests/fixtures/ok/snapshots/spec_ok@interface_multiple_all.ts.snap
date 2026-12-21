@@ -49,17 +49,18 @@ export function statusHashCode(value: Status): number {
     });
 }
 
-const Status: {
-  readonly toString: typeof statusToString;
-  readonly clone: typeof statusClone;
-  readonly equals: typeof statusEquals;
-  readonly hashCode: typeof statusHashCode;
-} = {
-  toString: statusToString,
-  clone: statusClone,
-  equals: statusEquals,
-  hashCode: statusHashCode
-};
+import * as Status from "./interface_multiple_all/status/index.js";
+export type { Status as __mf_StatusType };
+
+## Module interface_multiple_all/status/index.ts
+
+export type { __mf_StatusType as Type } from "../../interface_multiple_all.js";
+export {
+  statusToString as toString,
+  statusClone as clone,
+  statusEquals as equals,
+  statusHashCode as hashCode
+} from "../../interface_multiple_all.js";
 
 ## DTS
 
@@ -70,7 +71,8 @@ export declare function statusToString(value: Status): string;
 export declare function statusClone(value: Status): Status;
 export declare function statusEquals(a: Status, b: Status): boolean;
 export declare function statusHashCode(value: Status): number;
-export {};
+import * as Status from "./interface_multiple_all/status/index.js";
+export type { Status as __mf_StatusType };
 
 ## Diagnostics
 
@@ -79,13 +81,13 @@ export {};
 ## Mapping
 
 original 45..87 -> expanded 184..226
-original 87..88 -> expanded 1303..1304
+original 87..88 -> expanded 1122..1123
 generated 0..184 <- imports
 generated 226..480 <- Debug
 generated 480..613 <- Clone
 generated 613..796 <- PartialEq
 generated 796..1010 <- Hash
-generated 1010..1303 <- __convenience_const
+generated 1010..1122 <- __module
 
 ## Metadata
 

@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface YearlyRecurrenceRule {
+interface YearlyRecurrenceRule {
     quantityOfYears: number;
 }
 
@@ -295,42 +295,41 @@ export function yearlyRecurrenceRuleFromFormData(formData: FormData): Exit.Exit<
     return toExit(yearlyRecurrenceRuleDecode(obj));
 }
 
-export const YearlyRecurrenceRule: {
-  readonly defaultValue: typeof yearlyRecurrenceRuleDefaultValue;
-  readonly encode: typeof yearlyRecurrenceRuleEncode;
-  readonly encodeWithContext: typeof yearlyRecurrenceRuleEncodeWithContext;
-  readonly encodePartialWithContext: typeof yearlyRecurrenceRuleEncodePartialWithContext;
-  readonly decode: typeof yearlyRecurrenceRuleDecode;
-  readonly fromString: typeof yearlyRecurrenceRuleFromString;
-  readonly decodeWithContext: typeof yearlyRecurrenceRuleDecodeWithContext;
-  readonly decodePartialWithContext: typeof yearlyRecurrenceRuleDecodePartialWithContext;
-  readonly validateField: typeof yearlyRecurrenceRuleValidateField;
-  readonly validateFields: typeof yearlyRecurrenceRuleValidateFields;
-  readonly hasShape: typeof yearlyRecurrenceRuleHasShape;
-  readonly is: typeof yearlyRecurrenceRuleIs;
-  readonly createForm: typeof yearlyRecurrenceRuleCreateForm;
-  readonly fromFormData: typeof yearlyRecurrenceRuleFromFormData;
-} = {
-  defaultValue: yearlyRecurrenceRuleDefaultValue,
-  encode: yearlyRecurrenceRuleEncode,
-  encodeWithContext: yearlyRecurrenceRuleEncodeWithContext,
-  encodePartialWithContext: yearlyRecurrenceRuleEncodePartialWithContext,
-  decode: yearlyRecurrenceRuleDecode,
-  fromString: yearlyRecurrenceRuleFromString,
-  decodeWithContext: yearlyRecurrenceRuleDecodeWithContext,
-  decodePartialWithContext: yearlyRecurrenceRuleDecodePartialWithContext,
-  validateField: yearlyRecurrenceRuleValidateField,
-  validateFields: yearlyRecurrenceRuleValidateFields,
-  hasShape: yearlyRecurrenceRuleHasShape,
-  is: yearlyRecurrenceRuleIs,
-  createForm: yearlyRecurrenceRuleCreateForm,
-  fromFormData: yearlyRecurrenceRuleFromFormData
-};
+import * as YearlyRecurrenceRule from "./yearly-recurrence-rule.svelte/yearly-recurrence-rule/index.js";
+export { YearlyRecurrenceRule };
+
+## Module yearly-recurrence-rule.svelte/yearly-recurrence-rule/index.ts
+
+export type { YearlyRecurrenceRule as Type } from "../../yearly-recurrence-rule.svelte.js";
+export {
+  yearlyRecurrenceRuleDefaultValue as defaultValue,
+  yearlyRecurrenceRuleEncode as encode,
+  yearlyRecurrenceRuleEncodeWithContext as encodeWithContext,
+  yearlyRecurrenceRuleEncodePartialWithContext as encodePartialWithContext,
+  yearlyRecurrenceRuleDecode as decode,
+  yearlyRecurrenceRuleFromString as fromString,
+  yearlyRecurrenceRuleDecodeWithContext as decodeWithContext,
+  yearlyRecurrenceRuleDecodePartialWithContext as decodePartialWithContext,
+  yearlyRecurrenceRuleValidateField as validateField,
+  yearlyRecurrenceRuleValidateFields as validateFields,
+  yearlyRecurrenceRuleHasShape as hasShape,
+  yearlyRecurrenceRuleIs as is,
+  yearlyRecurrenceRuleCreateForm as createForm,
+  yearlyRecurrenceRuleFromFormData as fromFormData
+} from "../../yearly-recurrence-rule.svelte.js";
+
+## Module yearly-recurrence-rule.svelte/index.ts
+
+export { YearlyRecurrenceRule } from "../yearly-recurrence-rule.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface YearlyRecurrenceRule {
+interface YearlyRecurrenceRule {
 	quantityOfYears: number;
 }
 export declare function yearlyRecurrenceRuleDefaultValue(): YearlyRecurrenceRule;
@@ -410,22 +409,8 @@ export declare function yearlyRecurrenceRuleFromFormData(formData: FormData): Ex
 	field: string;
 	message: string;
 }>>;
-export declare const YearlyRecurrenceRule: {
-	readonly defaultValue: typeof yearlyRecurrenceRuleDefaultValue;
-	readonly encode: typeof yearlyRecurrenceRuleEncode;
-	readonly encodeWithContext: typeof yearlyRecurrenceRuleEncodeWithContext;
-	readonly encodePartialWithContext: typeof yearlyRecurrenceRuleEncodePartialWithContext;
-	readonly decode: typeof yearlyRecurrenceRuleDecode;
-	readonly fromString: typeof yearlyRecurrenceRuleFromString;
-	readonly decodeWithContext: typeof yearlyRecurrenceRuleDecodeWithContext;
-	readonly decodePartialWithContext: typeof yearlyRecurrenceRuleDecodePartialWithContext;
-	readonly validateField: typeof yearlyRecurrenceRuleValidateField;
-	readonly validateFields: typeof yearlyRecurrenceRuleValidateFields;
-	readonly hasShape: typeof yearlyRecurrenceRuleHasShape;
-	readonly is: typeof yearlyRecurrenceRuleIs;
-	readonly createForm: typeof yearlyRecurrenceRuleCreateForm;
-	readonly fromFormData: typeof yearlyRecurrenceRuleFromFormData;
-};
+import * as YearlyRecurrenceRule from "./yearly-recurrence-rule.svelte/yearly-recurrence-rule/index.js";
+export { YearlyRecurrenceRule };
 
 ## Diagnostics
 
@@ -434,14 +419,15 @@ export declare const YearlyRecurrenceRule: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..178 -> expanded 904..975
-original 178..179 -> expanded 15639..15640
+original 107..108 -> expanded 904..905
+original 115..178 -> expanded 905..968
+original 178..179 -> expanded 14073..14074
 generated 0..846 <- imports
-generated 975..1101 <- Default
-generated 1101..3454 <- Encode
-generated 3454..9931 <- Decode
-generated 9931..13941 <- Gigaform
-generated 13941..15639 <- __convenience_const
+generated 968..1094 <- Default
+generated 1094..3447 <- Encode
+generated 3447..9924 <- Decode
+generated 9924..13934 <- Gigaform
+generated 13934..14073 <- __module
 
 ## Metadata
 

@@ -32,7 +32,7 @@ import type {
 } from './edge-types';
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgePartials {
+interface EdgePartials {
     patch: Partial<EdgeItem>;
     patches: Partial<EdgeItem>[];
     patchList: Array<Pick<EdgeItem, 'id'>>;
@@ -743,42 +743,11 @@ export function edgePartialsIs(obj: unknown): obj is EdgePartials {
     return edgePartialsHasShape(obj) && edgePartialsDecode(obj).success;
 }
 
-export const EdgePartials: {
-  readonly toString: typeof edgePartialsToString;
-  readonly clone: typeof edgePartialsClone;
-  readonly equals: typeof edgePartialsEquals;
-  readonly hashCode: typeof edgePartialsHashCode;
-  readonly encode: typeof edgePartialsEncode;
-  readonly encodeWithContext: typeof edgePartialsEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgePartialsEncodePartialWithContext;
-  readonly decode: typeof edgePartialsDecode;
-  readonly fromString: typeof edgePartialsFromString;
-  readonly decodeWithContext: typeof edgePartialsDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgePartialsDecodePartialWithContext;
-  readonly validateField: typeof edgePartialsValidateField;
-  readonly validateFields: typeof edgePartialsValidateFields;
-  readonly hasShape: typeof edgePartialsHasShape;
-  readonly is: typeof edgePartialsIs;
-} = {
-  toString: edgePartialsToString,
-  clone: edgePartialsClone,
-  equals: edgePartialsEquals,
-  hashCode: edgePartialsHashCode,
-  encode: edgePartialsEncode,
-  encodeWithContext: edgePartialsEncodeWithContext,
-  encodePartialWithContext: edgePartialsEncodePartialWithContext,
-  decode: edgePartialsDecode,
-  fromString: edgePartialsFromString,
-  decodeWithContext: edgePartialsDecodeWithContext,
-  decodePartialWithContext: edgePartialsDecodePartialWithContext,
-  validateField: edgePartialsValidateField,
-  validateFields: edgePartialsValidateFields,
-  hasShape: edgePartialsHasShape,
-  is: edgePartialsIs
-};
+import * as EdgePartials from "./partial-shapes/edge-partials/index.js";
+export { EdgePartials };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeRenamedPartials {
+interface EdgeRenamedPartials {
     profile: Partial<EdgeProfile>;
     contact: Pick<EdgeProfile, 'email' | 'displayName'>;
     anonymous: Omit<EdgeProfile, 'email' | 'nickname'>;
@@ -1263,42 +1232,11 @@ export function edgeRenamedPartialsIs(obj: unknown): obj is EdgeRenamedPartials 
     return edgeRenamedPartialsHasShape(obj) && edgeRenamedPartialsDecode(obj).success;
 }
 
-export const EdgeRenamedPartials: {
-  readonly toString: typeof edgeRenamedPartialsToString;
-  readonly clone: typeof edgeRenamedPartialsClone;
-  readonly equals: typeof edgeRenamedPartialsEquals;
-  readonly hashCode: typeof edgeRenamedPartialsHashCode;
-  readonly encode: typeof edgeRenamedPartialsEncode;
-  readonly encodeWithContext: typeof edgeRenamedPartialsEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeRenamedPartialsEncodePartialWithContext;
-  readonly decode: typeof edgeRenamedPartialsDecode;
-  readonly fromString: typeof edgeRenamedPartialsFromString;
-  readonly decodeWithContext: typeof edgeRenamedPartialsDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeRenamedPartialsDecodePartialWithContext;
-  readonly validateField: typeof edgeRenamedPartialsValidateField;
-  readonly validateFields: typeof edgeRenamedPartialsValidateFields;
-  readonly hasShape: typeof edgeRenamedPartialsHasShape;
-  readonly is: typeof edgeRenamedPartialsIs;
-} = {
-  toString: edgeRenamedPartialsToString,
-  clone: edgeRenamedPartialsClone,
-  equals: edgeRenamedPartialsEquals,
-  hashCode: edgeRenamedPartialsHashCode,
-  encode: edgeRenamedPartialsEncode,
-  encodeWithContext: edgeRenamedPartialsEncodeWithContext,
-  encodePartialWithContext: edgeRenamedPartialsEncodePartialWithContext,
-  decode: edgeRenamedPartialsDecode,
-  fromString: edgeRenamedPartialsFromString,
-  decodeWithContext: edgeRenamedPartialsDecodeWithContext,
-  decodePartialWithContext: edgeRenamedPartialsDecodePartialWithContext,
-  validateField: edgeRenamedPartialsValidateField,
-  validateFields: edgeRenamedPartialsValidateFields,
-  hasShape: edgeRenamedPartialsHasShape,
-  is: edgeRenamedPartialsIs
-};
+import * as EdgeRenamedPartials from "./partial-shapes/edge-renamed-partials/index.js";
+export { EdgeRenamedPartials };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeOptional {
+interface EdgeOptional {
     id: string;
     nick?: string;
     /** @endec({ rename: "years" }) */
@@ -1590,42 +1528,11 @@ export function edgeOptionalIs(obj: unknown): obj is EdgeOptional {
     return edgeOptionalHasShape(obj) && edgeOptionalDecode(obj).success;
 }
 
-export const EdgeOptional: {
-  readonly toString: typeof edgeOptionalToString;
-  readonly clone: typeof edgeOptionalClone;
-  readonly equals: typeof edgeOptionalEquals;
-  readonly hashCode: typeof edgeOptionalHashCode;
-  readonly encode: typeof edgeOptionalEncode;
-  readonly encodeWithContext: typeof edgeOptionalEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeOptionalEncodePartialWithContext;
-  readonly decode: typeof edgeOptionalDecode;
-  readonly fromString: typeof edgeOptionalFromString;
-  readonly decodeWithContext: typeof edgeOptionalDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeOptionalDecodePartialWithContext;
-  readonly validateField: typeof edgeOptionalValidateField;
-  readonly validateFields: typeof edgeOptionalValidateFields;
-  readonly hasShape: typeof edgeOptionalHasShape;
-  readonly is: typeof edgeOptionalIs;
-} = {
-  toString: edgeOptionalToString,
-  clone: edgeOptionalClone,
-  equals: edgeOptionalEquals,
-  hashCode: edgeOptionalHashCode,
-  encode: edgeOptionalEncode,
-  encodeWithContext: edgeOptionalEncodeWithContext,
-  encodePartialWithContext: edgeOptionalEncodePartialWithContext,
-  decode: edgeOptionalDecode,
-  fromString: edgeOptionalFromString,
-  decodeWithContext: edgeOptionalDecodeWithContext,
-  decodePartialWithContext: edgeOptionalDecodePartialWithContext,
-  validateField: edgeOptionalValidateField,
-  validateFields: edgeOptionalValidateFields,
-  hasShape: edgeOptionalHasShape,
-  is: edgeOptionalIs
-};
+import * as EdgeOptional from "./partial-shapes/edge-optional/index.js";
+export { EdgeOptional };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeRequired {
+interface EdgeRequired {
     plain: EdgeOptional;
     whole: Required<EdgeOptional>;
     picked: Required<Pick<EdgeOptional, 'nick'>>;
@@ -2040,42 +1947,101 @@ export function edgeRequiredIs(obj: unknown): obj is EdgeRequired {
     return edgeRequiredHasShape(obj) && edgeRequiredDecode(obj).success;
 }
 
-export const EdgeRequired: {
-  readonly toString: typeof edgeRequiredToString;
-  readonly clone: typeof edgeRequiredClone;
-  readonly equals: typeof edgeRequiredEquals;
-  readonly hashCode: typeof edgeRequiredHashCode;
-  readonly encode: typeof edgeRequiredEncode;
-  readonly encodeWithContext: typeof edgeRequiredEncodeWithContext;
-  readonly encodePartialWithContext: typeof edgeRequiredEncodePartialWithContext;
-  readonly decode: typeof edgeRequiredDecode;
-  readonly fromString: typeof edgeRequiredFromString;
-  readonly decodeWithContext: typeof edgeRequiredDecodeWithContext;
-  readonly decodePartialWithContext: typeof edgeRequiredDecodePartialWithContext;
-  readonly validateField: typeof edgeRequiredValidateField;
-  readonly validateFields: typeof edgeRequiredValidateFields;
-  readonly hasShape: typeof edgeRequiredHasShape;
-  readonly is: typeof edgeRequiredIs;
-} = {
-  toString: edgeRequiredToString,
-  clone: edgeRequiredClone,
-  equals: edgeRequiredEquals,
-  hashCode: edgeRequiredHashCode,
-  encode: edgeRequiredEncode,
-  encodeWithContext: edgeRequiredEncodeWithContext,
-  encodePartialWithContext: edgeRequiredEncodePartialWithContext,
-  decode: edgeRequiredDecode,
-  fromString: edgeRequiredFromString,
-  decodeWithContext: edgeRequiredDecodeWithContext,
-  decodePartialWithContext: edgeRequiredDecodePartialWithContext,
-  validateField: edgeRequiredValidateField,
-  validateFields: edgeRequiredValidateFields,
-  hasShape: edgeRequiredHasShape,
-  is: edgeRequiredIs
-};
+import * as EdgeRequired from "./partial-shapes/edge-required/index.js";
+export { EdgeRequired };
+
+## Module partial-shapes/edge-partials/index.ts
+
+export type { EdgePartials as Type } from "../../partial-shapes.js";
+export {
+  edgePartialsToString as toString,
+  edgePartialsClone as clone,
+  edgePartialsEquals as equals,
+  edgePartialsHashCode as hashCode,
+  edgePartialsEncode as encode,
+  edgePartialsEncodeWithContext as encodeWithContext,
+  edgePartialsEncodePartialWithContext as encodePartialWithContext,
+  edgePartialsDecode as decode,
+  edgePartialsFromString as fromString,
+  edgePartialsDecodeWithContext as decodeWithContext,
+  edgePartialsDecodePartialWithContext as decodePartialWithContext,
+  edgePartialsValidateField as validateField,
+  edgePartialsValidateFields as validateFields,
+  edgePartialsHasShape as hasShape,
+  edgePartialsIs as is
+} from "../../partial-shapes.js";
+
+## Module partial-shapes/edge-renamed-partials/index.ts
+
+export type { EdgeRenamedPartials as Type } from "../../partial-shapes.js";
+export {
+  edgeRenamedPartialsToString as toString,
+  edgeRenamedPartialsClone as clone,
+  edgeRenamedPartialsEquals as equals,
+  edgeRenamedPartialsHashCode as hashCode,
+  edgeRenamedPartialsEncode as encode,
+  edgeRenamedPartialsEncodeWithContext as encodeWithContext,
+  edgeRenamedPartialsEncodePartialWithContext as encodePartialWithContext,
+  edgeRenamedPartialsDecode as decode,
+  edgeRenamedPartialsFromString as fromString,
+  edgeRenamedPartialsDecodeWithContext as decodeWithContext,
+  edgeRenamedPartialsDecodePartialWithContext as decodePartialWithContext,
+  edgeRenamedPartialsValidateField as validateField,
+  edgeRenamedPartialsValidateFields as validateFields,
+  edgeRenamedPartialsHasShape as hasShape,
+  edgeRenamedPartialsIs as is
+} from "../../partial-shapes.js";
+
+## Module partial-shapes/edge-optional/index.ts
+
+export type { EdgeOptional as Type } from "../../partial-shapes.js";
+export {
+  edgeOptionalToString as toString,
+  edgeOptionalClone as clone,
+  edgeOptionalEquals as equals,
+  edgeOptionalHashCode as hashCode,
+  edgeOptionalEncode as encode,
+  edgeOptionalEncodeWithContext as encodeWithContext,
+  edgeOptionalEncodePartialWithContext as encodePartialWithContext,
+  edgeOptionalDecode as decode,
+  edgeOptionalFromString as fromString,
+  edgeOptionalDecodeWithContext as decodeWithContext,
+  edgeOptionalDecodePartialWithContext as decodePartialWithContext,
+  edgeOptionalValidateField as validateField,
+  edgeOptionalValidateFields as validateFields,
+  edgeOptionalHasShape as hasShape,
+  edgeOptionalIs as is
+} from "../../partial-shapes.js";
+
+## Module partial-shapes/edge-required/index.ts
+
+export type { EdgeRequired as Type } from "../../partial-shapes.js";
+export {
+  edgeRequiredToString as toString,
+  edgeRequiredClone as clone,
+  edgeRequiredEquals as equals,
+  edgeRequiredHashCode as hashCode,
+  edgeRequiredEncode as encode,
+  edgeRequiredEncodeWithContext as encodeWithContext,
+  edgeRequiredEncodePartialWithContext as encodePartialWithContext,
+  edgeRequiredDecode as decode,
+  edgeRequiredFromString as fromString,
+  edgeRequiredDecodeWithContext as decodeWithContext,
+  edgeRequiredDecodePartialWithContext as decodePartialWithContext,
+  edgeRequiredValidateField as validateField,
+  edgeRequiredValidateFields as validateFields,
+  edgeRequiredHasShape as hasShape,
+  edgeRequiredIs as is
+} from "../../partial-shapes.js";
+
+## Module partial-shapes/index.ts
+
+export { EdgePartials, EdgeRenamedPartials, EdgeOptional, EdgeRequired } from "../partial-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, PendingRef as __mf_PendingRef, DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * `Partial`, `Pick` and `Omit` of types from another module, wherever a
 * field can hold one: on its own, in a collection, nullable, over renamed
@@ -2083,7 +2049,7 @@ export const EdgeRequired: {
 */
 import type { EdgeCard, EdgeItem, EdgeLabeled, EdgeNode, EdgeProfile, EdgeStrict } from "./edge-types";
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgePartials {
+interface EdgePartials {
 	patch: Partial<EdgeItem>;
 	patches: Partial<EdgeItem>[];
 	patchList: Array<Pick<EdgeItem, "id">>;
@@ -2146,25 +2112,10 @@ export declare function edgePartialsValidateFields(partial: { readonly [K in key
 }>;
 export declare function edgePartialsHasShape(obj: unknown): boolean;
 export declare function edgePartialsIs(obj: unknown): obj is EdgePartials;
-export declare const EdgePartials: {
-	readonly toString: typeof edgePartialsToString;
-	readonly clone: typeof edgePartialsClone;
-	readonly equals: typeof edgePartialsEquals;
-	readonly hashCode: typeof edgePartialsHashCode;
-	readonly encode: typeof edgePartialsEncode;
-	readonly encodeWithContext: typeof edgePartialsEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgePartialsEncodePartialWithContext;
-	readonly decode: typeof edgePartialsDecode;
-	readonly fromString: typeof edgePartialsFromString;
-	readonly decodeWithContext: typeof edgePartialsDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgePartialsDecodePartialWithContext;
-	readonly validateField: typeof edgePartialsValidateField;
-	readonly validateFields: typeof edgePartialsValidateFields;
-	readonly hasShape: typeof edgePartialsHasShape;
-	readonly is: typeof edgePartialsIs;
-};
+import * as EdgePartials from "./partial-shapes/edge-partials/index.js";
+export { EdgePartials };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeRenamedPartials {
+interface EdgeRenamedPartials {
 	profile: Partial<EdgeProfile>;
 	contact: Pick<EdgeProfile, "email" | "displayName">;
 	anonymous: Omit<EdgeProfile, "email" | "nickname">;
@@ -2222,25 +2173,10 @@ export declare function edgeRenamedPartialsValidateFields(partial: { readonly [K
 }>;
 export declare function edgeRenamedPartialsHasShape(obj: unknown): boolean;
 export declare function edgeRenamedPartialsIs(obj: unknown): obj is EdgeRenamedPartials;
-export declare const EdgeRenamedPartials: {
-	readonly toString: typeof edgeRenamedPartialsToString;
-	readonly clone: typeof edgeRenamedPartialsClone;
-	readonly equals: typeof edgeRenamedPartialsEquals;
-	readonly hashCode: typeof edgeRenamedPartialsHashCode;
-	readonly encode: typeof edgeRenamedPartialsEncode;
-	readonly encodeWithContext: typeof edgeRenamedPartialsEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeRenamedPartialsEncodePartialWithContext;
-	readonly decode: typeof edgeRenamedPartialsDecode;
-	readonly fromString: typeof edgeRenamedPartialsFromString;
-	readonly decodeWithContext: typeof edgeRenamedPartialsDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeRenamedPartialsDecodePartialWithContext;
-	readonly validateField: typeof edgeRenamedPartialsValidateField;
-	readonly validateFields: typeof edgeRenamedPartialsValidateFields;
-	readonly hasShape: typeof edgeRenamedPartialsHasShape;
-	readonly is: typeof edgeRenamedPartialsIs;
-};
+import * as EdgeRenamedPartials from "./partial-shapes/edge-renamed-partials/index.js";
+export { EdgeRenamedPartials };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeOptional {
+interface EdgeOptional {
 	id: string;
 	nick?: string;
 	/** @endec({ rename: "years" }) */
@@ -2296,25 +2232,10 @@ export declare function edgeOptionalValidateFields(partial: { readonly [K in key
 }>;
 export declare function edgeOptionalHasShape(obj: unknown): boolean;
 export declare function edgeOptionalIs(obj: unknown): obj is EdgeOptional;
-export declare const EdgeOptional: {
-	readonly toString: typeof edgeOptionalToString;
-	readonly clone: typeof edgeOptionalClone;
-	readonly equals: typeof edgeOptionalEquals;
-	readonly hashCode: typeof edgeOptionalHashCode;
-	readonly encode: typeof edgeOptionalEncode;
-	readonly encodeWithContext: typeof edgeOptionalEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeOptionalEncodePartialWithContext;
-	readonly decode: typeof edgeOptionalDecode;
-	readonly fromString: typeof edgeOptionalFromString;
-	readonly decodeWithContext: typeof edgeOptionalDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeOptionalDecodePartialWithContext;
-	readonly validateField: typeof edgeOptionalValidateField;
-	readonly validateFields: typeof edgeOptionalValidateFields;
-	readonly hasShape: typeof edgeOptionalHasShape;
-	readonly is: typeof edgeOptionalIs;
-};
+import * as EdgeOptional from "./partial-shapes/edge-optional/index.js";
+export { EdgeOptional };
 /** @derive(Debug, Clone, PartialEq, Hash, Encode, Decode) */
-export interface EdgeRequired {
+interface EdgeRequired {
 	plain: EdgeOptional;
 	whole: Required<EdgeOptional>;
 	picked: Required<Pick<EdgeOptional, "nick">>;
@@ -2370,23 +2291,8 @@ export declare function edgeRequiredValidateFields(partial: { readonly [K in key
 }>;
 export declare function edgeRequiredHasShape(obj: unknown): boolean;
 export declare function edgeRequiredIs(obj: unknown): obj is EdgeRequired;
-export declare const EdgeRequired: {
-	readonly toString: typeof edgeRequiredToString;
-	readonly clone: typeof edgeRequiredClone;
-	readonly equals: typeof edgeRequiredEquals;
-	readonly hashCode: typeof edgeRequiredHashCode;
-	readonly encode: typeof edgeRequiredEncode;
-	readonly encodeWithContext: typeof edgeRequiredEncodeWithContext;
-	readonly encodePartialWithContext: typeof edgeRequiredEncodePartialWithContext;
-	readonly decode: typeof edgeRequiredDecode;
-	readonly fromString: typeof edgeRequiredFromString;
-	readonly decodeWithContext: typeof edgeRequiredDecodeWithContext;
-	readonly decodePartialWithContext: typeof edgeRequiredDecodePartialWithContext;
-	readonly validateField: typeof edgeRequiredValidateField;
-	readonly validateFields: typeof edgeRequiredValidateFields;
-	readonly hasShape: typeof edgeRequiredHasShape;
-	readonly is: typeof edgeRequiredIs;
-};
+import * as EdgeRequired from "./partial-shapes/edge-required/index.js";
+export { EdgeRequired };
 
 ## Diagnostics
 
@@ -2394,40 +2300,44 @@ export declare const EdgeRequired: {
 
 ## Mapping
 
-original 0..987 -> expanded 1649..2636
-original 987..1421 -> expanded 41598..42032
-original 1421..1664 -> expanded 66981..67224
-original 1664..1997 -> expanded 81647..81980
-original 1997..1998 -> expanded 103039..103040
+original 0..410 -> expanded 1649..2059
+original 417..987 -> expanded 2059..2629
+original 987..1051 -> expanded 40200..40264
+original 1058..1421 -> expanded 40264..40627
+original 1421..1485 -> expanded 63990..64054
+original 1492..1664 -> expanded 64054..64226
+original 1664..1728 -> expanded 77258..77322
+original 1735..1997 -> expanded 77322..77584
+original 1997..1998 -> expanded 97252..97253
 generated 0..1649 <- imports
-generated 2636..3742 <- Debug
-generated 3742..4848 <- Clone
-generated 4848..7399 <- PartialEq
-generated 7399..9040 <- Hash
-generated 9040..15294 <- Encode
-generated 15294..40108 <- Decode
-generated 40108..41598 <- __convenience_const
-generated 42032..42804 <- Debug
-generated 42804..43337 <- Clone
-generated 43337..44071 <- PartialEq
-generated 44071..44785 <- Hash
-generated 44785..49338 <- Encode
-generated 49338..65274 <- Decode
-generated 65274..66981 <- __convenience_const
-generated 67224..67629 <- Debug
-generated 67629..67926 <- Clone
-generated 67926..68369 <- PartialEq
-generated 68369..69187 <- Hash
-generated 69187..72169 <- Encode
-generated 72169..80157 <- Decode
-generated 80157..81647 <- __convenience_const
-generated 81980..82583 <- Debug
-generated 82583..83003 <- Clone
-generated 83003..83786 <- PartialEq
-generated 83786..84414 <- Hash
-generated 84414..88157 <- Encode
-generated 88157..101549 <- Decode
-generated 101549..103039 <- __convenience_const
+generated 2629..3735 <- Debug
+generated 3735..4841 <- Clone
+generated 4841..7392 <- PartialEq
+generated 7392..9033 <- Hash
+generated 9033..15287 <- Encode
+generated 15287..40101 <- Decode
+generated 40101..40200 <- __module
+generated 40627..41399 <- Debug
+generated 41399..41932 <- Clone
+generated 41932..42666 <- PartialEq
+generated 42666..43380 <- Hash
+generated 43380..47933 <- Encode
+generated 47933..63869 <- Decode
+generated 63869..63990 <- __module
+generated 64226..64631 <- Debug
+generated 64631..64928 <- Clone
+generated 64928..65371 <- PartialEq
+generated 65371..66189 <- Hash
+generated 66189..69171 <- Encode
+generated 69171..77159 <- Decode
+generated 77159..77258 <- __module
+generated 77584..78187 <- Debug
+generated 78187..78607 <- Clone
+generated 78607..79390 <- PartialEq
+generated 79390..80018 <- Hash
+generated 80018..83761 <- Encode
+generated 83761..97153 <- Decode
+generated 97153..97252 <- __module
 
 ## Metadata
 

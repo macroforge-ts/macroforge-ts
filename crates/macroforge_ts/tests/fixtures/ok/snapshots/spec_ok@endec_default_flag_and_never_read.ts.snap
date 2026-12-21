@@ -245,34 +245,30 @@ export function settingsIs(obj: unknown): obj is Settings {
     return settingsHasShape(obj) && settingsDecode(obj).success;
 }
 
-const Settings: {
-  readonly encode: typeof settingsEncode;
-  readonly encodeWithContext: typeof settingsEncodeWithContext;
-  readonly encodePartialWithContext: typeof settingsEncodePartialWithContext;
-  readonly decode: typeof settingsDecode;
-  readonly fromString: typeof settingsFromString;
-  readonly decodeWithContext: typeof settingsDecodeWithContext;
-  readonly decodePartialWithContext: typeof settingsDecodePartialWithContext;
-  readonly validateField: typeof settingsValidateField;
-  readonly validateFields: typeof settingsValidateFields;
-  readonly hasShape: typeof settingsHasShape;
-  readonly is: typeof settingsIs;
-} = {
-  encode: settingsEncode,
-  encodeWithContext: settingsEncodeWithContext,
-  encodePartialWithContext: settingsEncodePartialWithContext,
-  decode: settingsDecode,
-  fromString: settingsFromString,
-  decodeWithContext: settingsDecodeWithContext,
-  decodePartialWithContext: settingsDecodePartialWithContext,
-  validateField: settingsValidateField,
-  validateFields: settingsValidateFields,
-  hasShape: settingsHasShape,
-  is: settingsIs
-};
+import * as Settings from "./endec_default_flag_and_never_read/settings/index.js";
+export type { Settings as __mf_SettingsType };
+
+## Module endec_default_flag_and_never_read/settings/index.ts
+
+export type { __mf_SettingsType as Type } from "../../endec_default_flag_and_never_read.js";
+export {
+  settingsEncode as encode,
+  settingsEncodeWithContext as encodeWithContext,
+  settingsEncodePartialWithContext as encodePartialWithContext,
+  settingsDecode as decode,
+  settingsFromString as fromString,
+  settingsDecodeWithContext as decodeWithContext,
+  settingsDecodePartialWithContext as decodePartialWithContext,
+  settingsValidateField as validateField,
+  settingsValidateFields as validateFields,
+  settingsHasShape as hasShape,
+  settingsIs as is
+} from "../../endec_default_flag_and_never_read.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 interface Settings {
 	retries: number;
 	origin: string;
@@ -322,7 +318,8 @@ export declare function settingsValidateFields(partial: { readonly [K in keyof S
 }>;
 export declare function settingsHasShape(obj: unknown): boolean;
 export declare function settingsIs(obj: unknown): obj is Settings;
-export {};
+import * as Settings from "./endec_default_flag_and_never_read/settings/index.js";
+export type { Settings as __mf_SettingsType };
 
 ## Diagnostics
 
@@ -334,11 +331,11 @@ original 30..56 -> expanded 660..686
 original 88..114 -> expanded 686..712
 original 176..201 -> expanded 712..737
 original 235..259 -> expanded 737..761
-original 259..260 -> expanded 11471..11472
+original 259..260 -> expanded 10527..10528
 generated 0..660 <- imports
 generated 761..3497 <- Encode
 generated 3497..10396 <- Decode
-generated 10396..11471 <- __convenience_const
+generated 10396..10527 <- __module
 
 ## Metadata
 

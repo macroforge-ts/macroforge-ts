@@ -111,7 +111,9 @@ fn builtin_foreign_types() -> Vec<ForeignTypeConfig> {
             r#"(v) => {
                 const raw: unknown = v;
                 if (typeof raw !== "string") throw new TypeError("expected the text of a URL");
-                return new URL(raw);
+                const url = new URL(raw);
+                if (/^(?:https?|wss?|ftp|file):$/.test(url.protocol) && /[% ]/.test(url.hostname)) throw new TypeError("invalid URL host");
+                return url;
             }"#,
         ),
         ft(

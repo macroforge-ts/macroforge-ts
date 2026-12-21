@@ -23,7 +23,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A clone that spreads its value reads it. */
 
-export type Tags = readonly string[];
+type Tags = readonly string[];
 
 export function tagsToString(value: Tags): string {
     return "Tags(" + __mf_structuralDebug(value) + ")";
@@ -155,51 +155,54 @@ export function tagsFromString(text: string, opts?: __mf_DecodeOptions): { succe
     return __mf_decodedText(text, (value) => tagsDecode(value, opts));
 }
 
-export const Tags: {
-  readonly toString: typeof tagsToString;
-  readonly clone: typeof tagsClone;
-  readonly equals: typeof tagsEquals;
-  readonly hashCode: typeof tagsHashCode;
-  readonly defaultValue: typeof tagsDefaultValue;
-  readonly encode: typeof tagsEncode;
-  readonly encodeWithContext: typeof tagsEncodeWithContext;
-  readonly decode: typeof tagsDecode;
-  readonly is: typeof tagsIs;
-  readonly decodeWithContext: typeof tagsDecodeWithContext;
-  readonly hasShape: typeof tagsHasShape;
-  readonly fromString: typeof tagsFromString;
-} = {
-  toString: tagsToString,
-  clone: tagsClone,
-  equals: tagsEquals,
-  hashCode: tagsHashCode,
-  defaultValue: tagsDefaultValue,
-  encode: tagsEncode,
-  encodeWithContext: tagsEncodeWithContext,
-  decode: tagsDecode,
-  is: tagsIs,
-  decodeWithContext: tagsDecodeWithContext,
-  hasShape: tagsHasShape,
-  fromString: tagsFromString
-};
+import * as Tags from "./type_alias_readonly_array/tags/index.js";
+export { Tags };
 
 
-export type Counts = number[];
+type Counts = number[];
 
 export function countsClone(value: Counts): Counts {
     return [...value];
 }
 
-export const Counts: {
-  readonly clone: typeof countsClone;
-} = {
-  clone: countsClone
-};
+import * as Counts from "./type_alias_readonly_array/counts/index.js";
+export { Counts };
+
+## Module type_alias_readonly_array/tags/index.ts
+
+export type { Tags as Type } from "../../type_alias_readonly_array.js";
+export {
+  tagsToString as toString,
+  tagsClone as clone,
+  tagsEquals as equals,
+  tagsHashCode as hashCode,
+  tagsDefaultValue as defaultValue,
+  tagsEncode as encode,
+  tagsEncodeWithContext as encodeWithContext,
+  tagsDecode as decode,
+  tagsIs as is,
+  tagsDecodeWithContext as decodeWithContext,
+  tagsHasShape as hasShape,
+  tagsFromString as fromString
+} from "../../type_alias_readonly_array.js";
+
+## Module type_alias_readonly_array/counts/index.ts
+
+export type { Counts as Type } from "../../type_alias_readonly_array.js";
+export {
+  countsClone as clone
+} from "../../type_alias_readonly_array.js";
+
+## Module type_alias_readonly_array/index.ts
+
+export { Tags, Counts } from "../type_alias_readonly_array.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A clone that spreads its value reads it. */
-export type Tags = readonly string[];
+type Tags = readonly string[];
 export declare function tagsToString(value: Tags): string;
 export declare function tagsClone(value: Tags): Tags;
 export declare function tagsEquals(a: Tags, b: Tags): boolean;
@@ -235,25 +238,12 @@ export declare function tagsFromString(text: string, opts?: __mf_DecodeOptions):
 		message: string;
 	}>;
 };
-export declare const Tags: {
-	readonly toString: typeof tagsToString;
-	readonly clone: typeof tagsClone;
-	readonly equals: typeof tagsEquals;
-	readonly hashCode: typeof tagsHashCode;
-	readonly defaultValue: typeof tagsDefaultValue;
-	readonly encode: typeof tagsEncode;
-	readonly encodeWithContext: typeof tagsEncodeWithContext;
-	readonly decode: typeof tagsDecode;
-	readonly is: typeof tagsIs;
-	readonly decodeWithContext: typeof tagsDecodeWithContext;
-	readonly hasShape: typeof tagsHasShape;
-	readonly fromString: typeof tagsFromString;
-};
-export type Counts = number[];
+import * as Tags from "./type_alias_readonly_array/tags/index.js";
+export { Tags };
+type Counts = number[];
 export declare function countsClone(value: Counts): Counts;
-export declare const Counts: {
-	readonly clone: typeof countsClone;
-};
+import * as Counts from "./type_alias_readonly_array/counts/index.js";
+export { Counts };
 
 ## Diagnostics
 
@@ -262,21 +252,23 @@ export declare const Counts: {
 ## Mapping
 
 original 0..48 -> expanded 515..563
-original 118..156 -> expanded 563..601
-original 156..158 -> expanded 6742..6744
-original 179..210 -> expanded 6744..6775
-original 210..211 -> expanded 6946..6947
+original 118..119 -> expanded 563..564
+original 126..156 -> expanded 564..594
+original 156..158 -> expanded 5938..5940
+original 179..180 -> expanded 5940..5941
+original 187..210 -> expanded 5941..5964
+original 210..211 -> expanded 6134..6135
 generated 0..515 <- imports
-generated 601..712 <- Debug
-generated 712..785 <- Clone
-generated 785..1057 <- PartialEq
-generated 1057..1274 <- Hash
-generated 1274..1366 <- Default
-generated 1366..2334 <- Encode
-generated 2334..5860 <- Decode
-generated 5860..6742 <- __convenience_const
-generated 6775..6854 <- Clone
-generated 6854..6946 <- __convenience_const
+generated 594..705 <- Debug
+generated 705..778 <- Clone
+generated 778..1050 <- PartialEq
+generated 1050..1267 <- Hash
+generated 1267..1359 <- Default
+generated 1359..2327 <- Encode
+generated 2327..5853 <- Decode
+generated 5853..5938 <- __module
+generated 5964..6043 <- Clone
+generated 6043..6134 <- __module
 
 ## Metadata
 

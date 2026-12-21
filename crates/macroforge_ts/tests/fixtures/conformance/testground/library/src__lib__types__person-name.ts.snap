@@ -15,7 +15,7 @@ true
 import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_encodedTextWithoutMetadata, encodeSelection as __mf_encodeSelection, encodedAs as __mf_encodedAs, encodedReference as __mf_encodedReference, EncodeContext as __mf_EncodeContext, fieldRequirement as __mf_fieldRequirement, decodedText as __mf_decodedText, ownMembers as __mf_ownMembers, holdsAll as __mf_holdsAll, DecodeContext as __mf_DecodeContext, DecodeError as __mf_DecodeError, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 
-export interface PersonName {
+interface PersonName {
     
     firstName: string;
     
@@ -254,37 +254,36 @@ export function personNameIs(obj: unknown): obj is PersonName {
     return personNameHasShape(obj) && personNameDecode(obj).success;
 }
 
-export const PersonName: {
-  readonly defaultValue: typeof personNameDefaultValue;
-  readonly encode: typeof personNameEncode;
-  readonly encodeWithContext: typeof personNameEncodeWithContext;
-  readonly encodePartialWithContext: typeof personNameEncodePartialWithContext;
-  readonly decode: typeof personNameDecode;
-  readonly fromString: typeof personNameFromString;
-  readonly decodeWithContext: typeof personNameDecodeWithContext;
-  readonly decodePartialWithContext: typeof personNameDecodePartialWithContext;
-  readonly validateField: typeof personNameValidateField;
-  readonly validateFields: typeof personNameValidateFields;
-  readonly hasShape: typeof personNameHasShape;
-  readonly is: typeof personNameIs;
-} = {
-  defaultValue: personNameDefaultValue,
-  encode: personNameEncode,
-  encodeWithContext: personNameEncodeWithContext,
-  encodePartialWithContext: personNameEncodePartialWithContext,
-  decode: personNameDecode,
-  fromString: personNameFromString,
-  decodeWithContext: personNameDecodeWithContext,
-  decodePartialWithContext: personNameDecodePartialWithContext,
-  validateField: personNameValidateField,
-  validateFields: personNameValidateFields,
-  hasShape: personNameHasShape,
-  is: personNameIs
-};
+import * as PersonName from "./person-name/person-name/index.js";
+export { PersonName };
+
+## Module person-name/person-name/index.ts
+
+export type { PersonName as Type } from "../../person-name.js";
+export {
+  personNameDefaultValue as defaultValue,
+  personNameEncode as encode,
+  personNameEncodeWithContext as encodeWithContext,
+  personNameEncodePartialWithContext as encodePartialWithContext,
+  personNameDecode as decode,
+  personNameFromString as fromString,
+  personNameDecodeWithContext as decodeWithContext,
+  personNameDecodePartialWithContext as decodePartialWithContext,
+  personNameValidateField as validateField,
+  personNameValidateFields as validateFields,
+  personNameHasShape as hasShape,
+  personNameIs as is
+} from "../../person-name.js";
+
+## Module person-name/index.ts
+
+export { PersonName } from "../person-name.js";
 
 ## DTS
 
-export interface PersonName {
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+interface PersonName {
 	firstName: string;
 	lastName: string;
 }
@@ -333,20 +332,8 @@ export declare function personNameValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function personNameHasShape(obj: unknown): boolean;
 export declare function personNameIs(obj: unknown): obj is PersonName;
-export declare const PersonName: {
-	readonly defaultValue: typeof personNameDefaultValue;
-	readonly encode: typeof personNameEncode;
-	readonly encodeWithContext: typeof personNameEncodeWithContext;
-	readonly encodePartialWithContext: typeof personNameEncodePartialWithContext;
-	readonly decode: typeof personNameDecode;
-	readonly fromString: typeof personNameFromString;
-	readonly decodeWithContext: typeof personNameDecodeWithContext;
-	readonly decodePartialWithContext: typeof personNameDecodePartialWithContext;
-	readonly validateField: typeof personNameValidateField;
-	readonly validateFields: typeof personNameValidateFields;
-	readonly hasShape: typeof personNameHasShape;
-	readonly is: typeof personNameIs;
-};
+import * as PersonName from "./person-name/person-name/index.js";
+export { PersonName };
 
 ## Diagnostics
 
@@ -354,15 +341,16 @@ export declare const PersonName: {
 
 ## Mapping
 
-original 39..74 -> expanded 687..722
-original 115..143 -> expanded 722..750
-original 184..208 -> expanded 750..774
-original 208..209 -> expanded 13448..13449
+original 39..40 -> expanded 687..688
+original 47..74 -> expanded 688..715
+original 115..143 -> expanded 715..743
+original 184..208 -> expanded 743..767
+original 208..209 -> expanded 12307..12308
 generated 0..687 <- imports
-generated 774..897 <- Default
-generated 897..3443 <- Encode
-generated 3443..12224 <- Decode
-generated 12224..13448 <- __convenience_const
+generated 767..890 <- Default
+generated 890..3436 <- Encode
+generated 3436..12217 <- Decode
+generated 12217..12307 <- __module
 
 ## Metadata
 

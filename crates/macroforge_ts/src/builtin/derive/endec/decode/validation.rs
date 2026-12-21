@@ -76,7 +76,12 @@ fn failure_condition(validator: &Validator, value: &str) -> String {
             let pattern = regex_literal(EMAIL_PATTERN, "");
             ts_template! { !@{pattern}.test(@{value}) }
         }
-        Validator::Url => ts_template! { !URL.canParse(@{value}) },
+        Validator::Url => {
+            crate::host::import_registry::with_registry_mut(|registry| {
+                registry.request_import("__mf_isUrl", Some("isUrl"), crate::package::ENDEC, false);
+            });
+            ts_template! { !__mf_isUrl(@{value}) }
+        }
         Validator::Uuid => {
             let pattern = regex_literal(UUID_PATTERN, "i");
             ts_template! { !@{pattern}.test(@{value}) }

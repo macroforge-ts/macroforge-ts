@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { ServiceDefaults } from './service-defaults.svelte';
 
 
-export interface Service {
+interface Service {
     
     id: string;
     
@@ -881,43 +881,42 @@ export function serviceFromFormData(formData: FormData): Exit.Exit<Service, Arra
     return toExit(serviceDecode(obj));
 }
 
-export const Service: {
-  readonly defaultValue: typeof serviceDefaultValue;
-  readonly encode: typeof serviceEncode;
-  readonly encodeWithContext: typeof serviceEncodeWithContext;
-  readonly encodePartialWithContext: typeof serviceEncodePartialWithContext;
-  readonly decode: typeof serviceDecode;
-  readonly fromString: typeof serviceFromString;
-  readonly decodeWithContext: typeof serviceDecodeWithContext;
-  readonly decodePartialWithContext: typeof serviceDecodePartialWithContext;
-  readonly validateField: typeof serviceValidateField;
-  readonly validateFields: typeof serviceValidateFields;
-  readonly hasShape: typeof serviceHasShape;
-  readonly is: typeof serviceIs;
-  readonly createForm: typeof serviceCreateForm;
-  readonly fromFormData: typeof serviceFromFormData;
-} = {
-  defaultValue: serviceDefaultValue,
-  encode: serviceEncode,
-  encodeWithContext: serviceEncodeWithContext,
-  encodePartialWithContext: serviceEncodePartialWithContext,
-  decode: serviceDecode,
-  fromString: serviceFromString,
-  decodeWithContext: serviceDecodeWithContext,
-  decodePartialWithContext: serviceDecodePartialWithContext,
-  validateField: serviceValidateField,
-  validateFields: serviceValidateFields,
-  hasShape: serviceHasShape,
-  is: serviceIs,
-  createForm: serviceCreateForm,
-  fromFormData: serviceFromFormData
-};
+import * as Service from "./service.svelte/service/index.js";
+export { Service };
+
+## Module service.svelte/service/index.ts
+
+export type { Service as Type } from "../../service.svelte.js";
+export {
+  serviceDefaultValue as defaultValue,
+  serviceEncode as encode,
+  serviceEncodeWithContext as encodeWithContext,
+  serviceEncodePartialWithContext as encodePartialWithContext,
+  serviceDecode as decode,
+  serviceFromString as fromString,
+  serviceDecodeWithContext as decodeWithContext,
+  serviceDecodePartialWithContext as decodePartialWithContext,
+  serviceValidateField as validateField,
+  serviceValidateFields as validateFields,
+  serviceHasShape as hasShape,
+  serviceIs as is,
+  serviceCreateForm as createForm,
+  serviceFromFormData as fromFormData
+} from "../../service.svelte.js";
+
+## Module service.svelte/index.ts
+
+export { Service } from "../service.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { ServiceDefaults } from "./service-defaults.svelte";
-export interface Service {
+interface Service {
 	id: string;
 	name: string;
 	quickCode: string;
@@ -1037,22 +1036,8 @@ export declare function serviceFromFormData(formData: FormData): Exit.Exit<Servi
 	field: string;
 	message: string;
 }>>;
-export declare const Service: {
-	readonly defaultValue: typeof serviceDefaultValue;
-	readonly encode: typeof serviceEncode;
-	readonly encodeWithContext: typeof serviceEncodeWithContext;
-	readonly encodePartialWithContext: typeof serviceEncodePartialWithContext;
-	readonly decode: typeof serviceDecode;
-	readonly fromString: typeof serviceFromString;
-	readonly decodeWithContext: typeof serviceDecodeWithContext;
-	readonly decodePartialWithContext: typeof serviceDecodePartialWithContext;
-	readonly validateField: typeof serviceValidateField;
-	readonly validateFields: typeof serviceValidateFields;
-	readonly hasShape: typeof serviceHasShape;
-	readonly is: typeof serviceIs;
-	readonly createForm: typeof serviceCreateForm;
-	readonly fromFormData: typeof serviceFromFormData;
-};
+import * as Service from "./service.svelte/service/index.js";
+export { Service };
 
 ## Diagnostics
 
@@ -1061,26 +1046,27 @@ export declare const Service: {
 ## Mapping
 
 original 0..125 -> expanded 987..1112
-original 174..206 -> expanded 1112..1144
-original 234..255 -> expanded 1144..1165
-original 296..301 -> expanded 1165..1170
-original 342..365 -> expanded 1170..1193
-original 412..417 -> expanded 1193..1198
-original 458..486 -> expanded 1198..1226
-original 551..582 -> expanded 1226..1257
-original 650..684 -> expanded 1257..1291
-original 750..780 -> expanded 1291..1321
-original 825..851 -> expanded 1321..1347
-original 900..930 -> expanded 1347..1377
-original 977..1005 -> expanded 1377..1405
-original 1054..1119 -> expanded 1405..1470
-original 1119..1120 -> expanded 37959..37960
+original 174..175 -> expanded 1112..1113
+original 182..206 -> expanded 1113..1137
+original 234..255 -> expanded 1137..1158
+original 296..301 -> expanded 1158..1163
+original 342..365 -> expanded 1163..1186
+original 412..417 -> expanded 1186..1191
+original 458..486 -> expanded 1191..1219
+original 551..582 -> expanded 1219..1250
+original 650..684 -> expanded 1250..1284
+original 750..780 -> expanded 1284..1314
+original 825..851 -> expanded 1314..1340
+original 900..930 -> expanded 1340..1370
+original 977..1005 -> expanded 1370..1398
+original 1054..1119 -> expanded 1398..1463
+original 1119..1120 -> expanded 36714..36715
 generated 0..987 <- imports
-generated 1470..1815 <- Default
-generated 1815..6458 <- Encode
-generated 6458..21162 <- Decode
-generated 21162..36638 <- Gigaform
-generated 36638..37959 <- __convenience_const
+generated 1463..1808 <- Default
+generated 1808..6451 <- Encode
+generated 6451..21155 <- Decode
+generated 21155..36631 <- Gigaform
+generated 36631..36714 <- __module
 
 ## Metadata
 

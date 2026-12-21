@@ -156,31 +156,30 @@ export function itemIs(obj: unknown): obj is Item {
     return itemHasShape(obj) && itemDecode(obj).success;
 }
 
-const Item: {
-  readonly decode: typeof itemDecode;
-  readonly fromString: typeof itemFromString;
-  readonly decodeWithContext: typeof itemDecodeWithContext;
-  readonly decodePartialWithContext: typeof itemDecodePartialWithContext;
-  readonly validateField: typeof itemValidateField;
-  readonly validateFields: typeof itemValidateFields;
-  readonly hasShape: typeof itemHasShape;
-  readonly is: typeof itemIs;
-} = {
-  decode: itemDecode,
-  fromString: itemFromString,
-  decodeWithContext: itemDecodeWithContext,
-  decodePartialWithContext: itemDecodePartialWithContext,
-  validateField: itemValidateField,
-  validateFields: itemValidateFields,
-  hasShape: itemHasShape,
-  is: itemIs
-};
+import * as Item from "./decode_union_collection_member/item/index.js";
+export type { Item as __mf_ItemType };
 
 
 type OneOrMany = Item | Item[];
 
+## Module decode_union_collection_member/item/index.ts
+
+export type { __mf_ItemType as Type } from "../../decode_union_collection_member.js";
+export {
+  itemDecode as decode,
+  itemFromString as fromString,
+  itemDecodeWithContext as decodeWithContext,
+  itemDecodePartialWithContext as decodePartialWithContext,
+  itemValidateField as validateField,
+  itemValidateFields as validateFields,
+  itemHasShape as hasShape,
+  itemIs as is
+} from "../../decode_union_collection_member.js";
+
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 interface Item {
 	id: string;
 }
@@ -222,7 +221,8 @@ export declare function itemValidateFields(partial: { readonly [K in keyof Item]
 }>;
 export declare function itemHasShape(obj: unknown): boolean;
 export declare function itemIs(obj: unknown): obj is Item;
-export {};
+import * as Item from "./decode_union_collection_member/item/index.js";
+export type { Item as __mf_ItemType };
 
 ## Diagnostics
 
@@ -231,11 +231,11 @@ Error [83..114]: @derive(Decode): member `Item[]` of union 'OneOrMany' has no de
 ## Mapping
 
 original 22..57 -> expanded 441..476
-original 57..59 -> expanded 6803..6805
-original 81..114 -> expanded 6805..6838
+original 57..59 -> expanded 6228..6230
+original 81..114 -> expanded 6230..6263
 generated 0..441 <- imports
 generated 476..6116 <- Decode
-generated 6116..6803 <- __convenience_const
+generated 6116..6228 <- __module
 
 ## Metadata
 

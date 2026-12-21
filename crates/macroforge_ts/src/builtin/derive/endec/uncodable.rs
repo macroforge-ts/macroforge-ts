@@ -250,7 +250,22 @@ fn reason(ts_type: &TSType<'_>) -> Option<&'static str> {
         TSType::TSTypeReference(reference) => match &reference.type_name {
             // A foreign type configured under the name is coded by its handlers.
             TSTypeName::IdentifierReference(name) => {
-                builtin_reason(&name.name, reference.type_arguments.is_some()).filter(|_| {
+                let count = reference
+                    .type_arguments
+                    .as_ref()
+                    .map(|args| args.params.len());
+                let problem = match (name.name.as_str(), count) {
+                    ("Array" | "ReadonlyArray" | "Set" | "ReadonlySet", Some(actual))
+                        if actual != 1 =>
+                    {
+                        Some("a collection that requires exactly one type argument")
+                    }
+                    ("Map" | "ReadonlyMap" | "Record", Some(actual)) if actual != 2 => {
+                        Some("a collection that requires exactly two type arguments")
+                    }
+                    _ => builtin_reason(&name.name, count.is_some()),
+                };
+                problem.filter(|_| {
                     super::TypeCategory::match_foreign_type(&name.name, &super::get_foreign_types())
                         .config
                         .is_none()

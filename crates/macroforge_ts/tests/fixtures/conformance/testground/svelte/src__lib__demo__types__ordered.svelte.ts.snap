@@ -25,7 +25,7 @@ import type { Account } from './account.svelte';
 import type { Order } from './order.svelte';
 
 
-export interface Ordered {
+interface Ordered {
     id: string;
     
     in: string | Account;
@@ -493,44 +493,43 @@ export function orderedFromFormData(formData: FormData): Exit.Exit<Ordered, Arra
     return toExit(orderedDecode(obj));
 }
 
-export const Ordered: {
-  readonly defaultValue: typeof orderedDefaultValue;
-  readonly encode: typeof orderedEncode;
-  readonly encodeWithContext: typeof orderedEncodeWithContext;
-  readonly encodePartialWithContext: typeof orderedEncodePartialWithContext;
-  readonly decode: typeof orderedDecode;
-  readonly fromString: typeof orderedFromString;
-  readonly decodeWithContext: typeof orderedDecodeWithContext;
-  readonly decodePartialWithContext: typeof orderedDecodePartialWithContext;
-  readonly validateField: typeof orderedValidateField;
-  readonly validateFields: typeof orderedValidateFields;
-  readonly hasShape: typeof orderedHasShape;
-  readonly is: typeof orderedIs;
-  readonly createForm: typeof orderedCreateForm;
-  readonly fromFormData: typeof orderedFromFormData;
-} = {
-  defaultValue: orderedDefaultValue,
-  encode: orderedEncode,
-  encodeWithContext: orderedEncodeWithContext,
-  encodePartialWithContext: orderedEncodePartialWithContext,
-  decode: orderedDecode,
-  fromString: orderedFromString,
-  decodeWithContext: orderedDecodeWithContext,
-  decodePartialWithContext: orderedDecodePartialWithContext,
-  validateField: orderedValidateField,
-  validateFields: orderedValidateFields,
-  hasShape: orderedHasShape,
-  is: orderedIs,
-  createForm: orderedCreateForm,
-  fromFormData: orderedFromFormData
-};
+import * as Ordered from "./ordered.svelte/ordered/index.js";
+export { Ordered };
+
+## Module ordered.svelte/ordered/index.ts
+
+export type { Ordered as Type } from "../../ordered.svelte.js";
+export {
+  orderedDefaultValue as defaultValue,
+  orderedEncode as encode,
+  orderedEncodeWithContext as encodeWithContext,
+  orderedEncodePartialWithContext as encodePartialWithContext,
+  orderedDecode as decode,
+  orderedFromString as fromString,
+  orderedDecodeWithContext as decodeWithContext,
+  orderedDecodePartialWithContext as decodePartialWithContext,
+  orderedValidateField as validateField,
+  orderedValidateFields as validateFields,
+  orderedHasShape as hasShape,
+  orderedIs as is,
+  orderedCreateForm as createForm,
+  orderedFromFormData as fromFormData
+} from "../../ordered.svelte.js";
+
+## Module ordered.svelte/index.ts
+
+export { Ordered } from "../ordered.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { Account } from "./account.svelte";
 import type { Order } from "./order.svelte";
-export interface Ordered {
+interface Ordered {
 	id: string;
 	in: string | Account;
 	out: string | Order;
@@ -622,22 +621,8 @@ export declare function orderedFromFormData(formData: FormData): Exit.Exit<Order
 	field: string;
 	message: string;
 }>>;
-export declare const Ordered: {
-	readonly defaultValue: typeof orderedDefaultValue;
-	readonly encode: typeof orderedEncode;
-	readonly encodeWithContext: typeof orderedEncodeWithContext;
-	readonly encodePartialWithContext: typeof orderedEncodePartialWithContext;
-	readonly decode: typeof orderedDecode;
-	readonly fromString: typeof orderedFromString;
-	readonly decodeWithContext: typeof orderedDecodeWithContext;
-	readonly decodePartialWithContext: typeof orderedDecodePartialWithContext;
-	readonly validateField: typeof orderedValidateField;
-	readonly validateFields: typeof orderedValidateFields;
-	readonly hasShape: typeof orderedHasShape;
-	readonly is: typeof orderedIs;
-	readonly createForm: typeof orderedCreateForm;
-	readonly fromFormData: typeof orderedFromFormData;
-};
+import * as Ordered from "./ordered.svelte/ordered/index.js";
+export { Ordered };
 
 ## Diagnostics
 
@@ -646,16 +631,17 @@ export declare const Ordered: {
 ## Mapping
 
 original 0..153 -> expanded 1014..1167
-original 202..250 -> expanded 1167..1215
-original 269..300 -> expanded 1215..1246
-original 319..364 -> expanded 1246..1291
-original 364..365 -> expanded 21291..21292
+original 202..203 -> expanded 1167..1168
+original 210..250 -> expanded 1168..1208
+original 269..300 -> expanded 1208..1239
+original 319..364 -> expanded 1239..1284
+original 364..365 -> expanded 20046..20047
 generated 0..1014 <- imports
-generated 1291..1430 <- Default
-generated 1430..4472 <- Encode
-generated 4472..13676 <- Decode
-generated 13676..19970 <- Gigaform
-generated 19970..21291 <- __convenience_const
+generated 1284..1423 <- Default
+generated 1423..4465 <- Encode
+generated 4465..13669 <- Decode
+generated 13669..19963 <- Gigaform
+generated 19963..20046 <- __module
 
 ## Metadata
 

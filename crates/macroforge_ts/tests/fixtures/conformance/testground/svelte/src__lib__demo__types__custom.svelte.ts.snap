@@ -23,7 +23,7 @@ import { toExit } from "@testground/macro/gigaform";
 import type { DirectionHue } from './direction-hue.svelte';
 
 
-export interface Custom {
+interface Custom {
     mappings: Array<DirectionHue>;
 }
 
@@ -343,43 +343,42 @@ export function customFromFormData(formData: FormData): Exit.Exit<Custom, Array<
     return toExit(customDecode(obj));
 }
 
-export const Custom: {
-  readonly defaultValue: typeof customDefaultValue;
-  readonly encode: typeof customEncode;
-  readonly encodeWithContext: typeof customEncodeWithContext;
-  readonly encodePartialWithContext: typeof customEncodePartialWithContext;
-  readonly decode: typeof customDecode;
-  readonly fromString: typeof customFromString;
-  readonly decodeWithContext: typeof customDecodeWithContext;
-  readonly decodePartialWithContext: typeof customDecodePartialWithContext;
-  readonly validateField: typeof customValidateField;
-  readonly validateFields: typeof customValidateFields;
-  readonly hasShape: typeof customHasShape;
-  readonly is: typeof customIs;
-  readonly createForm: typeof customCreateForm;
-  readonly fromFormData: typeof customFromFormData;
-} = {
-  defaultValue: customDefaultValue,
-  encode: customEncode,
-  encodeWithContext: customEncodeWithContext,
-  encodePartialWithContext: customEncodePartialWithContext,
-  decode: customDecode,
-  fromString: customFromString,
-  decodeWithContext: customDecodeWithContext,
-  decodePartialWithContext: customDecodePartialWithContext,
-  validateField: customValidateField,
-  validateFields: customValidateFields,
-  hasShape: customHasShape,
-  is: customIs,
-  createForm: customCreateForm,
-  fromFormData: customFromFormData
-};
+import * as Custom from "./custom.svelte/custom/index.js";
+export { Custom };
+
+## Module custom.svelte/custom/index.ts
+
+export type { Custom as Type } from "../../custom.svelte.js";
+export {
+  customDefaultValue as defaultValue,
+  customEncode as encode,
+  customEncodeWithContext as encodeWithContext,
+  customEncodePartialWithContext as encodePartialWithContext,
+  customDecode as decode,
+  customFromString as fromString,
+  customDecodeWithContext as decodeWithContext,
+  customDecodePartialWithContext as decodePartialWithContext,
+  customValidateField as validateField,
+  customValidateFields as validateFields,
+  customHasShape as hasShape,
+  customIs as is,
+  customCreateForm as createForm,
+  customFromFormData as fromFormData
+} from "../../custom.svelte.js";
+
+## Module custom.svelte/index.ts
+
+export { Custom } from "../custom.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { ArrayFieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 import type { DirectionHue } from "./direction-hue.svelte";
-export interface Custom {
+interface Custom {
 	mappings: Array<DirectionHue>;
 }
 export declare function customDefaultValue(): Custom;
@@ -459,22 +458,8 @@ export declare function customFromFormData(formData: FormData): Exit.Exit<Custom
 	field: string;
 	message: string;
 }>>;
-export declare const Custom: {
-	readonly defaultValue: typeof customDefaultValue;
-	readonly encode: typeof customEncode;
-	readonly encodeWithContext: typeof customEncodeWithContext;
-	readonly encodePartialWithContext: typeof customEncodePartialWithContext;
-	readonly decode: typeof customDecode;
-	readonly fromString: typeof customFromString;
-	readonly decodeWithContext: typeof customDecodeWithContext;
-	readonly decodePartialWithContext: typeof customDecodePartialWithContext;
-	readonly validateField: typeof customValidateField;
-	readonly validateFields: typeof customValidateFields;
-	readonly hasShape: typeof customHasShape;
-	readonly is: typeof customIs;
-	readonly createForm: typeof customCreateForm;
-	readonly fromFormData: typeof customFromFormData;
-};
+import * as Custom from "./custom.svelte/custom/index.js";
+export { Custom };
 
 ## Diagnostics
 
@@ -483,14 +468,15 @@ export declare const Custom: {
 ## Mapping
 
 original 0..119 -> expanded 1004..1123
-original 168..231 -> expanded 1123..1186
-original 231..232 -> expanded 16079..16080
+original 168..169 -> expanded 1123..1124
+original 176..231 -> expanded 1124..1179
+original 231..232 -> expanded 14859..14860
 generated 0..1004 <- imports
-generated 1186..1278 <- Default
-generated 1278..3454 <- Encode
-generated 3454..9953 <- Decode
-generated 9953..14787 <- Gigaform
-generated 14787..16079 <- __convenience_const
+generated 1179..1271 <- Default
+generated 1271..3447 <- Encode
+generated 3447..9946 <- Decode
+generated 9946..14780 <- Gigaform
+generated 14780..14859 <- __module
 
 ## Metadata
 

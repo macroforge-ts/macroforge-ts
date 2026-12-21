@@ -53,7 +53,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import { instanceOf as __mf_instanceOf } from "@macroforge/core/structural";
 /** A decorator whose arguments never close is an error, not a decorator left out. */
 
-export interface Settings {
+interface Settings {
     
     retries: number;
     
@@ -243,27 +243,8 @@ export function settingsIs(obj: unknown): obj is Settings {
     return settingsHasShape(obj) && settingsDecode(obj).success;
 }
 
-export const Settings: {
-  readonly defaultValue: typeof settingsDefaultValue;
-  readonly decode: typeof settingsDecode;
-  readonly fromString: typeof settingsFromString;
-  readonly decodeWithContext: typeof settingsDecodeWithContext;
-  readonly decodePartialWithContext: typeof settingsDecodePartialWithContext;
-  readonly validateField: typeof settingsValidateField;
-  readonly validateFields: typeof settingsValidateFields;
-  readonly hasShape: typeof settingsHasShape;
-  readonly is: typeof settingsIs;
-} = {
-  defaultValue: settingsDefaultValue,
-  decode: settingsDecode,
-  fromString: settingsFromString,
-  decodeWithContext: settingsDecodeWithContext,
-  decodePartialWithContext: settingsDecodePartialWithContext,
-  validateField: settingsValidateField,
-  validateFields: settingsValidateFields,
-  hasShape: settingsHasShape,
-  is: settingsIs
-};
+import * as Settings from "./decorator_arguments_unclosed/settings/index.js";
+export { Settings };
 
 
 export class Options {
@@ -283,7 +264,7 @@ export function optionsDefaultValue(): Options {
 }
 
 
-export type Shape = { side: number };
+type Shape = { side: number };
 
 export function shapeDefaultValue(): Shape {
     return {
@@ -291,11 +272,8 @@ export function shapeDefaultValue(): Shape {
     };
 }
 
-export const Shape: {
-  readonly defaultValue: typeof shapeDefaultValue;
-} = {
-  defaultValue: shapeDefaultValue
-};
+import * as Shape from "./decorator_arguments_unclosed/shape/index.js";
+export { Shape };
 
 /** @derive(Debug */
 export interface Unread {
@@ -308,10 +286,38 @@ export interface Plain {
     note: string;
 }
 
+## Module decorator_arguments_unclosed/settings/index.ts
+
+export type { Settings as Type } from "../../decorator_arguments_unclosed.js";
+export {
+  settingsDefaultValue as defaultValue,
+  settingsDecode as decode,
+  settingsFromString as fromString,
+  settingsDecodeWithContext as decodeWithContext,
+  settingsDecodePartialWithContext as decodePartialWithContext,
+  settingsValidateField as validateField,
+  settingsValidateFields as validateFields,
+  settingsHasShape as hasShape,
+  settingsIs as is
+} from "../../decorator_arguments_unclosed.js";
+
+## Module decorator_arguments_unclosed/shape/index.ts
+
+export type { Shape as Type } from "../../decorator_arguments_unclosed.js";
+export {
+  shapeDefaultValue as defaultValue
+} from "../../decorator_arguments_unclosed.js";
+
+## Module decorator_arguments_unclosed/index.ts
+
+export { Settings, Shape } from "../decorator_arguments_unclosed.js";
+
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** A decorator whose arguments never close is an error, not a decorator left out. */
-export interface Settings {
+interface Settings {
 	retries: number;
 	extra: Record<string, number>;
 	name: string;
@@ -355,29 +361,19 @@ export declare function settingsValidateFields(partial: { readonly [K in keyof S
 }>;
 export declare function settingsHasShape(obj: unknown): boolean;
 export declare function settingsIs(obj: unknown): obj is Settings;
-export declare const Settings: {
-	readonly defaultValue: typeof settingsDefaultValue;
-	readonly decode: typeof settingsDecode;
-	readonly fromString: typeof settingsFromString;
-	readonly decodeWithContext: typeof settingsDecodeWithContext;
-	readonly decodePartialWithContext: typeof settingsDecodePartialWithContext;
-	readonly validateField: typeof settingsValidateField;
-	readonly validateFields: typeof settingsValidateFields;
-	readonly hasShape: typeof settingsHasShape;
-	readonly is: typeof settingsIs;
-};
+import * as Settings from "./decorator_arguments_unclosed/settings/index.js";
+export { Settings };
 export declare class Options {
 	level: number;
 	static defaultValue(): Options;
 }
 export declare function optionsDefaultValue(): Options;
-export type Shape = {
+type Shape = {
 	side: number;
 };
 export declare function shapeDefaultValue(): Shape;
-export declare const Shape: {
-	readonly defaultValue: typeof shapeDefaultValue;
-};
+import * as Shape from "./decorator_arguments_unclosed/shape/index.js";
+export { Shape };
 /** @derive(Debug */
 export interface Unread {
 	id: string;
@@ -406,25 +402,27 @@ Error [512..532]: the arguments of this `@derive` never close, so it is read as 
 ## Mapping
 
 original 0..86 -> expanded 588..674
-original 117..150 -> expanded 674..707
-original 167..193 -> expanded 707..733
-original 215..255 -> expanded 733..773
-original 307..327 -> expanded 773..793
-original 327..329 -> expanded 9854..9856
-original 352..380 -> expanded 9856..9884
-original 397..417 -> expanded 9884..9904
-original 417..418 -> expanded 10084..10085
-original 418..420 -> expanded 10172..10174
-original 471..509 -> expanded 10174..10212
-original 509..717 -> expanded 10414..10622
+original 117..118 -> expanded 674..675
+original 125..150 -> expanded 675..700
+original 167..193 -> expanded 700..726
+original 215..255 -> expanded 726..766
+original 307..327 -> expanded 766..786
+original 327..329 -> expanded 9093..9095
+original 352..380 -> expanded 9095..9123
+original 397..417 -> expanded 9123..9143
+original 417..418 -> expanded 9323..9324
+original 418..420 -> expanded 9411..9413
+original 471..472 -> expanded 9413..9414
+original 479..509 -> expanded 9414..9444
+original 509..717 -> expanded 9620..9828
 generated 0..588 <- imports
-generated 793..926 <- Default
-generated 926..9000 <- Decode
-generated 9000..9854 <- __convenience_const
-generated 9904..10084 <- Default
-generated 10085..10172 <- Default
-generated 10212..10297 <- Default
-generated 10297..10414 <- __convenience_const
+generated 786..919 <- Default
+generated 919..8993 <- Decode
+generated 8993..9093 <- __module
+generated 9143..9323 <- Default
+generated 9324..9411 <- Default
+generated 9444..9529 <- Default
+generated 9529..9620 <- __module
 
 ## Metadata
 

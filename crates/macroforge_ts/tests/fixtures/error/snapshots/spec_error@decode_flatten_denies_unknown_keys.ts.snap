@@ -30,11 +30,7 @@ interface Settings {
 
 ## DTS
 
-/** @endec({ denyUnknownFields: true }) */
-interface Settings {
-	name: string;
-	extra: Record<string, number>;
-}
+export {};
 
 ## Diagnostics
 

@@ -187,7 +187,8 @@ let shape = resolve_generic_aliases(
 
 <CodeBlock code={`pub struct MacroforgeConfig {
     pub keep_decorators: bool,
-    pub generate_convenience_const: bool,
+    pub generate_convenience_const: bool, // deprecated
+    pub modules: ModulesConfig,
     pub foreign_types: Vec<ForeignTypeConfig>,
     pub cfg: CfgFlags,                 // features, target, debug_assertions, custom
     pub deprecated: DeprecatedConfig,

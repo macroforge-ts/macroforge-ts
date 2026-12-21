@@ -1,7 +1,7 @@
 # The Derive System
 
-The derive system is inspired by Rust's derive macros. It allows you to automatically implement
-common patterns by annotating your classes with `@derive`.
+Use `@derive` on a class, interface, enum or type alias to generate methods and functions from its
+declaration.
 
 ## Syntax Reference
 
@@ -10,7 +10,7 @@ TypeScript tooling.
 
 ### The @derive Statement
 
-The `@derive` decorator triggers macro expansion on a class or interface:
+Place `@derive` in a JSDoc comment immediately before the declaration:
 
 Source
 
@@ -26,7 +26,6 @@ class MyClass {
 Syntax rules:
 
 - Must be inside a JSDoc comment (`/** */`)
-- Must appear immediately before the class/interface declaration
 - Multiple macros can be comma-separated: `@derive(A, B, C)`
 - Multiple `@derive` statements can be stacked
 
@@ -225,16 +224,17 @@ Common field attributes by macro:
 
 ## How It Works
 
-1. **Declaration**: You write `@derive(MacroName)` before a class
-2. **Discovery**: Macroforge finds all derive decorators in your code
-3. **Expansion**: Each named macro receives the class AST and generates code
-4. **Injection**: Generated methods/properties are added to the class
+1. Macroforge finds the `@derive` annotation and parses the declaration.
+2. Each named macro receives the declaration and generates code for it.
+3. Macroforge adds the generated code to the file and emits any companion modules.
 
 ## What Can Be Derived
 
-The derive system works on:
+- **Classes** get methods on the class itself.
+- **Interfaces and type aliases** get standalone functions and a companion ES module. For example,
+  deriving `Clone` on an interface named `User` lets you call either `userClone(value)` or
+  `User.clone(value)`.
+- **Enums** get standalone functions and a merged namespace.
 
-- **Classes**: The primary target for derive macros
-- **Interfaces**: Macros generate companion namespace functions
-- **Enums**: Macros generate namespace functions for enum values
-- **Type aliases**: Both object types and union types are supported
+See [Configuration](../../docs/integration/configuration) for `User.Type`, direct imports and
+standalone functions with `modules: 'none'`.

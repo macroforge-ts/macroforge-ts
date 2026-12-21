@@ -361,6 +361,7 @@ fn expansion_result(
     Ok(ExpandResult {
         metadata,
         code: expansion.code,
+        generated_modules: expansion.generated_modules,
         types: expansion.type_output,
         diagnostics,
         source_mapping,
@@ -630,7 +631,7 @@ fn is_identifier_byte(byte: u8) -> bool {
 /// Whether `source`, the text of `file_name`, has a `$name` identifier in
 /// code, the shape of a call macro: not inside a string, template text,
 /// regular expression or comment, not part of a longer identifier, not a `$$`
-/// name, and not a rune in a Svelte module.
+/// name, a Svelte rune or a component store member access.
 ///
 /// The scan is a light lexer. Where it cannot tell (a `/` that might start a
 /// regular expression), it errs toward reading code, and a quoted string or
@@ -712,7 +713,17 @@ pub(crate) fn has_dollar_call(source: &str, file_name: &str) -> bool {
                         .iter()
                         .position(|&byte| !is_identifier_byte(byte))
                         .map_or(bytes.len(), |length| at + 1 + length);
-                    if !(runes_reserved && SVELTE_RUNES.contains(&&source[at..end])) {
+                    // A component's `$store.field` reads a subscription. This
+                    // also holds mid-completion, before the field has a name.
+                    let subscription = file_name.ends_with(".svelte")
+                        && source
+                            .get(end..)
+                            .is_some_and(|rest| rest.trim_start().starts_with('.'));
+                    let rune = runes_reserved
+                        && source
+                            .get(at..end)
+                            .is_some_and(|name| SVELTE_RUNES.contains(&name));
+                    if !subscription && !rune {
                         return true;
                     }
                 }

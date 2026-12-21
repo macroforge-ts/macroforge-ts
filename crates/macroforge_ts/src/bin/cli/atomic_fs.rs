@@ -79,7 +79,6 @@ pub(crate) fn write_atomic(path: &Path, contents: &[u8]) -> Result<()> {
 /// the answer that counts is the opened handle's: a file that took the
 /// stream's place meanwhile is not written through, and goes by the rename.
 fn open_stream(path: &Path) -> Option<fs::File> {
-    let is_stream = |metadata: fs::Metadata| !metadata.is_file() && !metadata.is_dir();
     // A file is not opened to find out it is one: an open for writing is
     // seen by what watches it.
     if !fs::metadata(path).is_ok_and(is_stream) {
@@ -87,6 +86,10 @@ fn open_stream(path: &Path) -> Option<fs::File> {
     }
     let opened = fs::OpenOptions::new().write(true).open(path).ok()?;
     opened.metadata().is_ok_and(is_stream).then_some(opened)
+}
+
+pub(crate) fn is_stream(metadata: fs::Metadata) -> bool {
+    !metadata.is_file() && !metadata.is_dir()
 }
 
 /// Moves the directory `staging` into place at `dest`, replacing whatever is

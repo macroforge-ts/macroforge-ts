@@ -20,7 +20,7 @@ import { encodedText as __mf_encodedText, encodedTextWithoutMetadata as __mf_enc
 import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** An interface that declares nothing is derived on as an object with no fields. */
 
-export interface Hollow {}
+interface Hollow {}
 
 export function hollowToString(_value: Hollow): string {
     return "Hollow {}";
@@ -197,46 +197,41 @@ export function hollowIs(obj: unknown): obj is Hollow {
     return hollowHasShape(obj) && hollowDecode(obj).success;
 }
 
-export const Hollow: {
-  readonly toString: typeof hollowToString;
-  readonly clone: typeof hollowClone;
-  readonly equals: typeof hollowEquals;
-  readonly hashCode: typeof hollowHashCode;
-  readonly defaultValue: typeof hollowDefaultValue;
-  readonly encode: typeof hollowEncode;
-  readonly encodeWithContext: typeof hollowEncodeWithContext;
-  readonly encodePartialWithContext: typeof hollowEncodePartialWithContext;
-  readonly decode: typeof hollowDecode;
-  readonly fromString: typeof hollowFromString;
-  readonly decodeWithContext: typeof hollowDecodeWithContext;
-  readonly decodePartialWithContext: typeof hollowDecodePartialWithContext;
-  readonly validateField: typeof hollowValidateField;
-  readonly validateFields: typeof hollowValidateFields;
-  readonly hasShape: typeof hollowHasShape;
-  readonly is: typeof hollowIs;
-} = {
-  toString: hollowToString,
-  clone: hollowClone,
-  equals: hollowEquals,
-  hashCode: hollowHashCode,
-  defaultValue: hollowDefaultValue,
-  encode: hollowEncode,
-  encodeWithContext: hollowEncodeWithContext,
-  encodePartialWithContext: hollowEncodePartialWithContext,
-  decode: hollowDecode,
-  fromString: hollowFromString,
-  decodeWithContext: hollowDecodeWithContext,
-  decodePartialWithContext: hollowDecodePartialWithContext,
-  validateField: hollowValidateField,
-  validateFields: hollowValidateFields,
-  hasShape: hollowHasShape,
-  is: hollowIs
-};
+import * as Hollow from "./interface_of_no_members/hollow/index.js";
+export { Hollow };
+
+## Module interface_of_no_members/hollow/index.ts
+
+export type { Hollow as Type } from "../../interface_of_no_members.js";
+export {
+  hollowToString as toString,
+  hollowClone as clone,
+  hollowEquals as equals,
+  hollowHashCode as hashCode,
+  hollowDefaultValue as defaultValue,
+  hollowEncode as encode,
+  hollowEncodeWithContext as encodeWithContext,
+  hollowEncodePartialWithContext as encodePartialWithContext,
+  hollowDecode as decode,
+  hollowFromString as fromString,
+  hollowDecodeWithContext as decodeWithContext,
+  hollowDecodePartialWithContext as decodePartialWithContext,
+  hollowValidateField as validateField,
+  hollowValidateFields as validateFields,
+  hollowHasShape as hasShape,
+  hollowIs as is
+} from "../../interface_of_no_members.js";
+
+## Module interface_of_no_members/index.ts
+
+export { Hollow } from "../interface_of_no_members.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /** An interface that declares nothing is derived on as an object with no fields. */
-export interface Hollow {}
+interface Hollow {}
 export declare function hollowToString(_value: Hollow): string;
 export declare function hollowClone(value: Hollow): Hollow;
 export declare function hollowEquals(a: Hollow, b: Hollow): boolean;
@@ -286,24 +281,8 @@ export declare function hollowValidateFields(partial: { readonly [K in keyof Hol
 }>;
 export declare function hollowHasShape(obj: unknown): boolean;
 export declare function hollowIs(obj: unknown): obj is Hollow;
-export declare const Hollow: {
-	readonly toString: typeof hollowToString;
-	readonly clone: typeof hollowClone;
-	readonly equals: typeof hollowEquals;
-	readonly hashCode: typeof hollowHashCode;
-	readonly defaultValue: typeof hollowDefaultValue;
-	readonly encode: typeof hollowEncode;
-	readonly encodeWithContext: typeof hollowEncodeWithContext;
-	readonly encodePartialWithContext: typeof hollowEncodePartialWithContext;
-	readonly decode: typeof hollowDecode;
-	readonly fromString: typeof hollowFromString;
-	readonly decodeWithContext: typeof hollowDecodeWithContext;
-	readonly decodePartialWithContext: typeof hollowDecodePartialWithContext;
-	readonly validateField: typeof hollowValidateField;
-	readonly validateFields: typeof hollowValidateFields;
-	readonly hasShape: typeof hollowHasShape;
-	readonly is: typeof hollowIs;
-};
+import * as Hollow from "./interface_of_no_members/hollow/index.js";
+export { Hollow };
 
 ## Diagnostics
 
@@ -312,17 +291,18 @@ export declare const Hollow: {
 ## Mapping
 
 original 0..85 -> expanded 805..890
-original 155..182 -> expanded 890..917
-original 182..183 -> expanded 9792..9793
+original 155..156 -> expanded 890..891
+original 163..182 -> expanded 891..910
+original 182..183 -> expanded 8482..8483
 generated 0..805 <- imports
-generated 917..1001 <- Debug
-generated 1001..1112 <- Clone
-generated 1112..1278 <- PartialEq
-generated 1278..1433 <- Hash
-generated 1433..1503 <- Default
-generated 1503..3449 <- Encode
-generated 3449..8400 <- Decode
-generated 8400..9792 <- __convenience_const
+generated 910..994 <- Debug
+generated 994..1105 <- Clone
+generated 1105..1271 <- PartialEq
+generated 1271..1426 <- Hash
+generated 1426..1496 <- Default
+generated 1496..3442 <- Encode
+generated 3442..8393 <- Decode
+generated 8393..8482 <- __module
 
 ## Metadata
 

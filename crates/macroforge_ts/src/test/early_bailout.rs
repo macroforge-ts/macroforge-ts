@@ -673,6 +673,17 @@ fn has_macro_annotations_recognises_every_kind_of_macro() {
 }
 
 #[test]
+fn store_member_completion_is_not_a_call_macro() {
+    use crate::expand_core::has_macro_annotations;
+
+    assert!(!has_macro_annotations("$: value = $store.;", "View.svelte"));
+    assert!(has_macro_annotations(
+        "$: value = $vec($store.id);",
+        "View.svelte"
+    ));
+}
+
+#[test]
 fn runes_are_not_macro_calls_in_svelte_modules() {
     use crate::expand_core::has_macro_annotations;
 

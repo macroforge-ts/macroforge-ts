@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type Priority = /** @default */ 'Medium' | 'High' | 'Low';
+type Priority = /** @default */ 'Medium' | 'High' | 'Low';
 
 export function priorityDefaultValue(): Priority {
     return "Medium";
@@ -236,34 +236,35 @@ export function priorityFromFormData(formData: FormData): Exit.Exit<Priority, Ar
     return toExit(priorityDecode(obj));
 }
 
-export const Priority: {
-  readonly defaultValue: typeof priorityDefaultValue;
-  readonly encode: typeof priorityEncode;
-  readonly encodeWithContext: typeof priorityEncodeWithContext;
-  readonly decode: typeof priorityDecode;
-  readonly decodeWithContext: typeof priorityDecodeWithContext;
-  readonly hasShape: typeof priorityHasShape;
-  readonly is: typeof priorityIs;
-  readonly fromString: typeof priorityFromString;
-  readonly createForm: typeof priorityCreateForm;
-  readonly fromFormData: typeof priorityFromFormData;
-} = {
-  defaultValue: priorityDefaultValue,
-  encode: priorityEncode,
-  encodeWithContext: priorityEncodeWithContext,
-  decode: priorityDecode,
-  decodeWithContext: priorityDecodeWithContext,
-  hasShape: priorityHasShape,
-  is: priorityIs,
-  fromString: priorityFromString,
-  createForm: priorityCreateForm,
-  fromFormData: priorityFromFormData
-};
+import * as Priority from "./priority.svelte/priority/index.js";
+export { Priority };
+
+## Module priority.svelte/priority/index.ts
+
+export type { Priority as Type } from "../../priority.svelte.js";
+export {
+  priorityDefaultValue as defaultValue,
+  priorityEncode as encode,
+  priorityEncodeWithContext as encodeWithContext,
+  priorityDecode as decode,
+  priorityDecodeWithContext as decodeWithContext,
+  priorityHasShape as hasShape,
+  priorityIs as is,
+  priorityFromString as fromString,
+  priorityCreateForm as createForm,
+  priorityFromFormData as fromFormData
+} from "../../priority.svelte.js";
+
+## Module priority.svelte/index.ts
+
+export { Priority } from "../priority.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type Priority = "Medium" | "High" | "Low";
+type Priority = "Medium" | "High" | "Low";
 export declare function priorityDefaultValue(): Priority;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function priorityEncode(value: Priority, keepMetadata?: boolean): string;
@@ -362,18 +363,8 @@ export declare function priorityFromFormData(formData: FormData): Exit.Exit<Prio
 	field: string;
 	message: string;
 }>>;
-export declare const Priority: {
-	readonly defaultValue: typeof priorityDefaultValue;
-	readonly encode: typeof priorityEncode;
-	readonly encodeWithContext: typeof priorityEncodeWithContext;
-	readonly decode: typeof priorityDecode;
-	readonly decodeWithContext: typeof priorityDecodeWithContext;
-	readonly hasShape: typeof priorityHasShape;
-	readonly is: typeof priorityIs;
-	readonly fromString: typeof priorityFromString;
-	readonly createForm: typeof priorityCreateForm;
-	readonly fromFormData: typeof priorityFromFormData;
-};
+import * as Priority from "./priority.svelte/priority/index.js";
+export { Priority };
 
 ## Diagnostics
 
@@ -382,14 +373,15 @@ export declare const Priority: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..173 -> expanded 769..835
-original 173..174 -> expanded 9950..9951
+original 107..108 -> expanded 769..770
+original 115..173 -> expanded 770..828
+original 173..174 -> expanded 9156..9157
 generated 0..711 <- imports
-generated 835..910 <- Default
-generated 910..2205 <- Encode
-generated 2205..4331 <- Decode
-generated 4331..9076 <- Gigaform
-generated 9076..9950 <- __convenience_const
+generated 828..903 <- Default
+generated 903..2198 <- Encode
+generated 2198..4324 <- Decode
+generated 4324..9069 <- Gigaform
+generated 9069..9156 <- __module
 
 ## Metadata
 

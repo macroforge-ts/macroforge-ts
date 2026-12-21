@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export type Page =
+type Page =
     | /** @default */ 'SalesHomeDashboard'
     | 'SalesHomeProducts'
     | 'SalesHomeServices'
@@ -679,34 +679,35 @@ export function pageFromFormData(formData: FormData): Exit.Exit<Page, Array<{ fi
     return toExit(pageDecode(obj));
 }
 
-export const Page: {
-  readonly defaultValue: typeof pageDefaultValue;
-  readonly encode: typeof pageEncode;
-  readonly encodeWithContext: typeof pageEncodeWithContext;
-  readonly decode: typeof pageDecode;
-  readonly decodeWithContext: typeof pageDecodeWithContext;
-  readonly hasShape: typeof pageHasShape;
-  readonly is: typeof pageIs;
-  readonly fromString: typeof pageFromString;
-  readonly createForm: typeof pageCreateForm;
-  readonly fromFormData: typeof pageFromFormData;
-} = {
-  defaultValue: pageDefaultValue,
-  encode: pageEncode,
-  encodeWithContext: pageEncodeWithContext,
-  decode: pageDecode,
-  decodeWithContext: pageDecodeWithContext,
-  hasShape: pageHasShape,
-  is: pageIs,
-  fromString: pageFromString,
-  createForm: pageCreateForm,
-  fromFormData: pageFromFormData
-};
+import * as Page from "./page.svelte/page/index.js";
+export { Page };
+
+## Module page.svelte/page/index.ts
+
+export type { Page as Type } from "../../page.svelte.js";
+export {
+  pageDefaultValue as defaultValue,
+  pageEncode as encode,
+  pageEncodeWithContext as encodeWithContext,
+  pageDecode as decode,
+  pageDecodeWithContext as decodeWithContext,
+  pageHasShape as hasShape,
+  pageIs as is,
+  pageFromString as fromString,
+  pageCreateForm as createForm,
+  pageFromFormData as fromFormData
+} from "../../page.svelte.js";
+
+## Module page.svelte/index.ts
+
+export { Page } from "../page.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
 /** import macro {Gigaform} from "@testground/macro"; */
-export type Page = "SalesHomeDashboard" | "SalesHomeProducts" | "SalesHomeServices" | "SalesHomePackages" | "SalesHomeTaxRates" | "SalesLeadsOverview" | "SalesLeadsActivities" | "SalesLeadsCampaigns" | "SalesLeadsDripCampaigns" | "SalesLeadsOpportunities" | "SalesLeadsPromotions" | "SalesAccountsOverview" | "SalesAccountsActivities" | "SalesAccountsBilling" | "SalesAccountsContracts" | "SalesOrdersOverview" | "SalesOrdersActivities" | "SalesOrdersPayments" | "SalesOrdersCommissions" | "SalesSchedulingSchedule" | "SalesSchedulingAppointments" | "SalesSchedulingRecurring" | "SalesSchedulingRoutes" | "SalesSchedulingReminders" | "UserHome";
+type Page = "SalesHomeDashboard" | "SalesHomeProducts" | "SalesHomeServices" | "SalesHomePackages" | "SalesHomeTaxRates" | "SalesLeadsOverview" | "SalesLeadsActivities" | "SalesLeadsCampaigns" | "SalesLeadsDripCampaigns" | "SalesLeadsOpportunities" | "SalesLeadsPromotions" | "SalesAccountsOverview" | "SalesAccountsActivities" | "SalesAccountsBilling" | "SalesAccountsContracts" | "SalesOrdersOverview" | "SalesOrdersActivities" | "SalesOrdersPayments" | "SalesOrdersCommissions" | "SalesSchedulingSchedule" | "SalesSchedulingAppointments" | "SalesSchedulingRecurring" | "SalesSchedulingRoutes" | "SalesSchedulingReminders" | "UserHome";
 export declare function pageDefaultValue(): Page;
 /** Encodes a value to a JSON string. @param value - The value to encode @param keepMetadata - If true, preserves __type and __id fields in the output @returns JSON string representation  */
 export declare function pageEncode(value: Page, keepMetadata?: boolean): string;
@@ -1069,18 +1070,8 @@ export declare function pageFromFormData(formData: FormData): Exit.Exit<Page, Ar
 	field: string;
 	message: string;
 }>>;
-export declare const Page: {
-	readonly defaultValue: typeof pageDefaultValue;
-	readonly encode: typeof pageEncode;
-	readonly encodeWithContext: typeof pageEncodeWithContext;
-	readonly decode: typeof pageDecode;
-	readonly decodeWithContext: typeof pageDecodeWithContext;
-	readonly hasShape: typeof pageHasShape;
-	readonly is: typeof pageIs;
-	readonly fromString: typeof pageFromString;
-	readonly createForm: typeof pageCreateForm;
-	readonly fromFormData: typeof pageFromFormData;
-};
+import * as Page from "./page.svelte/page/index.js";
+export { Page };
 
 ## Diagnostics
 
@@ -1089,14 +1080,15 @@ export declare const Page: {
 ## Mapping
 
 original 0..58 -> expanded 711..769
-original 107..871 -> expanded 769..1533
-original 871..872 -> expanded 34764..34765
+original 107..108 -> expanded 769..770
+original 115..871 -> expanded 770..1526
+original 871..872 -> expanded 34038..34039
 generated 0..711 <- imports
-generated 1533..1612 <- Default
-generated 1612..2887 <- Encode
-generated 2887..8701 <- Decode
-generated 8701..33974 <- Gigaform
-generated 33974..34764 <- __convenience_const
+generated 1526..1605 <- Default
+generated 1605..2880 <- Encode
+generated 2880..8694 <- Decode
+generated 8694..33967 <- Gigaform
+generated 33967..34038 <- __module
 
 ## Metadata
 

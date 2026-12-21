@@ -3413,7 +3413,7 @@ export function classCallbackDefaultValue(): ClassCallback {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ClassEntity {
+interface ClassEntity {
     id: string;
     kind: string;
 }
@@ -3655,44 +3655,11 @@ export function classEntityIs(obj: unknown): obj is ClassEntity {
     return classEntityHasShape(obj) && classEntityDecode(obj).success;
 }
 
-export const ClassEntity: {
-  readonly toString: typeof classEntityToString;
-  readonly clone: typeof classEntityClone;
-  readonly equals: typeof classEntityEquals;
-  readonly hashCode: typeof classEntityHashCode;
-  readonly defaultValue: typeof classEntityDefaultValue;
-  readonly encode: typeof classEntityEncode;
-  readonly encodeWithContext: typeof classEntityEncodeWithContext;
-  readonly encodePartialWithContext: typeof classEntityEncodePartialWithContext;
-  readonly decode: typeof classEntityDecode;
-  readonly fromString: typeof classEntityFromString;
-  readonly decodeWithContext: typeof classEntityDecodeWithContext;
-  readonly decodePartialWithContext: typeof classEntityDecodePartialWithContext;
-  readonly validateField: typeof classEntityValidateField;
-  readonly validateFields: typeof classEntityValidateFields;
-  readonly hasShape: typeof classEntityHasShape;
-  readonly is: typeof classEntityIs;
-} = {
-  toString: classEntityToString,
-  clone: classEntityClone,
-  equals: classEntityEquals,
-  hashCode: classEntityHashCode,
-  defaultValue: classEntityDefaultValue,
-  encode: classEntityEncode,
-  encodeWithContext: classEntityEncodeWithContext,
-  encodePartialWithContext: classEntityEncodePartialWithContext,
-  decode: classEntityDecode,
-  fromString: classEntityFromString,
-  decodeWithContext: classEntityDecodeWithContext,
-  decodePartialWithContext: classEntityDecodePartialWithContext,
-  validateField: classEntityValidateField,
-  validateFields: classEntityValidateFields,
-  hasShape: classEntityHasShape,
-  is: classEntityIs
-};
+import * as ClassEntity from "./class-shapes/class-entity/index.js";
+export { ClassEntity };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ClassDated {
+interface ClassDated {
     at: Date;
 }
 
@@ -3897,44 +3864,11 @@ export function classDatedIs(obj: unknown): obj is ClassDated {
     return classDatedHasShape(obj) && classDatedDecode(obj).success;
 }
 
-export const ClassDated: {
-  readonly toString: typeof classDatedToString;
-  readonly clone: typeof classDatedClone;
-  readonly equals: typeof classDatedEquals;
-  readonly hashCode: typeof classDatedHashCode;
-  readonly defaultValue: typeof classDatedDefaultValue;
-  readonly encode: typeof classDatedEncode;
-  readonly encodeWithContext: typeof classDatedEncodeWithContext;
-  readonly encodePartialWithContext: typeof classDatedEncodePartialWithContext;
-  readonly decode: typeof classDatedDecode;
-  readonly fromString: typeof classDatedFromString;
-  readonly decodeWithContext: typeof classDatedDecodeWithContext;
-  readonly decodePartialWithContext: typeof classDatedDecodePartialWithContext;
-  readonly validateField: typeof classDatedValidateField;
-  readonly validateFields: typeof classDatedValidateFields;
-  readonly hasShape: typeof classDatedHasShape;
-  readonly is: typeof classDatedIs;
-} = {
-  toString: classDatedToString,
-  clone: classDatedClone,
-  equals: classDatedEquals,
-  hashCode: classDatedHashCode,
-  defaultValue: classDatedDefaultValue,
-  encode: classDatedEncode,
-  encodeWithContext: classDatedEncodeWithContext,
-  encodePartialWithContext: classDatedEncodePartialWithContext,
-  decode: classDatedDecode,
-  fromString: classDatedFromString,
-  decodeWithContext: classDatedDecodeWithContext,
-  decodePartialWithContext: classDatedDecodePartialWithContext,
-  validateField: classDatedValidateField,
-  validateFields: classDatedValidateFields,
-  hasShape: classDatedHasShape,
-  is: classDatedIs
-};
+import * as ClassDated from "./class-shapes/class-dated/index.js";
+export { ClassDated };
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ClassAccount extends ClassEntity, ClassDated {
+interface ClassAccount extends ClassEntity, ClassDated {
     kind: 'account';
     balance: number;
 }
@@ -4225,41 +4159,8 @@ export function classAccountIs(obj: unknown): obj is ClassAccount {
     return classAccountHasShape(obj) && classAccountDecode(obj).success;
 }
 
-export const ClassAccount: {
-  readonly toString: typeof classAccountToString;
-  readonly clone: typeof classAccountClone;
-  readonly equals: typeof classAccountEquals;
-  readonly hashCode: typeof classAccountHashCode;
-  readonly defaultValue: typeof classAccountDefaultValue;
-  readonly encode: typeof classAccountEncode;
-  readonly encodeWithContext: typeof classAccountEncodeWithContext;
-  readonly encodePartialWithContext: typeof classAccountEncodePartialWithContext;
-  readonly decode: typeof classAccountDecode;
-  readonly fromString: typeof classAccountFromString;
-  readonly decodeWithContext: typeof classAccountDecodeWithContext;
-  readonly decodePartialWithContext: typeof classAccountDecodePartialWithContext;
-  readonly validateField: typeof classAccountValidateField;
-  readonly validateFields: typeof classAccountValidateFields;
-  readonly hasShape: typeof classAccountHasShape;
-  readonly is: typeof classAccountIs;
-} = {
-  toString: classAccountToString,
-  clone: classAccountClone,
-  equals: classAccountEquals,
-  hashCode: classAccountHashCode,
-  defaultValue: classAccountDefaultValue,
-  encode: classAccountEncode,
-  encodeWithContext: classAccountEncodeWithContext,
-  encodePartialWithContext: classAccountEncodePartialWithContext,
-  decode: classAccountDecode,
-  fromString: classAccountFromString,
-  decodeWithContext: classAccountDecodeWithContext,
-  decodePartialWithContext: classAccountDecodePartialWithContext,
-  validateField: classAccountValidateField,
-  validateFields: classAccountValidateFields,
-  hasShape: classAccountHasShape,
-  is: classAccountIs
-};
+import * as ClassAccount from "./class-shapes/class-account/index.js";
+export { ClassAccount };
 
 /** A base that leaves a field for its subclasses to give. */
 export abstract class ClassShapeBase {
@@ -4615,8 +4516,80 @@ export function classCircleIs(value: unknown): value is ClassCircle {
     return ClassCircle.is(value);
 }
 
+## Module class-shapes/class-entity/index.ts
+
+export type { ClassEntity as Type } from "../../class-shapes.js";
+export {
+  classEntityToString as toString,
+  classEntityClone as clone,
+  classEntityEquals as equals,
+  classEntityHashCode as hashCode,
+  classEntityDefaultValue as defaultValue,
+  classEntityEncode as encode,
+  classEntityEncodeWithContext as encodeWithContext,
+  classEntityEncodePartialWithContext as encodePartialWithContext,
+  classEntityDecode as decode,
+  classEntityFromString as fromString,
+  classEntityDecodeWithContext as decodeWithContext,
+  classEntityDecodePartialWithContext as decodePartialWithContext,
+  classEntityValidateField as validateField,
+  classEntityValidateFields as validateFields,
+  classEntityHasShape as hasShape,
+  classEntityIs as is
+} from "../../class-shapes.js";
+
+## Module class-shapes/class-dated/index.ts
+
+export type { ClassDated as Type } from "../../class-shapes.js";
+export {
+  classDatedToString as toString,
+  classDatedClone as clone,
+  classDatedEquals as equals,
+  classDatedHashCode as hashCode,
+  classDatedDefaultValue as defaultValue,
+  classDatedEncode as encode,
+  classDatedEncodeWithContext as encodeWithContext,
+  classDatedEncodePartialWithContext as encodePartialWithContext,
+  classDatedDecode as decode,
+  classDatedFromString as fromString,
+  classDatedDecodeWithContext as decodeWithContext,
+  classDatedDecodePartialWithContext as decodePartialWithContext,
+  classDatedValidateField as validateField,
+  classDatedValidateFields as validateFields,
+  classDatedHasShape as hasShape,
+  classDatedIs as is
+} from "../../class-shapes.js";
+
+## Module class-shapes/class-account/index.ts
+
+export type { ClassAccount as Type } from "../../class-shapes.js";
+export {
+  classAccountToString as toString,
+  classAccountClone as clone,
+  classAccountEquals as equals,
+  classAccountHashCode as hashCode,
+  classAccountDefaultValue as defaultValue,
+  classAccountEncode as encode,
+  classAccountEncodeWithContext as encodeWithContext,
+  classAccountEncodePartialWithContext as encodePartialWithContext,
+  classAccountDecode as decode,
+  classAccountFromString as fromString,
+  classAccountDecodeWithContext as decodeWithContext,
+  classAccountDecodePartialWithContext as decodePartialWithContext,
+  classAccountValidateField as validateField,
+  classAccountValidateFields as validateFields,
+  classAccountHasShape as hasShape,
+  classAccountIs as is
+} from "../../class-shapes.js";
+
+## Module class-shapes/index.ts
+
+export { ClassEntity, ClassDated, ClassAccount } from "../class-shapes.js";
+
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Class members a derive has to tell from plain fields: visibility
 * modifiers, readonly and static properties, accessors, methods, optional and
@@ -5481,7 +5454,7 @@ export declare function classCallbackEquals(a: ClassCallback, b: ClassCallback):
 export declare function classCallbackHashCode(value: ClassCallback): number;
 export declare function classCallbackDefaultValue(): ClassCallback;
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ClassEntity {
+interface ClassEntity {
 	id: string;
 	kind: string;
 }
@@ -5534,26 +5507,10 @@ export declare function classEntityValidateFields(partial: { readonly [K in keyo
 }>;
 export declare function classEntityHasShape(obj: unknown): boolean;
 export declare function classEntityIs(obj: unknown): obj is ClassEntity;
-export declare const ClassEntity: {
-	readonly toString: typeof classEntityToString;
-	readonly clone: typeof classEntityClone;
-	readonly equals: typeof classEntityEquals;
-	readonly hashCode: typeof classEntityHashCode;
-	readonly defaultValue: typeof classEntityDefaultValue;
-	readonly encode: typeof classEntityEncode;
-	readonly encodeWithContext: typeof classEntityEncodeWithContext;
-	readonly encodePartialWithContext: typeof classEntityEncodePartialWithContext;
-	readonly decode: typeof classEntityDecode;
-	readonly fromString: typeof classEntityFromString;
-	readonly decodeWithContext: typeof classEntityDecodeWithContext;
-	readonly decodePartialWithContext: typeof classEntityDecodePartialWithContext;
-	readonly validateField: typeof classEntityValidateField;
-	readonly validateFields: typeof classEntityValidateFields;
-	readonly hasShape: typeof classEntityHasShape;
-	readonly is: typeof classEntityIs;
-};
+import * as ClassEntity from "./class-shapes/class-entity/index.js";
+export { ClassEntity };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ClassDated {
+interface ClassDated {
 	at: Date;
 }
 export declare function classDatedToString(value: ClassDated): string;
@@ -5605,26 +5562,10 @@ export declare function classDatedValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function classDatedHasShape(obj: unknown): boolean;
 export declare function classDatedIs(obj: unknown): obj is ClassDated;
-export declare const ClassDated: {
-	readonly toString: typeof classDatedToString;
-	readonly clone: typeof classDatedClone;
-	readonly equals: typeof classDatedEquals;
-	readonly hashCode: typeof classDatedHashCode;
-	readonly defaultValue: typeof classDatedDefaultValue;
-	readonly encode: typeof classDatedEncode;
-	readonly encodeWithContext: typeof classDatedEncodeWithContext;
-	readonly encodePartialWithContext: typeof classDatedEncodePartialWithContext;
-	readonly decode: typeof classDatedDecode;
-	readonly fromString: typeof classDatedFromString;
-	readonly decodeWithContext: typeof classDatedDecodeWithContext;
-	readonly decodePartialWithContext: typeof classDatedDecodePartialWithContext;
-	readonly validateField: typeof classDatedValidateField;
-	readonly validateFields: typeof classDatedValidateFields;
-	readonly hasShape: typeof classDatedHasShape;
-	readonly is: typeof classDatedIs;
-};
+import * as ClassDated from "./class-shapes/class-dated/index.js";
+export { ClassDated };
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface ClassAccount extends ClassEntity, ClassDated {
+interface ClassAccount extends ClassEntity, ClassDated {
 	kind: "account";
 	balance: number;
 }
@@ -5677,24 +5618,8 @@ export declare function classAccountValidateFields(partial: { readonly [K in key
 }>;
 export declare function classAccountHasShape(obj: unknown): boolean;
 export declare function classAccountIs(obj: unknown): obj is ClassAccount;
-export declare const ClassAccount: {
-	readonly toString: typeof classAccountToString;
-	readonly clone: typeof classAccountClone;
-	readonly equals: typeof classAccountEquals;
-	readonly hashCode: typeof classAccountHashCode;
-	readonly defaultValue: typeof classAccountDefaultValue;
-	readonly encode: typeof classAccountEncode;
-	readonly encodeWithContext: typeof classAccountEncodeWithContext;
-	readonly encodePartialWithContext: typeof classAccountEncodePartialWithContext;
-	readonly decode: typeof classAccountDecode;
-	readonly fromString: typeof classAccountFromString;
-	readonly decodeWithContext: typeof classAccountDecodeWithContext;
-	readonly decodePartialWithContext: typeof classAccountDecodePartialWithContext;
-	readonly validateField: typeof classAccountValidateField;
-	readonly validateFields: typeof classAccountValidateFields;
-	readonly hasShape: typeof classAccountHasShape;
-	readonly is: typeof classAccountIs;
-};
+import * as ClassAccount from "./class-shapes/class-account/index.js";
+export { ClassAccount };
 /** A base that leaves a field for its subclasses to give. */
 export declare abstract class ClassShapeBase {
 	abstract kind: string;
@@ -5828,12 +5753,15 @@ original 2826..3305 -> expanded 125064..125543
 original 3305..3306 -> expanded 149984..149985
 original 3306..3464 -> expanded 154225..154383
 original 3464..3465 -> expanded 155826..155827
-original 3465..3604 -> expanded 156403..156542
-original 3604..3722 -> expanded 168511..168629
-original 3722..3902 -> expanded 179411..179591
-original 3902..4230 -> expanded 194261..194589
-original 4230..4231 -> expanded 206015..206016
-original 4231..4232 -> expanded 210166..210167
+original 3465..3538 -> expanded 156403..156476
+original 3545..3604 -> expanded 156476..156535
+original 3604..3677 -> expanded 167041..167114
+original 3684..3722 -> expanded 167114..167152
+original 3722..3795 -> expanded 176501..176574
+original 3802..3902 -> expanded 176574..176674
+original 3902..4230 -> expanded 189851..190179
+original 4230..4231 -> expanded 201605..201606
+original 4231..4232 -> expanded 205756..205757
 generated 0..1260 <- imports
 generated 2196..2732 <- Debug
 generated 2732..3082 <- Clone
@@ -5987,45 +5915,45 @@ generated 155942..156058 <- Clone
 generated 156058..156183 <- PartialEq
 generated 156183..156298 <- Hash
 generated 156298..156403 <- Default
-generated 156542..156850 <- Debug
-generated 156850..157015 <- Clone
-generated 157015..157297 <- PartialEq
-generated 157297..157698 <- Hash
-generated 157698..157812 <- Default
-generated 157812..160329 <- Encode
-generated 160329..166954 <- Decode
-generated 166954..168511 <- __convenience_const
-generated 168629..168887 <- Debug
-generated 168887..169048 <- Clone
-generated 169048..169329 <- PartialEq
-generated 169329..169547 <- Hash
-generated 169547..169649 <- Default
-generated 169649..171814 <- Encode
-generated 171814..177887 <- Decode
-generated 177887..179411 <- __convenience_const
-generated 179591..179998 <- Debug
-generated 179998..180227 <- Clone
-generated 180227..180736 <- PartialEq
-generated 180736..181373 <- Hash
-generated 181373..181540 <- Default
-generated 181540..184538 <- Encode
-generated 184538..192671 <- Decode
-generated 192671..194261 <- __convenience_const
-generated 194589..194973 <- Debug
-generated 194973..195172 <- Clone
-generated 195172..195589 <- PartialEq
-generated 195589..196182 <- Hash
-generated 196182..196446 <- Default
-generated 196446..198589 <- Encode
-generated 198589..198918 <- Encode
-generated 198918..206015 <- Decode
-generated 206016..206125 <- Debug
-generated 206125..206233 <- Clone
-generated 206233..206350 <- PartialEq
-generated 206350..206459 <- Hash
-generated 206459..206558 <- Default
-generated 206558..207928 <- Encode
-generated 207928..210166 <- Decode
+generated 156535..156843 <- Debug
+generated 156843..157008 <- Clone
+generated 157008..157290 <- PartialEq
+generated 157290..157691 <- Hash
+generated 157691..157805 <- Default
+generated 157805..160322 <- Encode
+generated 160322..166947 <- Decode
+generated 166947..167041 <- __module
+generated 167152..167410 <- Debug
+generated 167410..167571 <- Clone
+generated 167571..167852 <- PartialEq
+generated 167852..168070 <- Hash
+generated 168070..168172 <- Default
+generated 168172..170337 <- Encode
+generated 170337..176410 <- Decode
+generated 176410..176501 <- __module
+generated 176674..177081 <- Debug
+generated 177081..177310 <- Clone
+generated 177310..177819 <- PartialEq
+generated 177819..178456 <- Hash
+generated 178456..178623 <- Default
+generated 178623..181621 <- Encode
+generated 181621..189754 <- Decode
+generated 189754..189851 <- __module
+generated 190179..190563 <- Debug
+generated 190563..190762 <- Clone
+generated 190762..191179 <- PartialEq
+generated 191179..191772 <- Hash
+generated 191772..192036 <- Default
+generated 192036..194179 <- Encode
+generated 194179..194508 <- Encode
+generated 194508..201605 <- Decode
+generated 201606..201715 <- Debug
+generated 201715..201823 <- Clone
+generated 201823..201940 <- PartialEq
+generated 201940..202049 <- Hash
+generated 202049..202148 <- Default
+generated 202148..203518 <- Encode
+generated 203518..205756 <- Decode
 
 ## Metadata
 

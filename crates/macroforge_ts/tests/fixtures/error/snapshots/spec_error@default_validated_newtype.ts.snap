@@ -84,22 +84,24 @@ export function metersFromString(text: string, opts?: __mf_DecodeOptions): { suc
     return __mf_decodedText(text, (value) => metersDecode(value, opts));
 }
 
-const Meters: {
-  readonly decode: typeof metersDecode;
-  readonly decodeWithContext: typeof metersDecodeWithContext;
-  readonly hasShape: typeof metersHasShape;
-  readonly is: typeof metersIs;
-  readonly fromString: typeof metersFromString;
-} = {
-  decode: metersDecode,
-  decodeWithContext: metersDecodeWithContext,
-  hasShape: metersHasShape,
-  is: metersIs,
-  fromString: metersFromString
-};
+import * as Meters from "./default_validated_newtype/meters/index.js";
+export type { Meters as __mf_MetersType };
+
+## Module default_validated_newtype/meters/index.ts
+
+export type { __mf_MetersType as Type } from "../../default_validated_newtype.js";
+export {
+  metersDecode as decode,
+  metersDecodeWithContext as decodeWithContext,
+  metersHasShape as hasShape,
+  metersIs as is,
+  metersFromString as fromString
+} from "../../default_validated_newtype.js";
 
 ## DTS
 
+import { DecodeContext as __mf_DecodeContext } from "@macroforge/core/endec";
+import type { DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 declare const __mf_newtype_1: unique symbol;
 type Meters = number & {
 	readonly [__mf_newtype_1]: true;
@@ -130,7 +132,8 @@ export declare function metersFromString(text: string, opts?: __mf_DecodeOptions
 		message: string;
 	}>;
 };
-export {};
+import * as Meters from "./default_validated_newtype/meters/index.js";
+export type { Meters as __mf_MetersType };
 
 ## Diagnostics
 
@@ -140,12 +143,12 @@ Error [5..29]: @derive(Default) on 'Meters' requires @default(value): its valida
 
 original 55..70 -> expanded 272..287
 original 86..87 -> expanded 331..332
-original 87..88 -> expanded 3282..3283
+original 87..88 -> expanded 3000..3001
 generated 0..227 <- imports
 generated 227..272 <- $Newtype
 generated 287..331 <- $Newtype
 generated 332..2885 <- Decode
-generated 2885..3282 <- __convenience_const
+generated 2885..3000 <- __module
 
 ## Metadata
 

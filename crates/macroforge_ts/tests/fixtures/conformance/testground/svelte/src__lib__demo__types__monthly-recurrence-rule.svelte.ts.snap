@@ -20,7 +20,7 @@ import { toExit } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
 
 
-export interface MonthlyRecurrenceRule {
+interface MonthlyRecurrenceRule {
     quantityOfMonths: number;
     day: number;
     
@@ -425,42 +425,41 @@ export function monthlyRecurrenceRuleFromFormData(formData: FormData): Exit.Exit
     return toExit(monthlyRecurrenceRuleDecode(obj));
 }
 
-export const MonthlyRecurrenceRule: {
-  readonly defaultValue: typeof monthlyRecurrenceRuleDefaultValue;
-  readonly encode: typeof monthlyRecurrenceRuleEncode;
-  readonly encodeWithContext: typeof monthlyRecurrenceRuleEncodeWithContext;
-  readonly encodePartialWithContext: typeof monthlyRecurrenceRuleEncodePartialWithContext;
-  readonly decode: typeof monthlyRecurrenceRuleDecode;
-  readonly fromString: typeof monthlyRecurrenceRuleFromString;
-  readonly decodeWithContext: typeof monthlyRecurrenceRuleDecodeWithContext;
-  readonly decodePartialWithContext: typeof monthlyRecurrenceRuleDecodePartialWithContext;
-  readonly validateField: typeof monthlyRecurrenceRuleValidateField;
-  readonly validateFields: typeof monthlyRecurrenceRuleValidateFields;
-  readonly hasShape: typeof monthlyRecurrenceRuleHasShape;
-  readonly is: typeof monthlyRecurrenceRuleIs;
-  readonly createForm: typeof monthlyRecurrenceRuleCreateForm;
-  readonly fromFormData: typeof monthlyRecurrenceRuleFromFormData;
-} = {
-  defaultValue: monthlyRecurrenceRuleDefaultValue,
-  encode: monthlyRecurrenceRuleEncode,
-  encodeWithContext: monthlyRecurrenceRuleEncodeWithContext,
-  encodePartialWithContext: monthlyRecurrenceRuleEncodePartialWithContext,
-  decode: monthlyRecurrenceRuleDecode,
-  fromString: monthlyRecurrenceRuleFromString,
-  decodeWithContext: monthlyRecurrenceRuleDecodeWithContext,
-  decodePartialWithContext: monthlyRecurrenceRuleDecodePartialWithContext,
-  validateField: monthlyRecurrenceRuleValidateField,
-  validateFields: monthlyRecurrenceRuleValidateFields,
-  hasShape: monthlyRecurrenceRuleHasShape,
-  is: monthlyRecurrenceRuleIs,
-  createForm: monthlyRecurrenceRuleCreateForm,
-  fromFormData: monthlyRecurrenceRuleFromFormData
-};
+import * as MonthlyRecurrenceRule from "./monthly-recurrence-rule.svelte/monthly-recurrence-rule/index.js";
+export { MonthlyRecurrenceRule };
+
+## Module monthly-recurrence-rule.svelte/monthly-recurrence-rule/index.ts
+
+export type { MonthlyRecurrenceRule as Type } from "../../monthly-recurrence-rule.svelte.js";
+export {
+  monthlyRecurrenceRuleDefaultValue as defaultValue,
+  monthlyRecurrenceRuleEncode as encode,
+  monthlyRecurrenceRuleEncodeWithContext as encodeWithContext,
+  monthlyRecurrenceRuleEncodePartialWithContext as encodePartialWithContext,
+  monthlyRecurrenceRuleDecode as decode,
+  monthlyRecurrenceRuleFromString as fromString,
+  monthlyRecurrenceRuleDecodeWithContext as decodeWithContext,
+  monthlyRecurrenceRuleDecodePartialWithContext as decodePartialWithContext,
+  monthlyRecurrenceRuleValidateField as validateField,
+  monthlyRecurrenceRuleValidateFields as validateFields,
+  monthlyRecurrenceRuleHasShape as hasShape,
+  monthlyRecurrenceRuleIs as is,
+  monthlyRecurrenceRuleCreateForm as createForm,
+  monthlyRecurrenceRuleFromFormData as fromFormData
+} from "../../monthly-recurrence-rule.svelte.js";
+
+## Module monthly-recurrence-rule.svelte/index.ts
+
+export { MonthlyRecurrenceRule } from "../monthly-recurrence-rule.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
+import { Option, Exit } from "effect";
+import type { FieldController } from "@testground/macro/gigaform";
 /** import macro {Gigaform} from "@testground/macro"; */
-export interface MonthlyRecurrenceRule {
+interface MonthlyRecurrenceRule {
 	quantityOfMonths: number;
 	day: number;
 	name: string;
@@ -548,22 +547,8 @@ export declare function monthlyRecurrenceRuleFromFormData(formData: FormData): E
 	field: string;
 	message: string;
 }>>;
-export declare const MonthlyRecurrenceRule: {
-	readonly defaultValue: typeof monthlyRecurrenceRuleDefaultValue;
-	readonly encode: typeof monthlyRecurrenceRuleEncode;
-	readonly encodeWithContext: typeof monthlyRecurrenceRuleEncodeWithContext;
-	readonly encodePartialWithContext: typeof monthlyRecurrenceRuleEncodePartialWithContext;
-	readonly decode: typeof monthlyRecurrenceRuleDecode;
-	readonly fromString: typeof monthlyRecurrenceRuleFromString;
-	readonly decodeWithContext: typeof monthlyRecurrenceRuleDecodeWithContext;
-	readonly decodePartialWithContext: typeof monthlyRecurrenceRuleDecodePartialWithContext;
-	readonly validateField: typeof monthlyRecurrenceRuleValidateField;
-	readonly validateFields: typeof monthlyRecurrenceRuleValidateFields;
-	readonly hasShape: typeof monthlyRecurrenceRuleHasShape;
-	readonly is: typeof monthlyRecurrenceRuleIs;
-	readonly createForm: typeof monthlyRecurrenceRuleCreateForm;
-	readonly fromFormData: typeof monthlyRecurrenceRuleFromFormData;
-};
+import * as MonthlyRecurrenceRule from "./monthly-recurrence-rule.svelte/monthly-recurrence-rule/index.js";
+export { MonthlyRecurrenceRule };
 
 ## Diagnostics
 
@@ -572,15 +557,16 @@ export declare const MonthlyRecurrenceRule: {
 ## Mapping
 
 original 0..58 -> expanded 846..904
-original 107..200 -> expanded 904..997
-original 241..261 -> expanded 997..1017
-original 261..262 -> expanded 21008..21009
+original 107..108 -> expanded 904..905
+original 115..200 -> expanded 905..990
+original 241..261 -> expanded 990..1010
+original 261..262 -> expanded 19417..19418
 generated 0..846 <- imports
-generated 1017..1180 <- Default
-generated 1180..4123 <- Encode
-generated 4123..12968 <- Decode
-generated 12968..19281 <- Gigaform
-generated 19281..21008 <- __convenience_const
+generated 1010..1173 <- Default
+generated 1173..4116 <- Encode
+generated 4116..12961 <- Decode
+generated 12961..19274 <- Gigaform
+generated 19274..19417 <- __module
 
 ## Metadata
 

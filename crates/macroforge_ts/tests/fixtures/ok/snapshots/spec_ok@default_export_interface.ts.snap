@@ -19,7 +19,7 @@ true
 
 import { clonedWith as __mf_clonedWith, equalWithin as __mf_equalWithin } from "@macroforge/core/structural";
 
-export default interface Shape {
+interface Shape {
     x: number;
     y: number;
 }
@@ -48,30 +48,29 @@ export function shapeDefaultValue(): Shape {
     };
 }
 
-export const Shape: {
-  readonly clone: typeof shapeClone;
-  readonly equals: typeof shapeEquals;
-  readonly defaultValue: typeof shapeDefaultValue;
-} = {
-  clone: shapeClone,
-  equals: shapeEquals,
-  defaultValue: shapeDefaultValue
-};
+import * as Shape from "./default_export_interface/shape/index.js";
+export { Shape as default };
+
+## Module default_export_interface/shape/index.ts
+
+export type { default as Type } from "../../default_export_interface.js";
+export {
+  shapeClone as clone,
+  shapeEquals as equals,
+  shapeDefaultValue as defaultValue
+} from "../../default_export_interface.js";
 
 ## DTS
 
-export default interface Shape {
+interface Shape {
 	x: number;
 	y: number;
 }
 export declare function shapeClone(value: Shape): Shape;
 export declare function shapeEquals(a: Shape, b: Shape): boolean;
 export declare function shapeDefaultValue(): Shape;
-export declare const Shape: {
-	readonly clone: typeof shapeClone;
-	readonly equals: typeof shapeEquals;
-	readonly defaultValue: typeof shapeDefaultValue;
-};
+import * as Shape from "./default_export_interface/shape/index.js";
+export { Shape as default };
 
 ## Diagnostics
 
@@ -79,13 +78,14 @@ export declare const Shape: {
 
 ## Mapping
 
-original 41..106 -> expanded 110..175
-original 106..107 -> expanded 957..958
+original 41..42 -> expanded 110..111
+original 57..106 -> expanded 111..160
+original 106..107 -> expanded 803..804
 generated 0..110 <- imports
-generated 175..308 <- Clone
-generated 308..624 <- PartialEq
-generated 624..720 <- Default
-generated 720..957 <- __convenience_const
+generated 160..293 <- Clone
+generated 293..609 <- PartialEq
+generated 609..705 <- Default
+generated 705..803 <- __module
 
 ## Metadata
 

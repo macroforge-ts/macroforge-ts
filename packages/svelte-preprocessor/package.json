@@ -3,8 +3,8 @@
         "url": "https://gitlab.com/macroforge-ts/macroforge-ts/-/issues"
     },
     "dependencies": {
-        "@macroforge/core": "0.6.0",
-        "@macroforge/shared": "0.6.0"
+        "@macroforge/core": "0.7.0",
+        "@macroforge/shared": "0.7.0"
     },
     "description": "Svelte preprocessor for expanding Macroforge macros in component script blocks",
     "devDependencies": {
@@ -40,5 +40,5 @@
         "test": "deno test --allow-read --allow-env --allow-write --unstable-detect-cjs tests/"
     },
     "type": "module",
-    "version": "0.6.0"
+    "version": "0.7.0"
 }

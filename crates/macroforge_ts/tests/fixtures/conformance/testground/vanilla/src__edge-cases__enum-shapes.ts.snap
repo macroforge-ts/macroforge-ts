@@ -1077,7 +1077,7 @@ export namespace EnumCrossed {
 }
 
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface EnumHolder {
+interface EnumHolder {
     counted: EnumCounted;
     mixed: EnumMixed;
     flags: EnumFlags;
@@ -1793,44 +1793,11 @@ export function enumHolderIs(obj: unknown): obj is EnumHolder {
     return enumHolderHasShape(obj) && enumHolderDecode(obj).success;
 }
 
-export const EnumHolder: {
-  readonly toString: typeof enumHolderToString;
-  readonly clone: typeof enumHolderClone;
-  readonly equals: typeof enumHolderEquals;
-  readonly hashCode: typeof enumHolderHashCode;
-  readonly defaultValue: typeof enumHolderDefaultValue;
-  readonly encode: typeof enumHolderEncode;
-  readonly encodeWithContext: typeof enumHolderEncodeWithContext;
-  readonly encodePartialWithContext: typeof enumHolderEncodePartialWithContext;
-  readonly decode: typeof enumHolderDecode;
-  readonly fromString: typeof enumHolderFromString;
-  readonly decodeWithContext: typeof enumHolderDecodeWithContext;
-  readonly decodePartialWithContext: typeof enumHolderDecodePartialWithContext;
-  readonly validateField: typeof enumHolderValidateField;
-  readonly validateFields: typeof enumHolderValidateFields;
-  readonly hasShape: typeof enumHolderHasShape;
-  readonly is: typeof enumHolderIs;
-} = {
-  toString: enumHolderToString,
-  clone: enumHolderClone,
-  equals: enumHolderEquals,
-  hashCode: enumHolderHashCode,
-  defaultValue: enumHolderDefaultValue,
-  encode: enumHolderEncode,
-  encodeWithContext: enumHolderEncodeWithContext,
-  encodePartialWithContext: enumHolderEncodePartialWithContext,
-  decode: enumHolderDecode,
-  fromString: enumHolderFromString,
-  decodeWithContext: enumHolderDecodeWithContext,
-  decodePartialWithContext: enumHolderDecodePartialWithContext,
-  validateField: enumHolderValidateField,
-  validateFields: enumHolderValidateFields,
-  hasShape: enumHolderHasShape,
-  is: enumHolderIs
-};
+import * as EnumHolder from "./enum-shapes/enum-holder/index.js";
+export { EnumHolder };
 
 /** @derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord) */
-export interface EnumOrdered {
+interface EnumOrdered {
     counted: EnumCounted;
     mixed: EnumMixed;
     text: EnumText;
@@ -1895,22 +1862,50 @@ export function enumOrderedCompare(a: EnumOrdered, b: EnumOrdered): number {
     });
 }
 
-export const EnumOrdered: {
-  readonly toString: typeof enumOrderedToString;
-  readonly clone: typeof enumOrderedClone;
-  readonly equals: typeof enumOrderedEquals;
-  readonly partialCompare: typeof enumOrderedPartialCompare;
-  readonly compare: typeof enumOrderedCompare;
-} = {
-  toString: enumOrderedToString,
-  clone: enumOrderedClone,
-  equals: enumOrderedEquals,
-  partialCompare: enumOrderedPartialCompare,
-  compare: enumOrderedCompare
-};
+import * as EnumOrdered from "./enum-shapes/enum-ordered/index.js";
+export { EnumOrdered };
+
+## Module enum-shapes/enum-holder/index.ts
+
+export type { EnumHolder as Type } from "../../enum-shapes.js";
+export {
+  enumHolderToString as toString,
+  enumHolderClone as clone,
+  enumHolderEquals as equals,
+  enumHolderHashCode as hashCode,
+  enumHolderDefaultValue as defaultValue,
+  enumHolderEncode as encode,
+  enumHolderEncodeWithContext as encodeWithContext,
+  enumHolderEncodePartialWithContext as encodePartialWithContext,
+  enumHolderDecode as decode,
+  enumHolderFromString as fromString,
+  enumHolderDecodeWithContext as decodeWithContext,
+  enumHolderDecodePartialWithContext as decodePartialWithContext,
+  enumHolderValidateField as validateField,
+  enumHolderValidateFields as validateFields,
+  enumHolderHasShape as hasShape,
+  enumHolderIs as is
+} from "../../enum-shapes.js";
+
+## Module enum-shapes/enum-ordered/index.ts
+
+export type { EnumOrdered as Type } from "../../enum-shapes.js";
+export {
+  enumOrderedToString as toString,
+  enumOrderedClone as clone,
+  enumOrderedEquals as equals,
+  enumOrderedPartialCompare as partialCompare,
+  enumOrderedCompare as compare
+} from "../../enum-shapes.js";
+
+## Module enum-shapes/index.ts
+
+export { EnumHolder, EnumOrdered } from "../enum-shapes.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 /**
 * Enums by how their values come about: counted, negative, fractional,
 * computed, of both kinds at once, repeated, lone, with text that needs
@@ -2263,7 +2258,7 @@ export declare namespace EnumCrossed {
 	const is: typeof enumCrossedIs;
 }
 /** @derive(Debug, Clone, PartialEq, Hash, Default, Encode, Decode) */
-export interface EnumHolder {
+interface EnumHolder {
 	counted: EnumCounted;
 	mixed: EnumMixed;
 	flags: EnumFlags;
@@ -2327,26 +2322,10 @@ export declare function enumHolderValidateFields(partial: { readonly [K in keyof
 }>;
 export declare function enumHolderHasShape(obj: unknown): boolean;
 export declare function enumHolderIs(obj: unknown): obj is EnumHolder;
-export declare const EnumHolder: {
-	readonly toString: typeof enumHolderToString;
-	readonly clone: typeof enumHolderClone;
-	readonly equals: typeof enumHolderEquals;
-	readonly hashCode: typeof enumHolderHashCode;
-	readonly defaultValue: typeof enumHolderDefaultValue;
-	readonly encode: typeof enumHolderEncode;
-	readonly encodeWithContext: typeof enumHolderEncodeWithContext;
-	readonly encodePartialWithContext: typeof enumHolderEncodePartialWithContext;
-	readonly decode: typeof enumHolderDecode;
-	readonly fromString: typeof enumHolderFromString;
-	readonly decodeWithContext: typeof enumHolderDecodeWithContext;
-	readonly decodePartialWithContext: typeof enumHolderDecodePartialWithContext;
-	readonly validateField: typeof enumHolderValidateField;
-	readonly validateFields: typeof enumHolderValidateFields;
-	readonly hasShape: typeof enumHolderHasShape;
-	readonly is: typeof enumHolderIs;
-};
+import * as EnumHolder from "./enum-shapes/enum-holder/index.js";
+export { EnumHolder };
 /** @derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord) */
-export interface EnumOrdered {
+interface EnumOrdered {
 	counted: EnumCounted;
 	mixed: EnumMixed;
 	text: EnumText;
@@ -2356,13 +2335,8 @@ export declare function enumOrderedClone(value: EnumOrdered): EnumOrdered;
 export declare function enumOrderedEquals(a: EnumOrdered, b: EnumOrdered): boolean;
 export declare function enumOrderedPartialCompare(a: EnumOrdered, b: EnumOrdered): number | null;
 export declare function enumOrderedCompare(a: EnumOrdered, b: EnumOrdered): number;
-export declare const EnumOrdered: {
-	readonly toString: typeof enumOrderedToString;
-	readonly clone: typeof enumOrderedClone;
-	readonly equals: typeof enumOrderedEquals;
-	readonly partialCompare: typeof enumOrderedPartialCompare;
-	readonly compare: typeof enumOrderedCompare;
-};
+import * as EnumOrdered from "./enum-shapes/enum-ordered/index.js";
+export { EnumOrdered };
 
 ## Diagnostics
 
@@ -2379,9 +2353,11 @@ original 1236..1392 -> expanded 24923..25079
 original 1392..1631 -> expanded 28687..28926
 original 1631..1814 -> expanded 33223..33406
 original 1814..1980 -> expanded 36450..36616
-original 1980..2468 -> expanded 40635..41123
-original 2468..2631 -> expanded 77767..77930
-original 2631..2632 -> expanded 80334..80335
+original 1980..2053 -> expanded 40635..40708
+original 2060..2468 -> expanded 40708..41116
+original 2468..2531 -> expanded 76326..76389
+original 2538..2631 -> expanded 76389..76482
+original 2631..2632 -> expanded 78532..78533
 generated 0..1299 <- imports
 generated 1733..2136 <- Debug
 generated 2136..2225 <- Clone
@@ -2472,20 +2448,20 @@ generated 37688..37774 <- Default
 generated 37774..38214 <- Encode
 generated 38214..39584 <- Decode
 generated 39584..40635 <- __convenience_const
-generated 41123..42325 <- Debug
-generated 42325..43316 <- Clone
-generated 43316..45310 <- PartialEq
-generated 45310..46946 <- Hash
-generated 46946..47426 <- Default
-generated 47426..53242 <- Encode
-generated 53242..76243 <- Decode
-generated 76243..77767 <- __convenience_const
-generated 77930..78331 <- Debug
-generated 78331..78576 <- Clone
-generated 78576..78950 <- PartialEq
-generated 78950..79436 <- PartialOrd
-generated 79436..79887 <- Ord
-generated 79887..80334 <- __convenience_const
+generated 41116..42318 <- Debug
+generated 42318..43309 <- Clone
+generated 43309..45303 <- PartialEq
+generated 45303..46939 <- Hash
+generated 46939..47419 <- Default
+generated 47419..53235 <- Encode
+generated 53235..76236 <- Decode
+generated 76236..76326 <- __module
+generated 76482..76883 <- Debug
+generated 76883..77128 <- Clone
+generated 77128..77502 <- PartialEq
+generated 77502..77988 <- PartialOrd
+generated 77988..78439 <- Ord
+generated 78439..78532 <- __module
 
 ## Metadata
 

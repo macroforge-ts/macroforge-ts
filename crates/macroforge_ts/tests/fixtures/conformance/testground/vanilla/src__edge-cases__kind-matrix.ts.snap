@@ -35,7 +35,7 @@ export namespace KindShade {
 }
 
 /** @derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash) */
-export type KindPoint = { x: number; y: number };
+type KindPoint = { x: number; y: number };
 
 export function kindPointToString(value: KindPoint): string {
     return __mf_debuggedWithin(value, () => {
@@ -93,22 +93,11 @@ export function kindPointHashCode(value: KindPoint): number {
     });
 }
 
-export const KindPoint: {
-  readonly toString: typeof kindPointToString;
-  readonly equals: typeof kindPointEquals;
-  readonly partialCompare: typeof kindPointPartialCompare;
-  readonly compare: typeof kindPointCompare;
-  readonly hashCode: typeof kindPointHashCode;
-} = {
-  toString: kindPointToString,
-  equals: kindPointEquals,
-  partialCompare: kindPointPartialCompare,
-  compare: kindPointCompare,
-  hashCode: kindPointHashCode
-};
+import * as KindPoint from "./kind-matrix/kind-point/index.js";
+export { KindPoint };
 
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export interface KindNamed {
+interface KindNamed {
     name: string;
 }
 
@@ -139,20 +128,11 @@ export function kindNamedHashCode(value: KindNamed): number {
     });
 }
 
-export const KindNamed: {
-  readonly toString: typeof kindNamedToString;
-  readonly clone: typeof kindNamedClone;
-  readonly equals: typeof kindNamedEquals;
-  readonly hashCode: typeof kindNamedHashCode;
-} = {
-  toString: kindNamedToString,
-  clone: kindNamedClone,
-  equals: kindNamedEquals,
-  hashCode: kindNamedHashCode
-};
+import * as KindNamed from "./kind-matrix/kind-named/index.js";
+export { KindNamed };
 
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export interface KindAged {
+interface KindAged {
     age: number;
 }
 
@@ -183,20 +163,11 @@ export function kindAgedHashCode(value: KindAged): number {
     });
 }
 
-export const KindAged: {
-  readonly toString: typeof kindAgedToString;
-  readonly clone: typeof kindAgedClone;
-  readonly equals: typeof kindAgedEquals;
-  readonly hashCode: typeof kindAgedHashCode;
-} = {
-  toString: kindAgedToString,
-  clone: kindAgedClone,
-  equals: kindAgedEquals,
-  hashCode: kindAgedHashCode
-};
+import * as KindAged from "./kind-matrix/kind-aged/index.js";
+export { KindAged };
 
 /** @derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash) */
-export type KindPerson = KindNamed & KindAged;
+type KindPerson = KindNamed & KindAged;
 
 export function kindPersonToString(value: KindPerson): string {
     return __mf_debuggedWithin(value, () => {
@@ -261,21 +232,55 @@ export function kindPersonHashCode(value: KindPerson): number {
     });
 }
 
-export const KindPerson: {
-  readonly toString: typeof kindPersonToString;
-  readonly clone: typeof kindPersonClone;
-  readonly equals: typeof kindPersonEquals;
-  readonly partialCompare: typeof kindPersonPartialCompare;
-  readonly compare: typeof kindPersonCompare;
-  readonly hashCode: typeof kindPersonHashCode;
-} = {
-  toString: kindPersonToString,
-  clone: kindPersonClone,
-  equals: kindPersonEquals,
-  partialCompare: kindPersonPartialCompare,
-  compare: kindPersonCompare,
-  hashCode: kindPersonHashCode
-};
+import * as KindPerson from "./kind-matrix/kind-person/index.js";
+export { KindPerson };
+
+## Module kind-matrix/kind-point/index.ts
+
+export type { KindPoint as Type } from "../../kind-matrix.js";
+export {
+  kindPointToString as toString,
+  kindPointEquals as equals,
+  kindPointPartialCompare as partialCompare,
+  kindPointCompare as compare,
+  kindPointHashCode as hashCode
+} from "../../kind-matrix.js";
+
+## Module kind-matrix/kind-named/index.ts
+
+export type { KindNamed as Type } from "../../kind-matrix.js";
+export {
+  kindNamedToString as toString,
+  kindNamedClone as clone,
+  kindNamedEquals as equals,
+  kindNamedHashCode as hashCode
+} from "../../kind-matrix.js";
+
+## Module kind-matrix/kind-aged/index.ts
+
+export type { KindAged as Type } from "../../kind-matrix.js";
+export {
+  kindAgedToString as toString,
+  kindAgedClone as clone,
+  kindAgedEquals as equals,
+  kindAgedHashCode as hashCode
+} from "../../kind-matrix.js";
+
+## Module kind-matrix/kind-person/index.ts
+
+export type { KindPerson as Type } from "../../kind-matrix.js";
+export {
+  kindPersonToString as toString,
+  kindPersonClone as clone,
+  kindPersonEquals as equals,
+  kindPersonPartialCompare as partialCompare,
+  kindPersonCompare as compare,
+  kindPersonHashCode as hashCode
+} from "../../kind-matrix.js";
+
+## Module kind-matrix/index.ts
+
+export { KindPoint, KindNamed, KindAged, KindPerson } from "../kind-matrix.js";
 
 ## DTS
 
@@ -295,7 +300,7 @@ export declare namespace KindShade {
 	const defaultValue: typeof kindShadeDefaultValue;
 }
 /** @derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash) */
-export type KindPoint = {
+type KindPoint = {
 	x: number;
 	y: number;
 };
@@ -304,57 +309,38 @@ export declare function kindPointEquals(a: KindPoint, b: KindPoint): boolean;
 export declare function kindPointPartialCompare(a: KindPoint, b: KindPoint): number | null;
 export declare function kindPointCompare(a: KindPoint, b: KindPoint): number;
 export declare function kindPointHashCode(value: KindPoint): number;
-export declare const KindPoint: {
-	readonly toString: typeof kindPointToString;
-	readonly equals: typeof kindPointEquals;
-	readonly partialCompare: typeof kindPointPartialCompare;
-	readonly compare: typeof kindPointCompare;
-	readonly hashCode: typeof kindPointHashCode;
-};
+import * as KindPoint from "./kind-matrix/kind-point/index.js";
+export { KindPoint };
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export interface KindNamed {
+interface KindNamed {
 	name: string;
 }
 export declare function kindNamedToString(value: KindNamed): string;
 export declare function kindNamedClone(value: KindNamed): KindNamed;
 export declare function kindNamedEquals(a: KindNamed, b: KindNamed): boolean;
 export declare function kindNamedHashCode(value: KindNamed): number;
-export declare const KindNamed: {
-	readonly toString: typeof kindNamedToString;
-	readonly clone: typeof kindNamedClone;
-	readonly equals: typeof kindNamedEquals;
-	readonly hashCode: typeof kindNamedHashCode;
-};
+import * as KindNamed from "./kind-matrix/kind-named/index.js";
+export { KindNamed };
 /** @derive(Debug, Clone, PartialEq, Hash) */
-export interface KindAged {
+interface KindAged {
 	age: number;
 }
 export declare function kindAgedToString(value: KindAged): string;
 export declare function kindAgedClone(value: KindAged): KindAged;
 export declare function kindAgedEquals(a: KindAged, b: KindAged): boolean;
 export declare function kindAgedHashCode(value: KindAged): number;
-export declare const KindAged: {
-	readonly toString: typeof kindAgedToString;
-	readonly clone: typeof kindAgedClone;
-	readonly equals: typeof kindAgedEquals;
-	readonly hashCode: typeof kindAgedHashCode;
-};
+import * as KindAged from "./kind-matrix/kind-aged/index.js";
+export { KindAged };
 /** @derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash) */
-export type KindPerson = KindNamed & KindAged;
+type KindPerson = KindNamed & KindAged;
 export declare function kindPersonToString(value: KindPerson): string;
 export declare function kindPersonClone(value: KindPerson): KindPerson;
 export declare function kindPersonEquals(a: KindPerson, b: KindPerson): boolean;
 export declare function kindPersonPartialCompare(a: KindPerson, b: KindPerson): number | null;
 export declare function kindPersonCompare(a: KindPerson, b: KindPerson): number;
 export declare function kindPersonHashCode(value: KindPerson): number;
-export declare const KindPerson: {
-	readonly toString: typeof kindPersonToString;
-	readonly clone: typeof kindPersonClone;
-	readonly equals: typeof kindPersonEquals;
-	readonly partialCompare: typeof kindPersonPartialCompare;
-	readonly compare: typeof kindPersonCompare;
-	readonly hashCode: typeof kindPersonHashCode;
-};
+import * as KindPerson from "./kind-matrix/kind-person/index.js";
+export { KindPerson };
 
 ## Diagnostics
 
@@ -363,37 +349,41 @@ export declare const KindPerson: {
 ## Mapping
 
 original 0..310 -> expanded 223..533
-original 310..421 -> expanded 732..843
-original 421..517 -> expanded 3383..3479
-original 517..611 -> expanded 4674..4768
-original 611..726 -> expanded 6022..6137
-original 726..727 -> expanded 8851..8852
+original 310..372 -> expanded 732..794
+original 379..421 -> expanded 794..836
+original 421..469 -> expanded 3026..3074
+original 476..517 -> expanded 3074..3115
+original 517..565 -> expanded 4070..4118
+original 572..611 -> expanded 4118..4157
+original 611..680 -> expanded 5177..5246
+original 687..726 -> expanded 5246..5285
+original 726..727 -> expanded 7573..7574
 generated 0..223 <- imports
 generated 533..617 <- Default
 generated 617..732 <- __convenience_const
-generated 843..1137 <- Debug
-generated 1137..1445 <- PartialEq
-generated 1445..1961 <- PartialOrd
-generated 1961..2463 <- Ord
-generated 2463..2946 <- Hash
-generated 2946..3383 <- __convenience_const
-generated 3479..3738 <- Debug
-generated 3738..3879 <- Clone
-generated 3879..4067 <- PartialEq
-generated 4067..4347 <- Hash
-generated 4347..4674 <- __convenience_const
-generated 4768..5022 <- Debug
-generated 5022..5157 <- Clone
-generated 5157..5378 <- PartialEq
-generated 5378..5704 <- Hash
-generated 5704..6022 <- __convenience_const
-generated 6137..6444 <- Debug
-generated 6444..6607 <- Clone
-generated 6607..6906 <- PartialEq
-generated 6906..7404 <- PartialOrd
-generated 7404..7886 <- Ord
-generated 7886..8335 <- Hash
-generated 8335..8851 <- __convenience_const
+generated 836..1130 <- Debug
+generated 1130..1438 <- PartialEq
+generated 1438..1954 <- PartialOrd
+generated 1954..2456 <- Ord
+generated 2456..2939 <- Hash
+generated 2939..3026 <- __module
+generated 3115..3374 <- Debug
+generated 3374..3515 <- Clone
+generated 3515..3703 <- PartialEq
+generated 3703..3983 <- Hash
+generated 3983..4070 <- __module
+generated 4157..4411 <- Debug
+generated 4411..4546 <- Clone
+generated 4546..4767 <- PartialEq
+generated 4767..5093 <- Hash
+generated 5093..5177 <- __module
+generated 5285..5592 <- Debug
+generated 5592..5755 <- Clone
+generated 5755..6054 <- PartialEq
+generated 6054..6552 <- PartialOrd
+generated 6552..7034 <- Ord
+generated 7034..7483 <- Hash
+generated 7483..7573 <- __module
 
 ## Metadata
 

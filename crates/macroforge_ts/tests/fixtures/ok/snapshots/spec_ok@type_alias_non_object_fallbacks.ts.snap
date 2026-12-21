@@ -26,7 +26,7 @@ true
 import { structuralCompare as __mf_structuralCompare } from "@macroforge/core/structural";
 declare const __mf_newtype_1: unique symbol;
 
-export type Level = 1 | 2 | 3;
+type Level = 1 | 2 | 3;
 
 export function levelClone(value: Level): Level {
     return value;
@@ -44,20 +44,11 @@ export function levelCompare(a: Level, b: Level): number {
     return __mf_structuralCompare(a, b);
 }
 
-export const Level: {
-  readonly clone: typeof levelClone;
-  readonly equals: typeof levelEquals;
-  readonly partialCompare: typeof levelPartialCompare;
-  readonly compare: typeof levelCompare;
-} = {
-  clone: levelClone,
-  equals: levelEquals,
-  partialCompare: levelPartialCompare,
-  compare: levelCompare
-};
+import * as Level from "./type_alias_non_object_fallbacks/level/index.js";
+export { Level };
 
 
-export type Mode = "light" | "dark";
+type Mode = "light" | "dark";
 
 export function modeClone(value: Mode): Mode {
     return value;
@@ -75,20 +66,11 @@ export function modeCompare(a: Mode, b: Mode): number {
     return __mf_structuralCompare(a, b);
 }
 
-export const Mode: {
-  readonly clone: typeof modeClone;
-  readonly equals: typeof modeEquals;
-  readonly partialCompare: typeof modePartialCompare;
-  readonly compare: typeof modeCompare;
-} = {
-  clone: modeClone,
-  equals: modeEquals,
-  partialCompare: modePartialCompare,
-  compare: modeCompare
-};
+import * as Mode from "./type_alias_non_object_fallbacks/mode/index.js";
+export { Mode };
 
 
-export type Pair = [string, number];
+type Pair = [string, number];
 
 export function pairClone(value: Pair): Pair {
     return [value[0], value[1]];
@@ -127,20 +109,11 @@ export function pairCompare(a: Pair, b: Pair): number {
     return a.length < b.length ? -1 : a.length > b.length ? 1 : 0;
 }
 
-export const Pair: {
-  readonly clone: typeof pairClone;
-  readonly equals: typeof pairEquals;
-  readonly partialCompare: typeof pairPartialCompare;
-  readonly compare: typeof pairCompare;
-} = {
-  clone: pairClone,
-  equals: pairEquals,
-  partialCompare: pairPartialCompare,
-  compare: pairCompare
-};
+import * as Pair from "./type_alias_non_object_fallbacks/pair/index.js";
+export { Pair };
 
 
-export type Meters = number & { readonly [__mf_newtype_1]: true };
+type Meters = number & { readonly [__mf_newtype_1]: true };
 
 export function metersClone(value: Meters): Meters {
     return value;
@@ -158,68 +131,86 @@ export function metersCompare(a: Meters, b: Meters): number {
     return a < b ? -1 : a > b ? 1 : a === b ? 0 : a !== a ? (b !== b ? 0 : 1) : -1;
 }
 
-export const Meters: {
-  readonly clone: typeof metersClone;
-  readonly equals: typeof metersEquals;
-  readonly partialCompare: typeof metersPartialCompare;
-  readonly compare: typeof metersCompare;
-} = {
-  clone: metersClone,
-  equals: metersEquals,
-  partialCompare: metersPartialCompare,
-  compare: metersCompare
-};
+import * as Meters from "./type_alias_non_object_fallbacks/meters/index.js";
+export { Meters };
+
+## Module type_alias_non_object_fallbacks/level/index.ts
+
+export type { Level as Type } from "../../type_alias_non_object_fallbacks.js";
+export {
+  levelClone as clone,
+  levelEquals as equals,
+  levelPartialCompare as partialCompare,
+  levelCompare as compare
+} from "../../type_alias_non_object_fallbacks.js";
+
+## Module type_alias_non_object_fallbacks/mode/index.ts
+
+export type { Mode as Type } from "../../type_alias_non_object_fallbacks.js";
+export {
+  modeClone as clone,
+  modeEquals as equals,
+  modePartialCompare as partialCompare,
+  modeCompare as compare
+} from "../../type_alias_non_object_fallbacks.js";
+
+## Module type_alias_non_object_fallbacks/pair/index.ts
+
+export type { Pair as Type } from "../../type_alias_non_object_fallbacks.js";
+export {
+  pairClone as clone,
+  pairEquals as equals,
+  pairPartialCompare as partialCompare,
+  pairCompare as compare
+} from "../../type_alias_non_object_fallbacks.js";
+
+## Module type_alias_non_object_fallbacks/meters/index.ts
+
+export type { Meters as Type } from "../../type_alias_non_object_fallbacks.js";
+export {
+  metersClone as clone,
+  metersEquals as equals,
+  metersPartialCompare as partialCompare,
+  metersCompare as compare
+} from "../../type_alias_non_object_fallbacks.js";
+
+## Module type_alias_non_object_fallbacks/index.ts
+
+export { Level, Mode, Pair, Meters } from "../type_alias_non_object_fallbacks.js";
 
 ## DTS
 
 declare const __mf_newtype_1: unique symbol;
-export type Level = 1 | 2 | 3;
+type Level = 1 | 2 | 3;
 export declare function levelClone(value: Level): Level;
 export declare function levelEquals(a: Level, b: Level): boolean;
 export declare function levelPartialCompare(a: Level, b: Level): number | null;
 export declare function levelCompare(a: Level, b: Level): number;
-export declare const Level: {
-	readonly clone: typeof levelClone;
-	readonly equals: typeof levelEquals;
-	readonly partialCompare: typeof levelPartialCompare;
-	readonly compare: typeof levelCompare;
-};
-export type Mode = "light" | "dark";
+import * as Level from "./type_alias_non_object_fallbacks/level/index.js";
+export { Level };
+type Mode = "light" | "dark";
 export declare function modeClone(value: Mode): Mode;
 export declare function modeEquals(a: Mode, b: Mode): boolean;
 export declare function modePartialCompare(a: Mode, b: Mode): number | null;
 export declare function modeCompare(a: Mode, b: Mode): number;
-export declare const Mode: {
-	readonly clone: typeof modeClone;
-	readonly equals: typeof modeEquals;
-	readonly partialCompare: typeof modePartialCompare;
-	readonly compare: typeof modeCompare;
-};
-export type Pair = [string, number];
+import * as Mode from "./type_alias_non_object_fallbacks/mode/index.js";
+export { Mode };
+type Pair = [string, number];
 export declare function pairClone(value: Pair): Pair;
 export declare function pairEquals(a: Pair, b: Pair): boolean;
 export declare function pairPartialCompare(a: Pair, b: Pair): number | null;
 export declare function pairCompare(a: Pair, b: Pair): number;
-export declare const Pair: {
-	readonly clone: typeof pairClone;
-	readonly equals: typeof pairEquals;
-	readonly partialCompare: typeof pairPartialCompare;
-	readonly compare: typeof pairCompare;
-};
-export type Meters = number & {
+import * as Pair from "./type_alias_non_object_fallbacks/pair/index.js";
+export { Pair };
+type Meters = number & {
 	readonly [__mf_newtype_1]: true;
 };
 export declare function metersClone(value: Meters): Meters;
 export declare function metersEquals(a: Meters, b: Meters): boolean;
 export declare function metersPartialCompare(a: Meters, b: Meters): number | null;
 export declare function metersCompare(a: Meters, b: Meters): number;
-export declare const Meters: {
-	readonly clone: typeof metersClone;
-	readonly equals: typeof metersEquals;
-	readonly partialCompare: typeof metersPartialCompare;
-	readonly compare: typeof metersCompare;
-};
-export {};
+import * as Meters from "./type_alias_non_object_fallbacks/meters/index.js";
+export { Meters };
 
 ## Diagnostics
 
@@ -227,38 +218,42 @@ export {};
 
 ## Mapping
 
-original 53..84 -> expanded 136..167
-original 84..86 -> expanded 851..853
-original 139..176 -> expanded 853..890
-original 176..178 -> expanded 1553..1555
-original 231..268 -> expanded 1555..1592
-original 268..270 -> expanded 3249..3251
-original 323..345 -> expanded 3251..3273
-original 361..362 -> expanded 3317..3318
-original 362..363 -> expanded 4105..4106
+original 53..54 -> expanded 136..137
+original 61..84 -> expanded 137..160
+original 84..86 -> expanded 627..629
+original 139..140 -> expanded 629..630
+original 147..176 -> expanded 630..659
+original 176..178 -> expanded 1111..1113
+original 231..232 -> expanded 1113..1114
+original 239..268 -> expanded 1114..1143
+original 268..270 -> expanded 2589..2591
+original 323..324 -> expanded 2591..2592
+original 331..345 -> expanded 2592..2606
+original 361..362 -> expanded 2650..2651
+original 362..363 -> expanded 3215..3216
 generated 0..91 <- imports
 generated 91..136 <- $Newtype
-generated 167..238 <- Clone
-generated 238..320 <- PartialEq
-generated 320..437 <- PartialOrd
-generated 437..540 <- Ord
-generated 540..851 <- __convenience_const
-generated 890..958 <- Clone
-generated 958..1037 <- PartialEq
-generated 1037..1151 <- PartialOrd
-generated 1151..1251 <- Ord
-generated 1251..1553 <- __convenience_const
-generated 1592..1675 <- Clone
-generated 1675..1899 <- PartialEq
-generated 1899..2428 <- PartialOrd
-generated 2428..2947 <- Ord
-generated 2947..3249 <- __convenience_const
-generated 3273..3317 <- $Newtype
-generated 3318..3392 <- Clone
-generated 3392..3477 <- PartialEq
-generated 3477..3636 <- PartialOrd
-generated 3636..3785 <- Ord
-generated 3785..4105 <- __convenience_const
+generated 160..231 <- Clone
+generated 231..313 <- PartialEq
+generated 313..430 <- PartialOrd
+generated 430..533 <- Ord
+generated 533..627 <- __module
+generated 659..727 <- Clone
+generated 727..806 <- PartialEq
+generated 806..920 <- PartialOrd
+generated 920..1020 <- Ord
+generated 1020..1111 <- __module
+generated 1143..1226 <- Clone
+generated 1226..1450 <- PartialEq
+generated 1450..1979 <- PartialOrd
+generated 1979..2498 <- Ord
+generated 2498..2589 <- __module
+generated 2606..2650 <- $Newtype
+generated 2651..2725 <- Clone
+generated 2725..2810 <- PartialEq
+generated 2810..2969 <- PartialOrd
+generated 2969..3118 <- Ord
+generated 3118..3215 <- __module
 
 ## Metadata
 

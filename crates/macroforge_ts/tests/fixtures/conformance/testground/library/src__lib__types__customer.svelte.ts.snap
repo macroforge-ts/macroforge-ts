@@ -18,7 +18,7 @@ import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_Fi
 import type { PersonName } from './person-name.js';
 
 
-export interface Customer {
+interface Customer {
     name: PersonName;
     email: string;
 }
@@ -239,38 +239,37 @@ export function customerIs(obj: unknown): obj is Customer {
     return customerHasShape(obj) && customerDecode(obj).success;
 }
 
-export const Customer: {
-  readonly defaultValue: typeof customerDefaultValue;
-  readonly encode: typeof customerEncode;
-  readonly encodeWithContext: typeof customerEncodeWithContext;
-  readonly encodePartialWithContext: typeof customerEncodePartialWithContext;
-  readonly decode: typeof customerDecode;
-  readonly fromString: typeof customerFromString;
-  readonly decodeWithContext: typeof customerDecodeWithContext;
-  readonly decodePartialWithContext: typeof customerDecodePartialWithContext;
-  readonly validateField: typeof customerValidateField;
-  readonly validateFields: typeof customerValidateFields;
-  readonly hasShape: typeof customerHasShape;
-  readonly is: typeof customerIs;
-} = {
-  defaultValue: customerDefaultValue,
-  encode: customerEncode,
-  encodeWithContext: customerEncodeWithContext,
-  encodePartialWithContext: customerEncodePartialWithContext,
-  decode: customerDecode,
-  fromString: customerFromString,
-  decodeWithContext: customerDecodeWithContext,
-  decodePartialWithContext: customerDecodePartialWithContext,
-  validateField: customerValidateField,
-  validateFields: customerValidateFields,
-  hasShape: customerHasShape,
-  is: customerIs
-};
+import * as Customer from "./customer.svelte/customer/index.js";
+export { Customer };
+
+## Module customer.svelte/customer/index.ts
+
+export type { Customer as Type } from "../../customer.svelte.js";
+export {
+  customerDefaultValue as defaultValue,
+  customerEncode as encode,
+  customerEncodeWithContext as encodeWithContext,
+  customerEncodePartialWithContext as encodePartialWithContext,
+  customerDecode as decode,
+  customerFromString as fromString,
+  customerDecodeWithContext as decodeWithContext,
+  customerDecodePartialWithContext as decodePartialWithContext,
+  customerValidateField as validateField,
+  customerValidateFields as validateFields,
+  customerHasShape as hasShape,
+  customerIs as is
+} from "../../customer.svelte.js";
+
+## Module customer.svelte/index.ts
+
+export { Customer } from "../customer.svelte.js";
 
 ## DTS
 
+import { EncodeContext as __mf_EncodeContext, DecodeContext as __mf_DecodeContext, PendingRef as __mf_PendingRef } from "@macroforge/core/endec";
+import type { FieldSelection as __mf_FieldSelection, FieldRequirement as __mf_FieldRequirement, DecodeOptions as __mf_DecodeOptions } from "@macroforge/core/endec";
 import type { PersonName } from "./person-name.js";
-export interface Customer {
+interface Customer {
 	name: PersonName;
 	email: string;
 }
@@ -319,20 +318,8 @@ export declare function customerValidateFields(partial: { readonly [K in keyof C
 }>;
 export declare function customerHasShape(obj: unknown): boolean;
 export declare function customerIs(obj: unknown): obj is Customer;
-export declare const Customer: {
-	readonly defaultValue: typeof customerDefaultValue;
-	readonly encode: typeof customerEncode;
-	readonly encodeWithContext: typeof customerEncodeWithContext;
-	readonly encodePartialWithContext: typeof customerEncodePartialWithContext;
-	readonly decode: typeof customerDecode;
-	readonly fromString: typeof customerFromString;
-	readonly decodeWithContext: typeof customerDecodeWithContext;
-	readonly decodePartialWithContext: typeof customerDecodePartialWithContext;
-	readonly validateField: typeof customerValidateField;
-	readonly validateFields: typeof customerValidateFields;
-	readonly hasShape: typeof customerHasShape;
-	readonly is: typeof customerIs;
-};
+import * as Customer from "./customer.svelte/customer/index.js";
+export { Customer };
 
 ## Diagnostics
 
@@ -341,13 +328,14 @@ export declare const Customer: {
 ## Mapping
 
 original 0..53 -> expanded 804..857
-original 92..163 -> expanded 857..928
-original 163..164 -> expanded 11904..11905
+original 92..93 -> expanded 857..858
+original 100..163 -> expanded 858..921
+original 163..164 -> expanded 10810..10811
 generated 0..804 <- imports
-generated 928..1061 <- Default
-generated 1061..3578 <- Encode
-generated 3578..10730 <- Decode
-generated 10730..11904 <- __convenience_const
+generated 921..1054 <- Default
+generated 1054..3571 <- Encode
+generated 3571..10723 <- Decode
+generated 10723..10810 <- __module
 
 ## Metadata
 

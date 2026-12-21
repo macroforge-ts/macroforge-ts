@@ -62,7 +62,7 @@ export class Boxed {
 }
 
 
-export interface Fine {
+interface Fine {
     next: Fine | null;
     all: Fine[];
     maybe?: Fine;
@@ -78,11 +78,19 @@ export function fineDefaultValue(): Fine {
     };
 }
 
-export const Fine: {
-  readonly defaultValue: typeof fineDefaultValue;
-} = {
-  defaultValue: fineDefaultValue
-};
+import * as Fine from "./default_requires_itself/fine/index.js";
+export { Fine };
+
+## Module default_requires_itself/fine/index.ts
+
+export type { Fine as Type } from "../../default_requires_itself.js";
+export {
+  fineDefaultValue as defaultValue
+} from "../../default_requires_itself.js";
+
+## Module default_requires_itself/index.ts
+
+export { Fine } from "../default_requires_itself.js";
 
 ## DTS
 
@@ -99,16 +107,15 @@ export declare class Boxed {
 	inner: [Boxed, number];
 	kept: Boxed | null;
 }
-export interface Fine {
+interface Fine {
 	next: Fine | null;
 	all: Fine[];
 	maybe?: Fine;
 	given: Fine | null;
 }
 export declare function fineDefaultValue(): Fine;
-export declare const Fine: {
-	readonly defaultValue: typeof fineDefaultValue;
-};
+import * as Fine from "./default_requires_itself/fine/index.js";
+export { Fine };
 
 ## Diagnostics
 
@@ -123,11 +130,12 @@ original 23..69 -> expanded 0..46
 original 92..138 -> expanded 46..92
 original 161..206 -> expanded 92..137
 original 229..313 -> expanded 137..221
-original 336..423 -> expanded 221..308
-original 444..470 -> expanded 308..334
-original 470..471 -> expanded 572..573
-generated 334..458 <- Default
-generated 458..572 <- __convenience_const
+original 336..337 -> expanded 221..222
+original 344..423 -> expanded 222..301
+original 444..470 -> expanded 301..327
+original 470..471 -> expanded 534..535
+generated 327..451 <- Default
+generated 451..534 <- __module
 
 ## Metadata
 
