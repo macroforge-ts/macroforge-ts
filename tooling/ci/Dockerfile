@@ -10,8 +10,11 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # The binary moves out of ~/.pixi: jobs mount a cache volume there for the
-# rustup toolchains, which would hide it.
-RUN curl -fsSL https://pixi.sh/install.sh | bash \
+# rustup toolchains, which would hide it. release.yml and .gitlab-ci.yml pin the
+# same version for the npm and JSR publish; raise all three when a newer pixi
+# writes pixi.lock.
+ARG PIXI_VERSION=0.87.0
+RUN curl -fsSL https://pixi.sh/install.sh | PIXI_VERSION="v${PIXI_VERSION}" bash \
     && mv /root/.pixi/bin/pixi /usr/local/bin/pixi
 ENV PATH="/root/.pixi/bin:/root/.cargo/bin:${PATH}"
 

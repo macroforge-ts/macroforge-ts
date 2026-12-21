@@ -143,9 +143,11 @@ jobs:
             # Artifacts do not keep the executable bit.
             - run: chmod +x target/debug/mf
 
+            # The version tooling/ci/Dockerfile installs: an older pixi rejects a
+            # lock file a newer one wrote.
             - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
               with:
-                  pixi-version: v0.81.0
+                  pixi-version: v0.87.0
                   environments: publish
                   locked: true
 

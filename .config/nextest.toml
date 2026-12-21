@@ -1,0 +1,5 @@
+# A test still running after thirty minutes is stopped and reported by name. mf
+# prints the suite's output only once it ends, so a hung test would otherwise
+# use up the CI job's whole time limit without a trace.
+[profile.default]
+slow-timeout = { period = "60s", terminate-after = 30 }
