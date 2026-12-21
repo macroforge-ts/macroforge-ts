@@ -30,7 +30,7 @@
     "repository": {
         "directory": "crates/macroforge_ts",
         "type": "git",
-        "url": "git+https://gitlab.com/macroforge-ts/macroforge-ts.git"
+        "url": "git+https://github.com/macroforge-ts/macroforge-ts.git"
     },
     "scripts": {
         "build": "deno task build:wasm && deno task build:npm",

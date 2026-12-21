@@ -16,7 +16,7 @@
     "repository": {
         "directory": "packages/shared",
         "type": "git",
-        "url": "git+https://gitlab.com/macroforge-ts/macroforge-ts.git"
+        "url": "git+https://github.com/macroforge-ts/macroforge-ts.git"
     },
     "scripts": {
         "build": "deno run -A ../../tooling/npm/build.ts shared",

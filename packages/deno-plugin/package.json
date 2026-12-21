@@ -10,7 +10,7 @@
     "repository": {
         "directory": "packages/deno-plugin",
         "type": "git",
-        "url": "git+https://gitlab.com/macroforge-ts/macroforge-ts.git"
+        "url": "git+https://github.com/macroforge-ts/macroforge-ts.git"
     },
     "scripts": {
         "build": "echo 'No build needed — JSR publishes src/ directly'",
